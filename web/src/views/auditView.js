@@ -20,7 +20,7 @@ export function auditView(sample) {
   const notes = Array.isArray(sample.editorNotes) ? sample.editorNotes : [sample.editorNotes];
   return `<div class="reading-wrap audit"><div class="crumb">${back}</div>
     <p class="eyebrow"><span class="rule"></span>${esc(sample.routeLabel)} · ${esc(sample.author)}</p>
-    <h1>AI 取材手记</h1><p class="premise">${esc(sample.questionTitle)}</p>
+    <h1>AI 溯源工坊</h1><p class="premise">${esc(sample.questionTitle)}</p>
     <section><h2>原文片段</h2><p class="muted">${esc(sample.sourceNote)}</p>
       <blockquote>${markedExcerpt(sample.rawExcerpt, model.events)}</blockquote>
       ${sourceLink(sample.sourceUrl, '查看出处')}</section>
@@ -34,5 +34,10 @@ export function auditView(sample) {
     </section>
     <section><h2>编辑复核</h2><ul>${notes.map(note => `<li>${esc(note)}</li>`).join('')}</ul></section>
     <section><h2>读者看到的分幕</h2><ol class="audit-list">${sample.publishedScenes.map(scene => `<li><b>${esc(scene.timeLabel)}</b><p>${esc(scene.text)}</p></li>`).join('')}</ol></section>
+    <section><h2>专属世界线怎样生成</h2>
+      <p>知乎搜索分别找到两个选择的中文回答。知乎直答从候选材料挑选亲历原句，服务端逐字核对引文和答主归属。缺少可核验的分幕时，仍可查看标明来源的检索候选。</p>
+      <p>编辑取材时还用问题回答接口补充同题材料，用热榜发现潜在主题。</p>
+      <a class="back" href="#/custom">试着生成我的世界线</a>
+    </section>
   </div>`;
 }

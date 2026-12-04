@@ -1,0 +1,131 @@
+import { createHash } from 'node:crypto';
+import { memoryCache } from '../services/memoryCache.mjs';
+import { splitQuestion, worldlineBuilder, exampleQuestions } from '../services/worldlineBuilder.mjs';
+
+function json(res, status, body) {
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.end(JSON.stringify(body));
+}
+function requestError(status, message) { return Object.assign(new Error(message), { status }); }
+const cacheKey = pick => createHash('sha256').update(pick.title + '\0' + pick.context).digest('hex');
+async function readQuestion(req) {
+  if (!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] ?? '')) {
+    throw requestError(415, '请求格式必须是 JSON。');
+  }
+  const max = 2048;
+  if (Number(req.headers['content-length']) > max) throw requestError(413, '问题太长了。');
+  const chunks = [];
+  let length = 0;
+  for await (const chunk of req.iterator({ destroyOnReturn: false })) {
+    length += chunk.length;
+    if (length > max) { req.resume(); throw requestError(413, '问题太长了。'); }
+    chunks.push(chunk);
+  }
+  try { return JSON.parse(Buffer.concat(chunks).toString('utf8')).question; }
+  catch { throw requestError(400, '无法读取问题。'); }
+}
+
+export function api(client, config) {
+  const cache = memoryCache(config.cacheSize);
+  const rates = memoryCache(256);
+  const pending = new Map();
+  let day, used = 0, hotRequest;
+  function reserveModel() {
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format();
+    if (day !== today) { day = today; used = 0; }
+    if (used >= config.dailyModel) return false;
+    used += 1;
+    return true;
+  }
+  const build = worldlineBuilder(client, reserveModel);
+
+  function task(key, pick) {
+    if (pending.has(key)) return pending.get(key);
+    if (pending.size >= 4) throw requestError(429, '正在生成的世界线较多，请稍等再试。');
+    const active = { listeners: new Set(), step: null };
+    active.promise = Promise.resolve().then(() => build(pick, step => {
+      active.step = step;
+      for (const send of active.listeners) send(step);
+    })).then(result => {
+      cache.put(key, result, result.mode === 'zhida' ? config.cacheMs : Math.min(config.cacheMs, 5 * 60 * 1000));
+      return result;
+    }).finally(() => pending.delete(key));
+    pending.set(key, active);
+    return active;
+  }
+  async function sendWorldline(req, res, key, pick) {
+    const stored = cache.get(key);
+    const active = stored ? null : task(key, pick);
+    const streaming = req.headers.accept?.includes('application/x-ndjson');
+    if (!streaming) {
+      json(res, 200, { ...(stored ?? await active.promise), cached: !!stored });
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': 'application/x-ndjson; charset=utf-8',
+      'Cache-Control': 'no-store, no-transform', 'X-Accel-Buffering': 'no' });
+    const write = value => { if (!res.destroyed) res.write(JSON.stringify(value) + '\n'); };
+    const progress = message => write({ type: 'progress', message });
+    if (active) {
+      active.listeners.add(progress);
+      res.once('close', () => active.listeners.delete(progress));
+    }
+    progress(stored ? '读取已生成的世界线' : active.step ?? '正在拆解你的选择');
+    try { write({ type: 'result', ...(stored ?? await active.promise), cached: !!stored }); }
+    catch (error) { write({ type: 'error', message: error.message }); }
+    finally { res.end(); }
+  }
+
+  async function hot() {
+    const saved = cache.get('hot');
+    if (saved) return saved;
+    if (!hotRequest) hotRequest = client.hot().then(items => {
+      const result = items.flatMap(item => {
+        try {
+          const url = new URL(item.Url);
+          return url.origin === 'https://www.zhihu.com' && !url.username && !url.password && typeof item.Title === 'string'
+            ? [{ title: item.Title, sourceUrl: url.href }] : [];
+        } catch { return []; }
+      });
+      cache.put('hot', result, 15 * 60 * 1000);
+      return result;
+    }).finally(() => { hotRequest = null; });
+    return hotRequest;
+  }
+
+  if (client && process.env.WORLDLINE_WARM_EXAMPLES === '1') {
+    (async () => {
+      for (const sample of exampleQuestions) {
+        const pick = splitQuestion(sample);
+        try { await task(cacheKey(pick), pick).promise; } catch { /* Example remains retryable. */ }
+      }
+    })();
+  }
+  return async (req,res,path) => {
+    try {
+      if (path === '/api/health' && req.method === 'GET') {
+        json(res, 200, { ok: true, generationAvailable: Boolean(client) });
+      } else if (path === '/api/hot-forks' && req.method === 'GET') {
+        if (!client) throw requestError(503, '当前环境未启用知乎接口。');
+        json(res, 200, { items: await hot() });
+      } else if (path === '/api/worldline/generate' && req.method === 'POST') {
+        if (!client) throw requestError(503, '当前环境未启用实时生成。你仍可阅读预设世界线。');
+        const ip = req.socket.remoteAddress ?? 'unknown';
+        const now = Date.now();
+        const rate = rates.get(ip) ?? { count: 0, reset: now + 60000 };
+        if (rate.count >= config.perMinute) {
+          res.setHeader('Retry-After', Math.ceil((rate.reset - now) / 1000));
+          throw requestError(429, '生成太频繁了，请稍等再试。');
+        }
+        rate.count += 1;
+        rates.put(ip, rate, rate.reset - now);
+        const question = await readQuestion(req);
+        const pick = typeof question === 'string' ? splitQuestion(question) : null;
+        if (!pick) throw requestError(422, '请用「A 还是 B」写出两种选择，最多 160 字。');
+        await sendWorldline(req, res, cacheKey(pick), pick);
+      } else json(res, 404, { error: '未找到接口' });
+    } catch (error) {
+      if (!res.headersSent) json(res, error.status ?? 502, { error: error.status ? error.message : '暂时无法取得知乎结果，请稍后再试。' });
+      else res.end();
+    }
+  };
+}

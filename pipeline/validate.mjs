@@ -62,21 +62,31 @@ function auditMatchesStories(audit, questions) {
   }
 }
 async function main() {
-  const file = process.argv[2] ? resolve(process.argv[2]) : new URL('../web/public/data/stories.json', import.meta.url);
+  const file = process.argv[2] ? resolve(process.argv[2]) : new URL('../web/public/data/worldlines.json', import.meta.url);
   const data = JSON.parse((await readFile(file, 'utf8')).replace(/^\uFEFF/, ''));
   required(data, ['version'], 'stories');
-  const questions = list(data?.questions, 'questions');
+  const upgraded = data && Object.hasOwn(data, 'worldlines');
+  const questions = upgraded
+    ? list(data.worldlines, 'worldlines').map(q => ({ ...q, routes: q?.branches }))
+    : list(data?.questions, 'questions');
   ids(questions, 'questions');
   let routeCount = 0, narratorCount = 0, sceneCount = 0;
   for (const q of questions) {
     required(q, ['id', 'tag', 'title', 'premise'], '题目');
     const routes = list(q?.routes, q?.id + '/routes');
-    if (routes.length !== 2) errors.push(q?.id + ' 当前版本每题需要两条路线');
+    if (routes.length < 2) errors.push(q?.id + ' 需要至少两条世界线');
     ids(routes, q?.id);
     routeCount += routes.length;
     for (const route of routes) {
       const path = [q?.id, route?.id].join('/');
       required(route, ['id', 'actionLabel', 'switchLabel'], path);
+      const stages = upgraded ? list(route?.stageLabels, path + '/stageLabels') : [];
+      if (upgraded) {
+        required(route, ['name'], path);
+        if (new Set(stages).size !== stages.length || stages.some(stage => typeof stage !== 'string' || !stage.trim())) {
+          errors.push(path + ' 时间节点必须为不重复的文字');
+        }
+      }
       const narrators = list(route?.narrators, path + '/narrators');
       ids(narrators, path);
       narratorCount += narrators.length;
@@ -85,11 +95,13 @@ async function main() {
         required(person, ['id', 'author', 'sourceTitle', 'sourceUrl'], at);
         url(person?.sourceUrl, at + '/sourceUrl');
         if (typeof person?.transitionHook !== 'string' || (i < narrators.length - 1 && !person.transitionHook.trim())) errors.push(at + ' 缺少过渡句字段或同路过渡文案');
+        if (person?.followUp !== undefined) required(person.followUp, ['quote', 'question'], at + '/followUp');
         const scenes = list(person?.scenes, at + '/scenes');
         sceneCount += scenes.length;
         for (const [j, scene] of scenes.entries()) {
           const label = at + ' 幕' + (j + 1);
           required(scene, ['timeLabel', 'text', 'evidenceQuote', 'evidenceUrl'], label);
+          if (upgraded && !stages.includes(scene?.stage)) errors.push(label + ' 时间节点不在世界线中');
           url(scene?.evidenceUrl, label + '/evidenceUrl');
           const size = typeof scene?.text === 'string' ? Array.from(scene.text).length : 0;
           if (size < 35 || size > 90) warnings.push(label + ' 字数 ' + size + '（建议 35–90）');

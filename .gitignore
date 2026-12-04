@@ -4,4 +4,6 @@ dist/
 .env.*
 !.env.example
 pipeline/out*.json
+pipeline/raw/zhihu/
+assets-raw/
 *.log

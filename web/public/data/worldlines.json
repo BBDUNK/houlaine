@@ -1,0 +1,560 @@
+{
+  "version": "2.0.0",
+  "worldlines": [
+    {
+      "id": "study-domestic-vs-abroad",
+      "tag": "主章 · 升学分叉",
+      "title": "在国内读研，还是出国读研？",
+      "premise": "四位知乎过来人讲述各自的选择。沿着入学、转折和后来的节点，看看读研怎么改变了他们的日常。",
+      "branches": [
+        {
+          "id": "study-domestic",
+          "name": "国内读研",
+          "actionLabel": "国内读研",
+          "switchLabel": "看另一位国内读研的人",
+          "stageLabels": [
+            "做决定时",
+            "入学后",
+            "遇到转折时",
+            "后来"
+          ],
+          "narrators": [
+            {
+              "id": "chem-grad",
+              "author": "钟无艳",
+              "badge": "国内读研 · 转向化学",
+              "sourceTitle": "知乎中文来源",
+              "sourceUrl": "https://www.zhihu.com/question/60281888/answer/195530495?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文原文摘录核对。",
+              "transitionHook": "同样在国内读研，有人却在入学时被分到了最不感兴趣的方向。",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "换专业时",
+                  "text": "本科时，钟无艳不喜欢动物实验。读研换到以化学为主、也涉及物理的方向以后，终于遇到了想继续钻研的东西。",
+                  "evidenceQuote": "研究生莫名其妙换了专业",
+                  "evidenceUrl": "https://www.zhihu.com/question/60281888/answer/195530495?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "入学后",
+                  "timeLabel": "硕士期间",
+                  "text": "钟无艳开始享受读书和看文献。连出门坐火车，也会带几篇论文打发时间，有空翻一翻。",
+                  "evidenceQuote": "paper都是必带的东西",
+                  "evidenceUrl": "https://www.zhihu.com/question/60281888/answer/195530495?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "遇到转折时",
+                  "timeLabel": "做实验时",
+                  "text": "喜欢这个方向，也会有难熬的时候。做合成拿不到产物，同一组实验反复失败，都是钟无艳记住的读研日常。",
+                  "evidenceQuote": "重复实验又失败啦",
+                  "evidenceUrl": "https://www.zhihu.com/question/60281888/answer/195530495?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            },
+            {
+              "id": "research-direction",
+              "author": "风很念旧",
+              "badge": "国内专硕 · 选导师与毕业论文",
+              "sourceTitle": "知乎中文来源",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/575963048?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文原文摘录核对。",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "报读时",
+                  "text": "风很念旧选择了两年制的专业硕士。读研后的学费、住宿和补贴都在账本上，真正棘手的事却出现在开学以后。",
+                  "evidenceQuote": "研究生我选的专硕",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/575963048?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "入学后",
+                  "timeLabel": "刚入学选方向",
+                  "text": "那一届扩招，大家并不能都选到心仪的方向。风很念旧被分到自己最不喜欢的一项，每逢组会都得硬着头皮看英文文献。",
+                  "evidenceQuote": "被分到了最不喜欢的方向",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/575963048?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "遇到转折时",
+                  "timeLabel": "找毕业论文题目时",
+                  "text": "同伴相继定下论文方向，风很念旧却迟迟没有头绪。后来导师把手头项目中的一个方向交给她，论文才总算有了着落。",
+                  "evidenceQuote": "给了我她正在做的项目的一个方向和主题",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/575963048?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "study-abroad",
+          "name": "出国读研",
+          "actionLabel": "出国读研",
+          "switchLabel": "看另一位出国读研的人",
+          "stageLabels": [
+            "做决定时",
+            "入学后",
+            "遇到转折时",
+            "后来"
+          ],
+          "narrators": [
+            {
+              "id": "malaya-media",
+              "author": "阿may",
+              "badge": "马来西亚 · 传媒硕士",
+              "sourceTitle": "知乎中文来源",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/1961435092737036919?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文原文摘录核对。",
+              "transitionHook": "另一位留学生在出发前就碰上了拒信，后来在德国读了七年。",
+              "followUp": {
+                "quote": "是2年制吗",
+                "question": "如果有两年，课程和实习会各占多少时间？"
+              },
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "考研失利后",
+                  "text": "国内考研没成，家里预算也有限。阿may 不想再等一年，和父母商量了约三个月，最后去了马来西亚读研。",
+                  "evidenceQuote": "因为考研失败、预算有限、不想再等一年",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/1961435092737036919?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "入学后",
+                  "timeLabel": "读传媒的两年",
+                  "text": "在马来亚大学读传媒时，阿may 经常在文献和工作室之间奔波。学业压力不小，她也记得那两年生活里让自己快乐的部分。",
+                  "evidenceQuote": "除了读文献就是跑工作室",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/1961435092737036919?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来",
+                  "timeLabel": "回国后",
+                  "text": "回国面试时，阿may 觉得有些面试官并不看重自己的留学学历。找了一个多月的工作之后，她进了一家外企。",
+                  "evidenceQuote": "最后进了一家外企",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/1961435092737036919?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            },
+            {
+              "id": "germany-postgrad",
+              "author": "德语森林研习社",
+              "badge": "德国 · 硕博七年",
+              "sourceTitle": "知乎中文来源",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/1926511888340095493?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文原文摘录核对。",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "决定重新申请时",
+                  "text": "2014 年，作者在国内读研。没到第一个学期结束，他就决定试试重新申请，白天做导师交代的事，夜里准备考试和材料。",
+                  "evidenceQuote": "夜里准备考试和申请材料",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/1926511888340095493?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "遇到转折时",
+                  "timeLabel": "申请遇到拒信时",
+                  "text": "材料里缺了一份审核证书，波恩大学先发来了拒信。作者向招生办公室申诉，说明可以报到时补交，随后收到了录取通知。",
+                  "evidenceQuote": "我就写邮件给招生办公室",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/1926511888340095493?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来",
+                  "timeLabel": "七年后",
+                  "text": "2015 年秋来到德国读研，两年半后完成硕士阶段，又继续读了四年半博士。回望这七年，作者觉得没有留下遗憾。",
+                  "evidenceQuote": "这七年，是无憾的",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/1926511888340095493?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "city-choice",
+      "tag": "主章 · 城市去留",
+      "title": "当年离开深圳的人，后来还想回来吗？",
+      "premise": "在深圳工作几年后，留下的人和回老家的人，后来各自过得怎么样？",
+      "branches": [
+        {
+          "id": "back-home",
+          "actionLabel": "回老家安顿",
+          "switchLabel": "看看同样回家的人",
+          "narrators": [
+            {
+              "id": "zmpy",
+              "author": "Zmpy",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/332917869/answer/1023509445?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文摘录逐句核对。",
+              "transitionHook": "同样回到长沙，汪撕兔算的是另一笔账。",
+              "scenes": [
+                {
+                  "timeLabel": "离开深圳时",
+                  "text": "Zmpy 在深圳工作了整整五年。后来离开深圳，回到了长沙下辖的一个县城。",
+                  "evidenceQuote": "3年前回来长沙下面的一个县城",
+                  "evidenceUrl": "https://www.zhihu.com/question/332917869/answer/1023509445?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "起点"
+                },
+                {
+                  "timeLabel": "回乡半年",
+                  "text": "才回家半年，Zmpy 就开始后悔当初的选择。那时最想做的事，是再回深圳工作。",
+                  "evidenceQuote": "回来半年就后悔了",
+                  "evidenceUrl": "https://www.zhihu.com/question/332917869/answer/1023509445?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "后来"
+                },
+                {
+                  "timeLabel": "回乡第三年",
+                  "text": "写下回答时，Zmpy 已经成了家。家人希望留在当地工作、生活，Zmpy 自己却还惦记着深圳。",
+                  "evidenceQuote": "家人都不同意我再去深圳工作",
+                  "evidenceUrl": "https://www.zhihu.com/question/332917869/answer/1023509445?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "再后来"
+                }
+              ]
+            },
+            {
+              "id": "wangsitu",
+              "author": "汪撕兔",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/332917869/answer/1206382907",
+              "sourceNote": "根据知乎问题回答接口返回的中文摘录逐句核对。",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "timeLabel": "年前离职",
+                  "text": "汪撕兔做前端，在深圳工作了差不多三年。后来赶在年前辞了职，回到了长沙。",
+                  "evidenceQuote": "年前已离职回长沙",
+                  "evidenceUrl": "https://www.zhihu.com/question/332917869/answer/1206382907",
+                  "stage": "起点"
+                },
+                {
+                  "timeLabel": "回到长沙后",
+                  "text": "说起归属感时，汪撕兔想到的是房子。对汪撕兔来说，在长沙能负担得起买房，这件事本身就让人踏实。",
+                  "evidenceQuote": "在长沙买得起房归属感还是有的",
+                  "evidenceUrl": "https://www.zhihu.com/question/332917869/answer/1206382907",
+                  "stage": "后来"
+                },
+                {
+                  "timeLabel": "谈留下的条件",
+                  "text": "汪撕兔还提到一个收入门槛：觉得一个月有一万二，日子就能过得舒服。这是对在长沙生活成本的估算。",
+                  "evidenceQuote": "工资有个12k就能很舒服了",
+                  "evidenceUrl": "https://www.zhihu.com/question/332917869/answer/1206382907",
+                  "stage": "再后来"
+                }
+              ]
+            }
+          ],
+          "name": "回老家安顿",
+          "stageLabels": [
+            "起点",
+            "后来",
+            "再后来"
+          ]
+        },
+        {
+          "id": "stay-shenzhen",
+          "actionLabel": "继续留在深圳",
+          "switchLabel": "看看同样留深的人",
+          "narrators": [
+            {
+              "id": "rex",
+              "author": "Rex",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/556052538/answer/2705893991?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文摘录逐句核对。",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "timeLabel": "年轻时",
+                  "text": "年轻时，Rex 盘算过在深圳赚点钱，之后回老家买房发展。但在深圳待得越久，回去的计划就越难照原样实现。",
+                  "evidenceQuote": "赚一点钱就回老家买房发展了",
+                  "evidenceUrl": "https://www.zhihu.com/question/556052538/answer/2705893991?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "起点"
+                },
+                {
+                  "timeLabel": "孩子要上小学时",
+                  "text": "孩子快上小学时，Rex 把户口迁到深圳。写下回答时，两个孩子都已经在深圳读上了公立学校。",
+                  "evidenceQuote": "现在两个小朋友都上到了公立学校",
+                  "evidenceUrl": "https://www.zhihu.com/question/556052538/answer/2705893991?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "后来"
+                },
+                {
+                  "timeLabel": "在深圳十年时",
+                  "text": "在深圳待了十年，Rex 还没在当地买房，却已经打算长留。租房，或以后去东莞、惠州买房，都是他当时考虑的选项。",
+                  "evidenceQuote": "未来实在不行就去东莞或者惠州买",
+                  "evidenceUrl": "https://www.zhihu.com/question/556052538/answer/2705893991?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "再后来"
+                }
+              ]
+            }
+          ],
+          "name": "继续留在深圳",
+          "stageLabels": [
+            "起点",
+            "后来",
+            "再后来"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "high-school-love",
+      "tag": "短章 · 青春心事",
+      "title": "高中时喜欢的那个人，后来还在你的生活里吗？",
+      "premise": "有人在操场上说了喜欢，有人把答复留给高考结束的那天。",
+      "branches": [
+        {
+          "id": "date-in-school",
+          "actionLabel": "高中就在一起",
+          "switchLabel": "看看同样在高中交往的人",
+          "narrators": [
+            {
+              "id": "qizhe",
+              "author": "祈谪",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/425056831/answer/1520611899?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文摘录逐句核对。",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "timeLabel": "高三那晚",
+                  "text": "祈谪约喜欢的同学去学校的足球场。把喜欢说出口后，他等了一会儿，才听到对方回应「我也是」。",
+                  "evidenceQuote": "约她到学校的足球场见面",
+                  "evidenceUrl": "https://www.zhihu.com/question/425056831/answer/1520611899?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "起点"
+                },
+                {
+                  "timeLabel": "高考以后",
+                  "text": "两人一起度过了高三，随后她上大学，祈谪回去复读。写下这段往事时，两个人已经分开，他仍然庆幸当初开了口。",
+                  "evidenceQuote": "结果是我回去复读",
+                  "evidenceUrl": "https://www.zhihu.com/question/425056831/answer/1520611899?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "后来"
+                }
+              ]
+            }
+          ],
+          "name": "高中就在一起",
+          "stageLabels": [
+            "起点",
+            "后来"
+          ]
+        },
+        {
+          "id": "wait-until-graduation",
+          "actionLabel": "约好高考后再谈",
+          "switchLabel": "看看同样等到毕业的人",
+          "narrators": [
+            {
+              "id": "after-gaokao",
+              "author": "哈哈哈",
+              "sourceTitle": "知乎专栏 · 从看别人的故事到自己写故事",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/398920442",
+              "sourceNote": "根据知乎专栏可见的中文原文核对。",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "timeLabel": "中考以后",
+                  "text": "两人没能进同一所高中。男孩打来电话，作者和他约定先各自读书，到了毕业，如果心意还在，再谈在一起的事。",
+                  "evidenceQuote": "毕业之后",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/398920442",
+                  "stage": "起点"
+                },
+                {
+                  "timeLabel": "高考结束那晚",
+                  "text": "2019 年 6 月 8 日，作者先发去消息，说自己愿意和他在一起。他正在路上照顾喝醉的同学，过了一会儿才回。",
+                  "evidenceQuote": "我给他发了消息",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/398920442",
+                  "stage": "后来"
+                },
+                {
+                  "timeLabel": "大学两年里",
+                  "text": "她去了北京，他去了保定。两人每天发消息道早晚安，有时候深夜还能聊几个小时。往来受限时，短短一段高铁路也没法想走就走。",
+                  "evidenceQuote": "互道早安和晚安",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/398920442",
+                  "stage": "再后来"
+                }
+              ]
+            }
+          ],
+          "name": "约好高考后再谈",
+          "stageLabels": [
+            "起点",
+            "后来",
+            "再后来"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "college-major",
+      "tag": "短章 · 高考志愿",
+      "title": "志愿表上填的专业，后来成了你的生活吗？",
+      "premise": "十八岁填下的专业，有人自己拿了主意，有人听进了家里的建议。",
+      "branches": [
+        {
+          "id": "own-interest",
+          "actionLabel": "报自己最想学的专业",
+          "switchLabel": "看看同样自己拿主意的人",
+          "narrators": [
+            {
+              "id": "xiao-qiumu",
+              "author": "潇秋木",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/2046182337386492654/answer/2051028923920786510?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文摘录逐句核对。",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "timeLabel": "填志愿时",
+                  "text": "潇秋木在填高考志愿时，报的是自己当时想学的专业。多年后回想这一步，潇秋木说，自己仍然愿意作出这个选择。",
+                  "evidenceQuote": "我当年选了自己想学的专业",
+                  "evidenceUrl": "https://www.zhihu.com/question/2046182337386492654/answer/2051028923920786510?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "起点"
+                },
+                {
+                  "timeLabel": "毕业十多年回看",
+                  "text": "潇秋木后来转过专业，又转了行。回头看，前后的选择都没让潇秋木后悔。曾经认真选的一门专业，只占生活的一段。",
+                  "evidenceQuote": "再后来转行了，也不后悔",
+                  "evidenceUrl": "https://www.zhihu.com/question/2046182337386492654/answer/2051028923920786510?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "后来"
+                }
+              ]
+            }
+          ],
+          "name": "报自己最想学的专业",
+          "stageLabels": [
+            "起点",
+            "后来"
+          ]
+        },
+        {
+          "id": "family-suggestion",
+          "actionLabel": "沿着家人的建议选专业",
+          "switchLabel": "看看同样听了家人建议的人",
+          "narrators": [
+            {
+              "id": "tiago",
+              "author": "Tiago",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/61675296/answer/379240875?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文摘录逐句核对。",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "timeLabel": "填志愿时",
+                  "text": "Tiago 原先想过学工科。填志愿时，曾在国外工作的二哥提起了葡萄牙语，他开始在志愿表上关注这门语言。",
+                  "evidenceQuote": "我二哥告诉我学葡语吧",
+                  "evidenceUrl": "https://www.zhihu.com/question/61675296/answer/379240875?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "起点"
+                },
+                {
+                  "timeLabel": "交志愿表时",
+                  "text": "看中的学校葡语专业不招理科生。他打电话问到，报到时还有改专业的机会，便先填了工程造价。",
+                  "evidenceQuote": "先报了威海校区的工程造价专业",
+                  "evidenceUrl": "https://www.zhihu.com/question/61675296/answer/379240875?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "后来"
+                },
+                {
+                  "timeLabel": "后来回望",
+                  "text": "Tiago 最后从事了葡萄牙语翻译。回头写下这段经历，他觉得连当年的英语老师恐怕也想不到这个结果。",
+                  "evidenceQuote": "我最终成了一名翻译官",
+                  "evidenceUrl": "https://www.zhihu.com/question/61675296/answer/379240875?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "再后来"
+                }
+              ],
+              "followUp": {
+                "quote": "也许你当年学工程造价就是另一种人生了",
+                "question": "如果当时留下读工程造价，后来会走进怎样的工作？"
+              }
+            }
+          ],
+          "name": "沿着家人的建议选专业",
+          "stageLabels": [
+            "起点",
+            "后来",
+            "再后来"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roommate-friends",
+      "tag": "短章 · 合租生活",
+      "title": "租房时，你会和认识的人住在一起吗？",
+      "premise": "一间空下来的次卧，两副碗筷，原本各过各的人开始共用一个厨房。",
+      "branches": [
+        {
+          "id": "live-with-friends",
+          "actionLabel": "和熟悉的同学合租",
+          "switchLabel": "看看同样和同学合租的人",
+          "narrators": [
+            {
+              "id": "huangbaixian",
+              "author": "黄白闲",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/39950726/answer/152679583?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文摘录逐句核对。",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "timeLabel": "刚合租时",
+                  "text": "最初和一位高中同学合租，对方常常早起做两份早餐。黄白闲觉得有点过意不去，吃完就赶紧帮忙洗碗。",
+                  "evidenceQuote": "A经常做早餐，一式两份",
+                  "evidenceUrl": "https://www.zhihu.com/question/39950726/answer/152679583?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "起点"
+                },
+                {
+                  "timeLabel": "换房子后",
+                  "text": "后来第三位同学也住了进来。三个人换了住处，原先爱下厨的同学很少再做饭，黄白闲和另一位同学开始一起做，也一起分担洗碗。",
+                  "evidenceQuote": "我和B开始做饭",
+                  "evidenceUrl": "https://www.zhihu.com/question/39950726/answer/152679583?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "后来"
+                }
+              ]
+            }
+          ],
+          "name": "和熟悉的同学合租",
+          "stageLabels": [
+            "起点",
+            "后来"
+          ]
+        },
+        {
+          "id": "find-a-room",
+          "actionLabel": "租进陌生室友的房子",
+          "switchLabel": "看看同样自己找房的人",
+          "narrators": [
+            {
+              "id": "doubao",
+              "author": "豆包",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/39950726/answer/87282977?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文摘录逐句核对。",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "timeLabel": "刚到北京",
+                  "text": "豆包从一对夫妻手里租下次卧，按人头分租金和水电。常待在自己的屋里，平日只在接水、洗碗时去厨房。",
+                  "evidenceQuote": "只有刷碗接水的时候会去厨房",
+                  "evidenceUrl": "https://www.zhihu.com/question/39950726/answer/87282977?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "起点"
+                },
+                {
+                  "timeLabel": "几个月后",
+                  "text": "有一天，豆包在厨房发现一袋放了好几天的葡萄。和室友不熟，生活习惯上的别扭一直没说出口。住了几个月，豆包搬了出去。",
+                  "evidenceQuote": "住了几个月就搬走了",
+                  "evidenceUrl": "https://www.zhihu.com/question/39950726/answer/87282977?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "后来"
+                }
+              ]
+            }
+          ],
+          "name": "租进陌生室友的房子",
+          "stageLabels": [
+            "起点",
+            "后来"
+          ]
+        }
+      ]
+    }
+  ]
+}

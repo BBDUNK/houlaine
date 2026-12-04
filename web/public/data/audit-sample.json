@@ -1,41 +1,47 @@
 {
   "questionTitle": "当年离开深圳的人，后来还想回来吗？",
-  "routeLabel": "回老家安顿",
-  "author": "Zmpy",
-  "sourceTitle": "知乎回答 · 英文展示页",
-  "sourceUrl": "https://www.zhihu.com/en/answer/1023509445",
-  "sourceNote": "本例聚焦第二幕「回乡半年」。下方摘自知乎英文展示页，中文分幕为转述。",
-  "rawExcerpt": "I regretted coming back after just half a year, and I still wanted to go back to Shenzhen.",
-  "extractionNote": "本次由 Codex 读取来源后提取，供编辑对照。本地提取脚本可用同一片段另行生成候选稿。",
+  "routeLabel": "继续留在深圳",
+  "author": "Rex",
+  "sourceTitle": "知乎中文原回答",
+  "sourceUrl": "https://www.zhihu.com/question/556052538/answer/2705893991?utm_medium=openapi_platform&utm_source=b38f6831b176",
+  "sourceNote": "知乎搜索返回的 Rex 中文回答摘录，聚焦孩子入学和后续住房打算。",
+  "rawExcerpt": "随着小朋友要上小学了，赶紧把户口也迁过来了，现在两个小朋友都上到了公立学校，这两年心态发生了改变了，基本想着肯定是未来会很长一段时间留在深圳了。\n买不起房就租房吧，未来实在不行就去东莞或者惠州买",
+  "extractionNote": "由知乎直答 zhida-fast-1p5 实际提取。脚本逐字检查了三条证据能否在输入中定位。",
   "modelExtraction": {
-    "situation": "已经从深圳回到家乡。",
-    "chosenAction": "回乡生活。",
+    "situation": "小朋友即将上小学，讲述者把户口迁到深圳，两个孩子入读公立学校，心态转为打算长期留在深圳。",
+    "chosenAction": "把户口迁过来，让两个小朋友上公立学校",
     "events": [
       {
-        "timeBasis": "after just half a year",
-        "summary": "回乡半年，开始后悔。",
-        "quote": "I regretted coming back after just half a year",
+        "timeBasis": "这两年",
+        "summary": "讲述者把户口迁到深圳，两个小朋友都上了公立学校；这两年心态改变，基本认定未来很长一段时间会留在深圳",
+        "quote": "赶紧把户口也迁过来了，现在两个小朋友都上到了公立学校",
         "category": "亲历"
       },
       {
-        "timeBasis": "同一句，回乡半年时",
-        "summary": "当时仍想再回深圳。",
-        "quote": "I still wanted to go back to Shenzhen",
+        "timeBasis": "",
+        "summary": "对于买房，想到买不起就租房；这是对住房安排的自我建议，尚未交代实际租房或买房行动",
+        "quote": "买不起房就租房吧",
+        "category": "建议"
+      },
+      {
+        "timeBasis": "",
+        "summary": "设想未来实在不行就去东莞或惠州买房，属于尚未实行的设想",
+        "quote": "未来实在不行就去东莞或者惠州买",
         "category": "设想"
       }
     ],
     "status": "可用",
-    "followUpQuestion": "他后来真的回到深圳工作了吗？"
+    "followUpQuestion": "户口迁过来、孩子进了公立学校之后，你们现在在深圳是租房还是买房住？"
   },
   "editorNotes": [
-    "本次由助手逐句对照知乎英文展示页。参赛团队的人工复核待完成。",
-    "保留「半年」为相对时间。答主没有给出具体月份。",
-    "把想回深圳保留为愿望。该句只支持当时的想法，无法推出已经动身或找到工作。"
+    "对照原句，孩子入学前迁户口、后来读上公立学校，两件事都有明确证据。",
+    "直答把「这两年」同时放到迁户口和心态变化的同一条事件里。分幕只用「孩子要上小学时」标记迁户口的时点，原文没有写年份。",
+    "租房是当时的自我建议，去东莞或惠州买房是设想。两处都没有写成已经发生的后续。"
   ],
   "publishedScenes": [
     {
-      "timeLabel": "回乡半年",
-      "text": "才回家半年，Zmpy 就开始后悔当初的选择。那时最想做的事，是再回深圳工作。"
+      "timeLabel": "孩子要上小学时",
+      "text": "孩子快上小学时，Rex 把户口迁到深圳。写下回答时，两个孩子都已经在深圳读上了公立学校。"
     }
   ]
 }

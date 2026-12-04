@@ -14,7 +14,4 @@ export function illustration(question) {
   const file = illustrations[question.id];
   return file ? `<img src="${import.meta.env.BASE_URL}art/${file}.webp" alt="">` : '';
 }
-export function topic(question) {
-  return question.tag.split('·').at(-1).trim();
-}
-export const back = '<a class="back" href="#/">返回问题广场</a>';
+export const back = '<a class="back" href="#/">返回世界线广场</a>';

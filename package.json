@@ -1,0 +1,14 @@
+{
+  "name": "back-to-future",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "npm --prefix web run build",
+    "start": "node server/index.mjs",
+    "validate": "node pipeline/validate.mjs"
+  }
+}
