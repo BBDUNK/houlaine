@@ -1,0 +1,41 @@
+{
+  "questionTitle": "当年离开深圳的人，后来还想回来吗？",
+  "routeLabel": "回老家安顿",
+  "author": "Zmpy",
+  "sourceTitle": "知乎回答 · 英文展示页",
+  "sourceUrl": "https://www.zhihu.com/en/answer/1023509445",
+  "sourceNote": "本例聚焦第二幕「回乡半年」。下方摘自知乎英文展示页，中文分幕为转述。",
+  "rawExcerpt": "I regretted coming back after just half a year, and I still wanted to go back to Shenzhen.",
+  "extractionNote": "本次由 Codex 读取来源后提取，供编辑对照。本地提取脚本可用同一片段另行生成候选稿。",
+  "modelExtraction": {
+    "situation": "已经从深圳回到家乡。",
+    "chosenAction": "回乡生活。",
+    "events": [
+      {
+        "timeBasis": "after just half a year",
+        "summary": "回乡半年，开始后悔。",
+        "quote": "I regretted coming back after just half a year",
+        "category": "亲历"
+      },
+      {
+        "timeBasis": "同一句，回乡半年时",
+        "summary": "当时仍想再回深圳。",
+        "quote": "I still wanted to go back to Shenzhen",
+        "category": "设想"
+      }
+    ],
+    "status": "可用",
+    "followUpQuestion": "他后来真的回到深圳工作了吗？"
+  },
+  "editorNotes": [
+    "本次由助手逐句对照知乎英文展示页。参赛团队的人工复核待完成。",
+    "保留「半年」为相对时间。答主没有给出具体月份。",
+    "把想回深圳保留为愿望。该句只支持当时的想法，无法推出已经动身或找到工作。"
+  ],
+  "publishedScenes": [
+    {
+      "timeLabel": "回乡半年",
+      "text": "才回家半年，Zmpy 就开始后悔当初的选择。那时最想做的事，是再回深圳工作。"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+
+const errors = [];
+const warnings = [];
+function required(record, names, at) {
+  for (const field of names) {
+    if (typeof record?.[field] !== 'string' || !record[field].trim()) errors.push(at + ' 缺少 ' + field);
+  }
+}
+function list(value, at) {
+  if (Array.isArray(value) && value.length > 0) return value;
+  errors.push(at + ' 需要至少一项');
+  return [];
+}
+function url(value, at) {
+  try { if (['https:', 'http:'].includes(new URL(value).protocol)) return; } catch {}
+  errors.push(at + ' 需要有效的 HTTP(S) 链接');
+}
+function ids(records, at) {
+  const seen = new Set();
+  for (const item of records) {
+    if (seen.has(item?.id)) errors.push(at + ' 重复 ID：' + item?.id);
+    seen.add(item?.id);
+  }
+}
+function auditMatchesStories(audit, questions) {
+  const at = 'audit-sample';
+  required(audit, ['questionTitle', 'routeLabel', 'author', 'sourceUrl', 'rawExcerpt'], at);
+  url(audit?.sourceUrl, at + '/sourceUrl');
+  const model = audit?.modelExtraction;
+  required(model, ['followUpQuestion'], at + '/modelExtraction');
+  for (const key of ['situation', 'chosenAction']) {
+    if (typeof model?.[key] !== 'string') errors.push(at + '/modelExtraction 缺少 ' + key);
+  }
+  if (!['可用', '需补材料'].includes(model?.status)) errors.push(at + ' 提取判断无效');
+  if (!Array.isArray(model?.events)) errors.push(at + ' 提取事件必须是数组');
+  for (const [i, event] of (Array.isArray(model?.events) ? model.events : []).entries()) {
+    const label = at + ' 事件 ' + (i + 1);
+    required(event, ['summary', 'quote'], label);
+    if (typeof event?.timeBasis !== 'string') errors.push(label + ' 缺少 timeBasis');
+    if (!['亲历', '建议', '设想'].includes(event?.category)) errors.push(label + ' 分类无效');
+    if (typeof event?.quote === 'string' && (typeof audit?.rawExcerpt !== 'string' || !audit.rawExcerpt.includes(event.quote))) {
+      errors.push(label + ' 引文无法在样例原文定位');
+    }
+  }
+  const notes = Array.isArray(audit?.editorNotes) ? audit.editorNotes : [audit?.editorNotes];
+  if (!notes.length || notes.some(note => typeof note !== 'string' || !note.trim())) {
+    errors.push(at + ' 缺少编辑核对说明');
+  }
+  const question = questions.find(item => item?.title === audit?.questionTitle);
+  const route = (Array.isArray(question?.routes) ? question.routes : []).find(item => item?.actionLabel === audit?.routeLabel);
+  const narrator = (Array.isArray(route?.narrators) ? route.narrators : []).find(item =>
+    item?.author === audit?.author && item?.sourceUrl === audit?.sourceUrl);
+  if (!narrator) errors.push(at + ' 题目、路线、讲述者或来源与故事不一致');
+  for (const scene of list(audit?.publishedScenes, at + '/publishedScenes')) {
+    required(scene, ['timeLabel', 'text'], at + '/publishedScenes');
+    if (narrator && !(Array.isArray(narrator.scenes) ? narrator.scenes : []).some(item =>
+      item?.timeLabel === scene?.timeLabel && item?.text === scene?.text)) {
+      errors.push(at + ' 分幕与读者实际看到的内容不一致：' + (scene?.timeLabel ?? '时间标签缺失'));
+    }
+  }
+}
+async function main() {
+  const file = process.argv[2] ? resolve(process.argv[2]) : new URL('../web/public/data/stories.json', import.meta.url);
+  const data = JSON.parse((await readFile(file, 'utf8')).replace(/^\uFEFF/, ''));
+  required(data, ['version'], 'stories');
+  const questions = list(data?.questions, 'questions');
+  ids(questions, 'questions');
+  let routeCount = 0, narratorCount = 0, sceneCount = 0;
+  for (const q of questions) {
+    required(q, ['id', 'tag', 'title', 'premise'], '题目');
+    const routes = list(q?.routes, q?.id + '/routes');
+    if (routes.length !== 2) errors.push(q?.id + ' 当前版本每题需要两条路线');
+    ids(routes, q?.id);
+    routeCount += routes.length;
+    for (const route of routes) {
+      const path = [q?.id, route?.id].join('/');
+      required(route, ['id', 'actionLabel', 'switchLabel'], path);
+      const narrators = list(route?.narrators, path + '/narrators');
+      ids(narrators, path);
+      narratorCount += narrators.length;
+      for (const [i, person] of narrators.entries()) {
+        const at = path + '/' + person?.id;
+        required(person, ['id', 'author', 'sourceTitle', 'sourceUrl'], at);
+        url(person?.sourceUrl, at + '/sourceUrl');
+        if (typeof person?.transitionHook !== 'string' || (i < narrators.length - 1 && !person.transitionHook.trim())) errors.push(at + ' 缺少过渡句字段或同路过渡文案');
+        const scenes = list(person?.scenes, at + '/scenes');
+        sceneCount += scenes.length;
+        for (const [j, scene] of scenes.entries()) {
+          const label = at + ' 幕' + (j + 1);
+          required(scene, ['timeLabel', 'text', 'evidenceQuote', 'evidenceUrl'], label);
+          url(scene?.evidenceUrl, label + '/evidenceUrl');
+          const size = typeof scene?.text === 'string' ? Array.from(scene.text).length : 0;
+          if (size < 35 || size > 90) warnings.push(label + ' 字数 ' + size + '（建议 35–90）');
+        }
+      }
+    }
+  }
+  const auditPath = process.argv[3] ? resolve(process.argv[3])
+    : process.argv[2] ? null : new URL('../web/public/data/audit-sample.json', import.meta.url);
+  if (auditPath) {
+    const audit = JSON.parse((await readFile(auditPath, 'utf8')).replace(/^\uFEFF/, ''));
+    auditMatchesStories(audit, questions);
+  }
+  warnings.forEach(message => console.warn('提醒：' + message));
+  if (errors.length) throw new Error(errors.join('\n'));
+  console.log(`结构校验通过：${questions.length} 题 / ${routeCount} 条路线 / ${narratorCount} 位讲述者 / ${sceneCount} 幕；${warnings.length} 条字数提醒。`);
+  if (auditPath) console.log('溯源样例引文与阅读分幕一致。');
+}
+main().catch(error => { console.error(error.message); process.exitCode = 1; });
