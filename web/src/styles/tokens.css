@@ -1,47 +1,67 @@
 :root {
   color-scheme: light;
-  --page: #f8f6ef;
-  --paper: #fffef8;
-  --cover: #f1eddf;
-  --ink: #202f29;
-  --muted: #595f53;
-  --forest: #214b42;
-  --forest-hover: #143e35;
-  --rust: #9d472e;
-  --line: #d2d0c2;
-  --light-line: #e2dfd3;
-  --mark: #f5ddb0;
-  --experience-bg: #dfebe2;
-  --advice-bg: #e2e9ed;
-  --advice-ink: #284e60;
-  --hypothesis-bg: #fae9d8;
-  --focus: #a3452c;
-  --shade: #172d2a66;
-  --sans: "Source Sans 3", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  --serif: "STIX Two Text", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif;
-  --brand-size: 1.45rem;
-  --hero-type: clamp(2.25rem, 3.6vw, 3.65rem);
-  --page-type: clamp(1.9rem, 3.2vw, 2.9rem);
-  --subhead: clamp(1.35rem, 2vw, 1.7rem);
-  --card-type: clamp(1.24rem, 1.65vw, 1.55rem);
-  --reading: clamp(1.3rem, 2.3vw, 1.7rem);
-  --normal: 1rem;
-  --small: .9rem;
-  --caption: .8rem;
-  --s1: .25rem;
-  --s2: .5rem;
-  --s3: .75rem;
-  --s4: 1rem;
-  --s5: 1.25rem;
-  --s6: 1.5rem;
-  --s7: 2rem;
-  --s8: 2.75rem;
-  --s9: 3.5rem;
-  --gutter: clamp(1rem, 5vw, 4rem);
-  --wrap: 76rem;
-  --read-width: 49rem;
-  --card-radius: .45rem;
-  --inner-radius: .3rem;
-  --border: 1px solid var(--line);
-  --light-border: 1px solid var(--light-line);
+
+  /* Authentic Zhihu Light Palette — Clean, Calm, Restrained */
+  --page: #f6f6f6;
+  --surface: #ffffff;
+  --surface-subtle: #f7f8fa;
+  --surface-tint: #f2f6ff;
+  --surface-teal-tint: #f0f9f6;
+
+  /* Ink Hierarchy */
+  --ink: #191b1f;
+  --ink-body: #373a40;
+  --ink-secondary: #5c6370;
+  --muted: #8590a6;
+
+  /* Brand & Parallel Worldline Accents (2 restrained hues only) */
+  --zhihu: #0066ff;
+  --zhihu-hover: #0052cc;
+  --zhihu-soft: #ebf3ff;
+  --zhihu-border: #c2daff;
+
+  --branch-b: #0f766e;
+  --branch-b-hover: #115e59;
+  --branch-b-soft: #ecfdf5;
+  --branch-b-border: #a7f3d0;
+
+  /* Audit Semantic Colors */
+  --experience-ink: #0f766e;
+  --experience-bg: #ecfdf5;
+  --advice-ink: #0066ff;
+  --advice-bg: #ebf3ff;
+  --hypothesis-ink: #b45309;
+  --hypothesis-bg: #fef3c7;
+  --mark-bg: #fff3c4;
+
+  /* Lines & Shadows */
+  --line: #ebebeb;
+  --line-strong: #d9dfe8;
+  --shadow-card: 0 1px 3px rgba(18, 18, 18, 0.05);
+  --shadow-hover: 0 8px 24px rgba(18, 18, 18, 0.08);
+  --shadow-toast: 0 8px 24px rgba(18, 18, 18, 0.16);
+  --shade: rgba(18, 18, 18, 0.45);
+  --focus: #0066ff;
+
+  /* Clean Modern Chinese Typography */
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --mono: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  /* Scale */
+  --hero-type: clamp(1.65rem, 3vw, 2.25rem);
+  --page-type: clamp(1.4rem, 2.5vw, 1.85rem);
+  --subhead: clamp(1.12rem, 1.6vw, 1.32rem);
+  --card-type: 1.08rem;
+  --reading: clamp(1.05rem, 1.45vw, 1.16rem);
+  --normal: 0.9375rem;
+  --small: 0.875rem;
+  --caption: 0.78rem;
+
+  /* Spacing & Radii */
+  --gutter: clamp(14px, 3vw, 24px);
+  --wrap: 1080px;
+  --read-width: 760px;
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
 }

@@ -17,8 +17,23 @@ const notice = document.querySelector('#notice');
 const manual = document.querySelector('#manual');
 const copyField = manual.querySelector('textarea');
 const copyHelp = document.querySelector('#copy-help');
-let questions, audit, page, question, state, noticeTimer;
+let questions, audit, page, question, state, noticeTimer, assistant;
 const custom = { input: '', available: null, error: '', result: null, question: null, request: null };
+
+function updateWeaverStep(message = '') {
+  const container = document.querySelector('#weaver-steps');
+  if (!container) return;
+  const steps = Array.from(container.querySelectorAll('.weaver-step'));
+  let active = 0;
+  if (/核对|核验|校验|完成/.test(message)) active = 3;
+  else if (/直答|编织|提取|整理/.test(message)) active = 2;
+  else if (/检索|搜索|知乎|读取/.test(message)) active = 1;
+  else active = 0;
+  steps.forEach((el, idx) => {
+    el.classList.toggle('is-done', idx < active);
+    el.classList.toggle('is-active', idx === active);
+  });
+}
 
 function draw(moveFocus = true) {
   let title = '世界线广场';
@@ -27,7 +42,7 @@ function draw(moveFocus = true) {
   if (page === 'missing') { main.innerHTML = notFoundView(); title = '未收录的问题'; }
   if (page === 'question') {
     const next = questions[(questions.indexOf(question) + 1) % questions.length];
-    main.innerHTML = state.routeId ? worldlineView(question, state, next) : choiceView(question);
+    main.innerHTML = state.routeId ? worldlineView(question, state, next) : choiceView(question, assistant);
     title = question.title;
   }
   if (page === 'custom') {
@@ -37,7 +52,7 @@ function draw(moveFocus = true) {
       const partial = custom.result.incomplete ? ' · 另一条线暂缺合适来源' : '';
       main.innerHTML = `<div class="reading-wrap custom-result-bar"><p>${esc(mode + partial)}</p>
         <button class="text-button" data-action="new-question">再问一个问题</button></div>` +
-        (state.routeId ? worldlineView(question, state) : choiceView(question));
+        (state.routeId ? worldlineView(question, state) : choiceView(question, assistant));
     } else main.innerHTML = customView(questions[0], custom);
   }
   document.title = title + ' · 回到未来';
@@ -59,6 +74,7 @@ function navigate(moveFocus, saved) {
   question = route.page === 'custom' ? custom.question : questions.find(item => item.id === route.id);
   page = route.page === 'question' && !question ? 'missing' : route.page;
   state = atChoice(question?.id ?? null);
+  assistant = null;
   if (question && saved?.questionId === question.id && reading(question, saved).scene) state = saved;
   if (manual.open) manual.close();
   notice.textContent = '';
@@ -77,7 +93,7 @@ function navigate(moveFocus, saved) {
 
 function showCopiedNotice() {
   clearTimeout(noticeTimer);
-  notice.textContent = '已复制邀请文案和本题链接';
+  notice.textContent = '已复制邀请文案和岔路口链接';
   noticeTimer = setTimeout(() => { notice.textContent = ''; }, 3200);
 }
 
@@ -90,11 +106,24 @@ async function onAction(event) {
   if (action === 'new-question') {
     custom.result = custom.question = question = null;
     state = atChoice(null);
+    assistant = null;
     history.replaceState(null, '');
     draw();
     return;
   }
   if (!question) return;
+  if (action === 'kanshan-ask') {
+    const mode = button.dataset.value;
+    if (mode === 'pick') {
+      const prev = assistant?.mode === 'pick' ? assistant.pickedIndex : -1;
+      const pickedIndex = prev >= 0 ? (prev + 1) % question.routes.length : Math.floor(Math.random() * question.routes.length);
+      assistant = { mode: 'pick', pickedIndex };
+    } else {
+      assistant = { mode };
+    }
+    draw(false);
+    return;
+  }
   if (action === 'share') {
     const context = state;
     const result = await shareQuestion(question, location, navigator);
@@ -116,8 +145,12 @@ async function onAction(event) {
   }
   const updated = advance(question, state, action, button.dataset.route ?? button.dataset.value);
   if (updated === state) return;
-  if (action === 'choose') history.pushState({ houlaineReading: updated }, '');
-  else if (updated.routeId) history.replaceState({ houlaineReading: updated }, '');
+  if (action === 'choose') {
+    assistant = null;
+    history.pushState({ houlaineReading: updated }, '');
+  } else if (updated.routeId) {
+    history.replaceState({ houlaineReading: updated }, '');
+  }
   state = updated;
   draw();
 }
@@ -137,13 +170,18 @@ async function onSubmit(event) {
   const timeout = setTimeout(() => request.abort(), 40000);
   for (const control of form.elements) control.disabled = true;
   const status = document.querySelector('#generation-status');
-  status.textContent = '正在提交你的选择…';
+  status.textContent = '刘看山正在拆解你的选择…';
+  updateWeaverStep('拆解');
   try {
-    const result = await generateWorldline(custom.input, message => { status.textContent = message; }, request.signal);
+    const result = await generateWorldline(custom.input, message => {
+      status.textContent = message;
+      updateWeaverStep(message);
+    }, request.signal);
     if (custom.request !== request) return;
     custom.result = result;
     custom.question = question = forReading(result.worldline);
     state = atChoice(question.id);
+    assistant = null;
     draw();
   } catch (error) {
     if (custom.request !== request) return;
@@ -161,6 +199,7 @@ async function load(name) {
   if (!response.ok) throw new Error(name);
   return response.json();
 }
+
 async function start() {
   try {
     const [stories, auditSample] = await Promise.all([load('worldlines'), load('audit-sample')]);
@@ -178,11 +217,13 @@ async function start() {
     main.querySelector('button').onclick = () => location.reload();
   }
 }
+
 manual.addEventListener('click', event => {
   if (event.target !== manual) return;
   const box = manual.getBoundingClientRect();
   if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) manual.close();
 });
+
 document.querySelector('#retry-copy').addEventListener('click', async () => {
   if (await copyInvitation(copyField.value, navigator)) {
     if (manual.open) manual.close();
@@ -194,5 +235,6 @@ document.querySelector('#retry-copy').addEventListener('click', async () => {
     copyField.select();
   }
 });
+
 document.querySelector('#skip').onclick = event => { event.preventDefault(); main.focus(); };
 start();

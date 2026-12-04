@@ -34,6 +34,13 @@ export function advance(question, state, action, value) {
       return { ...atChoice(question.id), routeId: destination.id, sceneIndex: Math.max(0, match) };
     }
   }
+  if (action === 'select-narrator') {
+    const narratorIndex = Number(value);
+    if (Number.isInteger(narratorIndex) && narratorIndex !== state.narratorIndex && route.narrators[narratorIndex]) {
+      const match = route.narrators[narratorIndex].scenes.findIndex(item => item.stage === scene.stage);
+      return { ...state, narratorIndex, sceneIndex: Math.max(0, match) };
+    }
+  }
   if (action === 'same-route' && state.narratorIndex + 1 < route.narrators.length) {
     const narratorIndex = state.narratorIndex + 1;
     const match = route.narrators[narratorIndex].scenes.findIndex(item => item.stage === scene.stage);

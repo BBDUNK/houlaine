@@ -4,7 +4,7 @@
 
 | 编号 | 目标与交付物 | 负责人 | 范围 | 依赖与接口 | 验收 | 分支 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ENG-01 | 打磨精选首章的手机交互，保留切人、切线与返回 | A（工程） | `web/src/`；数据由内容线维护 | 复用当前 worldlines 结构和升学主章 | 360 像素下可选两线、跳阶段、切人、点出处和返回；构建、数据校验通过 | `feat/ENG-01-mobile-reading` | 待开始 |
+| ENG-01 | 打磨精选首章的手机交互，保留切人、切线与返回；升级为简洁成熟的知乎原生视觉风格，融入官方刘看山 AI 选线助手，并通过知乎开放平台扩充至 8 题 29 位亲历者 91 幕 | A（工程） | `web/src/`、`web/index.html`、`web/public/kanshan/`、`web/public/data/worldlines.json`、`server/index.mjs`、`pipeline/validate.mjs` | 复用当前 worldlines 结构和 `/api/*` 协议，兼容 `audit-sample.json` | 360 像素与桌面端可选两线、跳阶段、切人、跨线跃迁、点出处、与刘看山互动和返回；两份数据校验、构建与无凭据服务冒烟通过 | `feat/ENG-01-mobile-reading` | 待审查 |
 | CNT-01 | 逐幕复核升学首章，记录出处和演示动作，提交必要的短引文修订 | B（内容） | `web/public/data/` 与内容说明；不改前后端接口 | 现有升学首章 JSON 和中文来源，不依赖 ENG-01 | 两线下每位答主逐幕核对出处，保留授权范围内短引文；两份数据校验通过 | `docs/CNT-01-source-review` | 待开始 |
 | INT-01 | 合并两条工作线并录下演示与降级证据 | A 执行，B 复核 | 集成验证与 `docs/HANDOFF.md` | ENG-01、CNT-01；公网另行授权 | 两人互审；干净克隆构建；手机打开精选，两条线能阅读、打开出处，记录是否可真机访问 | `docs/INT-01-demo-verification` | 待开始 |
 

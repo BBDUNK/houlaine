@@ -1,5 +1,6 @@
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const esc = value => String(value ?? '').replace(/[&<>"']/g, char => entities[char]);
+
 export function sourceLink(url, label) {
   try {
     const parsed = new URL(url);
@@ -9,9 +10,10 @@ export function sourceLink(url, label) {
   } catch { /* No attributable external source yet. */ }
   return '<span class="muted">出处待补</span>';
 }
-const illustrations = { 'city-choice': 'city', 'high-school-love': 'school', 'college-major': 'major', 'roommate-friends': 'home' };
-export function illustration(question) {
-  const file = illustrations[question.id];
-  return file ? `<img src="${import.meta.env.BASE_URL}art/${file}.webp" alt="">` : '';
+
+export function kanshanImg(pose = 'idle', alt = '刘看山') {
+  const safe = ['greet', 'idle', 'laptop', 'sway'].includes(pose) ? pose : 'idle';
+  return `<img src="${import.meta.env.BASE_URL}kanshan/${safe}.gif" alt="${esc(alt)}" width="64" height="64">`;
 }
-export const back = '<a class="back" href="#/">返回世界线广场</a>';
+
+export const back = '<a class="back" href="#/">← 返回世界线广场</a>';

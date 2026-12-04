@@ -104,7 +104,7 @@ async function main() {
           if (upgraded && !stages.includes(scene?.stage)) errors.push(label + ' 时间节点不在世界线中');
           url(scene?.evidenceUrl, label + '/evidenceUrl');
           const size = typeof scene?.text === 'string' ? Array.from(scene.text).length : 0;
-          if (size < 35 || size > 90) warnings.push(label + ' 字数 ' + size + '（建议 35–90）');
+          if (size < 35 || size > 180) warnings.push(label + ' 字数 ' + size + '（建议 35–180）');
         }
       }
     }

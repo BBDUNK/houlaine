@@ -10,7 +10,7 @@ import { zhihuClient } from './services/zhihuClient.mjs';
 const root = fileURLToPath(new URL('../web/dist', import.meta.url));
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
-  '.webp': 'image/webp', '.svg': 'image/svg+xml' };
+  '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.gif': 'image/gif', '.svg': 'image/svg+xml' };
 const apiRoute = api(config.transport ? zhihuClient(config.transport) : null, config);
 
 async function staticPage(req,res,path) {
