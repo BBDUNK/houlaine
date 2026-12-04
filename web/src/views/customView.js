@@ -1,50 +1,44 @@
-import { back, esc, kanshanImg } from './common.js';
-import { questionLink } from '../router.js';
+import { comparisonLink } from '../router.js';
+import { esc } from './common.js';
+import { companionFigure } from './companionView.js';
 import { planetFor, planetVisual } from '../planets.js';
 
 const examples = [
-  '比较在国内读研还是出国读研',
-  '去互联网大厂拼搏还是考公进体制',
-  '30岁裸辞转行重启还是留在原行业深耕'
+  '毕业后去大厂还是考公进体制',
+  '在国内读研还是出国读研',
+  '留在大城市还是回老家',
 ];
 
-export function customView(lead, { available, error, input }) {
-  return `<div class="focus-wrap">
-    <div class="crumb">${back}</div>
-    <section class="custom-panel">
-      <span class="feed-kicker">实时知乎检索 + 知乎直答编织</span>
-      <h1 class="page-title planet-choice-label">${planetVisual(planetFor(lead, lead.routes[0]), { size: 'card' })}我的专属世界线</h1>
-      <p class="premise">输入你正在犹豫的一个两难选择，刘看山会帮你实时检索知乎过来人的中文回答，并用知乎直答编织两条可对照的平行世界线。</p>
-
-      <aside class="kanshan-dock" aria-label="刘看山实时编织助手">
-        <div class="kanshan-avatar">${kanshanImg('laptop', '刘看山正在查阅知乎')}</div>
-        <div class="kanshan-body">
-          <div class="kanshan-header">
-            <span class="kanshan-name">刘看山</span>
-            <span class="kanshan-role">AI 编织助手</span>
+export function customView(lead, { available, error, input }, selections) {
+  return `<div class="custom-page">
+    <header class="page-head"><div><h1>我的专属世界线</h1><p>写下你正在犹豫的两个选项，从知乎答主的经历里找参考。</p></div></header>
+    <div class="custom-layout">
+      <section class="custom-panel surface">
+        <form id="custom-form">
+          <label class="field">你的选择
+            <textarea name="question" maxlength="160" required rows="3" placeholder="例如：本科毕业后，直接工作还是继续考研？" aria-describedby="question-privacy">${esc(input)}</textarea>
+          </label>
+          <p id="question-privacy" class="filter-note">问题会发送给知乎检索与直答。请省略姓名、联系方式等个人信息。</p>
+          <div class="example-pills" aria-label="示例问题">${examples.map((example, i) =>
+            `<button type="button" class="secondary" data-example="${i}">${esc(example)}</button>`).join('')}</div>
+          <div class="button-row">
+            <button class="primary" type="submit" ${available === true ? '' : 'disabled'}>生成世界线 <span aria-hidden="true">→</span></button>
+            <button type="button" class="secondary" data-action="custom-cancel" hidden>取消</button>
+            <button type="button" class="text-button" data-action="custom-check" ${available === false ? '' : 'hidden'}>重新连接</button>
           </div>
-          <p class="kanshan-reply">用「A 还是 B」写下你的两难问题，我会并行检索两条路线的真实知乎中文回答，并逐字核验原句出处，绝不替你瞎编结局。</p>
+          <div class="signal-progress" aria-hidden="true"></div>
+          <p id="generation-status" class="generation-status" role="status">${esc(error || (available === false ? '当前预览未连接实时服务，可以先阅读精选世界线。' : available === null ? '正在检查知乎连接…' : ''))}</p>
+        </form>
+      </section>
+      <aside class="custom-sample star-field">
+        <div class="custom-orbits course-tone-0" data-flight-map="custom-preview" aria-hidden="true">
+          <canvas class="course-canvas" data-course-lines></canvas>
+          <div class="custom-companion course-layer" data-course-origin>${companionFigure(selections, 'sample')}</div>
+          <div class="sample-planet course-layer" data-course="preview" data-course-active>${planetVisual(planetFor(lead, lead.routes[0]), { size: 'card' })}</div>
         </div>
+        <div><h2>先看一组精选</h2><p>${esc(lead.title)}</p><a class="back" href="${comparisonLink(lead)}">打开双线历程 →</a></div>
       </aside>
-
-      <div class="weaver-steps" id="weaver-steps" aria-label="生成流程">
-        <div class="weaver-step"><b>01 拆解</b>识别两条选择</div>
-        <div class="weaver-step"><b>02 检索</b>并行搜索知乎</div>
-        <div class="weaver-step"><b>03 编织</b>知乎直答提炼</div>
-        <div class="weaver-step"><b>04 核验</b>逐字对齐原句</div>
-      </div>
-
-      <form id="custom-form">
-        <label for="question">写下你的两难选择</label>
-        <textarea name="question" id="question" maxlength="160" required rows="3" placeholder="比如：本科毕业后，去大厂拼搏还是考公进体制？">${esc(input)}</textarea>
-        <p class="rail-note" id="search-privacy">问题仅用于知乎检索和直答，请省略姓名、联系方式和具体住址。</p>
-        <div class="example-pills" aria-label="一键填入示范问题">${examples.map((example, i) => `<button class="secondary" data-example="${i}" type="button">${esc(example)}</button>`).join('')}</div>
-        <button class="primary" type="submit" ${available === false ? 'disabled' : ''}>生成我的世界线</button>
-      </form>
-
-      <p class="status-console" id="generation-status" role="status">${esc(error || (available === false ? '当前预览未连接实时服务，可以先阅读精选世界线。' : ''))}</p>
-      <p><a class="rail-link" href="${questionLink(lead.id)}">先看精选「国内 vs 出国读研」双世界线 →</a></p>
-    </section>
+    </div>
   </div>`;
 }
 

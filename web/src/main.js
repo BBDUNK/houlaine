@@ -3,66 +3,69 @@ import './styles/app.css';
 import './styles/discovery.css';
 import './styles/flight.css';
 import './styles/planets.css';
-import { parseHash, questionLink, readingLink } from './router.js';
+import './styles/journeys.css';
+import './styles/courses.css';
+import { comparisonLink, parseHash, plazaLink, questionLink, readingLink } from './router.js';
 import { advance, atChoice, forReading, reading } from './store.js';
 import { copyInvitation, shareQuestion } from './share.js';
 import { generateWorldline, generationAvailable } from './api.js';
 import { plazaResults, plazaView } from './views/plazaView.js';
 import { answersView } from './views/discoveryCards.js';
-import { companionView, journeyView } from './views/journeyView.js';
+import { companionView, journeyView, setupView } from './views/journeyView.js';
 import { orbitView } from './views/orbitView.js';
-import { makeCatalog } from './discovery.js';
+import { categories, formats, genders, makeCatalog } from './discovery.js';
 import { flightSteps, loadFlight, pilotId, saveFlight } from './flight.js';
 import { choiceView } from './views/choiceView.js';
 import { worldlineView } from './views/worldlineView.js';
+import { comparisonView } from './views/comparisonView.js';
 import { customView, fillExample } from './views/customView.js';
 import { esc } from './views/common.js';
 import { auditView } from './views/auditView.js';
 import { notFoundView } from './views/notFoundView.js';
+import { renderFlightMaps } from './flightLines.js';
 
 const main = document.querySelector('main');
 const notice = document.querySelector('#notice');
 const manual = document.querySelector('#manual');
 const copyField = manual.querySelector('textarea');
 const copyHelp = document.querySelector('#copy-help');
-let questions, catalog, audit, page, question, collection, branch, personId, answerGender, state, noticeTimer, assistant, renderedLocation;
+let questions, catalog, audit, page, question, collection, branch, personId, answerGender, state, noticeTimer, renderedLocation;
 const flight = loadFlight();
 let orbitReading = {};
 let orbitPaused = false;
+let mapComparePeople;
+let comparisonPeople;
+let comparisonReturn;
+let plazaReturn = '#/plaza';
+let availabilityCheck;
 const emptyFilters = { query: '', category: '', format: '', gender: '' };
 let filters = { ...emptyFilters };
 const locationKey = () => location.hash + '\n' + JSON.stringify(history.state?.houlaineReading ?? null);
-const custom = { input: '', available: null, error: '', result: null, question: null, request: null };
-
-function updateWeaverStep(message = '') {
-  const container = document.querySelector('#weaver-steps');
-  if (!container) return;
-  const steps = Array.from(container.querySelectorAll('.weaver-step'));
-  let active = 0;
-  if (/核对|核验|校验|完成/.test(message)) active = 3;
-  else if (/直答|编织|提取|整理/.test(message)) active = 2;
-  else if (/检索|搜索|知乎|读取/.test(message)) active = 1;
-  else active = 0;
-  steps.forEach((el, idx) => {
-    el.classList.toggle('is-done', idx < active);
-    el.classList.toggle('is-active', idx === active);
-  });
-}
+const custom = { input: '', available: null, error: '', result: null, question: null, request: null, comparing: false, people: null };
 
 function draw(moveFocus = true) {
   let title = '世界线广场';
   if (page === 'journey') {
     main.innerHTML = journeyView(flight, catalog, resumableReading());
-    title = flight.step < flightSteps.length ? `装配刘看山 · 第 ${flight.step + 1} 步` : '我的航线';
+    title = '我的航线';
   }
-  if (page === 'plaza') main.innerHTML = plazaView(catalog, filters, questions);
+  if (page === 'setup') {
+    main.innerHTML = setupView(flight);
+    title = `装配刘看山 · 第 ${flight.step + 1} 步`;
+  }
+  if (page === 'plaza') main.innerHTML = plazaView(catalog, filters);
   if (page === 'answers') {
     main.innerHTML = answersView(collection, branch, personId, answerGender, { ...orbitReading, flight });
     title = collection.title;
   }
   if (page === 'orbit') {
-    main.innerHTML = orbitView(collection, { branchId: branch, personId, gender: answerGender, flight, paused: orbitPaused, travel: orbitReading.travel });
+    main.innerHTML = orbitView(collection, { branchId: branch, personId, gender: answerGender, flight, paused: orbitPaused,
+      travel: orbitReading.travel, comparePeople: mapComparePeople });
     title = collection.title;
+  }
+  if (page === 'compare') {
+    main.innerHTML = comparisonView(question, comparisonPeople);
+    title = question.title + ' · 双线历程';
   }
   if (page === 'audit') { main.innerHTML = auditView(audit); title = 'AI 溯源工坊'; }
   if (page === 'missing') { main.innerHTML = notFoundView(); title = '未收录的问题'; }
@@ -70,8 +73,8 @@ function draw(moveFocus = true) {
     const next = questions[(questions.indexOf(question) + 1) % questions.length];
     const isPilot = question.id === pilotId;
     if (state.routeId) rememberReading(isPilot);
-    main.innerHTML = state.routeId ? worldlineView(question, state, next, { ...orbitReading, flight, journal: isPilot })
-      : choiceView(question, assistant);
+    main.innerHTML = state.routeId ? worldlineView(question, state, next, { ...orbitReading, flight, journal: isPilot, comparisonReturn })
+      : choiceView(question, { featured: true });
     title = question.title;
   }
   if (page === 'custom') {
@@ -79,17 +82,24 @@ function draw(moveFocus = true) {
     if (custom.result) {
       const mode = custom.result.mode === 'zhida' ? '知乎直答 · 引文已核验' : '知乎检索候选';
       const partial = custom.result.incomplete ? ' · 另一条线暂缺合适来源' : '';
-      main.innerHTML = `<div class="focus-wrap custom-result-bar"><p>${esc(mode + partial)}</p>
+      const verified = custom.result.mode === 'zhida' && !custom.result.incomplete;
+      const view = custom.comparing ? comparisonView(question, custom.people, { custom: true })
+        : state.routeId ? worldlineView(question, state, undefined, { ...orbitReading, flight, customCompare: verified })
+          : choiceView(question, { verified });
+      main.innerHTML = `<div class="custom-result-bar"><p>${esc(mode + partial)}</p>
         <button class="text-button" data-action="new-question">再问一个问题</button></div>` +
-        (state.routeId ? worldlineView(question, state, undefined, { ...orbitReading, flight }) : choiceView(question, assistant));
-    } else main.innerHTML = customView(questions[0], custom);
+        view;
+    } else main.innerHTML = customView(questions[0], custom, flight.selections);
   }
   document.title = title + ' · 回到未来';
-  const active = ['question', 'answers', 'orbit'].includes(page) ? 'nav-plaza' : `nav-${page}`;
-  for (const item of document.querySelectorAll('.masthead nav a')) {
+  const active = ['question', 'answers', 'orbit', 'compare'].includes(page) ? 'nav-plaza' : page === 'setup' ? 'nav-journey' : `nav-${page}`;
+  for (const item of document.querySelectorAll('.masthead nav a, #nav-audit')) {
     if (item.id === active && page !== 'missing') item.setAttribute('aria-current', 'page');
     else item.removeAttribute('aria-current');
   }
+  for (const link of main.querySelectorAll('[data-return-plaza]')) link.setAttribute('href', plazaReturn);
+  renderFlightMaps(main);
+  if (moveFocus) main.firstElementChild?.classList.add('course-arrival');
   if (moveFocus) { main.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'instant' }); }
   delete orbitReading.previous;
   delete orbitReading.travel;
@@ -123,7 +133,14 @@ function navigate(moveFocus, saved) {
   const previousCollection = collection;
   const previousBranch = branch;
   const previousPerson = personId;
-  const route = parseHash(location.hash);
+  const previousQuestion = question;
+  const previousComparison = comparisonReturn;
+  let route = parseHash(location.hash);
+  if (route.page === 'setup' && flight.step >= flightSteps.length) {
+    history.replaceState(null, '', '#/');
+    route = { page: 'journey' };
+  }
+  if (route.page === 'journey' && !flight.done) route = { page: 'setup' };
   if (route.legacy) {
     const canonical = questionLink(route.id) + (route.branch ? '/' + encodeURIComponent(route.branch) : '');
     history.replaceState(history.state, '', canonical);
@@ -132,13 +149,37 @@ function navigate(moveFocus, saved) {
     custom.request.abort();
     custom.request = null;
   }
+  if (route.page === 'plaza') {
+    const params = route.filters;
+    const get = (key, options) => Object.hasOwn(options, params.get(key)) ? params.get(key) : '';
+    filters = { query: (params.get('query') ?? '').slice(0, 120), category: get('category', categories),
+      format: get('format', formats), gender: get('gender', genders) };
+    plazaReturn = plazaLink(filters);
+  }
   question = route.page === 'custom' ? custom.question : questions.find(item => item.id === route.id);
+  if (previousPage === 'compare' && route.page === 'question' && route.branch && question === previousQuestion) {
+    comparisonReturn = comparisonLink(previousQuestion, comparisonPeople);
+  } else if (previousPage === 'orbit' && route.page === 'question' && route.branch && question?.id === previousCollection?.id && mapComparePeople) {
+    const people = new URLSearchParams(mapComparePeople);
+    people.set('_route', route.branch);
+    if (route.person) people.set(route.branch, route.person);
+    comparisonReturn = comparisonLink(question, people);
+  } else if (route.page !== 'question' || question !== previousQuestion || !route.branch) comparisonReturn = null;
   collection = ['answers', 'orbit'].includes(route.page)
     ? catalog.find(item => item.id === route.id && (route.page === 'orbit' || item.format === 'answers')) : null;
+  if (route.page === 'orbit' && previousQuestion?.id === route.id && previousPage === 'compare') {
+    mapComparePeople = comparisonPeople;
+  } else if (route.page === 'orbit' && previousQuestion?.id === route.id && previousComparison) {
+    mapComparePeople = parseHash(previousComparison).people;
+  } else if (route.page !== 'orbit' || previousPage !== 'orbit' || collection !== previousCollection) {
+    mapComparePeople = null;
+  }
   branch = route.branch;
   personId = route.person;
   answerGender = route.gender;
+  comparisonPeople = route.people;
   page = route.page;
+  if (page === 'compare' && !question) page = 'missing';
   if ((page === 'question' && (!question || branch && !question.routes.some(item => item.id === branch))) ||
       (['answers', 'orbit'].includes(page) && (!collection || branch && !collection.branches.some(item => item.id === branch)))) page = 'missing';
   state = atChoice(question?.id ?? null);
@@ -151,9 +192,8 @@ function navigate(moveFocus, saved) {
     const sceneIndex = reading(question, state).narrator?.scenes.findIndex(scene => scene.stage === route.stage) ?? -1;
     if (sceneIndex >= 0) state = { ...state, sceneIndex };
   }
-  assistant = null;
   if (question && saved?.questionId === question.id && reading(question, saved).scene) state = saved;
-  if ((previousPage === 'orbit' || previousPage === 'journey') && (state.routeId || page === 'answers')) {
+  if (['orbit', 'journey', 'compare'].includes(previousPage) && (state.routeId || page === 'answers')) {
     orbitReading.travel = 'landing';
   }
   if (manual.open) manual.close();
@@ -165,20 +205,42 @@ function navigate(moveFocus, saved) {
     orbitReading.previousPerson = previousPerson;
   }
   draw(moveFocus && !sameMap);
+  if (page === 'plaza' && Number.isFinite(history.state?.plazaScroll)) {
+    window.scrollTo({ top: history.state.plazaScroll, behavior: 'instant' });
+  }
+  if (page === 'compare' && comparisonPeople.has('_stage')) {
+    showComparisonStage(comparisonPeople.get('_stage'), moveFocus);
+  }
   if (sameMap && moveFocus) {
     const selected = personId ? '.galaxy-planet[aria-current]' : '.galaxy-option[aria-current]';
     main.querySelector(selected)?.focus({ preventScroll: true });
   }
-  if (page === 'custom' && !custom.result && custom.available === null) {
-    generationAvailable().then(ready => {
-      custom.available = ready;
-      const form = document.querySelector('#custom-form');
-      if (page === 'custom' && form && !ready && !custom.request) {
-        form.querySelector('[type=submit]').disabled = true;
-        document.querySelector('#generation-status').textContent = '当前预览未连接实时服务，可以先阅读精选世界线。';
-      }
-    });
-  }
+  if (page === 'custom' && !custom.result && custom.available === null) checkAvailability();
+}
+
+async function checkAvailability() {
+  if (availabilityCheck) return;
+  availabilityCheck = generationAvailable();
+  custom.available = null;
+  syncGenerationForm();
+  custom.available = await availabilityCheck;
+  availabilityCheck = null;
+  syncGenerationForm();
+}
+
+function syncGenerationForm(message = '') {
+  const form = main.querySelector('#custom-form');
+  if (!form) return;
+  const running = Boolean(custom.request);
+  const [submit, cancel, retry] = [form.querySelector('[type=submit]'), form.querySelector('[data-action=custom-cancel]'), form.querySelector('[data-action=custom-check]')];
+  form.elements.question.readOnly = running;
+  form.dataset.generating = String(running);
+  for (const button of form.querySelectorAll('[data-example]')) button.disabled = running;
+  submit.disabled = running || custom.available !== true;
+  cancel.hidden = !running;
+  retry.hidden = running || custom.available !== false;
+  main.querySelector('#generation-status').textContent = message || custom.error ||
+    (custom.available === null ? '正在检查知乎连接…' : custom.available === false ? '当前预览未连接实时服务，可以先阅读精选世界线。' : '');
 }
 
 function showCopiedNotice() {
@@ -188,15 +250,23 @@ function showCopiedNotice() {
 }
 
 async function onAction(event) {
+  if (page === 'plaza' && event.target.closest('.topic-card-link')) {
+    history.replaceState({ plazaScroll: window.scrollY }, '');
+  }
   const example = event.target.closest('button[data-example]');
-  if (example) { fillExample(example.form, Number(example.dataset.example)); return; }
+  if (example) {
+    fillExample(example.form, Number(example.dataset.example));
+    custom.input = example.form.elements.question.value;
+    return;
+  }
   const button = event.target.closest('button[data-action]');
   if (!button || button.disabled) return;
   const action = button.dataset.action;
 
   if (action === 'journey-edit') {
     flight.step = 0;
-    drawJourneyStep();
+    saveFlight(flight);
+    location.hash = '#/setup';
     return;
   }
   if (action === 'journey-reset') {
@@ -218,8 +288,15 @@ async function onAction(event) {
   }
   if (action === 'clear-filters') {
     filters = { ...emptyFilters };
+    savePlazaLocation();
     draw(false);
-    main.querySelector('#plaza-filters input').focus();
+    main.querySelector('#plaza-filters input').focus({ preventScroll: true });
+    return;
+  }
+  if (action === 'plaza-sector') {
+    const form = main.querySelector('#plaza-filters');
+    form.elements.category.value = button.dataset.value;
+    updateFilters(form);
     return;
   }
   if (action === 'orbit-motion') {
@@ -229,33 +306,53 @@ async function onAction(event) {
     main.querySelector('.galaxy-map').dataset.paused = String(orbitPaused);
     return;
   }
-  if (action === 'filter-tab') {
-    filters.category = button.dataset.value;
-    for (const tab of main.querySelectorAll('[data-action="filter-tab"]')) {
-      tab.setAttribute('aria-pressed', String(tab === button));
-    }
-    updateFilters(main.querySelector('#plaza-filters'));
+  if (action === 'custom-check') {
+    custom.error = '';
+    checkAvailability();
+    main.querySelector('#custom-form textarea')?.focus();
     return;
   }
-  if (action === 'quick-custom') {
-    custom.input = button.dataset.value || '';
-    custom.result = custom.question = null;
-    location.hash = '#/custom';
+  if (action === 'custom-cancel') {
+    custom.request?.abort();
+    custom.request = null;
+    syncGenerationForm('已取消，可以修改问题后重试。');
+    main.querySelector('#custom-form textarea')?.focus();
     return;
   }
   if (action === 'new-question') {
     custom.result = custom.question = question = null;
+    custom.comparing = false;
+    custom.people = null;
     state = atChoice(null);
-    assistant = null;
     history.replaceState(null, '');
     draw();
+    main.querySelector('#custom-form textarea')?.focus();
     return;
   }
   if (!question) return;
-  if (action === 'flight-compare') {
-    orbitReading.compare = !orbitReading.compare;
+  if (action === 'compare-stage') {
+    const track = button.closest('.atlas-track');
+    const trackIndex = track ? [...track.parentElement.children].indexOf(track) : -1;
+    rememberComparisonStage(button.dataset.value);
     draw(false);
-    main.querySelector(orbitReading.compare ? '#flight-comparison-title' : '[data-action="flight-compare"]')?.focus();
+    if (trackIndex >= 0) main.querySelectorAll('.atlas-track')[trackIndex].querySelector('[aria-current="step"]')?.focus({ preventScroll: true });
+    else showComparisonStage(button.dataset.value);
+    return;
+  }
+  if (action === 'custom-compare') {
+    custom.comparing = true;
+    state = atChoice(question.id);
+    draw();
+    return;
+  }
+  if (action === 'compare-read' && page === 'custom') {
+    const route = question.routes.find(item => item.id === button.dataset.route);
+    const narratorIndex = route.narrators.findIndex(item => item.id === button.dataset.person);
+    const sceneIndex = route.narrators[narratorIndex].scenes.findIndex(item => item.stage === button.dataset.stage);
+    custom.comparing = false;
+    orbitReading = { travel: 'landing' };
+    state = { questionId: question.id, routeId: route.id, narratorIndex, sceneIndex };
+    draw();
     return;
   }
   if (action === 'flight-return' && orbitReading.back?.questionId === question.id) {
@@ -264,18 +361,6 @@ async function onAction(event) {
     orbitReading = { message: '已返回刚才的着陆点', travel: 'jump', previous: departed };
     setReadingHistory(state);
     drawReadingArrival();
-    return;
-  }
-  if (action === 'kanshan-ask') {
-    const mode = button.dataset.value;
-    if (mode === 'pick') {
-      const prev = assistant?.mode === 'pick' ? assistant.pickedIndex : -1;
-      const pickedIndex = prev >= 0 ? (prev + 1) % question.routes.length : Math.floor(Math.random() * question.routes.length);
-      assistant = { mode: 'pick', pickedIndex };
-    } else {
-      assistant = { mode };
-    }
-    draw(false);
     return;
   }
   if (action === 'share') {
@@ -300,7 +385,7 @@ async function onAction(event) {
       return;
     }
     state = atChoice(question.id);
-    assistant = null;
+    custom.comparing = false;
     history.replaceState(null, '');
     draw(true);
     return;
@@ -318,18 +403,18 @@ async function onAction(event) {
     orbitReading = { back: orbitReading.back, previous: state };
   }
   if (action === 'choose') {
-    assistant = null;
+    custom.comparing = false;
     orbitReading.travel = 'landing';
     setReadingHistory(updated, true);
   } else if (updated.routeId) {
     setReadingHistory(updated);
   }
   state = updated;
-  if (leap || action === 'jump') {
+  if (leap || ['jump', 'next', 'previous'].includes(action)) {
     drawReadingArrival();
     return;
   }
-  draw(action === 'choose' || action === 'next' || action === 'previous' || action === 'next-story');
+  draw(action === 'choose');
 }
 
 function drawReadingArrival() {
@@ -339,8 +424,28 @@ function drawReadingArrival() {
   main.querySelector('.planet-scene')?.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
 
+function rememberComparisonStage(index) {
+  if (page === 'custom') {
+    custom.people.set('_stage', index);
+    return;
+  }
+  comparisonPeople.set('_stage', index);
+  history.replaceState(null, '', comparisonLink(question, comparisonPeople));
+  renderedLocation = locationKey();
+}
+
+function showComparisonStage(index, focus = true) {
+  const heading = document.getElementById('journey-stop-' + index);
+  if (focus) heading?.focus({ preventScroll: true });
+  if (!heading) return;
+  const top = heading.getBoundingClientRect().top;
+  if (top < document.querySelector('.topbar').offsetHeight + 8 || top > innerHeight * .55) {
+    heading.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+}
+
 function onKeydown(event) {
-  if (!question || !state?.routeId || manual.open) return;
+  if (!question || !state?.routeId || custom.comparing && page === 'custom' || manual.open) return;
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
   if (event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.key === 'ArrowRight') {
@@ -350,7 +455,7 @@ function onKeydown(event) {
       orbitReading = { back: orbitReading.back, previous: state };
       setReadingHistory(updated);
       state = updated;
-      draw(false);
+      drawReadingArrival();
     }
   } else if (event.key === 'ArrowLeft') {
     const updated = advance(question, state, 'previous');
@@ -359,20 +464,43 @@ function onKeydown(event) {
       orbitReading = { back: orbitReading.back, previous: state };
       setReadingHistory(updated);
       state = updated;
-      draw(false);
+      drawReadingArrival();
     }
   }
 }
 
 function drawJourneyStep() {
+  if (flight.step >= flightSteps.length) {
+    flight.done = true;
+    saveFlight(flight);
+    history.replaceState(null, '', '#/');
+    navigate(true);
+    return;
+  }
   saveFlight(flight);
   draw();
   main.querySelector('#journey-question')?.focus({ preventScroll: true });
 }
 
 function updateFilters(form) {
-  for (const key of ['query', 'format', 'gender']) filters[key] = form.elements[key].value;
+  const previousCategory = filters.category;
+  for (const key of Object.keys(filters)) filters[key] = form.elements[key].value;
+  savePlazaLocation();
   main.querySelector('#plaza-results').innerHTML = plazaResults(catalog, filters);
+  if (previousCategory !== filters.category) {
+    for (const sector of main.querySelectorAll('[data-action="plaza-sector"]')) {
+      const active = sector.dataset.value === filters.category;
+      sector.setAttribute('aria-pressed', String(active));
+      sector.querySelector('[data-course]')?.toggleAttribute('data-course-active', active);
+    }
+    renderFlightMaps(main);
+  }
+}
+
+function savePlazaLocation() {
+  plazaReturn = plazaLink(filters);
+  history.replaceState(null, '', plazaReturn);
+  renderedLocation = locationKey();
 }
 
 async function onSubmit(event) {
@@ -400,7 +528,7 @@ async function onSubmit(event) {
   }
   if (event.target.id !== 'custom-form') return;
   event.preventDefault();
-  if (custom.request) return;
+  if (custom.request || custom.available !== true) return;
   const form = event.target;
   const field = form.elements.question;
   custom.input = field.value.trim();
@@ -410,29 +538,27 @@ async function onSubmit(event) {
   const request = new AbortController();
   custom.request = request;
   const timeout = setTimeout(() => request.abort(), 40000);
-  for (const control of form.elements) control.disabled = true;
-  const status = document.querySelector('#generation-status');
-  status.textContent = '刘看山正在拆解你的选择…';
-  updateWeaverStep('拆解');
+  syncGenerationForm('正在分析问题…');
   try {
     const result = await generateWorldline(custom.input, message => {
-      status.textContent = message;
-      updateWeaverStep(message);
+      if (custom.request === request) syncGenerationForm(message);
     }, request.signal);
     if (custom.request !== request) return;
     custom.result = result;
     custom.question = question = forReading(result.worldline);
+    custom.people = new URLSearchParams();
+    custom.comparing = false;
     state = atChoice(question.id);
-    assistant = null;
     draw();
   } catch (error) {
     if (custom.request !== request) return;
     custom.error = error.name === 'AbortError' ? '生成暂时超时，请稍后重试。' : error.message;
-    status.textContent = custom.error;
-    for (const control of form.elements) control.disabled = false;
   } finally {
     clearTimeout(timeout);
-    if (custom.request === request) custom.request = null;
+    if (custom.request === request) {
+      custom.request = null;
+      syncGenerationForm();
+    }
   }
 }
 
@@ -458,19 +584,35 @@ async function start() {
     main.addEventListener('click', onAction);
     main.addEventListener('submit', onSubmit);
     main.addEventListener('change', event => {
+      const select = event.target;
+      if (select.dataset.compareRoute) {
+        const people = page === 'custom' ? custom.people : comparisonPeople;
+        people.set(select.dataset.compareRoute, select.value);
+        if (page === 'compare') history.replaceState(null, '', comparisonLink(question, people));
+        draw(false);
+        document.getElementById(select.id)?.focus({ preventScroll: true });
+        return;
+      }
       const form = event.target.form;
       if (form?.id === 'plaza-filters' && event.target.tagName === 'SELECT') updateFilters(form);
       if (form?.id === 'journey-form' && event.target.name === 'experience') {
-        flight.selections[flightSteps[flight.step].id] = event.target.value;
+        const stage = flightSteps[flight.step];
+        const option = stage.options.find(item => item.id === event.target.value);
+        if (!option) return;
+        flight.selections[stage.id] = option.id;
         saveFlight(flight);
-        main.querySelector('#companion-preview').innerHTML = companionView(flight.selections);
+        const preview = main.querySelector('#companion-preview');
+        preview.innerHTML = companionView(flight.selections);
+        preview.dataset.equipped = stage.id;
+        main.querySelector('#equipment-status').textContent = '已装备' + option.gear;
       }
     });
     main.addEventListener('input', event => {
       if (event.target.form?.id === 'plaza-filters' && event.target.name === 'query') updateFilters(event.target.form);
+      if (event.target.form?.id === 'custom-form' && event.target.name === 'question') custom.input = event.target.value;
     });
   } catch {
-    main.innerHTML = '<div class="focus-wrap"><section class="empty"><h1>世界线加载失败</h1><p>请检查网络连接，再重新打开。</p><button class="primary">重新加载</button></section></div>';
+    main.innerHTML = '<section class="empty surface problem-page"><h1>世界线暂时加载失败</h1><p>请检查网络连接，再重新加载。</p><button class="primary">重新加载</button></section>';
     main.querySelector('button').onclick = () => location.reload();
   }
 }

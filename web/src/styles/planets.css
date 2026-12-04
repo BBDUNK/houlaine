@@ -102,42 +102,6 @@
 .option-wearable { position: relative; display: block; width: 39px; height: 32px; }
 .option-wearable .wearable { inset: 22% auto auto 14%; width: 62%; height: 55%; }
 .option-wearable .wearable--intent { inset-block-start: 35%; height: 36%; }
-.companion-portrait {
-  min-height: 245px; overflow: hidden; isolation: isolate;
-  background: radial-gradient(ellipse at 50% 45%, #fff, #edf4fe 85%);
-}
-.companion-portrait .voyager { --voyager-size: 178px; }
-.companion-portrait::after {
-  content: ''; position: absolute; z-index: -1; width: 34%; height: 10px; bottom: 13%; left: 33%;
-  background: #a6b6ce4d; filter: blur(4px); border-radius: 50%;
-}
-.flight-home .gear-option { border-radius: 8px; }
-.flight-home .gear-option:has(:checked) { box-shadow: inset 0 0 0 1px var(--zhihu); }
-.planet-choice-label, .planet-answer-title { display: flex; align-items: center; gap: 8px; }
-.flight-stop > .planet-globe--card { --planet-size: clamp(46px, 8vw, 70px); }
-
-.orbit-map {
-  --map-ink: #163251;
-  color: var(--map-ink);
-  border: 1px solid #dce7f8;
-  background:
-    radial-gradient(circle at 17% 78%, #92b7ec 0 1px, transparent 2px),
-    radial-gradient(circle at 81% 22%, #9eb3dd 0 1px, transparent 2px),
-    radial-gradient(circle at 69% 84%, #a1bbed 0 1px, transparent 2px),
-    radial-gradient(circle at 23% 29%, #adc5eb 0 1px, transparent 2px),
-    radial-gradient(ellipse at 50% 66%, #e1edff, #f5f9ff 66%, #f9fbff 100%);
-}
-.orbit-heading .orbit-topic, .orbit-hint { color: #416086; }
-.orbit-field { padding-top: 20px; }
-.orbit-rings { border-color: #a0bce560; }
-.orbit-rings::after { border-color: #9db7e07a; }
-.orbit-node { align-content: center; gap: 0; }
-.orbit-node[aria-current] strong { color: var(--orbit-ink); }
-.orbit-node[aria-current] .planet-globe::after {
-  content: ''; position: absolute; inset: -3%; border: 1.5px solid var(--orbit-line); border-radius: 50%;
-  transform: rotate(-14deg) scaleY(.54); z-index: -1;
-}
-.orbit-node:focus-visible { outline-color: var(--focus); }
 .planet-scene {
   position: relative;
   isolation: isolate;
@@ -189,62 +153,6 @@
   100% { transform: translateX(-50%); }
 }
 
-.galaxy-heading {
-  margin-bottom: 14px; padding: clamp(14px, 3vw, 24px); border-radius: var(--radius-md);
-  background: var(--surface); box-shadow: var(--shadow-card);
-}
-.galaxy-heading h1 { font-size: var(--page-type); margin: 3px 0 5px; }
-.galaxy-heading > p:not(.orbit-topic), .galaxy-map-head p, .landing-preview { color: var(--ink-secondary); }
-.galaxy-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.galaxy-picker .galaxy-option {
-  display: grid; align-content: center; gap: 2px; min-height: 52px; padding: 7px 12px;
-  border: 1px solid var(--line-strong); border-radius: 8px; font-weight: 650; line-height: 1.35;
-  white-space: normal; color: var(--ink-body);
-}
-.galaxy-option small, .galaxy-planet small, .answer-planet-list small { color: var(--ink-secondary); font-size: var(--caption); font-weight: 400; }
-.galaxy-option[aria-current="true"] { color: var(--zhihu-hover); border-color: var(--zhihu-border); background: var(--surface-blue); }
-.galaxy-picker .galaxy-option[aria-current]::after { content: none; }
-.galaxy-map { isolation: isolate; }
-.galaxy-map-head { display: flex; justify-content: space-between; align-items: flex-start; padding: 18px 18px 0; gap: 9px; }
-.galaxy-map-head h2 { font-size: var(--subhead); }
-.galaxy-map-head p { font-size: var(--small); }
-.orbit-motion { min-height: 44px; flex: none; }
-.galaxy-planets {
-  position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px; padding: 7px 13px 19px;
-}
-.galaxy-planets[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
-.galaxy-planets[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.galaxy-rings {
-  position: absolute; z-index: -1; inset: 25% 8% 34%; pointer-events: none;
-  border: 1px solid #a9c2e9; border-radius: 50%; transform: rotate(-12deg);
-}
-.galaxy-rings::before, .galaxy-rings::after { content: ''; position: absolute; border-radius: 50%; }
-.galaxy-rings::before { inset: 12% -6%; border: 1px dashed #a9c2e9a1; }
-.galaxy-rings::after { inset: 24% 14%; border: 1px solid #c2d4ee; }
-.galaxy-planet {
-  display: grid; justify-items: center; align-content: start; gap: 3px; padding: 3px 5px 8px;
-  min-width: 0; border: 1px solid transparent; border-radius: 10px; text-align: center;
-}
-.galaxy-planet[aria-current="location"] { border-color: var(--orbit-line); background: #ffffffc8; color: var(--orbit-ink); }
-.galaxy-planet:hover { background: #ffffff; }
-.galaxy-planet strong { font-size: var(--small); line-height: 1.32; overflow-wrap: anywhere; }
-.galaxy-planet:not([aria-current]) strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.galaxy-planet-art { display: grid; place-items: center; height: clamp(104px, 14vw, 168px); position: relative; width: 100%; }
-.galaxy-planet-art .planet-globe { width: calc(var(--planet-size) * var(--planet-scale)); }
-.galaxy-planet:not([aria-current]) .planet-globe { animation: drift-orbit 9s ease-in-out infinite; }
-.galaxy-planet:nth-of-type(2) .planet-globe { animation-delay: -2.9s; }
-.galaxy-planet:nth-of-type(3n) .planet-globe { animation-delay: -5.9s; }
-.galaxy-map[data-paused="true"] .planet-globe { animation-play-state: paused; }
-@media (hover: hover) {
-  .galaxy-planets:hover .planet-globe { animation-play-state: paused; }
-}
-@keyframes drift-orbit {
-  from, to { transform: translate(-5px, 4px); }
-  25% { transform: translate(9px, 1px); }
-  50% { transform: translate(5px, -5px); }
-  75% { transform: translate(-9px, -2px); }
-}
 .galaxy-planet-art .planet-globe::before, .galaxy-planet-art .planet-globe::after {
   position: absolute; pointer-events: none; z-index: 1;
 }
@@ -262,47 +170,13 @@
 .galaxy-planet-art [data-form="tilted"] .planet-art { transform: rotate(13deg); }
 .map-voyager { position: absolute; top: calc(50% - clamp(33px, 6vw, 51px) - 12px * var(--member-scale)); left: 50%; z-index: 3; }
 .map-voyager .voyager { --voyager-size: clamp(33px, 6vw, 51px); transform: translateX(-50%); }
-.galaxy-landing { display: grid; gap: 9px; }
-.galaxy-landing .landing-primary { margin: 0; }
-.landing-preview { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 6px; }
-.answer-landing { overflow: hidden; padding: 0; }
-.answer-body { padding: 16px; }
-.answer-body h2, .answer-body p { margin-bottom: 8px; }
-.answer-planet-list a {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px;
-  border-top: 1px solid var(--line); padding: 8px 0; min-height: 44px; overflow-wrap: anywhere;
-}
-.answer-planet-list a.back { display: flex; }
-.answer-planet-list small { display: block; }
-.reader-switch-label { width: 100%; color: var(--ink-secondary); font-size: var(--caption); }
-.reader-planet-switch .route-chip { display: inline-flex; align-items: center; min-height: 44px; }
-@media (max-width: 760px) {
-  .orbit-field { min-height: 166px; padding-top: 12px; }
-  .flight-home--setup #companion-preview { grid-template-columns: 132px minmax(0, 1fr); }
-  .flight-home--setup .companion-portrait { min-height: 127px; }
-  .flight-home--setup .companion-portrait .voyager { --voyager-size: 99px; }
-  .planet-scene { min-height: 150px; grid-template-columns: minmax(0, 1fr) 128px; }
-  .planet-scene-art { height: 128px; }
-  .planet-globe--scene { --planet-size: 128px; }
-  .voyager--surface { --voyager-size: 51px; }
-  .galaxy-picker .galaxy-option { flex: 1 1 100px; }
-  .galaxy-heading > p:not(.orbit-topic):not(.filter-note), .galaxy-landing .landing-preview {
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .galaxy-planets { padding-inline: 5px; gap: 3px; }
-  .galaxy-planet { padding-inline: 2px; }
-  .galaxy-planet-art .planet-globe { --planet-size: 90px; }
-  .galaxy-planet-art { height: 102px; }
-}
-@media (max-width: 380px) {
-  .planet-globe--map { --planet-size: 80px; }
-  .flight-home--setup #companion-preview { grid-template-columns: 104px minmax(0, 1fr); gap: 8px; }
-  .flight-home--setup .companion-portrait { min-height: 105px; }
-  .flight-home--setup .companion-portrait .voyager { --voyager-size: 90px; }
-  .galaxy-planet-art .planet-globe { --planet-size: 78px; }
-}
-@media (max-width: 900px) {
-  .reader-galaxy-rail { display: none; }
+
+@media (max-width: 660px) {
+  .planet-globe--map { --planet-size: clamp(77px, 24vw, 124px); }
+  .planet-scene { grid-template-columns: minmax(0, 1fr) 116px; min-height: 135px; }
+  .planet-scene-art { height: 116px; }
+  .planet-globe--scene { --planet-size: 116px; }
+  .voyager--surface { --voyager-size: 45px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .planet-globe[data-turn]:not([data-turn=""]) .planet-art--current, .planet-art--previous,

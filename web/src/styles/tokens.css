@@ -1,68 +1,37 @@
 :root {
   color-scheme: light;
-
-  /* Authentic Zhihu Web Surface System (Whitespace-driven, border-minimal) */
-  --page: #f6f6f6;
-  --surface: #ffffff;
-  --surface-subtle: #f7f8fa;
-  --surface-hover: #f2f4f7;
-  --surface-blue: #f4f8ff;
-  --surface-teal: #f2fbf8;
-
-  /* Crisp Chinese Editorial Ink Scale */
-  --ink: #121212;
-  --ink-body: #2c313a;
-  --ink-secondary: #545b66;
-  --muted: #8590a6;
-  --muted-light: #a3adbf;
-
-  /* Restrained Two-Hue Functional Accents */
-  --zhihu: #0066ff;
-  --zhihu-hover: #0052cc;
-  --zhihu-soft: #ebf3ff;
-  --zhihu-border: #cce0ff;
-
-  --teal: #0e7c66;
-  --teal-hover: #0b6352;
-  --teal-soft: #e9f7f3;
-  --teal-border: #b8e6d8;
-
-  /* Audit Semantic Tags */
-  --experience-ink: #0e7c66;
-  --experience-bg: #e9f7f3;
-  --advice-ink: #0066ff;
-  --advice-bg: #ebf3ff;
-  --hypothesis-ink: #b45309;
-  --hypothesis-bg: #fef3c7;
-  --mark-bg: #fff2be;
-
-  /* Subtle Hairlines & Soft Elevation */
-  --line: #f0f1f4;
-  --line-strong: #e3e6ec;
-  --shadow-card: 0 1px 3px rgba(26, 26, 26, 0.06);
-  --shadow-hover: 0 6px 20px rgba(26, 26, 26, 0.08);
-  --shadow-float: 0 10px 30px rgba(18, 18, 18, 0.14);
-  --shade: rgba(18, 18, 18, 0.45);
-  --focus: #0066ff;
-
-  /* Native Chinese Typography Stack */
-  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-  --mono: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
-
-  /* Purposeful Type Scale (Zhihu-aligned: tight, calm, scannable) */
-  --hero-type: clamp(1.38rem, 2.2vw, 1.68rem);
-  --page-type: clamp(1.3rem, 2.2vw, 1.62rem);
-  --subhead: 1.08rem;
-  --card-type: 1.12rem;
-  --reading: 1.04rem;
-  --normal: 0.9375rem;
-  --small: 0.875rem;
-  --caption: 0.8rem;
-
-  /* Layout Rhythm */
-  --gutter: clamp(12px, 2.5vw, 20px);
-  --wrap: 1040px;
-  --radius-lg: 10px;
-  --radius-md: 8px;
-  --radius-sm: 6px;
+  --page: #f3f6fb;
+  --surface: #fff;
+  --surface-subtle: #f7f9fc;
+  --surface-blue: #eff5ff;
+  --surface-teal: #edf8f5;
+  --ink: #152341;
+  --ink-body: #2d3951;
+  --ink-secondary: #505e76;
+  --muted: #65738a;
+  --zhihu: #0063ec;
+  --zhihu-hover: #004bb8;
+  --zhihu-soft: #e7f0ff;
+  --zhihu-border: #bdd4fa;
+  --teal: #0b7462;
+  --teal-hover: #08594c;
+  --teal-border: #a9d9cb;
+  --line: #e8edf5;
+  --line-strong: #dae3f0;
+  --shadow-card: 0 2px 4px #162e5710;
+  --shadow-hover: 0 8px 24px #162e5719;
+  --focus: #005ddd;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif;
+  --page-type: clamp(1.8rem, 4.5vw, 2.7rem);
+  --subhead: 1.125rem;
+  --reading: clamp(1.02rem, 2vw, 1.13rem);
+  --normal: .9375rem;
+  --small: .875rem;
+  --caption: .78rem;
+  --gutter: clamp(14px, 4vw, 34px);
+  --wrap: 1152px;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 9px;
+  --scroll-offset: 92px;
 }

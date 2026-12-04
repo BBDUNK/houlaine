@@ -1,18 +1,21 @@
 export function parseHash(hash) {
   if (['', '#', '#/'].includes(hash)) return { page: 'journey' };
-  if (hash === '#/plaza') return { page: 'plaza' };
+  if (hash === '#/setup') return { page: 'setup' };
   if (hash === '#/audit') return { page: 'audit' };
   if (hash === '#/custom') return { page: 'custom' };
   const delimiter = hash.indexOf('?');
   const path = delimiter === -1 ? hash : hash.slice(0, delimiter);
-  const match = /^#\/(w|q|answers|orbit)\/([^/?#]+)(?:\/([^/?#]+))?$/.exec(path);
+  const params = new URLSearchParams(delimiter === -1 ? '' : hash.slice(delimiter + 1));
+  if (path === '#/plaza') return { page: 'plaza', filters: params };
+  const match = /^#\/(w|q|answers|orbit|compare)\/([^/?#]+)(?:\/([^/?#]+))?$/.exec(path);
   if (match) {
     try {
-      const params = new URLSearchParams(delimiter === -1 ? '' : hash.slice(delimiter + 1));
       const kind = match[1];
+      const id = decodeURIComponent(match[2]);
+      if (kind === 'compare') return match[3] ? { page: 'missing' } : { page: kind, id, people: params };
       return {
         page: ['answers', 'orbit'].includes(kind) ? kind : 'question',
-        id: decodeURIComponent(match[2]),
+        id,
         branch: match[3] ? decodeURIComponent(match[3]) : undefined,
         gender: ['answers', 'orbit'].includes(kind) ? params.get('gender') : null,
         person: params.get('person'),
@@ -25,6 +28,15 @@ export function parseHash(hash) {
   return { page: 'missing' };
 }
 export const questionLink = id => '#/w/' + encodeURIComponent(id);
+export function plazaLink(filters = {}) {
+  const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value)).toString();
+  return '#/plaza' + (query ? '?' + query : '');
+}
+export function comparisonLink(item, people = {}) {
+  const query = new URLSearchParams(people).toString();
+  return '#/compare/' + encodeURIComponent(item.id) + (query ? '?' + query : '');
+}
+
 export function orbitLink(item, branch, gender, person) {
   const root = '#/orbit/' + encodeURIComponent(item.id);
   return root + (branch ? '/' + encodeURIComponent(branch) : '') + planetQuery(gender, person);
