@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { categories, discoveryTopics, genders, makeCatalog } from '../web/src/discovery.js';
 
 const errors = [];
 const warnings = [];
@@ -61,6 +62,56 @@ function auditMatchesStories(audit, questions) {
     }
   }
 }
+function validateCollections(data, questions) {
+  const collections = list(data?.collections, 'answer-collections');
+  const validTopics = new Set(discoveryTopics);
+  const coverage = new Set(makeCatalog(questions.map(q => ({ ...q, branches: q.routes })), [])
+    .flatMap(question => question.topics));
+  const urls = new Set();
+  let branchCount = 0;
+  ids(collections, 'answer-collections');
+  if (data?.version !== 1) errors.push('answer-collections 版本不受支持');
+  for (const collection of collections) {
+    const at = collection?.id ?? '原答主题';
+    required(collection, ['id', 'title', 'premise', 'category'], at);
+    if (!Object.hasOwn(categories, collection?.category)) errors.push(at + ' 分类无效');
+    const topics = list(collection?.topics, at + '/topics');
+    for (const topic of topics) {
+      if (!validTopics.has(topic)) errors.push(at + ' 问卷标签无效：' + topic);
+      coverage.add(topic);
+    }
+    const branches = list(collection?.branches, at + '/branches');
+    if (branches.length < 2) errors.push(at + ' 至少需要两条原答分支');
+    ids(branches, at);
+    branchCount += branches.length;
+    for (const branch of branches) {
+      const path = at + '/' + branch?.id;
+      required(branch, ['id', 'name'], path);
+      if (branch?.topics !== undefined && (!Array.isArray(branch.topics) || branch.topics.some(topic => !topics.includes(topic)))) {
+        errors.push(path + ' 分支标签须来自主题问卷标签');
+      }
+      for (const answer of list(branch?.answers, path + '/answers')) {
+        required(answer, ['title', 'author', 'summary', 'url'], path);
+        if (answer?.gender && !Object.hasOwn(genders, answer.gender)) errors.push(path + ' 性别标注无效');
+        try {
+          const source = new URL(answer?.url);
+          const pattern = source.host === 'www.zhihu.com' ? /^\/question\/\d+\/answer\/\d+\/?$/ :
+            source.host === 'zhuanlan.zhihu.com' ? /^\/p\/\d+\/?$/ : null;
+          if (source.protocol !== 'https:' || source.username || source.password || !pattern?.test(source.pathname)) {
+            throw new Error('不是知乎原答或专栏链接');
+          }
+          const canonical = source.origin + source.pathname.replace(/\/$/, '');
+          if (urls.has(canonical)) errors.push(path + ' 出处重复：' + canonical);
+          urls.add(canonical);
+        } catch { errors.push(path + ' 需要可定位的知乎原答或专栏链接'); }
+      }
+    }
+  }
+  for (const topic of validTopics) {
+    if (!coverage.has(topic)) errors.push('问卷选项缺少内容：' + topic);
+  }
+  return `原答目录校验通过：${collections.length} 个主题 / ${branchCount} 条分支 / ${urls.size} 个不重复出处。`;
+}
 async function main() {
   const file = process.argv[2] ? resolve(process.argv[2]) : new URL('../web/public/data/worldlines.json', import.meta.url);
   const data = JSON.parse((await readFile(file, 'utf8')).replace(/^\uFEFF/, ''));
@@ -115,9 +166,15 @@ async function main() {
     const audit = JSON.parse((await readFile(auditPath, 'utf8')).replace(/^\uFEFF/, ''));
     auditMatchesStories(audit, questions);
   }
+  let collectionStatus;
+  if (!process.argv[2]) {
+    const file = new URL('../web/public/data/answer-collections.json', import.meta.url);
+    collectionStatus = validateCollections(JSON.parse(await readFile(file, 'utf8')), questions);
+  }
   warnings.forEach(message => console.warn('提醒：' + message));
   if (errors.length) throw new Error(errors.join('\n'));
   console.log(`结构校验通过：${questions.length} 题 / ${routeCount} 条路线 / ${narratorCount} 位讲述者 / ${sceneCount} 幕；${warnings.length} 条字数提醒。`);
   if (auditPath) console.log('溯源样例引文与阅读分幕一致。');
+  if (collectionStatus) console.log(collectionStatus);
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; });

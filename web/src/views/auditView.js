@@ -77,8 +77,8 @@ export function auditView(sample) {
       <div class="capability-grid">
         <div class="capability-card"><code>zhihu_search</code><p>按两条平行选择并行检索真实知乎中文回答、作者与官方 UTM 链接。</p></div>
         <div class="capability-card"><code>zhida-fast-1p5</code><p>从真实摘录中区分「亲历 / 建议 / 设想」并提取时间节点与追问。</p></div>
-        <div class="capability-card"><code>question_answers</code><p>编辑取材时拉取同题多篇回答，构建同一世界线的多位过来人群像。</p></div>
-        <div class="capability-card"><code>hot_list</code><p>通过知乎热榜发现值得沉淀为平行世界线的新人生分叉议题。</p></div>
+        <div class="capability-card"><code>question_discovery</code><p>编辑用主题推荐和回答摘要补查候选。广场保留作者和原链接，供读者核对上下文。</p></div>
+        <div class="capability-card"><code>hot_list</code><p>后端提供热榜线索，供发现后续选题。</p></div>
       </div>
       <a class="rail-link" href="#/custom">试着生成我的专属世界线 →</a>
     </section>

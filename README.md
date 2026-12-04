@@ -1,6 +1,6 @@
 # 回到未来
 
-知乎黑客松 S3 互动阅读 Demo。沿着知乎过来人的真实经历，比较同一个人生岔路口的不同选择。首章比较国内与海外读研，也可输入自己的两难选择，现场生成专属世界线。
+知乎黑客松 S3 互动阅读 Demo。通过三问装配刘看山，进入与自己选择相关的知乎世界线，也可在广场筛选不同主题，或输入新的两难选择生成专属世界线。
 
 ## 本地启动
 
@@ -13,13 +13,16 @@ $env:ZHIHU_USE_LOCAL_CLI = '1'
 npm.cmd start
 ```
 
-打开 `http://127.0.0.1:8787/`。`#/w/study-domestic-vs-abroad` 是升学主章，`#/custom` 可实时生成，`#/audit` 是溯源工坊。旧 `#/q/city-choice` 会跳到同一题的新链接。开发时可保留后端运行，再在另一个终端进入 `web` 执行 `npm.cmd run dev`，Vite 会代理本机 API。
+打开 `http://127.0.0.1:8787/` 装配刘看山。`#/plaza` 是世界线广场，`#/orbit/study-domestic-vs-abroad` 是读研星系，`#/custom` 可实时生成，`#/audit` 是溯源工坊。已有分幕和分享链接继续可用。开发时可保留后端运行，再在另一个终端进入 `web` 执行 `npm.cmd run dev`，Vite 会代理本机 API。
 
 ## 体验和数据
 
+- 「我的航线」用出发地、当前路口和航向三个问题装配刘看山。问题可跳过、装备可修改，答案在前端用于推荐星系。装备、读研主章的阅读位置和航行记录保存在当前浏览器。
+- 点开一个星球可以选讲述者或直接着陆。读研主章支持同阶段跃迁、跳回刚才、两条线的出处对照以及航行记录。原答对照星球按收录材料展示编辑概述与出处。
+- 广场支持关键词、主题分类、内容形式和讲述者性别筛选。`web/public/data/answer-collections.json` 有 19 个原答对照主题、39 条分支和 80 个知乎出处，按知乎官方检索可见材料做编辑概述，保留来源跟踪参数。性别以来源里的明确自述为依据。
 - 精选阅览支持时间节点跳转、多答主对照、跨线切换、中文原文依据和分享。跨线优先对齐相同阶段。
 - 实时生成接受「A 还是 B」，并行搜索两个选择，再调用一次知乎直答。服务端核对作者对应的中文摘录，展示逐字定位的亲历句。找不到两条线的有效分幕时，展示带来源的检索候选。
-- 精选数据存于 `web/public/data/worldlines.json` 和 `web/public/data/audit-sample.json`。当前有 5 题、10 条路线、13 位讲述者、35 幕。升学主章国内与海外各两人，每人三幕。旧 `stories.json` 保留为 v1.1 内容快照。
+- 精选数据存于 `web/public/data/worldlines.json` 和 `web/public/data/audit-sample.json`。沿用 ENG-01 的 8 个主题、16 条路线、29 位讲述者和 91 幕。含原答对照，全站有 27 个主题和 109 个不重复的知乎出处。旧 `stories.json` 保留为 v1.1 内容快照。
 - 国内外读研主章和末章精选评论按接口可见的中文材料核对。原有中文专栏《从看别人的故事到自己写故事》按搜索索引可见的正文核对。
 
 ## 部署配置
@@ -29,7 +32,7 @@ npm.cmd start
 - `GET /api/health` 返回生成配置状态，`POST /api/worldline/generate` 接受 `{"question":"A 还是 B"}`。请求头 `Accept: application/x-ndjson` 可增量接收生成阶段。
 - 默认每 IP 每分钟 5 次生成请求、最多 4 个不同问题同时处理。进程内每天最多发起 68 次实时直答，重启会重置进程计数，实际可用额度仍取决于知乎账号。
 - 设置 `WORLDLINE_WARM_EXAMPLES=1` 可在启动后依次预热三个示例，会消耗知乎账号的业务额度。普通结果默认缓存一小时，纯检索降级最多五分钟。
-- `GET /api/hot-forks` 提供热榜线索，缓存 15 分钟。`assets-raw/kanshan/` 中的赛事素材供后续视觉制作。
+- `GET /api/hot-forks` 提供热榜线索，缓存 15 分钟。刘看山助手使用 `web/public/kanshan/` 中的官方赛事素材。
 - 把 `web/dist` 内容独立部署到静态站点，仍可阅读精选世界线。专属页会提示实时服务不可用并提供精选体验入口。
 
 
@@ -37,7 +40,7 @@ npm.cmd start
 
 ### 知乎开放平台
 
-Windows 上先安装赛事官网提供的官方 Skill 中的 `scripts/setup.ps1`。版本 0.7.0 安装在 `%LOCALAPPDATA%\ZhihuCLI\current\zhihu-cli.exe`，下列 Node 命令会自动查找它，也可用 `ZHIHU_CLI_PATH` 指定已经安装的 CLI。
+Windows 可用[赛事官方 Skill](https://developer-cdn.zhihu.com/zhihu-cli/releases/stable/skill/zhihu-cli-skill.zip)内的 `scripts/setup.ps1` 安装 CLI。已核对 Skill 0.8.0，最低 CLI 版本 0.7.0。下列 Node 命令会自动查找默认安装位置 `%LOCALAPPDATA%\ZhihuCLI\current\zhihu-cli.exe`，也可用 `ZHIHU_CLI_PATH` 指定已安装的 CLI。
 
 在[知乎开放平台个人中心](https://developer.zhihu.com/profile)申请或查看 Access Secret，再从仓库根目录执行：
 
@@ -55,7 +58,7 @@ node pipeline/fetch-zhihu.mjs recommend --query "留在深圳 工作多年" --co
 node pipeline/fetch-zhihu.mjs hot --limit 10 --out pipeline/raw/zhihu/hot.json
 ```
 
-找到问题链接后，用 `node pipeline/fetch-zhihu.mjs answers --question-url <完整知乎问题URL> --out pipeline/raw/zhihu/city-answers.json` 取该问题的回答摘要。需要下一页时读取 `paging.NextOffset`，再用 `--offset` 指定下一次偏移。搜索候选保留返回的 UTM 链接、作者、摘要和精选评论。回复正文需要编辑点回中文原页核对，评论单独作为追问线索。
+找到问题链接后，用 `node pipeline/fetch-zhihu.mjs answers --question-url <完整知乎问题URL> --out pipeline/raw/zhihu/city-answers.json` 取该问题的回答摘要。需要下一页时读取 `paging.NextOffset`，再用 `--offset` 指定下一次偏移。知乎搜索候选保留返回的 UTM 链接、作者、可见材料、赞同数、权威度和精选评论。回答摘要接口提供链接和摘要，可再用知乎搜索补齐作者。准备分幕引用时回原页核对，评论用于读后追问。
 
 把核实过的中文原文片段存为 `pipeline/raw/zhihu/reviewed-excerpt.txt`，将下面的作者及原答地址替换为实际值后运行：
 
@@ -73,7 +76,7 @@ node pipeline/extract.mjs pipeline/raw/zhihu/reviewed-excerpt.txt --author "<真
 node pipeline/validate.mjs
 ```
 
-检查必填字段、各层 ID 唯一性、路线和讲述者、同路过渡、证据链接。手记中的引文须可在样例原文中定位，展示的分幕须与读者页面一致。35–90 字之外给提醒，校验失败以非零状态退出。事实由编辑回到出处复核。
+检查必填字段、各层 ID 唯一性、路线和讲述者、同路过渡、证据链接。手记中的引文须可在样例原文中定位，展示的分幕须与读者页面一致。35–180 字之外给提醒，校验失败以非零状态退出。原答目录同时检查问卷选项覆盖、标签和出处去重。事实由编辑回到出处复核。
 
 若要用自己的接口提取新材料，进入 `pipeline`，首次将 `.env.example` 复制为 `.env`，填写 `LLM_API_BASE`、`LLM_API_KEY` 和 `LLM_MODEL`。基地址需包括服务商规定的版本前缀（例如 `/v1`），脚本追加 `/chat/completions`。接口须支持 `response_format: {"type":"json_object"}`。也可直接设置同名环境变量。此目录使用 Node 内建功能，无需安装包。
 
@@ -86,7 +89,7 @@ node extract.mjs raw/sample-zmpy.txt --author "Zmpy" --url "https://www.zhihu.co
 
 输出为独立候选稿。脚本检查枚举值、关键字段及每段引文能否在输入材料中逐字定位，成功后才替换指定输出。先核对讲述者、时间与语义，再将内容写入网页数据。当前手记由真实知乎直答 `zhida-fast-1p5` 提取，保留了原始提取结果和针对时间锚点的编辑说明。
 
-参赛需提交公网体验链接和产品说明计划书，仓库和演示视频为选交材料。参见[官方赛事内容](https://hackathon-s3.event.zhihu.com/api/content)、[知乎搜索接口说明](https://developer.zhihu.com/docs?key=zhihu_search)、[直答接口说明](https://developer.zhihu.com/docs?key=zhida)和[工作台 Token 说明](https://kstation-token.event.zhihu.com/)。
+参赛需提交公网体验链接和产品说明计划书，仓库和演示视频为选交材料。网页版推荐知乎 OAuth，适用时提供评委测试账号。参见[官方赛事内容](https://hackathon-s3.event.zhihu.com/api/content)、[技术指南](https://rcnmkynuc7as.feishu.cn/wiki/WrJswoU8EiFbkzkzSuWcl9iDnom)、[知乎搜索接口说明](https://developer.zhihu.com/docs?key=zhihu_search)和[直答接口说明](https://developer.zhihu.com/docs?key=zhida)。
 
 ## 队友协作
 

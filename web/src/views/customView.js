@@ -1,5 +1,6 @@
 import { back, esc, kanshanImg } from './common.js';
 import { questionLink } from '../router.js';
+import { planetFor, planetVisual } from '../planets.js';
 
 const examples = [
   '比较在国内读研还是出国读研',
@@ -12,7 +13,7 @@ export function customView(lead, { available, error, input }) {
     <div class="crumb">${back}</div>
     <section class="custom-panel">
       <span class="feed-kicker">实时知乎检索 + 知乎直答编织</span>
-      <h1 class="page-title">我的专属世界线</h1>
+      <h1 class="page-title planet-choice-label">${planetVisual(planetFor(lead, lead.routes[0]), { size: 'card' })}我的专属世界线</h1>
       <p class="premise">输入你正在犹豫的一个两难选择，刘看山会帮你实时检索知乎过来人的中文回答，并用知乎直答编织两条可对照的平行世界线。</p>
 
       <aside class="kanshan-dock" aria-label="刘看山实时编织助手">

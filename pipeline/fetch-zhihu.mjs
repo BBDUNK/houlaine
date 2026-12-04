@@ -69,6 +69,8 @@ async function main() {
     id: item.ContentID || item.ContentToken || null, type: item.ContentType || null,
     title: item.Title || null, author: item.AuthorName || null,
     sourceUrl: item.Url, excerpt: item.ContentText ?? item.Summary ?? '',
+    voteUpCount: item.VoteUpCount ?? null,
+    authorityLevel: item.AuthorityLevel ?? null,
     comments: Array.isArray(item.CommentInfoList) ? item.CommentInfoList.map(comment => comment.Content).filter(Boolean) : []
   }));
   const output = resolve(values.out);

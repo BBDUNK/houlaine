@@ -16,4 +16,4 @@ export function kanshanImg(pose = 'idle', alt = '刘看山') {
   return `<img src="${import.meta.env.BASE_URL}kanshan/${safe}.gif" alt="${esc(alt)}" width="64" height="64">`;
 }
 
-export const back = '<a class="back" href="#/">← 返回世界线广场</a>';
+export const back = '<a class="back" href="#/plaza">← 返回世界线广场</a>';

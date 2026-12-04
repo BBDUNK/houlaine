@@ -1,9 +1,36 @@
 import { esc, sourceLink, back, kanshanImg } from './common.js';
-import { questionLink } from '../router.js';
-import { reading } from '../store.js';
+import { orbitLink, questionLink } from '../router.js';
+import { alignedReading, reading } from '../store.js';
 import { branchMeta } from './divergence.js';
+import { planetFor, planetVisual } from '../planets.js';
+import { planetScene } from './planetScene.js';
 
-export function worldlineView(q, state, nextQuestion) {
+function flightActions(q, state, otherRoute, orbit) {
+  const destination = alignedReading(q, state, otherRoute.id);
+  if (!destination) return '';
+  const current = reading(q, state);
+  const alternate = reading(q, destination.state);
+  const stage = destination.exact ? current.scene.stage : alternate.scene.stage;
+  const compareCard = ({ route, narrator, scene }) => `<div class="comparison-entry">
+    <h3 class="planet-answer-title">${planetVisual(planetFor(q, route, scene, route.narrators.indexOf(narrator)), { size: 'chip' })}${esc(route.name)}星系</h3><p class="answer-author">${esc(narrator.author)} · ${esc(scene.stage)}</p>
+    <p>${esc(scene.text)}</p>${sourceLink(scene.evidenceUrl || narrator.sourceUrl, '查看知乎原回答')}</div>`;
+  return `<section class="reader-flight" aria-label="星球跃迁">
+    ${orbit.message ? `<p class="flight-arrival" role="status"><span class="flight-trajectory" aria-hidden="true"></span>${esc(orbit.message)}</p>` : ''}
+    <div class="reader-flight-actions">
+      <button type="button" class="secondary voyage-jump" data-action="cross" data-value="${esc(otherRoute.id)}">
+        <span aria-hidden="true">↗</span> 跃迁到${esc(otherRoute.name)}星系 · ${esc(stage)}
+      </button>
+      ${orbit.back ? '<button type="button" class="text-button" data-action="flight-return">跳回刚才</button>' : ''}
+      <button type="button" class="text-button" data-action="flight-compare" aria-expanded="${Boolean(orbit.compare)}">${orbit.compare ? '收起对照' : '并排对照'}</button>
+    </div>
+    ${destination.exact ? '' : `<p class="filter-note">对面的讲述者没有提到「${esc(current.scene.stage)}」，将从「${esc(stage)}」开始。</p>`}
+    ${orbit.compare ? `<section class="flight-comparison"><h2 id="flight-comparison-title" tabindex="-1">${destination.exact ? esc(stage) + ' · 两条路' : '对照两条路的着陆点'}</h2>
+      <div class="comparison-grid">${compareCard(current)}${compareCard(alternate)}</div>
+    </section>` : ''}
+  </section>`;
+}
+
+export function worldlineView(q, state, nextQuestion, orbit = null) {
   const { route, narrator, scene } = reading(q, state);
   const routeIndex = Math.max(0, q.routes.findIndex(item => item.id === route.id));
   const meta = branchMeta(routeIndex);
@@ -14,6 +41,8 @@ export function worldlineView(q, state, nextQuestion) {
   const otherRoute = q.routes.find(item => item.id !== route.id);
   const otherIdx = otherRoute ? q.routes.indexOf(otherRoute) : -1;
   const otherMeta = otherIdx >= 0 ? branchMeta(otherIdx) : null;
+  const lastFrame = orbit?.previous ? reading(q, orbit.previous) : null;
+  const previousPlanet = lastFrame?.scene ? planetFor(q, lastFrame.route, lastFrame.scene, orbit.previous.narratorIndex) : undefined;
 
   const initial = Array.from(narrator.author || '知')[0] || '知';
 
@@ -22,8 +51,8 @@ export function worldlineView(q, state, nextQuestion) {
     const rMeta = branchMeta(idx);
     const active = r.id === route.id;
     return `<button type="button" class="worldline-tab worldline-tab--${rMeta.tone}" role="tab" aria-selected="${active ? 'true' : 'false'}" ${active ? '' : `data-action="cross" data-value="${esc(r.id)}"`}>
-      <span>${esc(r.name)}</span>
-      <span class="tab-count">${r.narrators.length}人</span>
+      <span>${esc(r.name)}星系</span>
+      <span class="tab-count">${r.narrators.length} 颗星球</span>
     </button>`;
   }).join('');
 
@@ -39,8 +68,9 @@ export function worldlineView(q, state, nextQuestion) {
   }).join('');
 
   // Mobile-only narrator pills (desktop shows clean sticky sidebar list!)
-  const mobileNarrators = route.narrators.length > 1 ? `<div class="mobile-narrators" role="group" aria-label="切换同路线亲历者">
-    ${route.narrators.map((person, idx) => `<button type="button" class="route-chip route-chip--${meta.tone}" data-action="select-narrator" data-value="${idx}" aria-pressed="${idx === state.narratorIndex ? 'true' : 'false'}">${esc(person.author)}</button>`).join('')}
+  const mobileNarrators = route.narrators.length > 1 ? `<div class="mobile-narrators reader-planet-switch" role="group" aria-label="切换同星系的答主星球">
+    <span class="reader-switch-label">同星系的星球</span>
+    ${route.narrators.map((person, idx) => `<button type="button" class="route-chip route-chip--${meta.tone}" data-action="select-narrator" data-value="${idx}" aria-pressed="${idx === state.narratorIndex ? 'true' : 'false'}">${planetVisual(planetFor(q, route, undefined, idx), { size: 'chip' })}${esc(person.author)}</button>`).join('')}
   </div>` : '';
 
   // Smart Primary Next Button (always tells the reader what happens next!)
@@ -49,8 +79,8 @@ export function worldlineView(q, state, nextQuestion) {
     const label = nextScene.stage ? `下一幕 · ${nextScene.stage}` : '下一幕';
     primaryNextBtn = `<button type="button" class="primary${meta.tone === 'beta' ? ' primary--beta' : ''}" data-action="next">${esc(label)} →</button>`;
   } else if (nextNarrator) {
-    primaryNextBtn = `<button type="button" class="primary${meta.tone === 'beta' ? ' primary--beta' : ''}" data-action="next-story">换看同路下一位 · ${esc(nextNarrator.author)} →</button>`;
-  } else if (otherRoute && otherMeta) {
+    primaryNextBtn = `<button type="button" class="primary${meta.tone === 'beta' ? ' primary--beta' : ''}" data-action="next-story">去${esc(nextNarrator.author)}的星球 →</button>`;
+  } else if (otherRoute && otherMeta && !orbit) {
     primaryNextBtn = `<button type="button" class="primary${otherMeta.tone === 'beta' ? ' primary--beta' : ''}" data-action="cross" data-value="${esc(otherRoute.id)}">切去对比 · ${esc(otherRoute.name)} →</button>`;
   }
 
@@ -68,7 +98,7 @@ export function worldlineView(q, state, nextQuestion) {
   }
 
   return `<div class="crumb">
-    ${back}
+    ${nextQuestion ? `<a class="back" href="${esc(orbitLink(q, route.id, '', narrator.id))}">← 返回星系图</a>` : back}
     <span aria-hidden="true">/</span>
     <button type="button" class="back crumb-back" data-action="choose-again" aria-label="回到本题岔路口：${esc(q.title)}">${esc(q.title)}</button>
   </div>
@@ -76,7 +106,8 @@ export function worldlineView(q, state, nextQuestion) {
   <div class="zhihu-grid">
     <section class="zhihu-main">
       <article class="reading-card reading-card--${meta.tone}">
-        <div class="worldline-tabs" role="tablist" aria-label="平行世界线切换">${tabsHtml}</div>
+        <div class="worldline-tabs" role="tablist" aria-label="切换路线星系">${tabsHtml}</div>
+        ${planetScene(q, route, { scene, person: narrator, memberIndex: state.narratorIndex, previous: previousPlanet, travel: orbit?.travel, selections: orbit?.flight.selections })}
 
         <div class="reading-inner">
           <div class="author-head">
@@ -95,7 +126,7 @@ export function worldlineView(q, state, nextQuestion) {
           <div class="stage-stepper" aria-label="时间阶段">${stepperHtml}</div>
 
           <div class="scene-stage">
-            <h1 class="time">${esc(scene.timeLabel)}</h1>
+            <h1 class="time"${orbit ? ' tabindex="-1"' : ''}>${esc(scene.timeLabel)}</h1>
             <p class="story-text">${esc(scene.text)}</p>
           </div>
 
@@ -112,10 +143,17 @@ export function worldlineView(q, state, nextQuestion) {
             <span class="reader-progress">${state.sceneIndex + 1} / ${narrator.scenes.length}<span class="kbd-hint">（键盘 ← → 可翻幕）</span></span>
             ${primaryNextBtn}
           </div>
+          ${orbit && otherRoute ? flightActions(q, state, otherRoute, orbit) : ''}
         </div>
       </article>
 
       ${last ? `<section class="afterword" aria-label="读完延伸">
+        ${orbit?.journal && orbit.flight.completed.length === 2 ? `<form id="flight-note-form" class="flight-note-form">
+          <label for="flight-note">我现在更想弄清楚的是……</label>
+          <textarea name="note" id="flight-note" rows="2" maxlength="160" placeholder="给自己留一句话">${esc(orbit.flight.note)}</textarea>
+          <div class="flight-actions"><button type="submit" class="secondary">保存航行记录</button>
+            <a class="back" href="#/custom">生成我的世界线</a><span role="status"></span></div>
+        </form>` : ''}
         ${narrator.followUp ? `<aside class="follow-up">
           <div class="follow-up-title">知乎评论里的另一重声音</div>
           <q>${esc(narrator.followUp.quote)}</q>
@@ -133,16 +171,15 @@ export function worldlineView(q, state, nextQuestion) {
     </section>
 
     <aside class="zhihu-rail" aria-label="同路亲历者与伴读助手">
-      <div class="rail-card">
+      <div class="rail-card reader-galaxy-rail">
         <div class="rail-title">
-          <span>${esc(route.name)} · 亲历者</span>
+          <span>同星系的答主星球</span>
           <span class="rail-sub">${state.narratorIndex + 1} / ${route.narrators.length}</span>
         </div>
         <div class="rail-narrator-list rail-narrator-list--${meta.tone}">
           ${route.narrators.map((person, idx) => {
-            const ch = Array.from(person.author || '知')[0] || '知';
             return `<button type="button" class="rail-narrator-btn" data-action="select-narrator" data-value="${idx}" aria-pressed="${idx === state.narratorIndex ? 'true' : 'false'}">
-              <span class="mini-avatar" aria-hidden="true">${esc(ch)}</span>
+              ${planetVisual(planetFor(q, route, undefined, idx), { size: 'chip' })}
               <span class="rail-narrator-info">
                 <span class="rail-narrator-name">${esc(person.author)}</span>
                 <span class="rail-narrator-badge">${esc(person.badge || `${person.scenes.length} 幕经历`)}</span>

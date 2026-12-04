@@ -1,86 +1,89 @@
 import { esc, kanshanImg } from './common.js';
-import { questionLink } from '../router.js';
-import { branchMeta, heroAttractorSvg } from './divergence.js';
-
-const CATEGORIES = [
-  { id: 'all', label: '全部', match: () => true },
-  { id: 'study', label: '升学深造', match: q => ['study-domestic-vs-abroad', 'work-vs-postgrad-retry', 'college-major'].includes(q.id) },
-  { id: 'career', label: '职场与体制', match: q => ['bigtech-vs-civil-service', 'pivot-vs-stay-deep'].includes(q.id) },
-  { id: 'life', label: '城市与生活', match: q => ['city-choice', 'roommate-friends', 'high-school-love'].includes(q.id) }
-];
+import { orbitLink, questionLink } from '../router.js';
+import { branchMeta } from './divergence.js';
+import { planetFor, planetVisual } from '../planets.js';
+import { categories, formats, genders } from '../discovery.js';
+import { discoveryCard } from './discoveryCards.js';
+import { eligibleBranches, matchesGender } from '../galaxy.js';
 
 const QUICK_CUSTOM = [
   '去互联网大厂拼搏还是考公进体制',
   '毕业后先找工作还是继续考研'
 ];
 
-export function plazaView(questions, activeTab = 'all') {
-  const currentTab = CATEGORIES.find(c => c.id === activeTab) ?? CATEGORIES[0];
-  const filtered = questions.filter(currentTab.match);
-  const showLead = currentTab.id === 'all' && filtered[0];
-  const lead = showLead ? filtered[0] : null;
-  const list = showLead ? filtered.slice(1) : filtered;
-
-  const totalNarrators = questions.reduce((sum, q) => sum + q.routes.reduce((s, r) => s + r.narrators.length, 0), 0);
-  const totalScenes = questions.reduce((sum, q) => sum + q.routes.reduce((s, r) => s + r.narrators.reduce((sc, n) => sc + n.scenes.length, 0), 0), 0);
-
-  const tabsHtml = CATEGORIES.map(cat => {
-    const count = questions.filter(cat.match).length;
-    return `<button type="button" class="feed-tab" data-action="filter-tab" data-value="${cat.id}" aria-pressed="${cat.id === currentTab.id ? 'true' : 'false'}">${cat.label}<span class="feed-tab-count">${count}</span></button>`;
-  }).join('');
-
-  const leadHtml = lead ? (() => {
+function leadCard(lead) {
     const leadNarrators = lead.routes.reduce((sum, r) => sum + r.narrators.length, 0);
     const leadScenes = lead.routes.reduce((sum, r) => sum + r.narrators.reduce((s, n) => s + n.scenes.length, 0), 0);
     return `<article class="feed-lead">
       <span class="feed-kicker">精选主章 · ${esc(lead.tag.replace(/^主章\s*·\s*/, ''))}</span>
-      <h1><a href="${questionLink(lead.id)}">${esc(lead.title)}</a></h1>
+      <h2><a href="${orbitLink(lead)}">${esc(lead.title)}</a></h2>
       <p class="feed-premise">${esc(lead.premise)}</p>
-      <div class="lead-diagram">${heroAttractorSvg(lead)}</div>
       <div class="branch-entry-row">${lead.routes.map((route, i) => {
         const meta = branchMeta(i);
-        return `<button type="button" class="branch-quick branch-quick--${meta.tone}" data-action="quick-enter" data-question="${esc(lead.id)}" data-route="${esc(route.id)}">
+        return `<a class="branch-quick branch-quick--${meta.tone}" href="${orbitLink(lead, route.id)}">
           <span class="branch-quick-top">
-            <span class="branch-quick-tag">${meta.symbol} · 直接进入</span>
+            <span class="branch-quick-tag">${meta.symbol} · 查看星系</span>
             <span>${route.narrators.length} 位亲历者</span>
           </span>
-          <span class="branch-quick-title">${esc(route.actionLabel)}</span>
+          <span class="branch-quick-title planet-choice-label">${planetVisual(planetFor(lead, route), { size: 'card' })}${esc(route.actionLabel)}</span>
           <span class="branch-quick-authors">${route.narrators.map(p => esc(p.author)).join('、')}</span>
-        </button>`;
+        </a>`;
       }).join('')}</div>
       <div class="lead-foot">
         <span class="lead-meta">${leadNarrators} 位知乎亲历者 · ${leadScenes} 幕真实轨迹 · 逐句可核验</span>
         <a class="rail-link" href="${questionLink(lead.id)}">不确定选哪条？让刘看山帮我对比 →</a>
       </div>
     </article>`;
-  })() : '';
+}
 
-  const listHtml = list.map(q => {
-    const count = q.routes.reduce((sum, r) => sum + r.narrators.length, 0);
-    const sceneCount = q.routes.reduce((sum, r) => sum + r.narrators.reduce((s, n) => s + n.scenes.length, 0), 0);
-    return `<article class="feed-item">
-      <div class="feed-item-head">
-        <span class="feed-tag">${esc(q.tag)}</span>
-        <span class="feed-stat">${count} 位亲历者 · ${sceneCount} 幕</span>
-      </div>
-      <a class="feed-item-title" href="${questionLink(q.id)}">${esc(q.title)}</a>
-      <p class="feed-item-premise">${esc(q.premise)}</p>
-      <div class="feed-item-actions">
-        ${q.routes.map((route, i) => {
-          const meta = branchMeta(i);
-          return `<button type="button" class="route-chip route-chip--${meta.tone}" data-action="quick-enter" data-question="${esc(q.id)}" data-route="${esc(route.id)}">${esc(route.name)} (${route.narrators.length}人)</button>`;
-        }).join('')}
-        <a class="feed-fork-link" href="${questionLink(q.id)}">先看岔路口 →</a>
-      </div>
-    </article>`;
+const select = (name, label, options, selected) => `<label>${label}
+  <select name="${name}">
+    <option value="">全部</option>
+    ${Object.entries(options).map(([value, title]) => `<option value="${value}" ${value === selected ? 'selected' : ''}>${title}</option>`).join('')}
+  </select></label>`;
+
+export function plazaResults(catalog, filters) {
+  const terms = filters.query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const results = catalog.filter(item => {
+    if (filters.category && item.category !== filters.category) return false;
+    if (filters.format && item.format !== filters.format) return false;
+    if (filters.gender && !item.genders.includes(filters.gender)) return false;
+    if (terms.length === 0) return true;
+    const text = [item.title, item.premise, categories[item.category], ...eligibleBranches(item, filters.gender).flatMap(branch => [
+      branch.name, ...(branch.answers ?? branch.narrators).filter(answer => matchesGender(answer, filters.gender))
+        .flatMap(answer => [answer.title, answer.author, answer.summary]),
+    ])].join(' ').toLocaleLowerCase();
+    return terms.every(term => text.includes(term));
+  });
+  const [lead, ...rest] = results;
+  const featureLead = lead?.format === 'story' && !terms.length && !filters.category && !filters.format && !filters.gender;
+  return `<p class="result-count" role="status">找到 ${results.length} 个主题</p>
+    ${featureLead ? leadCard(lead) : ''}
+    ${results.length ? `<div class="feed-list">${(featureLead ? rest : results).map(item => discoveryCard(item, [], filters.gender)).join('')}</div>` :
+      '<div class="empty discovery-empty"><h2>这个组合暂无内容</h2><p>试试更短的关键词，或清除一个筛选条件。</p><button type="button" class="secondary" data-action="clear-filters">清除筛选</button></div>'}`;
+}
+
+export function plazaView(catalog, filters, questions) {
+  const totalNarrators = questions.reduce((sum, q) => sum + q.routes.reduce((s, r) => s + r.narrators.length, 0), 0);
+  const totalScenes = questions.reduce((sum, q) => sum + q.routes.reduce((s, r) => s + r.narrators.reduce((sc, n) => sc + n.scenes.length, 0), 0), 0);
+  const tabsHtml = Object.entries({ '': '全部', ...categories }).map(([id, label]) => {
+    const count = id ? catalog.filter(item => item.category === id).length : catalog.length;
+    return `<button type="button" class="feed-tab" data-action="filter-tab" data-value="${id}" aria-pressed="${id === filters.category}">${label}<span class="feed-tab-count">${count}</span></button>`;
   }).join('');
 
   return `<div class="zhihu-grid">
     <section class="zhihu-main">
       <div class="feed-panel">
-        <div class="feed-tabs" role="tablist" aria-label="世界线分类">${tabsHtml}</div>
-        ${leadHtml}
-        <div class="feed-list">${listHtml}</div>
+        <header class="discovery-heading plaza-heading"><h1>世界线广场</h1><p>挑一个你关心的问题，看看不同的人后来怎么选。</p></header>
+        <div class="feed-tabs plaza-tabs" role="group" aria-label="世界线分类">${tabsHtml}</div>
+        <form id="plaza-filters" class="plaza-filters" role="search" aria-label="筛选世界线">
+          <label class="plaza-query">关键词<input type="search" name="query" value="${esc(filters.query)}" placeholder="如复读、转行、异地恋"></label>
+          ${select('format', '内容形式', formats, filters.format)}
+          ${select('gender', '讲述者性别', genders, filters.gender)}
+          <button type="button" class="text-button" data-action="clear-filters">清除</button>
+        </form>
+        <p class="filter-note plaza-filter-note">性别依据原作者的公开自述标注。</p>
+        <section id="plaza-results" aria-label="筛选结果">${plazaResults(catalog, filters)}</section>
       </div>
       <footer>
         <span>回到未来 · 知乎黑客松 S3</span>

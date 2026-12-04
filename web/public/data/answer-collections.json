@@ -1,0 +1,1065 @@
+{
+  "version": 1,
+  "collections": [
+    {
+      "id": "childhood-geography",
+      "title": "小时候在什么地方读书，会怎样影响后来？",
+      "premise": "对照从村里转学、在县城读书和在不同城市长大的回忆。",
+      "category": "childhood",
+      "topics": [
+        "rural",
+        "small-town",
+        "city-childhood",
+        "moving-childhood",
+        "childhood"
+      ],
+      "branches": [
+        {
+          "id": "village",
+          "name": "从村里往外走",
+          "answers": [
+            {
+              "title": "从村小转到县城",
+              "author": "易青",
+              "summary": "易青回忆父亲帮自己转进县城小学，以及语言、衣着和食物的差异怎样让新校园变得陌生。",
+              "url": "https://zhuanlan.zhihu.com/p/2011128243797915592?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "第一次去市里考试",
+              "author": "陈元",
+              "summary": "作者回顾从村里去市里参加中考、到省城上大学和赴北京备考的过程。",
+              "url": "https://www.zhihu.com/question/2089851586822645688/answer/2094077916246185164?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "到镇上补回落下的课",
+              "author": "ChemX",
+              "summary": "五年级转到镇上后，作者花了一年追赶课业，初中遇到朋友，也开始喜欢化学。",
+              "url": "https://zhuanlan.zhihu.com/p/508926063?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "小学三年级从乡村转到县城",
+              "author": "Daisy",
+              "summary": "作者回顾转学前在村小上课、与同伴相处，以及后来为何一直记得农村生活。",
+              "url": "https://zhuanlan.zhihu.com/p/2099948038873731881?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            }
+          ],
+          "topics": [
+            "rural"
+          ]
+        },
+        {
+          "id": "county",
+          "name": "在县城读书",
+          "answers": [
+            {
+              "title": "在县城书店看书",
+              "author": "简叶儿",
+              "summary": "作者从小时候蹲在县城书店看书，写到工作后在咸阳夜市重遇旧书。",
+              "url": "https://zhuanlan.zhihu.com/p/2102337428937781555?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "从县城高考到大学的落差",
+              "author": "冷布丁",
+              "summary": "答主对照县城高考时的成绩与进大学后遇到的落差，记录后来如何走出低谷。",
+              "url": "https://www.zhihu.com/question/396278645/answer/3187801984?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ],
+          "topics": [
+            "small-town"
+          ]
+        },
+        {
+          "id": "city",
+          "name": "在大城市长大或多次转学",
+          "answers": [
+            {
+              "title": "换一所学校重新开始",
+              "author": "墨雨",
+              "summary": "作者把小学时的人际冲突和随后转学写进同一段成长回忆。",
+              "url": "https://zhuanlan.zhihu.com/p/1974058482190815753?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "在上海长大的童年片段",
+              "author": "望亭",
+              "summary": "作者回忆在上海长大时关于外公、家人与日常生活的记忆。",
+              "url": "https://zhuanlan.zhihu.com/p/1928629442286159600?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "随父母谋生，多次转学",
+              "author": "花生哥聊升学规划",
+              "summary": "作者回顾三年级之后随父母辗转、不断适应新学校的过程。",
+              "url": "https://www.zhihu.com/question/665595084/answer/3624874769?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ],
+          "topics": [
+            "city-childhood",
+            "moving-childhood"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school-boarding",
+      "title": "中学住校，还是回家走读？",
+      "premise": "比较宿舍生活、通勤时间和作息对学习状态的影响。",
+      "category": "school",
+      "topics": [
+        "day-school",
+        "boarding",
+        "education",
+        "next-school"
+      ],
+      "branches": [
+        {
+          "id": "boarding",
+          "name": "留在学校住宿",
+          "answers": [
+            {
+              "title": "初二转到寄宿学校",
+              "author": "南霸天职场说",
+              "summary": "作者回忆当年和同桌挤一张床、带米去食堂蒸饭，以及自己怎样适应新的生活。",
+              "url": "https://www.zhihu.com/question/2070909814851506948/answer/2099081719555036086?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "到县城读寄宿初中",
+              "author": "加油",
+              "summary": "讲述者在家门口的中学和县城的寄宿学校之间选了后者，之后考上县里的重点高中。",
+              "url": "https://zhuanlan.zhihu.com/p/573573694?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ],
+          "topics": [
+            "boarding"
+          ]
+        },
+        {
+          "id": "day",
+          "name": "从住校改为走读",
+          "answers": [
+            {
+              "title": "三年里各试了一年半",
+              "author": "请推古言",
+              "summary": "作者先住校，后走读，比较两种环境下的人际压力、独处和学习生活。",
+              "url": "https://www.zhihu.com/question/330976261/answer/1936486576440972964?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "为了睡好，改成骑车通学",
+              "author": "红掌",
+              "summary": "作者因为宿舍作息影响睡眠而转走读，在恢复规律作息的同时也承担了通勤。",
+              "url": "https://www.zhihu.com/question/617312263/answer/3167133410?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ],
+          "topics": [
+            "day-school"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vocational-school",
+      "title": "中考之后，读普高还是职校？",
+      "premise": "看看普通高中和职业教育的亲历者，如何理解当初的学校选择。",
+      "category": "school",
+      "topics": [
+        "vocational",
+        "next-school",
+        "education"
+      ],
+      "branches": [
+        {
+          "id": "vocational",
+          "name": "读职高或中专",
+          "answers": [
+            {
+              "title": "职高三年后准备升学",
+              "author": "一只大咪子",
+              "summary": "读计算机专业的作者回顾选择职高的原因，以及毕业时面对的升学路径和志愿限制。",
+              "url": "https://www.zhihu.com/question/539215149/answer/2543502626?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ],
+          "topics": [
+            "vocational"
+          ]
+        },
+        {
+          "id": "academic",
+          "name": "读普通高中",
+          "answers": [
+            {
+              "title": "去了普通高中后还后悔吗",
+              "author": "Allot",
+              "summary": "作者回顾分科后在文科实验班学习的经历，以及自己如何理解普通高中的收获。",
+              "url": "https://www.zhihu.com/question/453700504/answer/1827773776?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ],
+          "topics": [
+            "next-school"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repeat-or-enroll",
+      "title": "高考发挥失常，要不要再考一年？",
+      "premise": "有的人重回考场，有的人先去现有学校，再寻找下一次机会。",
+      "category": "school",
+      "topics": [
+        "repeat-school",
+        "next-school",
+        "education",
+        "major"
+      ],
+      "branches": [
+        {
+          "id": "repeat",
+          "name": "选择复读",
+          "answers": [
+            {
+              "title": "三次参加高考的人",
+              "author": "dadahui",
+              "summary": "作者两次复读，记录了分数变化、志愿退档和持续到工作之后的考试压力。",
+              "url": "https://www.zhihu.com/question/284363028/answer/441016016?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "复读提分后，仍考虑再读一年吗",
+              "author": "Belle",
+              "summary": "作者写下第一年发挥失常、复读后提分的经历，以及拿到录取通知书后对学校选择的犹豫。",
+              "url": "https://www.zhihu.com/question/546733795/answer/2619389623?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "读了一年医学院，再返校复读",
+              "author": "Bravery",
+              "summary": "作者回顾在医学院学习后决定退学，回到原来的高中和应届生一起备考的经过。",
+              "url": "https://www.zhihu.com/question/38151938/answer/115414243?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ],
+          "topics": [
+            "repeat-school"
+          ]
+        },
+        {
+          "id": "enroll",
+          "name": "接受录取，先去读大学",
+          "answers": [
+            {
+              "title": "去读调剂到的环境科学",
+              "author": "王震",
+              "summary": "山东考生写下发挥失常后去青岛大学读本科的经过。",
+              "url": "https://www.zhihu.com/question/271184556/answer/761879484?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "先上大学，再尝试考研",
+              "author": "指纹",
+              "summary": "作者回顾接受本科路径后再备考，以及复试线出来后如何准备求职和调剂。",
+              "url": "https://www.zhihu.com/question/271184556/answer/1844943544?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "没有复读，从普通学校重新开始",
+              "author": "KK挖掘机",
+              "summary": "作者记录了入学时的落差，并回看后来走向自己理想学校的过程。",
+              "url": "https://www.zhihu.com/question/271184556/answer/1365639364?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ],
+          "topics": [
+            "next-school",
+            "major"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "associate-next",
+      "title": "专科毕业，专升本还是先上班？",
+      "premise": "比较继续升学的投入与直接进入职场时遇到的现实。",
+      "category": "university",
+      "topics": [
+        "associate",
+        "graduate",
+        "education",
+        "first-job",
+        "work"
+      ],
+      "branches": [
+        {
+          "id": "upgrade",
+          "name": "选择专升本",
+          "answers": [
+            {
+              "title": "在实习和专升本之间选择",
+              "author": "攻城狮星河",
+              "summary": "作者记录了舍弃已有实习机会后升本、继续读书再毕业的经历。",
+              "url": "https://www.zhihu.com/question/354948509/answer/1670373564?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "从专科走到高职教师岗位",
+              "author": "陈羊羊",
+              "summary": "作者在暑假做过车间工作，之后尝试专升本并继续深造，最后在高职任教。",
+              "url": "https://www.zhihu.com/question/301847921/answer/580318149?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ],
+          "topics": [
+            "associate",
+            "graduate"
+          ]
+        },
+        {
+          "id": "work",
+          "name": "专科毕业先找工作",
+          "answers": [
+            {
+              "title": "从准备升本到直接求职",
+              "author": "成就你的梦想",
+              "summary": "作者结合家庭情况放弃升本，写了三个月找工作时遇到的岗位和困难。",
+              "url": "https://www.zhihu.com/question/660251386/answer/2035323126502909023?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "先就业，多年后再自考",
+              "author": "解锁",
+              "summary": "讲述者回看专科毕业找工作、去乡镇企业做销售，以及多年后重返学习的过程。",
+              "url": "https://www.zhihu.com/question/354948509/answer/940894947?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "man"
+            }
+          ],
+          "topics": [
+            "first-job"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graduate-or-work",
+      "title": "本科毕业，先工作还是继续读研？",
+      "premise": "比较毕业后把时间用于第一份工作，和在职备考后回学校的经历。",
+      "category": "university",
+      "topics": [
+        "graduate",
+        "education",
+        "first-job",
+        "work",
+        "major"
+      ],
+      "branches": [
+        {
+          "id": "work",
+          "name": "本科毕业先就业",
+          "answers": [
+            {
+              "title": "毕业工作三年，当了一轮班主任",
+              "author": "Mistake",
+              "summary": "作者回看没有读研后三年带班的经历，以及工作收入怎样帮助家里。",
+              "url": "https://www.zhihu.com/question/27235089/answer/389588760?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "留在三线城市找第一份工作",
+              "author": "一匹毛绒毯",
+              "summary": "作者从毕业后留在三线城市说起，记录收入和初入职场的感受。",
+              "url": "https://www.zhihu.com/question/463556683/answer/1929979451?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ],
+          "topics": [
+            "first-job"
+          ]
+        },
+        {
+          "id": "study",
+          "name": "回学校读研",
+          "answers": [
+            {
+              "title": "工作五年后回学校",
+              "author": "MY麦子",
+              "summary": "设计专业毕业生写下从广告公司、互联网运营到自由职业，再回学校读研的经历。",
+              "url": "https://www.zhihu.com/question/2040025675365610552/answer/2042665512811882264?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "在事业单位工作期间备考",
+              "author": "千年等一回",
+              "summary": "作者回顾在三线城市工作的四年，以及留着原工作准备考试的选择。",
+              "url": "https://www.zhihu.com/question/51512096/answer/305156661?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ],
+          "topics": [
+            "graduate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work-before-college",
+      "title": "高中毕业先学门手艺，还是继续补学历？",
+      "premise": "看看直接进入职场和工作多年后重返学习的人各自怎么做。",
+      "category": "university",
+      "topics": [
+        "vocational",
+        "associate",
+        "next-school",
+        "first-job",
+        "education",
+        "work"
+      ],
+      "branches": [
+        {
+          "id": "skills",
+          "name": "先学技能、进入职场",
+          "answers": [
+            {
+              "title": "高中毕业后做软件开发",
+              "author": "Ocean",
+              "summary": "作者没有上大学，参加培训后进入开发岗位，并写下学历门槛和求职难点。",
+              "url": "https://www.zhihu.com/question/399131491/answer/1265883020?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ],
+          "topics": [
+            "first-job",
+            "vocational"
+          ]
+        },
+        {
+          "id": "study",
+          "name": "工作后再补学历",
+          "answers": [
+            {
+              "title": "进单位后补上专科和本科",
+              "author": "楚天汉子",
+              "summary": "作者从高中毕业后的工作说起，回顾四十多岁后重启学历学习的过程。",
+              "url": "https://zhuanlan.zhihu.com/p/2052823527720489488?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "从做零工到自考和读研",
+              "author": "自考学姐元小南",
+              "summary": "作者回顾边工作边补学历，以及不同工作阶段遇到的挫折。",
+              "url": "https://zhuanlan.zhihu.com/p/392424764?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ],
+          "topics": [
+            "associate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first-job-company",
+      "title": "第一份工作，选大平台还是小公司？",
+      "premise": "看校招时的薪资、带教和工作范围，如何影响第一段职业经历。",
+      "category": "career",
+      "topics": [
+        "first-job",
+        "work"
+      ],
+      "branches": [
+        {
+          "id": "large",
+          "name": "去大公司",
+          "answers": [
+            {
+              "title": "从大厂的低起薪做起",
+              "author": "虽之夷狄不可弃也",
+              "summary": "制造业从业者回顾两份待遇差异明显的录用机会，以及进入大厂后获得的积累。",
+              "url": "https://www.zhihu.com/question/2024909390528996670/answer/2027521473330385996?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "在大型国企学财务流程",
+              "author": "Elien",
+              "summary": "作者用第一份财务工作解释大公司培训和流程带来的收获，也谈到岗位分工的局限。",
+              "url": "https://zhuanlan.zhihu.com/p/2028927375799325365?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        },
+        {
+          "id": "small",
+          "name": "进小公司",
+          "answers": [
+            {
+              "title": "入职就要策划一场活动",
+              "author": "童先生",
+              "summary": "作者从小公司第一天接到活动策划说起，回顾缺少带教时怎样摸索工作。",
+              "url": "https://www.zhihu.com/question/2097098383693557840/answer/2098684145484444896?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "career-change",
+      "title": "在一个行业干了很多年，还要不要转行？",
+      "premise": "从试水新岗位和继续积累两种经历里，看清转行的成本。",
+      "category": "career",
+      "topics": [
+        "career-change",
+        "work",
+        "later"
+      ],
+      "branches": [
+        {
+          "id": "switch",
+          "name": "尝试换行业",
+          "answers": [
+            {
+              "title": "从结构设计转入新行业",
+              "author": "陈诺",
+              "summary": "土木从业者记录了试着做电商和了解新方向的过程，以及最后怎样做决定。",
+              "url": "https://zhuanlan.zhihu.com/p/5422842547?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "离开上一份程序员工作后",
+              "author": "Burning",
+              "summary": "作者写下待业数月再拿到录用通知的过程，以及对原岗位压力的反思。",
+              "url": "https://www.zhihu.com/question/64272299/answer/2043913561555175326?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ],
+          "topics": [
+            "career-change"
+          ]
+        },
+        {
+          "id": "stay",
+          "name": "换过公司，继续做原来的行业",
+          "answers": [
+            {
+              "title": "在同一行业做了十三年",
+              "author": "爱吃维他命",
+              "summary": "作者简要回顾毕业后更换公司仍留在原行的选择。",
+              "url": "https://www.zhihu.com/question/394649322/answer/1221898590?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freelance-or-employment",
+      "title": "去做自由职业，还是回公司上班？",
+      "premise": "看时间自主、收入波动和回到团队之后的节奏。",
+      "category": "career",
+      "topics": [
+        "career-change",
+        "work",
+        "first-job"
+      ],
+      "branches": [
+        {
+          "id": "freelance",
+          "name": "辞职尝试自由职业",
+          "answers": [
+            {
+              "title": "用写作摸索自由职业",
+              "author": "石笋",
+              "summary": "作者从辞职尝试写作收入说起，也记录了没有固定收入以后生活节奏的变化。",
+              "url": "https://zhuanlan.zhihu.com/p/2099203279481849789?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "设计院离职后尝试接单",
+              "author": "UniDesignLab",
+              "summary": "作者分享了把设计相关技能、摄影和写作积累用于自由职业的经历。",
+              "url": "https://zhuanlan.zhihu.com/p/1965571712151163116?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        },
+        {
+          "id": "employment",
+          "name": "回到全职岗位",
+          "answers": [
+            {
+              "title": "从自由安排到固定工时",
+              "author": "bigzhu",
+              "summary": "作者具体比较了重新上班以后，休息、饮食和日常活动的变化。",
+              "url": "https://zhuanlan.zhihu.com/p/33799293?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "去陌生城市重新开始工作",
+              "author": "青临",
+              "summary": "作者记录了从自由职业到换城市上班的一个月，涉及搬家、项目和教学。",
+              "url": "https://zhuanlan.zhihu.com/p/2026351787192461155?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home-or-metropolis",
+      "title": "留在大城市，还是回县城和家乡？",
+      "premise": "把岗位、通勤、家庭照顾和熟人网络放进同一次选择里。",
+      "category": "city",
+      "topics": [
+        "relocate",
+        "return-home",
+        "city",
+        "small-town"
+      ],
+      "branches": [
+        {
+          "id": "stay",
+          "name": "留在大城市",
+          "answers": [
+            {
+              "title": "因为专业机会留在一线城市",
+              "author": "春风来",
+              "summary": "作者比较家乡的岗位选择与在一线城市的生活成本、人际规则。",
+              "url": "https://www.zhihu.com/question/1974474923398422775/answer/2060896044808921947?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "从深圳的工作观察回乡选项",
+              "author": "夜孤橙",
+              "summary": "作者结合在深圳工作和身边人来自何处，解释为什么回家乡对不同人含义不同。",
+              "url": "https://www.zhihu.com/question/41317171/answer/145744793?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ],
+          "topics": [
+            "relocate"
+          ]
+        },
+        {
+          "id": "return",
+          "name": "回家乡重新安顿",
+          "answers": [
+            {
+              "title": "告别长通勤，回到四川县城",
+              "author": "牛背山上靓先生",
+              "summary": "作者回忆在上海工作的通勤和陪伴孩子的时间，以及结束漂泊的考量。",
+              "url": "https://zhuanlan.zhihu.com/p/2105957084105920586?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "从上海回铁岭后重新求职",
+              "author": "天黑请闭眼",
+              "summary": "作者写下回乡后求职、短期重返老东家，以及转去当地制造企业的经过。",
+              "url": "https://zhuanlan.zhihu.com/p/1932025539234861369?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "在深圳备考多年后回县城任教",
+              "author": "奔跑的花儿",
+              "summary": "作者回顾边工作边照顾孩子、备考多年后转向家乡岗位，以及回乡后对孩子教育的顾虑。",
+              "url": "https://zhuanlan.zhihu.com/p/605568297?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            }
+          ],
+          "topics": [
+            "return-home",
+            "small-town"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "solo-or-roommates",
+      "title": "毕业租房，自己住还是与人合租？",
+      "premise": "在租金、自由和生活边界之间，看看住进去后才会遇到的事。",
+      "category": "city",
+      "topics": [
+        "housing",
+        "relocate",
+        "city",
+        "relationships"
+      ],
+      "branches": [
+        {
+          "id": "solo",
+          "name": "从毕业开始独居",
+          "answers": [
+            {
+              "title": "在深圳独自租房八年",
+              "author": "is me",
+              "summary": "作者从城中村的简易单间说起，回顾独居的自由和需要独自打发的时间。",
+              "url": "https://www.zhihu.com/question/438872326/answer/3019698385?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "工作日一个人住，假日再回家",
+              "author": "Mr.Fat",
+              "summary": "作者简要记录了毕业后长期单租、工作和回老家团聚的生活节奏。",
+              "url": "https://www.zhihu.com/question/273954795/answer/2108663247121413862?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ],
+          "topics": [
+            "housing"
+          ]
+        },
+        {
+          "id": "shared",
+          "name": "和陌生室友一起住",
+          "answers": [
+            {
+              "title": "第一次离家工作和合租",
+              "author": "慧大宝",
+              "summary": "作者从实习时独自找工作和住处写起，回看步入社会后的合租生活。",
+              "url": "https://zhuanlan.zhihu.com/p/150578256?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "long-distance-relationship",
+      "title": "异地恋后来，是搬到一起还是分开？",
+      "premise": "对照结束异地后走入婚姻的经历，和选择结束关系后如何继续生活。",
+      "category": "relationships",
+      "topics": [
+        "family",
+        "school-love",
+        "relationships",
+        "relocate"
+      ],
+      "branches": [
+        {
+          "id": "reunite",
+          "name": "结束异地，走到一起",
+          "answers": [
+            {
+              "title": "从相识、见面到结婚",
+              "author": "长安",
+              "summary": "作者自述从网恋到线下见面，结束异地后两人如何相处。",
+              "url": "https://www.zhihu.com/question/562991101/answer/2735891571?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "毕业搬过去，两年后领证",
+              "author": "玩泥巴",
+              "summary": "作者交代了毕业后去对方所在城市、家人询问和之后领证的时间线。",
+              "url": "https://www.zhihu.com/question/311520680/answer/603601891?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        },
+        {
+          "id": "part",
+          "name": "结束关系，继续自己的生活",
+          "answers": [
+            {
+              "title": "从初恋到异地后分开",
+              "author": "初夏",
+              "summary": "作者回顾相处六年中经历的两年异地，以及学业和交流节奏怎样发生变化。",
+              "url": "https://www.zhihu.com/question/19886709/answer/116038374?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "在大学结束四年异地",
+              "author": "叶呵呵",
+              "summary": "作者记录提出分手后仍要完成学业的日常，以及回忆和现实之间的拉扯。",
+              "url": "https://www.zhihu.com/question/42050666/answer/148651329?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "family-care",
+      "title": "有了孩子，暂停工作还是继续上班？",
+      "premise": "全职照看、重返职场和边工作边育儿，都需要具体的支持和安排。",
+      "category": "relationships",
+      "topics": [
+        "family",
+        "relationships",
+        "work",
+        "career-change"
+      ],
+      "branches": [
+        {
+          "id": "full-time",
+          "name": "暂时离岗照顾孩子",
+          "answers": [
+            {
+              "title": "产后复工又辞职带娃",
+              "author": "西瓜麻麻",
+              "summary": "一位设计师记下孩子无人照顾时如何权衡托育、老人帮忙和工作。",
+              "url": "https://www.zhihu.com/question/1970831319362700496/answer/2107897474631328942?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "全职带娃一周年回顾",
+              "author": "胡不喜",
+              "summary": "作者回顾照护者要离开后寻找替代方案，以及最终辞职的一年。",
+              "url": "https://www.zhihu.com/question/1925408697292690107/answer/1940366215752168412?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "县城里当全职爸爸",
+              "author": "南山南",
+              "summary": "作者自述做过广告和销售，辞职后负责三餐和接送，同时面对熟人眼光。",
+              "url": "https://zhuanlan.zhihu.com/p/2026977951846081914?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "man"
+            }
+          ]
+        },
+        {
+          "id": "working",
+          "name": "工作与带娃一起安排",
+          "answers": [
+            {
+              "title": "七年全职之后重新上班",
+              "author": "妤妈养育",
+              "summary": "作者记录从全职妈妈到工作、独自照顾两个孩子后重排日常作息的过程。",
+              "url": "https://www.zhihu.com/question/13128059256/answer/111714372330?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "重返职场，三个月换三份工作",
+              "author": "渡己手记",
+              "summary": "作者从省会搬到小城市后重新找工作，在工资、双休和孩子上学之间选择。",
+              "url": "https://www.zhihu.com/question/505842350/answer/2110872337289691443?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "下班后从孩子喜欢的东西聊起",
+              "author": "洛奕",
+              "summary": "汽车工程师记录陪孩子逛体验店、用自己的专业解释车辆和空调的过程。",
+              "url": "https://www.zhihu.com/question/362844299/answer/1950705569?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "man"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "single-or-marriage",
+      "title": "长期独身，还是和伴侣一起生活？",
+      "premise": "看看主动独居的人如何安排生活，以及决定结婚的人怎样走到一起。",
+      "category": "relationships",
+      "topics": [
+        "family",
+        "housing",
+        "relationships"
+      ],
+      "branches": [
+        {
+          "id": "single",
+          "name": "独身或考虑长期独居",
+          "answers": [
+            {
+              "title": "三十五岁之后的独居日常",
+              "author": "muccc",
+              "summary": "作者公开自述是独居女性，讲述在陌生城市工作、一个人出游以及作出选择时的考虑。",
+              "url": "https://www.zhihu.com/question/1934897969003495530/answer/1942756226988508044?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "两年独居后考虑长期不婚",
+              "author": "常安",
+              "summary": "作者自述是男性研究生，讨论两年独居后对经济独立和照护问题的考虑。",
+              "url": "https://www.zhihu.com/question/27775308/answer/131024654?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "man"
+            }
+          ]
+        },
+        {
+          "id": "married",
+          "name": "和伴侣走入婚姻",
+          "answers": [
+            {
+              "title": "从周末约会到一起结婚",
+              "author": "石迹",
+              "summary": "作者回顾两地工作的两个人如何安排周末约会，并逐渐走入婚姻。",
+              "url": "https://zhuanlan.zhihu.com/p/2074444693979644833?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "从未婚到已婚后的新牵挂",
+              "author": "二宫小喵",
+              "summary": "作者写下结婚与养育孩子之后，对责任、收入和陪伴时间的思考。",
+              "url": "https://www.zhihu.com/question/26980128/answer/410715022?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "midlife-reset",
+      "title": "四十岁遇到职业变化，转行还是留在原赛道？",
+      "premise": "对照提前为转行准备资源、失业后重新起步，以及在原行业继续求职的经历。",
+      "category": "later",
+      "topics": [
+        "retirement",
+        "later",
+        "career-change",
+        "work"
+      ],
+      "branches": [
+        {
+          "id": "change",
+          "name": "换方向再开始",
+          "answers": [
+            {
+              "title": "从采购转到销售",
+              "author": "芝麻熊",
+              "summary": "作者自述在采购行业做了十五年，转行前逐步接触客户和销售渠道。",
+              "url": "https://www.zhihu.com/question/613586729/answer/1982554875662473148?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "man"
+            },
+            {
+              "title": "失业后重新开始写作",
+              "author": "邦加小葡萄",
+              "summary": "作者写下简历没有回音的阶段，以及后来开始做自媒体的心情。",
+              "url": "https://zhuanlan.zhihu.com/p/2088319611666285181?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "从国企客服转到新媒体运营",
+              "author": "想睡觉的草莓罐头",
+              "summary": "作者从三十岁辞职、求职遇到关于年龄和婚育的问题写起，介绍自己如何明确新方向并自学求职。",
+              "url": "https://www.zhihu.com/question/428929308/answer/2391580659?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            }
+          ],
+          "topics": [
+            "career-change"
+          ]
+        },
+        {
+          "id": "continue",
+          "name": "把原行业经验带到下一份工作",
+          "answers": [
+            {
+              "title": "做了十多年软件，四十岁继续看机会",
+              "author": "zhipIGZDF",
+              "summary": "作者回看项目交付和裁员后的面试，记录年长后继续在软件行业求职面临的变化。",
+              "url": "https://zhuanlan.zhihu.com/p/2074259778646365812?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retirement-paths",
+      "title": "退休后，返聘工作还是开始新的日常？",
+      "premise": "比较继续做熟悉的工作、试过后退出，以及重新回到课堂的生活。",
+      "category": "later",
+      "topics": [
+        "retirement",
+        "later",
+        "work"
+      ],
+      "branches": [
+        {
+          "id": "work",
+          "name": "接受返聘",
+          "answers": [
+            {
+              "title": "退休后继续做市场管理",
+              "author": "阳春三月",
+              "summary": "作者回顾八年返聘期间维护商户关系、处理合同和继续在工作中交朋友的经历。",
+              "url": "https://www.zhihu.com/question/2059290663498281678/answer/2086464248994066637?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "退休前就约好回原单位",
+              "author": "彤欣",
+              "summary": "作者记录与公司提前签返聘合同的选择，以及把这段时间当成完全退休前的过渡。",
+              "url": "https://www.zhihu.com/question/2011475624485745350/answer/2081515769838450210?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        },
+        {
+          "id": "new-life",
+          "name": "开始新的退休生活",
+          "answers": [
+            {
+              "title": "回原单位一年后再辞职",
+              "author": "罗敷话流年",
+              "summary": "作者先因为不适应闲下来而接受返聘，之后又选择从原岗位退出。",
+              "url": "https://zhuanlan.zhihu.com/p/2106823219214807708?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "报名社区的老年大学",
+              "author": "古星月",
+              "summary": "作者先到社区询问课程并试听声乐，再开始探索退休后的新安排。",
+              "url": "https://zhuanlan.zhihu.com/p/2021932761569589144?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "从照顾孙辈到重新安排一天",
+              "author": "静姐书房",
+              "summary": "一位退休会计写下孙辈上学后出现的空落感，和自己重新分配日常时间的过程。",
+              "url": "https://www.zhihu.com/question/428005906/answer/2081344718118700585?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "public-or-company",
+      "title": "体制内继续做，还是去企业或创业？",
+      "premise": "对比基层岗位的日常、离职到企业和自己创业后遇到的变化。",
+      "category": "career",
+      "topics": [
+        "career-change",
+        "first-job",
+        "work"
+      ],
+      "branches": [
+        {
+          "id": "public",
+          "name": "进入体制内工作",
+          "answers": [
+            {
+              "title": "从乡镇岗位开始",
+              "author": "布尔什维克",
+              "summary": "作者回顾通过考试到乡镇工作的经历，比较基层和不同层级岗位的实际感受。",
+              "url": "https://www.zhihu.com/question/56630742/answer/1089611531?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "写材料和走访之外的基层日常",
+              "author": "无所谓",
+              "summary": "作者举了反复修改工作汇报的例子，记录自己如何在日常任务中找到成就感。",
+              "url": "https://www.zhihu.com/question/1936571116119369696/answer/2014703825529881085?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "name": "离开体制内，到企业或创业",
+          "answers": [
+            {
+              "title": "在体制内工作十多年后转入企业",
+              "author": "长安枕月人",
+              "summary": "作者回顾经历不同层级的岗位后，辞职去企业的过程。",
+              "url": "https://www.zhihu.com/question/2038941445730644829/answer/2040017765294142774?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "从稳定工作出去创业",
+              "author": "久哥爱叨叨",
+              "summary": "作者回顾酝酿辞职以及创业后遇到的亏损和压力。",
+              "url": "https://zhuanlan.zhihu.com/p/2000163092110271659?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "career-break",
+      "title": "工作中途停一停，空窗期怎么过？",
+      "premise": "看看有人把间隔留给学习和升学，有人靠储蓄去打工旅行。",
+      "category": "career",
+      "topics": [
+        "career-change",
+        "work",
+        "education",
+        "relocate"
+      ],
+      "branches": [
+        {
+          "id": "study",
+          "name": "把空档留给学习",
+          "answers": [
+            {
+              "title": "在间隔年准备申请和自学",
+              "author": "米老鼠",
+              "summary": "作者比较两次间隔年的状态，其中一次用来备考英语、申请计算机方向研究生并自学。",
+              "url": "https://www.zhihu.com/question/35785303/answer/2064649552871813390?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        },
+        {
+          "id": "travel",
+          "name": "暂停工作，打工旅行",
+          "answers": [
+            {
+              "title": "先攒钱，再去澳大利亚打工度假",
+              "author": "羊迪",
+              "summary": "作者回顾毕业后工作一年、储备生活费并拿到打工度假签证后辞职的经历。",
+              "url": "https://www.zhihu.com/question/625621129/answer/3254719995?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "把间隔留给休息和回家",
+              "author": "吴敌Materials",
+              "summary": "作者从连续工作多年很少在家过年谈起，回顾暂停工作后对休息的理解。",
+              "url": "https://zhuanlan.zhihu.com/p/14292679654?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

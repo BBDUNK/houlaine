@@ -1,5 +1,6 @@
 import { esc, back, kanshanImg } from './common.js';
 import { branchMeta } from './divergence.js';
+import { planetFor, planetVisual } from '../planets.js';
 
 function assistantMessage(q, assistant) {
   const [rA, rB] = q.routes;
@@ -55,9 +56,9 @@ export function choiceView(q, assistant = null) {
             <span>${meta.symbol}${recommended ? ' · 看山推荐先看' : ''}</span>
             <small>${route.narrators.length} 位亲历者 · ${scenes} 幕</small>
           </span>
-          <span class="choice-label">${esc(route.actionLabel)}</span>
+          <span class="choice-label planet-choice-label">${planetVisual(planetFor(q, route), { size: 'card' })}${esc(route.actionLabel)}</span>
           <span class="choice-narrators">亲历者：${route.narrators.map(n => esc(n.author)).join('、')}</span>
-          <span class="choice-enter">进入此世界线 →</span>
+          <span class="choice-enter">前往这条路线 →</span>
         </button>`;
       }).join('')}</div>
 
