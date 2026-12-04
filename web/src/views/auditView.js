@@ -19,32 +19,31 @@ function markedExcerpt(raw, events) {
 export function auditView(sample) {
   const model = sample.modelExtraction;
   const notes = Array.isArray(sample.editorNotes) ? sample.editorNotes : [sample.editorNotes];
-  return `<div class="reading-wrap audit">
+  return `<div class="focus-wrap audit">
     <div class="crumb">${back}</div>
-    <span class="eyebrow">${esc(sample.routeLabel)} · ${esc(sample.author)}</span>
-    <h1>AI 溯源工坊</h1>
-    <p class="premise">${esc(sample.questionTitle)} —— 每一条世界线的每一幕，都严格区分「亲历 / 建议 / 设想」并逐字回溯至知乎中文原回答。</p>
-
-    <div class="choice-assistant-wrap">
-      <aside class="kanshan-card" aria-label="刘看山核查说明">
+    <section>
+      <span class="feed-kicker">${esc(sample.routeLabel)} · ${esc(sample.author)}</span>
+      <h1 class="page-title">AI 溯源工坊</h1>
+      <p class="premise">${esc(sample.questionTitle)} —— 每一条世界线的每一幕，都严格区分「亲历 / 建议 / 设想」并逐字回溯至知乎中文原回答。</p>
+      <aside class="kanshan-dock" aria-label="刘看山核查说明">
         <div class="kanshan-avatar">${kanshanImg('laptop', '刘看山核查助手')}</div>
         <div class="kanshan-body">
           <div class="kanshan-header"><span class="kanshan-name">刘看山</span><span class="kanshan-role">AI 核查助手</span></div>
-          <p class="kanshan-reply">下面展示一条真实知乎回答如何经过「原文取证 → 知乎直答提取 → 编辑复核 → 上线分幕」四步审核，确保你在世界线里看到的不是 AI 编造的鸡汤，而是真实发生过的生活。</p>
+          <p class="kanshan-reply">下面完整展示一条真实知乎回答如何经过「原文取证 → 知乎直答提取 → 编辑复核 → 上线分幕」四步审核，确保你在世界线里看到的不是 AI 编造的故事，而是真实发生过的生活。</p>
         </div>
       </aside>
-    </div>
+    </section>
 
     <div class="audit-pipeline" aria-label="四步核验流水线">
       <div class="audit-stage"><span>STEP 01</span><b>原文片段定位</b></div>
-      <div class="audit-stage"><span>STEP 02</span><b>知乎直答分类提取</b></div>
+      <div class="audit-stage"><span>STEP 02</span><b>知乎直答提取</b></div>
       <div class="audit-stage"><span>STEP 03</span><b>编辑人工复核</b></div>
       <div class="audit-stage"><span>STEP 04</span><b>线上世界线分幕</b></div>
     </div>
 
     <section>
       <h2><span class="step-badge">01</span>原文片段与高亮定位</h2>
-      <p class="muted">${esc(sample.sourceNote)}</p>
+      <p class="rail-note">${esc(sample.sourceNote)}</p>
       <blockquote>${markedExcerpt(sample.rawExcerpt, model.events)}</blockquote>
       ${sourceLink(sample.sourceUrl, '查看知乎中文原回答')}
     </section>
@@ -81,7 +80,7 @@ export function auditView(sample) {
         <div class="capability-card"><code>question_answers</code><p>编辑取材时拉取同题多篇回答，构建同一世界线的多位过来人群像。</p></div>
         <div class="capability-card"><code>hot_list</code><p>通过知乎热榜发现值得沉淀为平行世界线的新人生分叉议题。</p></div>
       </div>
-      <a class="back" href="#/custom">试着生成我的专属世界线 →</a>
+      <a class="rail-link" href="#/custom">试着生成我的专属世界线 →</a>
     </section>
   </div>`;
 }

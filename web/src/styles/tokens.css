@@ -1,67 +1,68 @@
 :root {
   color-scheme: light;
 
-  /* Authentic Zhihu Light Palette — Clean, Calm, Restrained */
+  /* Authentic Zhihu Web Surface System (Whitespace-driven, border-minimal) */
   --page: #f6f6f6;
   --surface: #ffffff;
   --surface-subtle: #f7f8fa;
-  --surface-tint: #f2f6ff;
-  --surface-teal-tint: #f0f9f6;
+  --surface-hover: #f2f4f7;
+  --surface-blue: #f4f8ff;
+  --surface-teal: #f2fbf8;
 
-  /* Ink Hierarchy */
-  --ink: #191b1f;
-  --ink-body: #373a40;
-  --ink-secondary: #5c6370;
+  /* Crisp Chinese Editorial Ink Scale */
+  --ink: #121212;
+  --ink-body: #2c313a;
+  --ink-secondary: #545b66;
   --muted: #8590a6;
+  --muted-light: #a3adbf;
 
-  /* Brand & Parallel Worldline Accents (2 restrained hues only) */
+  /* Restrained Two-Hue Functional Accents */
   --zhihu: #0066ff;
   --zhihu-hover: #0052cc;
   --zhihu-soft: #ebf3ff;
-  --zhihu-border: #c2daff;
+  --zhihu-border: #cce0ff;
 
-  --branch-b: #0f766e;
-  --branch-b-hover: #115e59;
-  --branch-b-soft: #ecfdf5;
-  --branch-b-border: #a7f3d0;
+  --teal: #0e7c66;
+  --teal-hover: #0b6352;
+  --teal-soft: #e9f7f3;
+  --teal-border: #b8e6d8;
 
-  /* Audit Semantic Colors */
-  --experience-ink: #0f766e;
-  --experience-bg: #ecfdf5;
+  /* Audit Semantic Tags */
+  --experience-ink: #0e7c66;
+  --experience-bg: #e9f7f3;
   --advice-ink: #0066ff;
   --advice-bg: #ebf3ff;
   --hypothesis-ink: #b45309;
   --hypothesis-bg: #fef3c7;
-  --mark-bg: #fff3c4;
+  --mark-bg: #fff2be;
 
-  /* Lines & Shadows */
-  --line: #ebebeb;
-  --line-strong: #d9dfe8;
-  --shadow-card: 0 1px 3px rgba(18, 18, 18, 0.05);
-  --shadow-hover: 0 8px 24px rgba(18, 18, 18, 0.08);
-  --shadow-toast: 0 8px 24px rgba(18, 18, 18, 0.16);
+  /* Subtle Hairlines & Soft Elevation */
+  --line: #f0f1f4;
+  --line-strong: #e3e6ec;
+  --shadow-card: 0 1px 3px rgba(26, 26, 26, 0.06);
+  --shadow-hover: 0 6px 20px rgba(26, 26, 26, 0.08);
+  --shadow-float: 0 10px 30px rgba(18, 18, 18, 0.14);
   --shade: rgba(18, 18, 18, 0.45);
   --focus: #0066ff;
 
-  /* Clean Modern Chinese Typography */
+  /* Native Chinese Typography Stack */
   --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
   --mono: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
 
-  /* Scale */
-  --hero-type: clamp(1.65rem, 3vw, 2.25rem);
-  --page-type: clamp(1.4rem, 2.5vw, 1.85rem);
-  --subhead: clamp(1.12rem, 1.6vw, 1.32rem);
-  --card-type: 1.08rem;
-  --reading: clamp(1.05rem, 1.45vw, 1.16rem);
+  /* Purposeful Type Scale (Zhihu-aligned: tight, calm, scannable) */
+  --hero-type: clamp(1.38rem, 2.2vw, 1.68rem);
+  --page-type: clamp(1.3rem, 2.2vw, 1.62rem);
+  --subhead: 1.08rem;
+  --card-type: 1.12rem;
+  --reading: 1.04rem;
   --normal: 0.9375rem;
   --small: 0.875rem;
-  --caption: 0.78rem;
+  --caption: 0.8rem;
 
-  /* Spacing & Radii */
-  --gutter: clamp(14px, 3vw, 24px);
-  --wrap: 1080px;
-  --read-width: 760px;
-  --radius-lg: 12px;
+  /* Layout Rhythm */
+  --gutter: clamp(12px, 2.5vw, 20px);
+  --wrap: 1040px;
+  --radius-lg: 10px;
   --radius-md: 8px;
   --radius-sm: 6px;
 }

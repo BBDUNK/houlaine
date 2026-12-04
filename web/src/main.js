@@ -18,6 +18,7 @@ const manual = document.querySelector('#manual');
 const copyField = manual.querySelector('textarea');
 const copyHelp = document.querySelector('#copy-help');
 let questions, audit, page, question, state, noticeTimer, assistant;
+let plazaTab = 'all';
 const custom = { input: '', available: null, error: '', result: null, question: null, request: null };
 
 function updateWeaverStep(message = '') {
@@ -37,7 +38,7 @@ function updateWeaverStep(message = '') {
 
 function draw(moveFocus = true) {
   let title = '世界线广场';
-  if (page === 'plaza') main.innerHTML = plazaView(questions);
+  if (page === 'plaza') main.innerHTML = plazaView(questions, plazaTab);
   if (page === 'audit') { main.innerHTML = auditView(audit); title = 'AI 溯源工坊'; }
   if (page === 'missing') { main.innerHTML = notFoundView(); title = '未收录的问题'; }
   if (page === 'question') {
@@ -50,7 +51,7 @@ function draw(moveFocus = true) {
     if (custom.result) {
       const mode = custom.result.mode === 'zhida' ? '知乎直答 · 引文已核验' : '知乎检索候选';
       const partial = custom.result.incomplete ? ' · 另一条线暂缺合适来源' : '';
-      main.innerHTML = `<div class="reading-wrap custom-result-bar"><p>${esc(mode + partial)}</p>
+      main.innerHTML = `<div class="focus-wrap custom-result-bar"><p>${esc(mode + partial)}</p>
         <button class="text-button" data-action="new-question">再问一个问题</button></div>` +
         (state.routeId ? worldlineView(question, state) : choiceView(question, assistant));
     } else main.innerHTML = customView(questions[0], custom);
@@ -103,6 +104,32 @@ async function onAction(event) {
   const button = event.target.closest('button[data-action]');
   if (!button || button.disabled) return;
   const action = button.dataset.action;
+
+  if (action === 'filter-tab') {
+    plazaTab = button.dataset.value || 'all';
+    draw(false);
+    return;
+  }
+  if (action === 'quick-custom') {
+    custom.input = button.dataset.value || '';
+    custom.result = custom.question = null;
+    location.hash = '#/custom';
+    return;
+  }
+  if (action === 'quick-enter') {
+    const targetQ = questions.find(item => item.id === button.dataset.question);
+    const routeId = button.dataset.route;
+    if (!targetQ || !routeId) return;
+    const chosen = advance(targetQ, atChoice(targetQ.id), 'choose', routeId);
+    if (!chosen.routeId) return;
+    history.pushState({ houlaineReading: chosen }, '', questionLink(targetQ.id));
+    question = targetQ;
+    page = 'question';
+    state = chosen;
+    assistant = null;
+    draw(true);
+    return;
+  }
   if (action === 'new-question') {
     custom.result = custom.question = question = null;
     state = atChoice(null);
@@ -139,8 +166,11 @@ async function onAction(event) {
     }
     return;
   }
-  if (action === 'choose-again' && history.state?.houlaineReading?.questionId === question.id) {
-    history.back();
+  if (action === 'choose-again') {
+    state = atChoice(question.id);
+    assistant = null;
+    history.replaceState(null, '');
+    draw(true);
     return;
   }
   const updated = advance(question, state, action, button.dataset.route ?? button.dataset.value);
@@ -152,7 +182,28 @@ async function onAction(event) {
     history.replaceState({ houlaineReading: updated }, '');
   }
   state = updated;
-  draw();
+  draw(action === 'choose' || action === 'next' || action === 'previous' || action === 'next-story');
+}
+
+function onKeydown(event) {
+  if (!question || !state?.routeId || manual.open) return;
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === 'ArrowRight') {
+    const updated = advance(question, state, 'next');
+    if (updated !== state) {
+      history.replaceState({ houlaineReading: updated }, '');
+      state = updated;
+      draw(false);
+    }
+  } else if (event.key === 'ArrowLeft') {
+    const updated = advance(question, state, 'previous');
+    if (updated !== state) {
+      history.replaceState({ houlaineReading: updated }, '');
+      state = updated;
+      draw(false);
+    }
+  }
 }
 
 async function onSubmit(event) {
@@ -210,10 +261,11 @@ async function start() {
     const syncHistory = () => navigate(true, history.state?.houlaineReading);
     window.addEventListener('hashchange', syncHistory);
     window.addEventListener('popstate', syncHistory);
+    window.addEventListener('keydown', onKeydown);
     main.addEventListener('click', onAction);
     main.addEventListener('submit', onSubmit);
   } catch {
-    main.innerHTML = '<section class="empty"><h1>世界线加载失败</h1><p>请检查网络连接，再重新打开。</p><button class="primary">重新加载</button></section>';
+    main.innerHTML = '<div class="focus-wrap"><section class="empty"><h1>世界线加载失败</h1><p>请检查网络连接，再重新打开。</p><button class="primary">重新加载</button></section></div>';
     main.querySelector('button').onclick = () => location.reload();
   }
 }
