@@ -1,4 +1,4 @@
-import { back, esc, sourceLink } from './common.js';
+import { back, esc, kanshanImg, sourceLink } from './common.js';
 
 const categoryStyles = { '亲历': 'experience', '建议': 'advice', '设想': 'hypothesis' };
 
@@ -19,50 +19,66 @@ function markedExcerpt(raw, events) {
 export function auditView(sample) {
   const model = sample.modelExtraction;
   const notes = Array.isArray(sample.editorNotes) ? sample.editorNotes : [sample.editorNotes];
+
   return `<div class="audit-page">
-    <div class="crumb">${back}</div>
-    <header class="page-head">
-      <div><h1>内容如何溯源</h1><p>用一条实际收录的知乎回答，查看原句、提取记录和发布文案。</p></div>
-    </header>
-    <section class="audit-sheet surface" aria-labelledby="audit-example">
-      <div class="audit-identity">
-        <p class="eyebrow">${esc(sample.author)} · ${esc(sample.routeLabel)}</p>
-        <h2 id="audit-example">${esc(sample.questionTitle)}</h2>
-        ${sourceLink(sample.sourceUrl, '打开知乎原回答')}
-      </div>
-      <div class="audit-pair course-tone-0" data-flight-map="audit">
-        <canvas class="course-canvas" data-course-lines aria-hidden="true"></canvas>
-        <div class="audit-route course-layer" aria-label="从取证到出版">
-          <span><i class="course-node" data-course="evidence" aria-hidden="true"></i>原文取证</span>
-          <span><i class="course-node" data-course="evidence" aria-hidden="true"></i>编辑复核</span>
-          <span><i class="course-node" data-course="evidence" data-course-active aria-hidden="true"></i>发布分幕</span>
+    <div class="theater-crumb">${back}</div>
+    <header class="audit-hero">
+      <div class="hero-top">
+        <div class="kanshan-avatar">${kanshanImg('laptop', '刘看山 AI 核查助手')}</div>
+        <div class="hero-copy">
+          <span class="pill-tag pill-tag--blue">防幻觉核验机制 · ${esc(sample.routeLabel)} · ${esc(sample.author)}</span>
+          <h1>AI 溯源工坊</h1>
+          <p class="hero-sub">「${esc(sample.questionTitle)}」—— 一屏对照真实知乎原文、知乎直答分类提取与最终上线分幕，确保不编造结局、不把建议当亲历。</p>
         </div>
-        <section class="audit-source">
-          <h3>知乎原文片段</h3>
-          <p>${esc(sample.sourceNote)}</p>
-          <blockquote>${markedExcerpt(sample.rawExcerpt, model.events)}</blockquote>
-        </section>
-        <section>
-          <h3>发布的故事</h3>
-          <ol class="audit-list">${sample.publishedScenes.map(scene => `<li><strong>${esc(scene.timeLabel)}</strong>
-            ${scene.text.split(/\n\s*\n/).map(paragraph => `<p>${esc(paragraph)}</p>`).join('')}</li>`).join('')}</ol>
-        </section>
       </div>
-      <details class="audit-details">
-        <summary>查看提取与编辑记录</summary>
-        <p>${esc(sample.extractionNote)}</p>
-        <dl><dt>当时处境</dt><dd>${esc(model.situation)}</dd><dt>实际选择</dt><dd>${esc(model.chosenAction)}</dd></dl>
-        <ul class="audit-list">${model.events.map(event => `<li>
-          <div class="event-meta"><b class="category category--${categoryStyles[event.category] ?? 'other'}">${esc(event.category)}</b><span>${esc(event.timeBasis || '原文未注明日期')}</span></div>
-          <p>${esc(event.summary)}</p><q>${esc(event.quote)}</q>
+    </header>
+
+    <div class="audit-workbench">
+      <section class="audit-panel">
+        <div class="audit-panel-head">
+          <span class="step-badge">01 原文取证</span>
+          ${sourceLink(sample.sourceUrl, '打开知乎原回答')}
+        </div>
+        <p class="meta-text">${esc(sample.sourceNote)}</p>
+        <blockquote class="audit-raw">${markedExcerpt(sample.rawExcerpt, model.events)}</blockquote>
+
+        <div class="audit-divider"></div>
+        <div class="audit-panel-head"><span class="step-badge">04 最终上线分幕</span></div>
+        <ol class="audit-published">
+          ${sample.publishedScenes.map(scene => `<li><strong>${esc(scene.timeLabel)}</strong><p>${esc(scene.text)}</p></li>`).join('')}
+        </ol>
+      </section>
+
+      <section class="audit-panel">
+        <div class="audit-panel-head"><span class="step-badge">02 知乎直答分类提取</span></div>
+        <p class="meta-text">${esc(sample.extractionNote)}</p>
+        <dl class="audit-kv">
+          <div><dt>当时处境</dt><dd>${esc(model.situation)}</dd></div>
+          <div><dt>实际选择</dt><dd>${esc(model.chosenAction)}</dd></div>
+        </dl>
+        <ul class="audit-events">${model.events.map(event => `<li>
+          <div class="event-meta">
+            <span class="cat-badge cat-badge--${categoryStyles[event.category] ?? 'other'}">${esc(event.category)}</span>
+            <span>${esc(event.timeBasis || '原文未注明日期')}</span>
+          </div>
+          <p>${esc(event.summary)}</p>
+          <q>${esc(event.quote)}</q>
         </li>`).join('')}</ul>
-        <h3>编辑复核</h3><ul>${notes.map(note => `<li>${esc(note)}</li>`).join('')}</ul>
-      </details>
-    </section>
-    <section class="audit-method surface">
-      <h2>专属世界线怎样使用知乎</h2>
-      <p>系统检索两个选择的知乎材料，通过知乎直答提取有原文支持的节点。系统逐字核对引文。实际返回检索候选时，页面标明来源和材料状态。</p>
-      <a class="back" href="#/custom">试着提出自己的问题 →</a>
+
+        <div class="audit-divider"></div>
+        <div class="audit-panel-head"><span class="step-badge">03 编辑人工复核</span></div>
+        <ul class="audit-notes">${notes.map(note => `<li>${esc(note)}</li>`).join('')}</ul>
+      </section>
+    </div>
+
+    <section class="api-matrix" aria-labelledby="api-heading">
+      <h2 id="api-heading">已接入的知乎开放平台能力</h2>
+      <div class="api-grid">
+        <div class="api-card"><code>zhihu_search</code><p>并行检索两条平行选择的真实知乎中文回答、作者与官方 UTM 链接。</p></div>
+        <div class="api-card"><code>zhida-fast-1p5</code><p>结构化区分「亲历 / 建议 / 设想」，过滤假设句并提取时间节点。</p></div>
+        <div class="api-card"><code>question_answers</code><p>批量拉取同题多篇回答，构建同一条世界线的多位亲历者群像。</p></div>
+        <div class="api-card"><code>hot_list</code><p>追踪知乎热榜议题，持续发现值得沉淀的新人生分叉话题。</p></div>
+      </div>
     </section>
   </div>`;
 }

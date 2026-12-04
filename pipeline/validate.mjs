@@ -1,6 +1,29 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { categories, discoveryTopics, genders, makeCatalog } from '../web/src/discovery.js';
+
+const categories = {
+  childhood: '童年与成长', school: '中学与升学', university: '大学与深造',
+  career: '职场与转型', city: '城市与居住', relationships: '感情与家庭',
+  later: '中年与退休'
+};
+const genders = { woman: '女性', man: '男性', undisclosed: '未注明' };
+const discoveryTopics = [
+  'rural', 'small-town', 'city-childhood', 'moving-childhood', 'childhood',
+  'day-school', 'boarding', 'vocational', 'repeat-school', 'school-love',
+  'major', 'graduate', 'associate', 'first-job', 'next-school', 'education',
+  'relocate', 'return-home', 'career-change', 'housing', 'family', 'retirement',
+  'work', 'city', 'relationships', 'later'
+];
+const featuredTopics = {
+  'study-domestic-vs-abroad': ['graduate', 'education'],
+  'work-vs-postgrad-retry': ['graduate', 'education', 'first-job', 'work'],
+  'bigtech-vs-civil-service': ['first-job', 'career-change', 'work'],
+  'pivot-vs-stay-deep': ['career-change', 'work', 'later'],
+  'city-choice': ['relocate', 'return-home', 'city'],
+  'high-school-love': ['school-love', 'relationships'],
+  'college-major': ['major', 'next-school', 'education'],
+  'roommate-friends': ['housing', 'relationships', 'city']
+};
 
 const errors = [];
 const warnings = [];
@@ -65,8 +88,7 @@ function auditMatchesStories(audit, questions) {
 function validateCollections(data, questions) {
   const collections = list(data?.collections, 'answer-collections');
   const validTopics = new Set(discoveryTopics);
-  const coverage = new Set(makeCatalog(questions.map(q => ({ ...q, branches: q.routes })), [])
-    .flatMap(question => question.topics));
+  const coverage = new Set(questions.flatMap(q => featuredTopics[q.id] ?? []));
   const urls = new Set();
   let branchCount = 0;
   ids(collections, 'answer-collections');

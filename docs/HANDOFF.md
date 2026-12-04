@@ -81,3 +81,35 @@
 - 首次访问直接进入空装刘看山的装配台。每次选择只更新对应部位，可返回修改、跳过单步和刷新续搭。已装配用户直接进入我的航线，也可从装备页清空重搭。
 - 我的航线、广场星区、答主星系、双线历程和阅读节点按真实控件位置连线。选择时亮点沿线移动，缺幕用虚线表示。手机端双线航线转为从上到下。换星球保留刘看山跃迁与落地动效，翻幕时转动换景。系统减少动态效果时，航线和选中状态仍清楚可见。[W3C 交互动效](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html)
 - 复验了空装、逐件穿戴、刷新续搭、航线绘制、切换阶段和答主、返回对照以及暂停和减少动态效果。新版覆盖 Edge 320、390、768、1440 CSS 像素和 iPhone 13 WebKit 模拟。55 个路线星图、91 个分幕深链和 80 个原答深链均通过窄屏检查。旧、新数据校验、五项单元测试、生产构建及无凭据服务冒烟通过。
+
+## ENG-04 平行世界线剧场架构重构与前后端 P0 修复
+
+- **任务编号**：`ENG-04`
+- **分支**：`feat/ENG-04-parallel-theater`（基于 `origin/feat/ENG-03-parallel-journeys` 的 `c47dba8` 新建，保留全部已扩写的 8 题 91 幕、19 组 80 篇原答及官方刘看山动图，未直推 `main`）
+- **核心设计决策与变更范围**：
+  - **信息架构收敛（9 页变 3 大核心面 + 1 个一屏溯源工坊）**：
+    - 移除首次强制三步刘看山换装问卷与星系/小行星轨道中间页，改为首屏直达「AI 两难输入框 + 主章并排对照预览 + 5 大人生阶段筛选与搜索」，0 门槛 1 秒直达核心价值。
+    - 重构 `web/src/views/theaterView.js`（`#/w/:id`，兼容旧链接 `#/q/:id`、`#/compare/:id`）为**知乎原生「平行世界线时间轴剧场」**：顶部吸顶双轨选人栏（A 线知乎蓝 `#0066FF`、B 线深青 `#0E7C66`）、阶段快速锚点、原地局部 DOM 更新（切换亲历者不回顶不闪屏）、缺幕智能推荐同路补全亲历者、一键「换一对亲历者再对照」、逐幕内联折叠中文原句依据、知乎评论区延伸追问卡、刘看山伴读卡；盲选分享链接 `#/w/:id?pick=1` 在不泄露分享者选择的前提下支持盲选揭晓。
+    - 移动端（`<= 740px`）采用单列阶段配对并新增「对照 / 左线 / 右线」视角切换，控制栏恢复常规流不挤压阅读视口。
+    - 19 组延伸原答集合（`#/answers/:id`）改为点击直入左右对照原答卡，按需懒加载 `answer-collections.json` 与 `audit-sample.json`（`web/src/state/dataLoader.js`）。
+    - 重写 `web/src/views/auditView.js` 为评委一屏可览的双栏 **AI 溯源工坊**（左侧「原文黄色高亮取证 + 最终上线分幕」，右侧「知乎直答亲历/建议/设想分类提取 + 编辑人工复核」，底部四宫格知乎开放平台能力矩阵）。
+    - 重写 `web/src/main.js` 为单一结构化 `app` 状态树，移除 22 个散落全局变量与内联事件脚本；重写 `web/src/styles/tokens.css` 与 `app.css` 为克制成熟的知乎原生浅色编辑风；`pipeline/validate.mjs` 解耦前端 UI 模块。
+  - **后端 P0 修复与工程质量加固**：
+    - `server/config.mjs` & `server/routes/api.mjs`：新增 `TRUST_PROXY=1` 反代真实客户端 IP 识别（`X-Forwarded-For` / `X-Real-IP`），避免公网部署时全员共享单 IP 限流；默认每分钟限流提升至 12 次。
+    - `server/services/worldlineBuilder.mjs`：扩展 `splitQuestion()` 支持自然语言对比问法（`A 和/与/跟 B 怎么选/哪个好`）与是非问法（`要不要/该不该/值不值得 X`），避免合法用户输入被误拒 422。
+    - `server/index.mjs`：顶层异常记录脱敏 JSON 错误日志。
+    - `server/tests/worldlineBuilder.test.mjs`、`web/tests/comparison.test.mjs`、`package.json`、`.github/workflows/demo-checks.yml`：补齐后端单元测试与新版剧场/路由单元测试，并接入 `npm test` 到 CI 门禁。
+- **接口与数据结构变更**：无破坏性变更；`worldlines.json`、`answer-collections.json`、`audit-sample.json`、`stories.json` 与 `/api/*` 契约完全兼容；`POST /api/worldline/generate` 对自然语言问法向后兼容扩展。
+- **实际执行命令与结果**：
+  - `npm.cmd --prefix web ci --no-audit --no-fund`：通过。
+  - `npm.cmd run validate`：通过（`8 题 / 16 条路线 / 29 位讲述者 / 91 幕；0 条字数提醒；溯源样例引文与阅读分幕一致；19 个主题 / 39 条分支 / 80 个不重复出处`）。
+  - `node pipeline/validate.mjs web/public/data/stories.json`：通过（`4 题 / 8 条路线 / 9 位讲述者 / 23 幕；0 条字数提醒`）。
+  - `npm.cmd test`：通过（前后端共 9/9 测试通过，85ms）。
+  - `npm.cmd run build`：通过（Vite 8.4.1，20 modules，JS 40.36 kB / gzip 13.48 kB，CSS 32.65 kB / gzip 6.01 kB，67ms）。
+  - 无凭据本地服务（`PORT=8787`，清除 `ZHIHU_ACCESS_SECRET` / `ZHIHU_USE_LOCAL_CLI`）浏览器实测：`/api/health` 返回 `{"ok":true,"generationAvailable":false}`；桌面端 `1280×800` 与移动端 `360×780` 全部页面 0 控制台报错、0 网络失败请求、0 横向溢出，实测广场筛选与搜索、双线剧场吸顶原地换人、缺幕一键换看同路作者、原文依据折叠、盲选链接揭晓、原答双栏对照、专属提问离线降级、AI 溯源工坊与手机端「对照/左线/右线」切换均正常。
+- **未验证项**：
+  - 挂载知乎真实凭证后的 `POST /api/worldline/generate` 线上联调（按协作规范在日常验证中避免消耗每日接口额度，待 `INT-01` 统一联调）。
+  - iOS / Android 真机与微信内置浏览器实测（待公网部署后在 `INT-01` 完成）。
+- **下一步与下一位接手者**：
+  - 伙伴拉取 `origin/feat/ENG-04-parallel-theater` 对比 `ENG-03` 审阅并通过 PR 决定主线集成方向；随后推进 `CNT-01` 内容抽检与 `INT-01` 公网部署、在线生成及微信真机联调。
+

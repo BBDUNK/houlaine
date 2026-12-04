@@ -1,7 +1,13 @@
+import { back, kanshanImg } from './common.js';
 export function notFoundView() {
-  return `<section class="empty surface problem-page">
-    <h1>找不到这条世界线</h1>
-    <p>可以从广场挑一个问题，或回到你的航线。</p>
-    <div class="button-row"><a class="primary" href="#/plaza">浏览世界线广场</a><a class="secondary" href="#/">返回我的航线</a></div>
-  </section>`;
+  return `<div class="focus-page"><section class="composer-card">
+    <div class="hero-top">
+      <div class="kanshan-avatar">${kanshanImg('idle', '刘看山')}</div>
+      <div class="hero-copy">
+        <h1>未找到这条平行世界线</h1>
+        <p class="hero-sub">链接可能已失效或尚未收录。你可以回到广场浏览精选对照，或直接输入你的问题实时生成。</p>
+      </div>
+    </div>
+    <p class="composer-foot">${back}</p>
+  </section></div>`;
 }

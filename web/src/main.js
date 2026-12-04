@@ -1,375 +1,358 @@
 import './styles/tokens.css';
 import './styles/app.css';
-import './styles/discovery.css';
-import './styles/flight.css';
-import './styles/planets.css';
-import './styles/journeys.css';
-import './styles/courses.css';
-import { comparisonLink, parseHash, plazaLink, questionLink, readingLink } from './router.js';
-import { advance, atChoice, forReading, reading } from './store.js';
+import { parseHash, plazaLink, questionLink, theaterLink } from './router.js';
+import { forReading } from './store.js';
+import { nextNarratorPair } from './comparison.js';
 import { copyInvitation, shareQuestion } from './share.js';
 import { generateWorldline, generationAvailable } from './api.js';
-import { plazaResults, plazaView } from './views/plazaView.js';
-import { answersView } from './views/discoveryCards.js';
-import { companionView, journeyView, setupView } from './views/journeyView.js';
-import { orbitView } from './views/orbitView.js';
-import { categories, formats, genders, makeCatalog } from './discovery.js';
-import { flightSteps, loadFlight, pilotId, saveFlight } from './flight.js';
-import { choiceView } from './views/choiceView.js';
-import { worldlineView } from './views/worldlineView.js';
-import { comparisonView } from './views/comparisonView.js';
+import { loadAnswerCollections, loadAuditSample, loadWorldlines } from './state/dataLoader.js';
+import { plazaDiscoveryContent, plazaView } from './views/plazaView.js';
+import { theaterTimelineHtml, theaterView } from './views/theaterView.js';
+import { answersView } from './views/answersView.js';
 import { customView, fillExample } from './views/customView.js';
-import { esc } from './views/common.js';
 import { auditView } from './views/auditView.js';
 import { notFoundView } from './views/notFoundView.js';
-import { renderFlightMaps } from './flightLines.js';
 
 const main = document.querySelector('main');
 const notice = document.querySelector('#notice');
 const manual = document.querySelector('#manual');
 const copyField = manual.querySelector('textarea');
 const copyHelp = document.querySelector('#copy-help');
-let questions, catalog, audit, page, question, collection, branch, personId, answerGender, state, noticeTimer, renderedLocation;
-const flight = loadFlight();
-let orbitReading = {};
-let orbitPaused = false;
-let mapComparePeople;
-let comparisonPeople;
-let comparisonReturn;
-let plazaReturn = '#/plaza';
-let availabilityCheck;
-const emptyFilters = { query: '', category: '', format: '', gender: '' };
-let filters = { ...emptyFilters };
-const locationKey = () => location.hash + '\n' + JSON.stringify(history.state?.houlaineReading ?? null);
-const custom = { input: '', available: null, error: '', result: null, question: null, request: null, comparing: false, people: null };
 
-function draw(moveFocus = true) {
+// Single structured application state (replaces 22 scattered globals)
+const app = {
+  worldlines: [],
+  collections: [],
+  collectionsReady: false,
+  audit: null,
+  route: { page: 'plaza' },
+  plaza: { stage: 'all', query: '' },
+  theater: {
+    question: null,
+    params: new URLSearchParams(),
+    blindPick: false,
+    pickedRoute: null,
+    mobileLane: 'both'
+  },
+  custom: {
+    input: '',
+    available: null,
+    error: '',
+    request: null,
+    progressMessage: '',
+    stepIndex: 0,
+    result: null,
+    question: null,
+    params: new URLSearchParams(),
+    mobileLane: 'both'
+  },
+  noticeTimer: null
+};
+
+function stepIndexFor(msg = '') {
+  if (/核对|核验|校验|完成/.test(msg)) return 3;
+  if (/直答|编织|提取|整理/.test(msg)) return 2;
+  if (/检索|搜索|知乎|读取/.test(msg)) return 1;
+  return 0;
+}
+
+function updateNav(page) {
+  const active = page === 'audit' ? 'nav-audit' : page === 'custom' ? 'nav-custom' : 'nav-plaza';
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.id === active && page !== 'missing') link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+}
+
+function showNotice(text) {
+  clearTimeout(app.noticeTimer);
+  notice.textContent = text;
+  app.noticeTimer = setTimeout(() => { notice.textContent = ''; }, 3200);
+}
+
+function render(moveFocus = true) {
+  const { page } = app.route;
   let title = '世界线广场';
-  if (page === 'journey') {
-    main.innerHTML = journeyView(flight, catalog, resumableReading());
-    title = '我的航线';
+
+  if (page === 'plaza') {
+    main.innerHTML = plazaView(app.worldlines, app.collections, app.plaza, app.collectionsReady);
+  } else if (page === 'theater' && app.theater.question) {
+    const q = app.theater.question;
+    const idx = app.worldlines.indexOf(q);
+    const next = idx >= 0 ? app.worldlines[(idx + 1) % app.worldlines.length] : null;
+    main.innerHTML = theaterView(q, app.theater.params, {
+      nextQuestion: next,
+      blindPick: app.theater.blindPick,
+      pickedRoute: app.theater.pickedRoute,
+      mobileLane: app.theater.mobileLane
+    });
+    title = q.title;
+  } else if (page === 'answers' && app.route.collection) {
+    main.innerHTML = answersView(app.route.collection);
+    title = app.route.collection.title;
+  } else if (page === 'custom') {
+    title = '专属提问';
+    if (app.custom.result && app.custom.question) {
+      const modeLabel = (app.custom.result.mode === 'zhida' ? '知乎直答 · 原句已核验' : '知乎检索候选') +
+        (app.custom.result.incomplete ? ' · 单线候选' : '');
+      main.innerHTML = theaterView(app.custom.question, app.custom.params, {
+        mobileLane: app.custom.mobileLane,
+        customMeta: { modeLabel }
+      });
+    } else {
+      main.innerHTML = customView(app.worldlines[0], app.custom);
+    }
+  } else if (page === 'audit' && app.audit) {
+    main.innerHTML = auditView(app.audit);
+    title = 'AI 溯源工坊';
+  } else {
+    main.innerHTML = notFoundView();
+    title = '未找到页面';
   }
-  if (page === 'setup') {
-    main.innerHTML = setupView(flight);
-    title = `装配刘看山 · 第 ${flight.step + 1} 步`;
-  }
-  if (page === 'plaza') main.innerHTML = plazaView(catalog, filters);
-  if (page === 'answers') {
-    main.innerHTML = answersView(collection, branch, personId, answerGender, { ...orbitReading, flight });
-    title = collection.title;
-  }
-  if (page === 'orbit') {
-    main.innerHTML = orbitView(collection, { branchId: branch, personId, gender: answerGender, flight, paused: orbitPaused,
-      travel: orbitReading.travel, comparePeople: mapComparePeople });
-    title = collection.title;
-  }
-  if (page === 'compare') {
-    main.innerHTML = comparisonView(question, comparisonPeople);
-    title = question.title + ' · 双线历程';
-  }
-  if (page === 'audit') { main.innerHTML = auditView(audit); title = 'AI 溯源工坊'; }
-  if (page === 'missing') { main.innerHTML = notFoundView(); title = '未收录的问题'; }
-  if (page === 'question') {
-    const next = questions[(questions.indexOf(question) + 1) % questions.length];
-    const isPilot = question.id === pilotId;
-    if (state.routeId) rememberReading(isPilot);
-    main.innerHTML = state.routeId ? worldlineView(question, state, next, { ...orbitReading, flight, journal: isPilot, comparisonReturn })
-      : choiceView(question, { featured: true });
-    title = question.title;
-  }
-  if (page === 'custom') {
-    title = '我的专属世界线';
-    if (custom.result) {
-      const mode = custom.result.mode === 'zhida' ? '知乎直答 · 引文已核验' : '知乎检索候选';
-      const partial = custom.result.incomplete ? ' · 另一条线暂缺合适来源' : '';
-      const verified = custom.result.mode === 'zhida' && !custom.result.incomplete;
-      const view = custom.comparing ? comparisonView(question, custom.people, { custom: true })
-        : state.routeId ? worldlineView(question, state, undefined, { ...orbitReading, flight, customCompare: verified })
-          : choiceView(question, { verified });
-      main.innerHTML = `<div class="custom-result-bar"><p>${esc(mode + partial)}</p>
-        <button class="text-button" data-action="new-question">再问一个问题</button></div>` +
-        view;
-    } else main.innerHTML = customView(questions[0], custom, flight.selections);
-  }
+
   document.title = title + ' · 回到未来';
-  const active = ['question', 'answers', 'orbit', 'compare'].includes(page) ? 'nav-plaza' : page === 'setup' ? 'nav-journey' : `nav-${page}`;
-  for (const item of document.querySelectorAll('.masthead nav a, #nav-audit')) {
-    if (item.id === active && page !== 'missing') item.setAttribute('aria-current', 'page');
-    else item.removeAttribute('aria-current');
+  updateNav(page);
+  if (moveFocus) {
+    main.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
   }
-  for (const link of main.querySelectorAll('[data-return-plaza]')) link.setAttribute('href', plazaReturn);
-  renderFlightMaps(main);
-  if (moveFocus) main.firstElementChild?.classList.add('course-arrival');
-  if (moveFocus) { main.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'instant' }); }
-  delete orbitReading.previous;
-  delete orbitReading.travel;
-  renderedLocation = locationKey();
 }
 
-function resumableReading() {
-  const saved = flight.lastReading;
-  const savedQuestion = questions.find(item => item.id === saved?.questionId);
-  if (!savedQuestion) return null;
-  const { route, narrator, scene } = reading(savedQuestion, saved);
-  return scene ? { href: readingLink(savedQuestion, route, narrator, scene), label: narrator.author + '的星球 · ' + scene.stage } : null;
+// Partial in-place update for Theater timeline (zero full-page flash or scroll jump!)
+function refreshTheaterInPlace() {
+  const isCustom = app.route.page === 'custom' && app.custom.question;
+  const ctx = isCustom ? app.custom : app.theater;
+  if (!ctx.question) return;
+  const host = document.querySelector('#theater-timeline-host');
+  if (!host) { render(false); return; }
+  host.innerHTML = theaterTimelineHtml(ctx.question, ctx.params, {
+    mobileLane: ctx.mobileLane,
+    pickedRoute: isCustom ? null : app.theater.pickedRoute
+  });
+  // Sync pill pressed states in sticky bar
+  for (const btn of document.querySelectorAll('[data-action="theater-narrator"]')) {
+    const activeId = ctx.params.get(btn.dataset.route);
+    if (activeId) btn.setAttribute('aria-pressed', String(btn.dataset.person === activeId));
+  }
+  for (const btn of document.querySelectorAll('[data-action="mobile-lane"]')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.value === ctx.mobileLane));
+  }
 }
 
-function rememberReading(isPilot) {
-  if (flight.lastReading === state) return;
-  flight.lastReading = state;
-  const { route, narrator } = reading(question, state);
-  if (isPilot && state.sceneIndex === narrator.scenes.length - 1 && !flight.completed.includes(route.id)) flight.completed.push(route.id);
-  saveFlight(flight);
+function refreshPlazaDiscovery() {
+  const host = document.querySelector('#plaza-discovery');
+  if (host) {
+    host.innerHTML = plazaDiscoveryContent(app.worldlines, app.collections, app.plaza, app.collectionsReady);
+  }
+  for (const btn of document.querySelectorAll('[data-action="plaza-stage"]')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.value === app.plaza.stage));
+  }
 }
 
-function setReadingHistory(next, push = false) {
-  const { route, narrator, scene } = reading(question, next);
-  const url = page === 'question' && scene ? readingLink(question, route, narrator, scene) : '';
-  history[push ? 'pushState' : 'replaceState']({ houlaineReading: next }, '', url);
+async function ensureCollections() {
+  if (app.collectionsReady) return;
+  try {
+    app.collections = await loadAnswerCollections();
+    app.collectionsReady = true;
+    if (app.route.page === 'plaza') refreshPlazaDiscovery();
+  } catch { /* Non-fatal: curated theaters remain fully usable. */ }
 }
 
-function navigate(moveFocus, saved) {
-  const previousPage = page;
-  const previousCollection = collection;
-  const previousBranch = branch;
-  const previousPerson = personId;
-  const previousQuestion = question;
-  const previousComparison = comparisonReturn;
-  let route = parseHash(location.hash);
-  if (route.page === 'setup' && flight.step >= flightSteps.length) {
-    history.replaceState(null, '', '#/');
-    route = { page: 'journey' };
-  }
-  if (route.page === 'journey' && !flight.done) route = { page: 'setup' };
-  if (route.legacy) {
-    const canonical = questionLink(route.id) + (route.branch ? '/' + encodeURIComponent(route.branch) : '');
-    history.replaceState(history.state, '', canonical);
-  }
-  if (route.page !== 'custom' && custom.request) {
-    custom.request.abort();
-    custom.request = null;
-  }
-  if (route.page === 'plaza') {
-    const params = route.filters;
-    const get = (key, options) => Object.hasOwn(options, params.get(key)) ? params.get(key) : '';
-    filters = { query: (params.get('query') ?? '').slice(0, 120), category: get('category', categories),
-      format: get('format', formats), gender: get('gender', genders) };
-    plazaReturn = plazaLink(filters);
-  }
-  question = route.page === 'custom' ? custom.question : questions.find(item => item.id === route.id);
-  if (previousPage === 'compare' && route.page === 'question' && route.branch && question === previousQuestion) {
-    comparisonReturn = comparisonLink(previousQuestion, comparisonPeople);
-  } else if (previousPage === 'orbit' && route.page === 'question' && route.branch && question?.id === previousCollection?.id && mapComparePeople) {
-    const people = new URLSearchParams(mapComparePeople);
-    people.set('_route', route.branch);
-    if (route.person) people.set(route.branch, route.person);
-    comparisonReturn = comparisonLink(question, people);
-  } else if (route.page !== 'question' || question !== previousQuestion || !route.branch) comparisonReturn = null;
-  collection = ['answers', 'orbit'].includes(route.page)
-    ? catalog.find(item => item.id === route.id && (route.page === 'orbit' || item.format === 'answers')) : null;
-  if (route.page === 'orbit' && previousQuestion?.id === route.id && previousPage === 'compare') {
-    mapComparePeople = comparisonPeople;
-  } else if (route.page === 'orbit' && previousQuestion?.id === route.id && previousComparison) {
-    mapComparePeople = parseHash(previousComparison).people;
-  } else if (route.page !== 'orbit' || previousPage !== 'orbit' || collection !== previousCollection) {
-    mapComparePeople = null;
-  }
-  branch = route.branch;
-  personId = route.person;
-  answerGender = route.gender;
-  comparisonPeople = route.people;
-  page = route.page;
-  if (page === 'compare' && !question) page = 'missing';
-  if ((page === 'question' && (!question || branch && !question.routes.some(item => item.id === branch))) ||
-      (['answers', 'orbit'].includes(page) && (!collection || branch && !collection.branches.some(item => item.id === branch)))) page = 'missing';
-  state = atChoice(question?.id ?? null);
-  orbitReading = {};
-  if (page === 'question' && branch) {
-    state = advance(question, state, 'choose', branch);
-    const entry = reading(question, state).route;
-    const personIndex = entry?.narrators.findIndex(person => person.id === route.person) ?? -1;
-    if (personIndex >= 0) state = { ...state, narratorIndex: personIndex };
-    const sceneIndex = reading(question, state).narrator?.scenes.findIndex(scene => scene.stage === route.stage) ?? -1;
-    if (sceneIndex >= 0) state = { ...state, sceneIndex };
-  }
-  if (question && saved?.questionId === question.id && reading(question, saved).scene) state = saved;
-  if (['orbit', 'journey', 'compare'].includes(previousPage) && (state.routeId || page === 'answers')) {
-    orbitReading.travel = 'landing';
+async function checkGenerationAvailability() {
+  app.custom.available = null;
+  if (app.route.page === 'custom' && !app.custom.result) render(false);
+  app.custom.available = await generationAvailable();
+  if (app.route.page === 'custom' && !app.custom.result) render(false);
+}
+
+async function navigate(moveFocus = true) {
+  const parsed = parseHash(location.hash);
+  if (parsed.page !== 'custom' && app.custom.request) {
+    app.custom.request.abort();
+    app.custom.request = null;
   }
   if (manual.open) manual.close();
   notice.textContent = '';
-  const sameMap = previousPage === 'orbit' && page === 'orbit' && previousCollection === collection;
-  if (sameMap && (previousBranch !== branch || previousPerson !== personId)) orbitReading.travel = 'jump';
-  if (previousPage === 'answers' && page === 'answers' && previousCollection === collection && previousPerson !== personId) {
-    orbitReading.travel = 'jump';
-    orbitReading.previousPerson = previousPerson;
+
+  if (parsed.page === 'plaza') {
+    app.route = parsed;
+    app.plaza.stage = parsed.filters?.get('stage') || 'all';
+    app.plaza.query = (parsed.filters?.get('q') || '').slice(0, 80);
+    render(moveFocus);
+    ensureCollections();
+    return;
   }
-  draw(moveFocus && !sameMap);
-  if (page === 'plaza' && Number.isFinite(history.state?.plazaScroll)) {
-    window.scrollTo({ top: history.state.plazaScroll, behavior: 'instant' });
+
+  if (parsed.page === 'theater') {
+    const q = app.worldlines.find(item => item.id === parsed.id);
+    if (!q) {
+      app.route = { page: 'missing' };
+      render(moveFocus);
+      return;
+    }
+    if (parsed.legacy) history.replaceState(null, '', theaterLink(q, parsed.params));
+    app.route = parsed;
+    app.theater.question = q;
+    app.theater.params = new URLSearchParams(parsed.params);
+    if (parsed.branch && parsed.params.get('person')) {
+      app.theater.params.set(parsed.branch, parsed.params.get('person'));
+    }
+    app.theater.blindPick = parsed.params.get('pick') === '1';
+    app.theater.pickedRoute = null;
+    app.theater.mobileLane = 'both';
+    render(moveFocus);
+    return;
   }
-  if (page === 'compare' && comparisonPeople.has('_stage')) {
-    showComparisonStage(comparisonPeople.get('_stage'), moveFocus);
+
+  if (parsed.page === 'answers') {
+    main.innerHTML = '<p class="loading-status" role="status">正在加载知乎原答对照…</p>';
+    await ensureCollections();
+    const col = app.collections.find(item => item.id === parsed.id);
+    app.route = col ? { ...parsed, collection: col } : { page: 'missing' };
+    render(moveFocus);
+    return;
   }
-  if (sameMap && moveFocus) {
-    const selected = personId ? '.galaxy-planet[aria-current]' : '.galaxy-option[aria-current]';
-    main.querySelector(selected)?.focus({ preventScroll: true });
+
+  if (parsed.page === 'audit') {
+    app.route = parsed;
+    if (!app.audit) {
+      main.innerHTML = '<p class="loading-status" role="status">正在加载 AI 溯源样例…</p>';
+      try { app.audit = await loadAuditSample(); } catch { app.route = { page: 'missing' }; }
+    }
+    render(moveFocus);
+    return;
   }
-  if (page === 'custom' && !custom.result && custom.available === null) checkAvailability();
+
+  if (parsed.page === 'custom') {
+    app.route = parsed;
+    if (parsed.q && !app.custom.result) app.custom.input = parsed.q;
+    render(moveFocus);
+    if (!app.custom.result && app.custom.available === null) checkGenerationAvailability();
+    return;
+  }
+
+  app.route = { page: 'missing' };
+  render(moveFocus);
 }
 
-async function checkAvailability() {
-  if (availabilityCheck) return;
-  availabilityCheck = generationAvailable();
-  custom.available = null;
-  syncGenerationForm();
-  custom.available = await availabilityCheck;
-  availabilityCheck = null;
-  syncGenerationForm();
-}
+async function runCustomGeneration(questionText) {
+  if (app.custom.request) return;
+  const trimmed = questionText.trim();
+  if (!trimmed) return;
+  app.custom.input = trimmed;
+  app.custom.error = '';
+  app.custom.progressMessage = '正在拆解两条平行选择…';
+  app.custom.stepIndex = 0;
+  const controller = new AbortController();
+  app.custom.request = controller;
+  const timeout = setTimeout(() => controller.abort(), 40000);
+  render(false);
 
-function syncGenerationForm(message = '') {
-  const form = main.querySelector('#custom-form');
-  if (!form) return;
-  const running = Boolean(custom.request);
-  const [submit, cancel, retry] = [form.querySelector('[type=submit]'), form.querySelector('[data-action=custom-cancel]'), form.querySelector('[data-action=custom-check]')];
-  form.elements.question.readOnly = running;
-  form.dataset.generating = String(running);
-  for (const button of form.querySelectorAll('[data-example]')) button.disabled = running;
-  submit.disabled = running || custom.available !== true;
-  cancel.hidden = !running;
-  retry.hidden = running || custom.available !== false;
-  main.querySelector('#generation-status').textContent = message || custom.error ||
-    (custom.available === null ? '正在检查知乎连接…' : custom.available === false ? '当前预览未连接实时服务，可以先阅读精选世界线。' : '');
-}
-
-function showCopiedNotice() {
-  clearTimeout(noticeTimer);
-  notice.textContent = '已复制邀请文案和岔路口链接';
-  noticeTimer = setTimeout(() => { notice.textContent = ''; }, 3200);
+  try {
+    const result = await generateWorldline(trimmed, msg => {
+      if (app.custom.request !== controller) return;
+      app.custom.progressMessage = msg;
+      app.custom.stepIndex = stepIndexFor(msg);
+      const statusEl = document.querySelector('#generation-status');
+      if (statusEl) { statusEl.textContent = msg; statusEl.hidden = false; }
+      const steps = document.querySelectorAll('#weaver-steps .weaver-step');
+      steps.forEach((el, idx) => {
+        el.classList.toggle('is-done', idx < app.custom.stepIndex);
+        el.classList.toggle('is-active', idx === app.custom.stepIndex);
+      });
+    }, controller.signal);
+    if (app.custom.request !== controller) return;
+    app.custom.result = result;
+    app.custom.question = forReading(result.worldline);
+    app.custom.params = new URLSearchParams();
+    app.custom.mobileLane = 'both';
+    app.custom.request = null;
+    render(true);
+  } catch (err) {
+    if (app.custom.request !== controller) return;
+    app.custom.error = err.name === 'AbortError' ? '观测暂时超时，请稍后重试。' : err.message;
+    app.custom.request = null;
+    render(false);
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 async function onAction(event) {
-  if (page === 'plaza' && event.target.closest('.topic-card-link')) {
-    history.replaceState({ plazaScroll: window.scrollY }, '');
-  }
-  const example = event.target.closest('button[data-example]');
-  if (example) {
-    fillExample(example.form, Number(example.dataset.example));
-    custom.input = example.form.elements.question.value;
+  const exampleBtn = event.target.closest('button[data-example]');
+  if (exampleBtn) {
+    fillExample(exampleBtn.form, Number(exampleBtn.dataset.example));
+    app.custom.input = exampleBtn.form.elements.question.value;
     return;
   }
-  const button = event.target.closest('button[data-action]');
-  if (!button || button.disabled) return;
-  const action = button.dataset.action;
+  const btn = event.target.closest('button[data-action]');
+  if (!btn || btn.disabled) return;
+  const action = btn.dataset.action;
 
-  if (action === 'journey-edit') {
-    flight.step = 0;
-    saveFlight(flight);
-    location.hash = '#/setup';
+  if (action === 'home-example') {
+    const input = document.querySelector('#home-ask-input');
+    if (input) { input.value = btn.dataset.value || ''; input.focus(); }
     return;
   }
-  if (action === 'journey-reset') {
-    flight.step = 0;
-    flight.selections = {};
-    drawJourneyStep();
+  if (action === 'plaza-stage') {
+    app.plaza.stage = btn.dataset.value || 'all';
+    history.replaceState(null, '', plazaLink({ stage: app.plaza.stage, q: app.plaza.query }));
+    refreshPlazaDiscovery();
     return;
   }
-  if (action === 'journey-previous') {
-    flight.step = Math.max(0, flight.step - 1);
-    drawJourneyStep();
+  if (action === 'clear-plaza') {
+    app.plaza = { stage: 'all', query: '' };
+    const search = document.querySelector('#plaza-search');
+    if (search) search.value = '';
+    history.replaceState(null, '', '#/');
+    refreshPlazaDiscovery();
     return;
   }
-  if (action === 'journey-skip' && flight.step < flightSteps.length) {
-    delete flight.selections[flightSteps[flight.step].id];
-    flight.step += 1;
-    drawJourneyStep();
+  if (action === 'blind-pick' || action === 'blind-skip') {
+    app.theater.blindPick = false;
+    app.theater.pickedRoute = action === 'blind-pick' ? btn.dataset.route : null;
+    app.theater.params.delete('pick');
+    history.replaceState(null, '', theaterLink(app.theater.question, app.theater.params));
+    render(false);
     return;
   }
-  if (action === 'clear-filters') {
-    filters = { ...emptyFilters };
-    savePlazaLocation();
-    draw(false);
-    main.querySelector('#plaza-filters input').focus({ preventScroll: true });
+  if (action === 'theater-narrator') {
+    const isCustom = app.route.page === 'custom' && app.custom.question;
+    const ctx = isCustom ? app.custom : app.theater;
+    ctx.params.set(btn.dataset.route, btn.dataset.person);
+    if (!isCustom) history.replaceState(null, '', theaterLink(ctx.question, ctx.params));
+    refreshTheaterInPlace();
     return;
   }
-  if (action === 'plaza-sector') {
-    const form = main.querySelector('#plaza-filters');
-    form.elements.category.value = button.dataset.value;
-    updateFilters(form);
+  if (action === 'theater-next-pair') {
+    const isCustom = app.route.page === 'custom' && app.custom.question;
+    const ctx = isCustom ? app.custom : app.theater;
+    const next = nextNarratorPair(ctx.question, ctx.params);
+    if (!next) return;
+    ctx.params = next;
+    if (!isCustom) history.replaceState(null, '', theaterLink(ctx.question, ctx.params));
+    refreshTheaterInPlace();
+    document.querySelector('.theater-sticky-bar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     return;
   }
-  if (action === 'orbit-motion') {
-    orbitPaused = !orbitPaused;
-    button.setAttribute('aria-pressed', String(orbitPaused));
-    button.textContent = orbitPaused ? '恢复运转' : '暂停运转';
-    main.querySelector('.galaxy-map').dataset.paused = String(orbitPaused);
+  if (action === 'scroll-stage') {
+    const el = document.querySelector('#stage-row-' + btn.dataset.value);
+    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     return;
   }
-  if (action === 'custom-check') {
-    custom.error = '';
-    checkAvailability();
-    main.querySelector('#custom-form textarea')?.focus();
-    return;
-  }
-  if (action === 'custom-cancel') {
-    custom.request?.abort();
-    custom.request = null;
-    syncGenerationForm('已取消，可以修改问题后重试。');
-    main.querySelector('#custom-form textarea')?.focus();
-    return;
-  }
-  if (action === 'new-question') {
-    custom.result = custom.question = question = null;
-    custom.comparing = false;
-    custom.people = null;
-    state = atChoice(null);
-    history.replaceState(null, '');
-    draw();
-    main.querySelector('#custom-form textarea')?.focus();
-    return;
-  }
-  if (!question) return;
-  if (action === 'compare-stage') {
-    const track = button.closest('.atlas-track');
-    const trackIndex = track ? [...track.parentElement.children].indexOf(track) : -1;
-    rememberComparisonStage(button.dataset.value);
-    draw(false);
-    if (trackIndex >= 0) main.querySelectorAll('.atlas-track')[trackIndex].querySelector('[aria-current="step"]')?.focus({ preventScroll: true });
-    else showComparisonStage(button.dataset.value);
-    return;
-  }
-  if (action === 'custom-compare') {
-    custom.comparing = true;
-    state = atChoice(question.id);
-    draw();
-    return;
-  }
-  if (action === 'compare-read' && page === 'custom') {
-    const route = question.routes.find(item => item.id === button.dataset.route);
-    const narratorIndex = route.narrators.findIndex(item => item.id === button.dataset.person);
-    const sceneIndex = route.narrators[narratorIndex].scenes.findIndex(item => item.stage === button.dataset.stage);
-    custom.comparing = false;
-    orbitReading = { travel: 'landing' };
-    state = { questionId: question.id, routeId: route.id, narratorIndex, sceneIndex };
-    draw();
-    return;
-  }
-  if (action === 'flight-return' && orbitReading.back?.questionId === question.id) {
-    const departed = state;
-    state = orbitReading.back;
-    orbitReading = { message: '已返回刚才的着陆点', travel: 'jump', previous: departed };
-    setReadingHistory(state);
-    drawReadingArrival();
+  if (action === 'mobile-lane') {
+    const isCustom = app.route.page === 'custom' && app.custom.question;
+    const ctx = isCustom ? app.custom : app.theater;
+    ctx.mobileLane = btn.dataset.value || 'both';
+    refreshTheaterInPlace();
     return;
   }
   if (action === 'share') {
-    const context = state;
-    const result = await shareQuestion(question, location, navigator);
-    if (context !== state) return;
-    if (result.status === 'copied') {
-      showCopiedNotice();
-    } else if (result.status === 'manual') {
+    const q = app.route.page === 'custom' ? app.custom.question : app.theater.question;
+    if (!q) return;
+    const result = await shareQuestion(q, location, navigator);
+    if (result.status === 'copied') showNotice('已复制盲选邀请与问题链接');
+    else if (result.status === 'manual') {
       copyField.value = result.invitation;
       copyHelp.hidden = true;
       manual.showModal();
@@ -378,242 +361,65 @@ async function onAction(event) {
     }
     return;
   }
-  if (action === 'choose-again') {
-    if (page === 'question') {
-      history.replaceState(null, '', questionLink(question.id));
-      navigate(true);
-      return;
-    }
-    state = atChoice(question.id);
-    custom.comparing = false;
-    history.replaceState(null, '');
-    draw(true);
+  if (action === 'custom-cancel') {
+    app.custom.request?.abort();
+    app.custom.request = null;
+    app.custom.error = '已取消生成，你可以修改问题后重试。';
+    render(false);
     return;
   }
-  const updated = advance(question, state, action, button.dataset.route ?? button.dataset.value);
-  if (updated === state) return;
-  const leap = state.routeId && (updated.routeId !== state.routeId || updated.narratorIndex !== state.narratorIndex);
-  if (leap) {
-    const destination = reading(question, updated);
-    const aligned = destination.scene.stage === reading(question, state).scene.stage;
-    const landing = `已在${destination.narrator.author}的星球着陆 · ${destination.scene.stage}`;
-    orbitReading = { back: state, travel: 'jump', previous: state,
-      message: aligned || action === 'next-story' ? landing : landing + '，这位答主未讲到之前的阶段' };
-  } else {
-    orbitReading = { back: orbitReading.back, previous: state };
-  }
-  if (action === 'choose') {
-    custom.comparing = false;
-    orbitReading.travel = 'landing';
-    setReadingHistory(updated, true);
-  } else if (updated.routeId) {
-    setReadingHistory(updated);
-  }
-  state = updated;
-  if (leap || ['jump', 'next', 'previous'].includes(action)) {
-    drawReadingArrival();
+  if (action === 'custom-recheck') {
+    app.custom.error = '';
+    checkGenerationAvailability();
     return;
   }
-  draw(action === 'choose');
-}
-
-function drawReadingArrival() {
-  draw(false);
-  const heading = main.querySelector('.scene-stage h1');
-  heading?.focus({ preventScroll: true });
-  main.querySelector('.planet-scene')?.scrollIntoView({ block: 'start', behavior: 'instant' });
-}
-
-function rememberComparisonStage(index) {
-  if (page === 'custom') {
-    custom.people.set('_stage', index);
-    return;
-  }
-  comparisonPeople.set('_stage', index);
-  history.replaceState(null, '', comparisonLink(question, comparisonPeople));
-  renderedLocation = locationKey();
-}
-
-function showComparisonStage(index, focus = true) {
-  const heading = document.getElementById('journey-stop-' + index);
-  if (focus) heading?.focus({ preventScroll: true });
-  if (!heading) return;
-  const top = heading.getBoundingClientRect().top;
-  if (top < document.querySelector('.topbar').offsetHeight + 8 || top > innerHeight * .55) {
-    heading.scrollIntoView({ block: 'start', behavior: 'instant' });
+  if (action === 'new-question') {
+    app.custom.result = app.custom.question = null;
+    app.custom.params = new URLSearchParams();
+    render(true);
   }
 }
 
-function onKeydown(event) {
-  if (!question || !state?.routeId || custom.comparing && page === 'custom' || manual.open) return;
-  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
-  if (event.altKey || event.ctrlKey || event.metaKey) return;
-  if (event.key === 'ArrowRight') {
-    const updated = advance(question, state, 'next');
-    if (updated !== state) {
-      event.preventDefault();
-      orbitReading = { back: orbitReading.back, previous: state };
-      setReadingHistory(updated);
-      state = updated;
-      drawReadingArrival();
-    }
-  } else if (event.key === 'ArrowLeft') {
-    const updated = advance(question, state, 'previous');
-    if (updated !== state) {
-      event.preventDefault();
-      orbitReading = { back: orbitReading.back, previous: state };
-      setReadingHistory(updated);
-      state = updated;
-      drawReadingArrival();
-    }
-  }
-}
-
-function drawJourneyStep() {
-  if (flight.step >= flightSteps.length) {
-    flight.done = true;
-    saveFlight(flight);
-    history.replaceState(null, '', '#/');
-    navigate(true);
-    return;
-  }
-  saveFlight(flight);
-  draw();
-  main.querySelector('#journey-question')?.focus({ preventScroll: true });
-}
-
-function updateFilters(form) {
-  const previousCategory = filters.category;
-  for (const key of Object.keys(filters)) filters[key] = form.elements[key].value;
-  savePlazaLocation();
-  main.querySelector('#plaza-results').innerHTML = plazaResults(catalog, filters);
-  if (previousCategory !== filters.category) {
-    for (const sector of main.querySelectorAll('[data-action="plaza-sector"]')) {
-      const active = sector.dataset.value === filters.category;
-      sector.setAttribute('aria-pressed', String(active));
-      sector.querySelector('[data-course]')?.toggleAttribute('data-course-active', active);
-    }
-    renderFlightMaps(main);
-  }
-}
-
-function savePlazaLocation() {
-  plazaReturn = plazaLink(filters);
-  history.replaceState(null, '', plazaReturn);
-  renderedLocation = locationKey();
-}
-
-async function onSubmit(event) {
-  if (event.target.id === 'journey-form') {
+function onSubmit(event) {
+  if (event.target.id === 'home-ask-form') {
     event.preventDefault();
-    const stage = flightSteps[flight.step];
-    const value = event.target.elements.experience.value;
-    if (!stage?.options.some(option => option.id === value)) return;
-    flight.selections[stage.id] = value;
-    flight.step += 1;
-    drawJourneyStep();
+    const val = event.target.elements.question.value.trim();
+    app.custom.input = val;
+    app.custom.result = app.custom.question = null;
+    location.hash = '#/custom' + (val ? '?q=' + encodeURIComponent(val) : '');
     return;
   }
-  if (event.target.id === 'flight-note-form') {
+  if (event.target.id === 'custom-form') {
     event.preventDefault();
-    flight.note = event.target.elements.note.value.trim().slice(0, 160);
-    saveFlight(flight);
-    event.target.querySelector('[role="status"]').textContent = flight.note ? '已保存在这台设备' : '已清空记录';
-    return;
-  }
-  if (event.target.id === 'plaza-filters') {
-    event.preventDefault();
-    updateFilters(event.target);
-    return;
-  }
-  if (event.target.id !== 'custom-form') return;
-  event.preventDefault();
-  if (custom.request || custom.available !== true) return;
-  const form = event.target;
-  const field = form.elements.question;
-  custom.input = field.value.trim();
-  field.value = custom.input;
-  if (!custom.input) { field.reportValidity(); return; }
-  custom.error = '';
-  const request = new AbortController();
-  custom.request = request;
-  const timeout = setTimeout(() => request.abort(), 40000);
-  syncGenerationForm('正在分析问题…');
-  try {
-    const result = await generateWorldline(custom.input, message => {
-      if (custom.request === request) syncGenerationForm(message);
-    }, request.signal);
-    if (custom.request !== request) return;
-    custom.result = result;
-    custom.question = question = forReading(result.worldline);
-    custom.people = new URLSearchParams();
-    custom.comparing = false;
-    state = atChoice(question.id);
-    draw();
-  } catch (error) {
-    if (custom.request !== request) return;
-    custom.error = error.name === 'AbortError' ? '生成暂时超时，请稍后重试。' : error.message;
-  } finally {
-    clearTimeout(timeout);
-    if (custom.request === request) {
-      custom.request = null;
-      syncGenerationForm();
-    }
+    const field = event.target.elements.question;
+    const val = field.value.trim();
+    if (!val) { field.reportValidity(); return; }
+    if (app.custom.available !== true) return;
+    runCustomGeneration(val);
   }
 }
 
-async function load(name) {
-  const response = await fetch(import.meta.env.BASE_URL + 'data/' + name + '.json');
-  if (!response.ok) throw new Error(name);
-  return response.json();
+function onInput(event) {
+  if (event.target.id === 'plaza-search') {
+    app.plaza.query = event.target.value.slice(0, 80);
+    history.replaceState(null, '', plazaLink({ stage: app.plaza.stage, q: app.plaza.query }));
+    refreshPlazaDiscovery();
+  } else if (event.target.id === 'custom-question') {
+    app.custom.input = event.target.value;
+  }
 }
 
 async function start() {
   try {
-    const [stories, auditSample, answerCollections] = await Promise.all([load('worldlines'), load('audit-sample'), load('answer-collections')]);
-    questions = stories.worldlines.map(forReading);
-    catalog = makeCatalog(questions, answerCollections.collections);
-    audit = auditSample;
-    navigate(false, history.state?.houlaineReading);
-    const syncHistory = () => {
-      if (locationKey() !== renderedLocation) navigate(true, history.state?.houlaineReading);
-    };
-    window.addEventListener('hashchange', syncHistory);
-    window.addEventListener('popstate', syncHistory);
-    window.addEventListener('keydown', onKeydown);
+    app.worldlines = await loadWorldlines();
+    await navigate(false);
+    window.addEventListener('hashchange', () => navigate(true));
     main.addEventListener('click', onAction);
     main.addEventListener('submit', onSubmit);
-    main.addEventListener('change', event => {
-      const select = event.target;
-      if (select.dataset.compareRoute) {
-        const people = page === 'custom' ? custom.people : comparisonPeople;
-        people.set(select.dataset.compareRoute, select.value);
-        if (page === 'compare') history.replaceState(null, '', comparisonLink(question, people));
-        draw(false);
-        document.getElementById(select.id)?.focus({ preventScroll: true });
-        return;
-      }
-      const form = event.target.form;
-      if (form?.id === 'plaza-filters' && event.target.tagName === 'SELECT') updateFilters(form);
-      if (form?.id === 'journey-form' && event.target.name === 'experience') {
-        const stage = flightSteps[flight.step];
-        const option = stage.options.find(item => item.id === event.target.value);
-        if (!option) return;
-        flight.selections[stage.id] = option.id;
-        saveFlight(flight);
-        const preview = main.querySelector('#companion-preview');
-        preview.innerHTML = companionView(flight.selections);
-        preview.dataset.equipped = stage.id;
-        main.querySelector('#equipment-status').textContent = '已装备' + option.gear;
-      }
-    });
-    main.addEventListener('input', event => {
-      if (event.target.form?.id === 'plaza-filters' && event.target.name === 'query') updateFilters(event.target.form);
-      if (event.target.form?.id === 'custom-form' && event.target.name === 'question') custom.input = event.target.value;
-    });
+    main.addEventListener('input', onInput);
   } catch {
-    main.innerHTML = '<section class="empty surface problem-page"><h1>世界线暂时加载失败</h1><p>请检查网络连接，再重新加载。</p><button class="primary">重新加载</button></section>';
-    main.querySelector('button').onclick = () => location.reload();
+    main.innerHTML = '<div class="focus-page"><section class="composer-card"><h1>世界线档案加载失败</h1><p class="hero-sub">请检查网络后重新加载。</p><button type="button" class="primary" data-action="reload">重新加载</button></section></div>';
+    main.querySelector('[data-action="reload"]')?.addEventListener('click', () => location.reload());
   }
 }
 
@@ -626,9 +432,9 @@ manual.addEventListener('click', event => {
 document.querySelector('#retry-copy').addEventListener('click', async () => {
   if (await copyInvitation(copyField.value, navigator)) {
     if (manual.open) manual.close();
-    showCopiedNotice();
+    showNotice('已复制盲选邀请与问题链接');
   } else if (manual.open) {
-    copyHelp.textContent = '当前浏览器未开放剪贴板。请长按上方文字手动复制。';
+    copyHelp.textContent = '当前浏览器未开放剪贴板，请长按上方文字手动复制。';
     copyHelp.hidden = false;
     copyField.focus();
     copyField.select();

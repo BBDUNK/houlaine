@@ -1,37 +1,53 @@
 :root {
-  color-scheme: light;
-  --page: #f3f6fb;
-  --surface: #fff;
-  --surface-subtle: #f7f9fc;
-  --surface-blue: #eff5ff;
-  --surface-teal: #edf8f5;
-  --ink: #152341;
-  --ink-body: #2d3951;
-  --ink-secondary: #505e76;
-  --muted: #65738a;
-  --zhihu: #0063ec;
-  --zhihu-hover: #004bb8;
-  --zhihu-soft: #e7f0ff;
-  --zhihu-border: #bdd4fa;
-  --teal: #0b7462;
-  --teal-hover: #08594c;
-  --teal-border: #a9d9cb;
-  --line: #e8edf5;
-  --line-strong: #dae3f0;
-  --shadow-card: 0 2px 4px #162e5710;
-  --shadow-hover: 0 8px 24px #162e5719;
-  --focus: #005ddd;
-  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif;
-  --page-type: clamp(1.8rem, 4.5vw, 2.7rem);
-  --subhead: 1.125rem;
-  --reading: clamp(1.02rem, 2vw, 1.13rem);
-  --normal: .9375rem;
-  --small: .875rem;
-  --caption: .78rem;
-  --gutter: clamp(14px, 4vw, 34px);
-  --wrap: 1152px;
-  --radius-lg: 24px;
-  --radius-md: 16px;
-  --radius-sm: 9px;
-  --scroll-offset: 92px;
+  /* Zhihu Native Editorial Palette */
+  --bg: #f6f6f6;
+  --surface: #ffffff;
+  --surface-subtle: #f8f9fb;
+  --surface-hover: #f3f5f8;
+
+  --ink: #121212;
+  --ink-2: #3c424d;
+  --ink-muted: #647084;
+  --ink-subtle: #8590a6;
+
+  --border: #ebebeb;
+  --border-strong: #d9dfe8;
+
+  /* Route A: Zhihu Signature Blue */
+  --lane-a: #0066ff;
+  --lane-a-hover: #0052cc;
+  --lane-a-soft: #eef5ff;
+  --lane-a-border: #bfd9ff;
+  --lane-a-ink: #0047b3;
+
+  /* Route B: Calm Deep Teal */
+  --lane-b: #0e7c66;
+  --lane-b-hover: #0a6150;
+  --lane-b-soft: #ebf7f4;
+  --lane-b-border: #b3dfd4;
+  --lane-b-ink: #095949;
+
+  /* Editorial Semantic Accents */
+  --amber: #b45309;
+  --amber-soft: #fef5e7;
+  --amber-border: #f7d9a8;
+  --violet: #6d28d9;
+  --violet-soft: #f3eefe;
+  --mark-bg: #fff2b2;
+
+  /* Typography */
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Layout & Elevation */
+  --max-width: 1120px;
+  --topbar-height: 58px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(18, 18, 18, 0.04);
+  --shadow-sm: 0 2px 8px rgba(18, 18, 18, 0.05);
+  --shadow-md: 0 8px 24px rgba(18, 18, 18, 0.08);
 }

@@ -1,64 +1,60 @@
 export function parseHash(hash) {
-  if (['', '#', '#/'].includes(hash)) return { page: 'journey' };
-  if (hash === '#/setup') return { page: 'setup' };
-  if (hash === '#/audit') return { page: 'audit' };
-  if (hash === '#/custom') return { page: 'custom' };
+  if (!hash || hash === '#' || hash === '#/') return { page: 'plaza', filters: new URLSearchParams() };
   const delimiter = hash.indexOf('?');
   const path = delimiter === -1 ? hash : hash.slice(0, delimiter);
   const params = new URLSearchParams(delimiter === -1 ? '' : hash.slice(delimiter + 1));
-  if (path === '#/plaza') return { page: 'plaza', filters: params };
-  const match = /^#\/(w|q|answers|orbit|compare)\/([^/?#]+)(?:\/([^/?#]+))?$/.exec(path);
+
+  if (path === '' || path === '#' || path === '#/' || path === '#/plaza' || path === '#/setup') {
+    return { page: 'plaza', filters: params };
+  }
+  if (path === '#/audit') return { page: 'audit' };
+  if (path === '#/custom') return { page: 'custom', q: params.get('q') ?? '' };
+
+  // Unified Theater route: #/w/:id (also accepts legacy #/q/:id and #/compare/:id cleanly!)
+  const match = /^#\/(w|q|compare|answers|orbit)\/([^/?#]+)(?:\/([^/?#]+))?$/.exec(path);
   if (match) {
     try {
       const kind = match[1];
       const id = decodeURIComponent(match[2]);
-      if (kind === 'compare') return match[3] ? { page: 'missing' } : { page: kind, id, people: params };
+      const branch = match[3] ? decodeURIComponent(match[3]) : undefined;
+      if (kind === 'answers' || kind === 'orbit') {
+        return { page: 'answers', id, branch, params };
+      }
       return {
-        page: ['answers', 'orbit'].includes(kind) ? kind : 'question',
+        page: 'theater',
         id,
-        branch: match[3] ? decodeURIComponent(match[3]) : undefined,
-        gender: ['answers', 'orbit'].includes(kind) ? params.get('gender') : null,
-        person: params.get('person'),
-        stage: params.get('stage'),
-        legacy: kind === 'q',
+        branch,
+        params,
+        legacy: kind === 'q' || kind === 'compare'
       };
-    }
-    catch { /* Malformed shared URL. */ }
+    } catch { /* Malformed shared URL. */ }
   }
   return { page: 'missing' };
 }
+
 export const questionLink = id => '#/w/' + encodeURIComponent(id);
+
+export function shareBlindLink(id) {
+  return '#/w/' + encodeURIComponent(id) + '?pick=1';
+}
+
+export function theaterLink(item, params = {}) {
+  const search = params instanceof URLSearchParams
+    ? new URLSearchParams(params)
+    : new URLSearchParams(Object.entries(params).filter(([, v]) => v !== '' && v != null));
+  const query = search.toString();
+  return '#/w/' + encodeURIComponent(item.id) + (query ? '?' + query : '');
+}
+
+export const comparisonLink = theaterLink;
+
+export function answersLink(id) {
+  return '#/answers/' + encodeURIComponent(id);
+}
+
 export function plazaLink(filters = {}) {
-  const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value)).toString();
-  return '#/plaza' + (query ? '?' + query : '');
+  const query = new URLSearchParams(
+    Object.entries(filters).filter(([k, v]) => v && !(k === 'stage' && v === 'all'))
+  ).toString();
+  return '#/' + (query ? '?' + query : '');
 }
-export function comparisonLink(item, people = {}) {
-  const query = new URLSearchParams(people).toString();
-  return '#/compare/' + encodeURIComponent(item.id) + (query ? '?' + query : '');
-}
-
-export function orbitLink(item, branch, gender, person) {
-  const root = '#/orbit/' + encodeURIComponent(item.id);
-  return root + (branch ? '/' + encodeURIComponent(branch) : '') + planetQuery(gender, person);
-}
-
-export function readingLink(item, route, narrator, scene) {
-  const params = new URLSearchParams();
-  if (narrator) params.set('person', narrator.id);
-  if (scene?.stage) params.set('stage', scene.stage);
-  return branchLink(item, route.id) + (params.size ? '?' + params : '');
-}
-
-function planetQuery(gender, person) {
-  const params = new URLSearchParams();
-  if (gender) params.set('gender', gender);
-  if (person) params.set('person', person);
-  const query = params.toString();
-  return query ? '?' + query : '';
-}
-
-export const branchLink = (item, branch, gender, person) => {
-  const root = item.format === 'answers' ? '#/answers/' + encodeURIComponent(item.id) : questionLink(item.id);
-  const path = branch ? root + '/' + encodeURIComponent(branch) : root;
-  return item.format === 'answers' ? path + planetQuery(gender, person) : path;
-};

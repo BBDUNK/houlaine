@@ -6,6 +6,16 @@ function json(res, status, body) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
   res.end(JSON.stringify(body));
 }
+function clientIp(req, config) {
+  if (config.trustProxy) {
+    const forwarded = String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim();
+    const real = String(req.headers['x-real-ip'] ?? '').trim();
+    if (forwarded) return forwarded.slice(0, 64);
+    if (real) return real.slice(0, 64);
+  }
+  return req.socket.remoteAddress ?? 'unknown';
+}
+
 function requestError(status, message) { return Object.assign(new Error(message), { status }); }
 const cacheKey = pick => createHash('sha256').update(pick.title + '\0' + pick.context).digest('hex');
 async function readQuestion(req) {
@@ -109,7 +119,7 @@ export function api(client, config) {
         json(res, 200, { items: await hot() });
       } else if (path === '/api/worldline/generate' && req.method === 'POST') {
         if (!client) throw requestError(503, '当前环境未启用实时生成。你仍可阅读预设世界线。');
-        const ip = req.socket.remoteAddress ?? 'unknown';
+        const ip = clientIp(req, config);
         const now = Date.now();
         const rate = rates.get(ip) ?? { count: 0, reset: now + 60000 };
         if (rate.count >= config.perMinute) {
@@ -120,7 +130,7 @@ export function api(client, config) {
         rates.put(ip, rate, rate.reset - now);
         const question = await readQuestion(req);
         const pick = typeof question === 'string' ? splitQuestion(question) : null;
-        if (!pick) throw requestError(422, '请用「A 还是 B」写出两种选择，最多 160 字。');
+        if (!pick) throw requestError(422, '请写出两种选择（如「A 还是 B」「A 和 B 怎么选」或「要不要做某事」），最多 160 字。');
         await sendWorldline(req, res, cacheKey(pick), pick);
       } else json(res, 404, { error: '未找到接口' });
     } catch (error) {

@@ -23,4 +23,5 @@ jobs:
       - run: npm --prefix web ci --no-audit --no-fund
       - run: npm run validate
       - run: node pipeline/validate.mjs web/public/data/stories.json
+      - run: npm test
       - run: npm run build

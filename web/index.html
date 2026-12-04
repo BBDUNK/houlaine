@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f7fc">
-  <meta name="description" content="回到未来 · 沿着知乎过来人的真实亲历，比较同一个人生岔路口的不同选择。">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="回到未来 · 站在人生岔路口，沿着知乎过来人的真实时间轴，并排对照两条平行世界线的后来。">
   <title>回到未来 · 知乎平行世界线</title>
   <link rel="icon" type="image/svg+xml" href="./book.svg">
 </head>
@@ -13,27 +13,22 @@
   <header class="topbar">
     <div class="wrap masthead">
       <a href="#/" class="brand" aria-label="回到未来，返回首页">
-        <img src="./book.svg" alt="" width="32" height="32">
-        <span class="brand-text">
-          <span class="brand-name">回到未来</span>
-        </span>
+        <img src="./book.svg" alt="" width="28" height="28">
+        <span class="brand-name">回到未来</span>
+        <span class="brand-tag">知乎平行世界线</span>
       </a>
       <nav aria-label="主导航">
-        <a href="#/" id="nav-journey">我的航线</a>
-        <a href="#/plaza" id="nav-plaza">世界线广场</a>
-        <a href="#/custom" id="nav-custom">专属世界线</a>
+        <a href="#/" id="nav-plaza">世界线广场</a>
+        <a href="#/custom" id="nav-custom">专属提问</a>
+        <a href="#/audit" id="nav-audit">AI 溯源</a>
       </nav>
     </div>
   </header>
-  <main id="main" tabindex="-1" class="wrap"><p class="loading-status" role="status">正在加载世界线档案…</p></main>
-  <footer class="site-footer wrap">
-    <span>回到未来 <span aria-hidden="true">·</span> 知乎黑客松 S3</span>
-    <a href="#/audit" id="nav-audit">内容如何溯源</a>
-  </footer>
+  <main id="main" tabindex="-1" class="wrap"><p class="loading-status" role="status">正在加载平行世界线档案…</p></main>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog id="manual" aria-labelledby="manual-title">
-    <h2 id="manual-title">发给朋友选</h2>
-    <p>复制邀请发给朋友。链接会打开同一个问题。</p>
+    <h2 id="manual-title">发给朋友盲选</h2>
+    <p>复制下方邀请发给朋友。对方点开后会先看到岔路口，选完再展开完整平行对照，不会泄露你的选择。</p>
     <textarea aria-label="邀请文案与问题链接" readonly rows="5"></textarea>
     <p id="copy-help" role="status" hidden></p>
     <form method="dialog">

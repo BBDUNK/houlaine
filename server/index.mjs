@@ -40,7 +40,8 @@ const server = createServer({ requestTimeout: 35000, headersTimeout: 15000 }, as
     const path = new URL(req.url, 'http://localhost').pathname;
     if (path.startsWith('/api/')) await apiRoute(req,res,path);
     else await staticPage(req,res,path);
-  } catch {
+  } catch (error) {
+    console.error(JSON.stringify({ ts: new Date().toISOString(), level: 'error', msg: 'request_failed', code: error?.code ?? 'ERR' }));
     if (!res.headersSent) res.writeHead(400);
     res.end();
   }

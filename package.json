@@ -9,6 +9,7 @@
   "scripts": {
     "build": "npm --prefix web run build",
     "start": "node server/index.mjs",
+    "test": "node --test web/tests/*.test.mjs server/tests/*.test.mjs",
     "validate": "node pipeline/validate.mjs"
   }
 }
