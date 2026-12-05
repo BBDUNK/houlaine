@@ -1060,6 +1060,872 @@
           ]
         }
       ]
+    },
+    {
+      "id": "childhood-siblings-compare",
+      "title": "独生子女还是多孩家庭，长大后感受差多少？",
+      "premise": "对照多兄弟姐妹的互相照应与偏心委屈，和独生子女被集中关爱却独自承压的成长账本。",
+      "category": "childhood",
+      "topics": [
+        "childhood",
+        "family"
+      ],
+      "branches": [
+        {
+          "id": "only-child-voices",
+          "name": "独生子女视角",
+          "answers": [
+            {
+              "title": "远嫁后才读懂独生女的孤单",
+              "author": "KiKi成长说",
+              "summary": "答主远嫁广东大家庭八年才慢慢适应满桌喧闹，直到父亲离世独自操办丧事，第一次强烈渴望有手足商量。",
+              "url": "https://www.zhihu.com/question/28295740/answer/1302983172?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "七零后独生女回望父辈的选择",
+              "author": "桃李墨子",
+              "summary": "父亲是多孩家庭吃苦最多的老大，因此顶住重男轻女压力只生她一个；虽有暑假孤单，长大后才懂父母的坚定。",
+              "url": "https://www.zhihu.com/question/1893232649948083207/answer/1895241794821813200?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "和表姐妹一起长大的独生童年",
+              "author": "养猫人",
+              "summary": "答主回忆独生年代在外婆家与表妹相伴的日常，外公悄悄给五毛零花钱的宠溺成了童年暖色。",
+              "url": "https://www.zhihu.com/question/379610893/answer/1928137285888643925?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        },
+        {
+          "id": "multi-sibling-voices",
+          "name": "多孩家庭视角",
+          "answers": [
+            {
+              "title": "三兄弟分居三省，大事一句话帮衬",
+              "author": "闲邪存诚",
+              "summary": "买房赞助、就医转账、孩子入学互相托底，亲兄弟毫无隔阂，但妯娌间对大家庭边界的分歧也成为新烦恼。",
+              "url": "https://www.zhihu.com/question/2036770518695678114/answer/2037176040729137926?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "man"
+            },
+            {
+              "title": "工作后被偏心索取的委屈",
+              "author": "金子",
+              "summary": "答主记录工作后父母只向女儿要钱不找弟弟、甚至扣下彩礼去投资失败的经历，呈现多孩家庭里的不公与伤痕。",
+              "url": "https://www.zhihu.com/question/1893232649948083207/answer/1926946404477178186?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "一起吐槽父母的大家庭日常",
+              "author": "清绪",
+              "summary": "答主形容多孩家庭里兄妹结盟对抗父母的痛快感，以及父母情绪相对稳定时手足带来的长期情绪支撑。",
+              "url": "https://www.zhihu.com/question/27670048/answer/2007066240741572906?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "childhood-hobby-vs-free",
+      "title": "小时候报满兴趣班，还是散养快乐童年？",
+      "premise": "把报过钢琴小提琴等特长班的过来人，与从小放养长大的成年自述放在同一张桌子上对照。",
+      "category": "childhood",
+      "topics": [
+        "childhood",
+        "education"
+      ],
+      "branches": [
+        {
+          "id": "hobby-classes",
+          "name": "学过兴趣班与才艺",
+          "answers": [
+            {
+              "title": "自己吵着学小提琴，后来半途而废",
+              "author": "tcy1999",
+              "summary": "答主感谢父母从未逼迫学才艺，虽因三分钟热度和升学压力放弃了小提琴，却留下自主探索的底气。",
+              "url": "https://www.zhihu.com/question/264304537/answer/508028847?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "小时候学的兴趣班，长大真的没用吗？",
+              "author": "秦楼纸鸢",
+              "summary": "作者回顾孩童时期遇倦怠放弃与家长鼓励坚持的差别，讨论才艺在功利回报之外对长期审美的滋养。",
+              "url": "https://www.zhihu.com/question/480117138/answer/2448176932?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "快乐教育不是撒手不管",
+              "author": "懒妈大魔王",
+              "summary": "两位小朋友的母亲对照兴趣探索与放任自流，分享如何在不鸡娃的前提下帮孩子找到真正热爱的支点。",
+              "url": "https://www.zhihu.com/question/15300447107/answer/1920836717096727075?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            }
+          ]
+        },
+        {
+          "id": "free-range",
+          "name": "散养与快乐童年",
+          "answers": [
+            {
+              "title": "从小散养，长大后“重新养自己”一遍",
+              "author": "寻真理",
+              "summary": "小学考第一也没有奖励和兴趣班，成年后意识到匮乏感留下的自卑，开始用自己的收入弥补童年空缺。",
+              "url": "https://www.zhihu.com/question/627546277/answer/3270605388?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "停掉抗拒的篮球课，高中反而爱上了",
+              "author": "深深的",
+              "summary": "儿子童年基本散养，明确不愿上篮球班后果断停课，到了高中反而自发爱上打球，家长分享放手的体会。",
+              "url": "https://www.zhihu.com/question/634232262/answer/1994348582577407934?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "没报兴趣班，把自主规划还给孩子",
+              "author": "盼夏",
+              "summary": "作者记录不报辅导班但保持规律自主学习的日常，认为童年玩透与后劲积累同样重要。",
+              "url": "https://www.zhihu.com/question/15300447107/answer/1953352960521270015?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school-arts-vs-science",
+      "title": "高中文理分科 / 新高考选科，选错会后悔吗？",
+      "premise": "对照跟风选全理被物理卡住、转读文科遭遇主观题瓶颈，以及按专业方向反向选科的真实经历。",
+      "category": "school",
+      "topics": [
+        "education",
+        "major"
+      ],
+      "branches": [
+        {
+          "id": "choose-science",
+          "name": "选理科 / 物理组合",
+          "answers": [
+            {
+              "title": "人到中年，最遗憾当年跟风选了理科",
+              "author": "岁逾不惑",
+              "summary": "答主回忆高二物理一直吃力却随大流选了理科，如今回望成了青春里一道安静却持久的岔路口。",
+              "url": "https://www.zhihu.com/question/2099170975975789983/answer/2099980990408144892?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "新高考全理 610 分后的复盘",
+              "author": "Jing",
+              "summary": "湖南考生分享新高考选全理考出 610 分却被英语数学拖后腿的志愿困境，提醒慎估自身学科优势。",
+              "url": "https://www.zhihu.com/question/479702819/answer/2062944884?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "缺了化学，分数再高也被临床医学拒之门外",
+              "author": "砚舟教育",
+              "summary": "结合新高考选科硬性门槛案例，拆解“仅选物理不选化学”导致九成医学专业无法投档的真实代价。",
+              "url": "https://zhuanlan.zhihu.com/p/2105709870779462196?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        },
+        {
+          "id": "choose-arts",
+          "name": "选文科 / 弃理转文",
+          "answers": [
+            {
+              "title": "转到文科班后，才发现光背书拿不到高分",
+              "author": "E拉K",
+              "summary": "原本以为政史地好入门，分科后却被主观大题难住，答主复盘对文科缺乏兴趣时硬转的挫败感。",
+              "url": "https://www.zhihu.com/question/462661816/answer/2326835188?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "当年偏爱文科，却看到师资与复读资源倾斜",
+              "author": "鸥鹭",
+              "summary": "中考文理都很强却选了文科，亲身感受重点师资向理科倾斜以及后续报考与复读选择的窄化。",
+              "url": "https://www.zhihu.com/question/2066462993018270718/answer/2066467174072563164?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "理化受挫后，在理科转文科边缘挣扎",
+              "author": "周凌雪",
+              "summary": "作者记录从小被灌输“学好数理化”却在物理和有机化学屡屡受挫后，内心反复动摇的真实高中阶段。",
+              "url": "https://www.zhihu.com/question/658651650/answer/1989120395014600555?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school-olympiad-vs-gaokao",
+      "title": "高中停课冲学科竞赛，还是稳扎常规高考？",
+      "premise": "对照杀进国家集训队保送清北、差三名无缘省队心态崩塌，与把竞赛当兴趣试水的三种结局。",
+      "category": "school",
+      "topics": [
+        "education",
+        "next-school"
+      ],
+      "branches": [
+        {
+          "id": "olympiad-gold",
+          "name": "竞赛突围保送",
+          "answers": [
+            {
+              "title": "踢了一百场球、拿金牌保送北大",
+              "author": "家辉培优",
+              "summary": "华二物理竞赛生回忆高二高三的刷题与操场记忆，握着北大通知书时唯一的小遗憾是没亲历一次高考。",
+              "url": "https://zhuanlan.zhihu.com/p/1995431122046325106?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "两次无缘省队，高三冲进国集保送",
+              "author": "质心姐姐",
+              "summary": "高安中学物理竞赛生自述从初三凭兴趣入坑、两度折戟到高三逆袭进集训队的完整起伏。",
+              "url": "https://zhuanlan.zhihu.com/p/449823075?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "高一拿全国第十保送北大的自述",
+              "author": "陪你一起上清北",
+              "summary": "华南师大附中学生详述高一联赛摘得省二、国赛前十入选国家集训队的备赛节奏与心态。",
+              "url": "https://zhuanlan.zhihu.com/p/11074173875?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        },
+        {
+          "id": "olympiad-risk",
+          "name": "折戟回归高考与理性权衡",
+          "answers": [
+            {
+              "title": "停课冲省队仅差三名，心态崩塌之后",
+              "author": "昊天辽远任翱翔",
+              "summary": "初二起练数学竞赛、高三停课两个月冲 CMO 却距省队仅差三名，答主记录朋友跌入谷底后重返高考的日子。",
+              "url": "https://www.zhihu.com/question/602930594/answer/3045941656?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "2000 年国二老竞赛生：性价比其实不高",
+              "author": "其乐融融",
+              "summary": "曾凭纯兴趣拿到生物国二、化学国初二的过来人直言，学科竞赛极度吃天赋与环境，普通人切忌盲目脱产。",
+              "url": "https://www.zhihu.com/question/312116517/answer/1972592190778766096?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "省一不是保送：拆解信息学奥赛真实用处",
+              "author": "魔扣少儿编程",
+              "summary": "客观界定省一与前五十集训队的门槛落差，帮助高中生判断是否值得牺牲常规高考时间。",
+              "url": "https://www.zhihu.com/question/281251244/answer/2105351280134731686?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "univ-phd-vs-work",
+      "title": "硕士毕业后：直接读博、先工作再考博，还是直接就业？",
+      "premise": "三轨对照直博五年的熬夜延毕、工作七八年成家后再考博，以及硕士直接入行做管理层的真实去向。",
+      "category": "university",
+      "topics": [
+        "graduate",
+        "education",
+        "first-job"
+      ],
+      "branches": [
+        {
+          "id": "direct-phd",
+          "name": "直接读博 / 直博",
+          "answers": [
+            {
+              "title": "普通直博生五年的“每年一冲关”",
+              "author": "王强",
+              "summary": "答主自称没奇遇没天赋的普通博士，记录从大四朝八晚十进组到直博读满五六年的真实心路。",
+              "url": "https://www.zhihu.com/question/629466694/answer/3313335410?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "一位女博士五年的艰难答辩路",
+              "author": "经天纬地体育学术",
+              "summary": "历经五年流泪与自怨，在通过正式答辩那刻写下最真实的释怀，记录博士期间的极限承压。",
+              "url": "https://zhuanlan.zhihu.com/p/1987325753923216970?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "博士毕业五年，从实验室走进体制内",
+              "author": "五斗菌科普",
+              "summary": "告别科研进入体制，曾长期感到“自废武功”，经历焦虑挣扎后在平静里找到对抗内卷的底气。",
+              "url": "https://zhuanlan.zhihu.com/p/2002405199151665204?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        },
+        {
+          "id": "work-then-phd",
+          "name": "工作后再考博",
+          "answers": [
+            {
+              "title": "35 岁有妻有娃，工作七八年后重返考博",
+              "author": "投必得论文编译",
+              "summary": "公办专科行政人员写公文多年月薪微薄，在成家立业后毅然决定重新考博突围。",
+              "url": "https://www.zhihu.com/question/306419493/answer/2110644414767013982?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "先折腾开发小程序再读博的同学",
+              "author": "撒哈拉程序猿",
+              "summary": "记录本科毕业先做产品变现再入读博士的同学，以及读博期间一人同时扛助研助教四份活的节奏。",
+              "url": "https://www.zhihu.com/question/1891739351186134800/answer/1892556714076795584?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        },
+        {
+          "id": "master-work",
+          "name": "硕士毕业直接就业",
+          "answers": [
+            {
+              "title": "同届硕士同学的去向：病理科与药企高管",
+              "author": "张江药哥",
+              "summary": "列出当年同寝室硕士毕业直接就业的去向：有人进上海三甲年入二十多万，有人陪初创药企被收购实现自由。",
+              "url": "https://zhuanlan.zhihu.com/p/676218048?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "算清博士与硕士起薪的到手账本",
+              "author": "兔子",
+              "summary": "用一线城市税后实发薪资与时间成本对比读博和硕士直接就业，指出多数人读博的经济回报未必占优。",
+              "url": "https://zhuanlan.zhihu.com/p/2019879244717634550?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "univ-major-transfer",
+      "title": "被调剂到不喜欢专业：大学转专业还是跨专业深造？",
+      "premise": "对照大一拼绩点转计算机/工业设计、转土木后的反思，以及借助跨专业保研/考研改命的亲历。",
+      "category": "university",
+      "topics": [
+        "major",
+        "education",
+        "next-school"
+      ],
+      "branches": [
+        {
+          "id": "undergrad-transfer",
+          "name": "本科期间转专业",
+          "answers": [
+            {
+              "title": "“重读本科”：转专业四年的完整复盘",
+              "author": "Johnny",
+              "summary": "作者在春假复盘自己转专业后相当于重读本科的四年生涯，记录补修学分与融入新圈子的真实代价。",
+              "url": "https://zhuanlan.zhihu.com/p/475169894?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "大类第一转入计算机并一路保研",
+              "author": "月亮在偷看吖",
+              "summary": "中南大学学生分享大一冲刺大类第一成功转进计科、并保持专业第一拿到保研资格的经验与忠告。",
+              "url": "https://zhuanlan.zhihu.com/p/393116993?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "从化工转专业成功的第 20 天",
+              "author": "Aominezzlp",
+              "summary": "大一入读化学工程与工艺后担心工厂倒班，录取结果一出便全力准备，记录转专业成功后的新生感。",
+              "url": "https://www.zhihu.com/question/53511267/answer/1499198960?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        },
+        {
+          "id": "cross-grad-pivot",
+          "name": "留在原专业或跨专业深造",
+          "answers": [
+            {
+              "title": "讨厌被调剂的机械，千锤百炼跨保北大",
+              "author": "size studio",
+              "summary": "高考调剂进工科机械后长期迷茫，通过重新审视自我、打破学科边界，最终跨专业保研北大景观设计。",
+              "url": "https://zhuanlan.zhihu.com/p/590880739?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "天坑专业同学的三种突围路径",
+              "author": "阳光静梅",
+              "summary": "回顾身边材料、化工专业朋友通过辅修二学位、跨考失败调剂进外企和跨专业考研成功改命的真实案例。",
+              "url": "https://www.zhihu.com/question/1912905753896921027/answer/1916845268462200009?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "跨专业保研清华深研院的体会",
+              "author": "北大帅老师说保研",
+              "summary": "合工大车辆工程学子分享高绩点跨向清华机械专硕的经历，谈及跨专业面试时如何把背景变成优势。",
+              "url": "https://zhuanlan.zhihu.com/p/54025445?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "career-foreign-vs-bigtech-startup",
+      "title": "互联网大厂、外企养老还是小公司核心岗？",
+      "premise": "三条职场轨道直接对照：大厂光环与高压汇报、外企八小时与周期裁员、小公司实战与赌局。",
+      "category": "career",
+      "topics": [
+        "first-job",
+        "work",
+        "career-change"
+      ],
+      "branches": [
+        {
+          "id": "bigtech-lane",
+          "name": "互联网大厂",
+          "answers": [
+            {
+              "title": "管培进大厂两年，熬夜汇报后跳外企考公",
+              "author": "残雪饮冰",
+              "summary": "部门默认十点下班、每天向隔级汇报承压，领完第二份年终奖后毅然离场。",
+              "url": "https://www.zhihu.com/question/1978781831131338077/answer/1987575112682206027?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "前大厂人悄悄在传统零售与外企“上岸”",
+              "author": "36氪",
+              "summary": "记录离开互联网大厂后转入山姆等企业重新适应英文缩写与稳健节奏的转型切片。",
+              "url": "https://zhuanlan.zhihu.com/p/672406599?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        },
+        {
+          "id": "foreign-lane",
+          "name": "外企求平衡",
+          "answers": [
+            {
+              "title": "从字节去上海德企：早十晚六与 15 天年假",
+              "author": "拓跋阿秀",
+              "summary": "亲历小厂、字节与德企全栈开发，详述五点半下班买菜健身的真实作息与请假自由。",
+              "url": "https://www.zhihu.com/question/319753897/answer/3390184784?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "man"
+            },
+            {
+              "title": "40+ 老外企人如何延续职业下半场",
+              "author": "Couch20",
+              "summary": "回看多位老同事：有人留在原厂等裁员大礼包，有人离开外企圈自寻出路。",
+              "url": "https://zhuanlan.zhihu.com/p/2083195547431838438?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        },
+        {
+          "id": "startup-core-lane",
+          "name": "小公司核心岗",
+          "answers": [
+            {
+              "title": "手握大小厂两个 offer：要光环还是实战？",
+              "author": "胡叔的茶水间",
+              "summary": "职场老兵结合自身在规范大厂与小团队打拼的经历，拆解镀金边缘化与小厂核心岗的取舍。",
+              "url": "https://www.zhihu.com/question/2015352300042998883/answer/2028361718074450177?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "当外企来了个“卷王”打破松弛默契",
+              "author": "外企观察",
+              "summary": "观察高强度内卷习惯带入外企后的绩效倾斜，揭示两种职场文化的隐性碰撞。",
+              "url": "https://zhuanlan.zhihu.com/p/2029994424369934620?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "career-freelance-entrepreneur",
+      "title": "辞掉稳定工作：做独立开发、小生意还是轻创业？",
+      "premise": "剥开“自由职业年入百万”滤镜，看看辞职创业 9 个月、独立开发试错与实体转自由职业的真实账本。",
+      "category": "career",
+      "topics": [
+        "career-change",
+        "work"
+      ],
+      "branches": [
+        {
+          "id": "solo-indie",
+          "name": "独立开发与个体副业",
+          "answers": [
+            {
+              "title": "辞去 Google 做独立开发，两年挣到第一桶金",
+              "author": "极客时间",
+              "summary": "回顾推出第一个食谱语义解析 SaaS 产品从零冷启动到盈利的试错全过程。",
+              "url": "https://zhuanlan.zhihu.com/p/127156799?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "第一次裸辞失败回厂打工，二次验证终跑通",
+              "author": "八九",
+              "summary": "复盘独立开发者先裸辞失败被迫回职场、用内容验证刚需后二次出发才做到月入三万美元的曲折路径。",
+              "url": "https://zhuanlan.zhihu.com/p/1986189290233950684?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "30 岁辞职靠一台小设备月入过万",
+              "author": "张总的副业笔记",
+              "summary": "普通上班族告别每月 15 号还完房贷所剩无几的循环，分享辞职做细分副业的真实门槛。",
+              "url": "https://zhuanlan.zhihu.com/p/2028008039957930396?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        },
+        {
+          "id": "small-business",
+          "name": "实体创业与自由职业",
+          "answers": [
+            {
+              "title": "放弃年薪百万，辞职创小业 9 个月的感悟",
+              "author": "钱剑波",
+              "summary": "在大公司升到每天只开会写 PPT 的职级后选择出走，用九个月一线创业重新找回掌控感。",
+              "url": "https://zhuanlan.zhihu.com/p/473985042?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "开过奶茶店后，才真正看懂小餐饮运营",
+              "author": "许小喵",
+              "summary": "自由职业者回顾亲身开店经历如何帮自己真正理解上下游与小商户痛点，走出纸上谈兵。",
+              "url": "https://www.zhihu.com/question/21728466/answer/810019445?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "做自由职业的底气：主动工作意识",
+              "author": "李壮丁",
+              "summary": "回应身边劝“老实上班”的声音，直言自由职业只适合自律性强、对职场晋升不抱幻想的人。",
+              "url": "https://www.zhihu.com/question/21728466/answer/2017037755859891216?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "city-tier1-vs-newtier1-county",
+      "title": "逃离北上广之后：去新一线都市圈，还是退回老家县城？",
+      "premise": "三轨对照继续留一线、回流成都杭州等新一线，以及返乡县城三年后的真实薪资、人情与落差。",
+      "category": "city",
+      "topics": [
+        "relocate",
+        "return-home",
+        "city"
+      ],
+      "branches": [
+        {
+          "id": "newtier1-branch",
+          "name": "落脚新一线 / 强二线",
+          "answers": [
+            {
+              "title": "从上海张江回成都天府软件园的六年对照",
+              "author": "AIinside企业智能",
+              "summary": "从工作节奏、园区餐饮、房价倍数到卖掉上海郊区房回成都换别墅，给出极其具体的双城账本。",
+              "url": "https://www.zhihu.com/question/22631142/answer/133329614?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "普通人的清醒回流：不是躺平县城而是新一线",
+              "author": "Allen.林",
+              "summary": "分析薪资追不上房价后年轻人成批回流新一线与二线城市的务实逻辑。",
+              "url": "https://zhuanlan.zhihu.com/p/2045546409831692030?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "按行业密度选城：小城不是退路，大城非唯一解",
+              "author": "偶然路过",
+              "summary": "区分强集群行业（AI/金融）与地域根植行业（教培/医疗/制造），给出冷静的选城坐标系。",
+              "url": "https://zhuanlan.zhihu.com/p/2100539505883232045?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        },
+        {
+          "id": "county-return-branch",
+          "name": "回到老家县城",
+          "answers": [
+            {
+              "title": "三十岁离开上海回小城：办工资卡那一刻的落差",
+              "author": "呵呵哒",
+              "summary": "厌倦上海后回到小城，坦言回家既是逃离浮华也是现实妥协，薪资数字瞬间拉回地面。",
+              "url": "https://www.zhihu.com/question/517801716/answer/3561944966?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "别信“回县城躺平”：县城青年 7 年实录",
+              "author": "张十年",
+              "summary": "打破“回老家就能朝九晚五”的幻想，揭露县城非体制岗位的低薪、人情与隐形 997。",
+              "url": "https://zhuanlan.zhihu.com/p/2017749163752829784?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "离开大城市回家后，反而没了孤独感",
+              "author": "天赐淡雅",
+              "summary": "反驳“回县城必怅然若失”，对比大城市周末独自点外卖、无人留灯与回乡被亲友围绕的温差。",
+              "url": "https://www.zhihu.com/question/455414459/answer/2291647068?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "city-buy-vs-rent-mortgage",
+      "title": "在大城市：咬牙背房贷买房，还是长期租房守住现金流？",
+      "premise": "对照高位接盘、烂尾维权、老家买房异地租房，以及租房十年保持轻盈的真实财务与心理账。",
+      "category": "city",
+      "topics": [
+        "housing",
+        "city"
+      ],
+      "branches": [
+        {
+          "id": "buy-with-mortgage",
+          "name": "背负房贷买房",
+          "answers": [
+            {
+              "title": "19 年买房 110 万，算清机会成本后的痛感",
+              "author": "香辣小鱼干",
+              "summary": "亲历者把首付 80 万的机会成本、房贷利息与当地租房支出逐项摊开，算出一笔扎心的账。",
+              "url": "https://www.zhihu.com/question/664778037/answer/3603654366?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "期房烂尾三年，边租房边还贷后起诉银行",
+              "author": "爱开黑的猫",
+              "summary": "记录掏空积蓄首付三十万在郑州买期房却遭遇烂尾、被迫边租房边月供五千四的沉重教训。",
+              "url": "https://zhuanlan.zhihu.com/p/2111918502865002936?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "老家买房空着、工作城继续租房的双重焦虑",
+              "author": "豆豆的糖",
+              "summary": "交房后没钱装修空置在老家，人在异地继续付房租攒钱，道出“回不去又留不下”的夹心状态。",
+              "url": "https://www.zhihu.com/question/291941064/answer/1898210036947321680?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        },
+        {
+          "id": "long-term-rent",
+          "name": "租房与舍房换自由",
+          "answers": [
+            {
+              "title": "加杠杆买房的北漂：舍掉房子，换来自由",
+              "author": "网易看客",
+              "summary": "失业叠加父亲生病后认清职场现实，放弃杠杆房产卸下重担，重新找回喘息空间。",
+              "url": "https://zhuanlan.zhihu.com/p/26518057532?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "如果一辈子租房：免去大额月供的轻盈与代价",
+              "author": "净水楼台闲得慌",
+              "summary": "对照身边背房贷不敢请假换工作的朋友，推演长期租房换取职业自由与现金流的真实得失。",
+              "url": "https://zhuanlan.zhihu.com/p/2065053881269220914?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rel-single-vs-marriage-30s",
+      "title": "三十岁还没结婚：继续等待、走入婚姻还是彻底不婚？",
+      "premise": "汇集 30+ 单身自律日常、顶住催婚的独身生活，以及 20 出头早婚多年后的不同切面。",
+      "category": "relationships",
+      "topics": [
+        "relationships",
+        "family"
+      ],
+      "branches": [
+        {
+          "id": "single-30s",
+          "name": "30+ 独身与不将就",
+          "answers": [
+            {
+              "title": "29 岁二线事业编：先成为明亮自律的自己",
+              "author": "知乎用户ED28Lv",
+              "summary": "记录 30 岁前夜跑自律、按年度目标打磨自己的单身状态，不急着凑合也不排斥未来的相遇。",
+              "url": "https://www.zhihu.com/question/274181549/answer/439878115?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "man"
+            },
+            {
+              "title": "通勤四小时练技能：经济独立让婚姻不再是刚需",
+              "author": "夏暖",
+              "summary": "普通女孩白天行政、晚上自学设计，三年实现月薪翻倍全款买房，靠底气按下被催婚的暂停键。",
+              "url": "https://zhuanlan.zhihu.com/p/1961242996172366107?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "妈妈三天两头电话催婚的真实消耗",
+              "author": "Jia",
+              "summary": "写下 30 岁面对父母“差不多就行了”的紧箍咒时，既疲于应付又不敢草率交付人生的纠结。",
+              "url": "https://zhuanlan.zhihu.com/p/17344524729?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        },
+        {
+          "id": "married-compare",
+          "name": "早婚与婚后回望",
+          "answers": [
+            {
+              "title": "22 岁结婚八年后：遗憾没疯玩过的青春",
+              "author": "随缘",
+              "summary": "30 岁男性坦诚回顾早婚八年，别人二十多岁旅行聚会时自己已陷进奶粉与婆媳琐事，五味杂陈。",
+              "url": "https://zhuanlan.zhihu.com/p/485358104?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "man"
+            },
+            {
+              "title": "不到 24 岁结婚、不到 35 岁离婚的启示",
+              "author": "人物",
+              "summary": "受访者回忆婚礼前夕就隐约觉得不对劲，却因惯性走入早婚，最终在十年后重新审视忠诚与自我。",
+              "url": "https://zhuanlan.zhihu.com/p/442625485?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "中专毕业 22 岁早婚早育的农村女孩",
+              "author": "90后女秀才",
+              "summary": "刷到同学朋友圈后写下真实心境：18 岁就被媒人催婚的乡村环境，如何推着女孩早早进入家庭。",
+              "url": "https://zhuanlan.zhihu.com/p/2061022637309047726?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rel-dink-vs-children",
+      "title": "丁克到底会不会后悔？丁克十年 vs 养娃的真实幸福与苦恼",
+      "premise": "不站队、不贩卖焦虑，把铁丁多年、丁克十年后反悔、以及养娃在至暗时刻被治愈的亲历并排呈现。",
+      "category": "relationships",
+      "topics": [
+        "relationships",
+        "family"
+      ],
+      "branches": [
+        {
+          "id": "dink-paths",
+          "name": "坚持丁克与丁克变数",
+          "answers": [
+            {
+              "title": "邻居夫妇丁克十几年：猫狗相伴、工作随性",
+              "author": "南姿君",
+              "summary": "记录一对没有养育压力、累了就辞职歇着的丁克夫妇，也客观反思不生孩子并不能免除所有生活课题。",
+              "url": "https://www.zhihu.com/question/2026913889602794050/answer/2110710441257202286?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "丁克十年的北京独生女，在母亲病床前彻底动摇",
+              "author": "偶来观潮",
+              "summary": "面对父母老去与病榻守护，没有兄弟姐妹分担的独生女写下从坚持丁克到成为高龄产妇的十年挣扎。",
+              "url": "https://zhuanlan.zhihu.com/p/2020421249570980593?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "因原生家庭抗拒生育，婚后选择不生",
+              "author": "荆棘鸟",
+              "summary": "自述受原生家庭与生育恐惧影响决定不要孩子的真实心路，以及步入中年后面对舆论的平和心态。",
+              "url": "https://www.zhihu.com/question/607580601/answer/2112524806902043472?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            }
+          ]
+        },
+        {
+          "id": "raise-kids",
+          "name": "生娃养育的真实体验",
+          "answers": [
+            {
+              "title": "真心喜欢孩子，婚后顺其自然生育从不后悔",
+              "author": "星澜",
+              "summary": "从小就喜欢照顾院子里的小朋友，婚后生娃虽有养育琐碎，但整体仍感到发自内心的满足。",
+              "url": "https://www.zhihu.com/question/2101093995279541231/answer/2109635913055839615?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "母亲重病至暗时刻，八九岁孩子的拥抱托住了我",
+              "author": "琉璃凝华",
+              "summary": "答主坦承养娃费钱费力，但在人生最灰暗的几年里，孩子成为情感延续与疗愈的重要力量。",
+              "url": "https://www.zhihu.com/question/2108881590663242489/answer/2109940969697178016?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "later-35-layoff-paths",
+      "title": "35 岁被裁之后：降薪苟住、考编转型还是学门手艺重来？",
+      "premise": "直面招聘软件上的 35 岁门槛，对照四类被裁中年人的真实去向——没有神话，只有活法。",
+      "category": "later",
+      "topics": [
+        "later",
+        "career-change",
+        "work"
+      ],
+      "branches": [
+        {
+          "id": "stay-or-downgrade",
+          "name": "降薪守在原行业 / 考公",
+          "answers": [
+            {
+              "title": "被裁程序员群像：降薪苟住与转体制的真实分化",
+              "author": "zhihuCoder",
+              "summary": "不灌鸡汤也不贩卖焦虑，盘点 38 岁大厂前同事降薪保工作与成功转型体制的真实对照。",
+              "url": "https://www.zhihu.com/question/1906719818914168980/answer/2036519057994819370?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "在企业干了 14 年，35 岁考上苏南公务员",
+              "author": "jazzy",
+              "summary": "中年以新人身份重新进体制干细碎基础活，分享从企业老兵归零学习、换取安稳的心态调整。",
+              "url": "https://www.zhihu.com/question/1991243146005324336/answer/2097459524118525038?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "35 岁上海写 Vue 失业：双城通勤戛然而止",
+              "author": "假如我是一只鹰",
+              "summary": "记录此前每周坐夜车往返上海与新乡、突然失业后不卖惨也不装洒脱的真实过渡期。",
+              "url": "https://zhuanlan.zhihu.com/p/2106437545932474187?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "man"
+            }
+          ]
+        },
+        {
+          "id": "pivot-craft",
+          "name": "跨行副业 / 手艺重启",
+          "answers": [
+            {
+              "title": "35 岁筛掉的不是技术，是只剩一种活法的人",
+              "author": "Jacky Yang",
+              "summary": "观察身边平稳渡过 35 岁门槛的程序员，总结往硬件现场靠拢与提前留好第二条线的真实出路。",
+              "url": "https://www.zhihu.com/question/1906719818914168980/answer/2108280083450434310?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "一边找工作一边接小项目：普通人的缓冲垫",
+              "author": "程序猿火锅",
+              "summary": "戳破“被裁做自媒体一夜翻盘”的神话，记录多数人靠熟人系统单与兼职慢慢垫起安全网的现实。",
+              "url": "https://www.zhihu.com/question/1906719818914168980/answer/2042362790405464323?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "35 岁沪漂软件测试被裁后的复盘",
+              "author": "芝士青年OoO",
+              "summary": "无房贷但每月房租社保五千，复盘缺乏自动化不可替代性被年轻六岁同事顶替的教训与突围思路。",
+              "url": "https://www.zhihu.com/question/1897190422754882527/answer/2038182152840468032?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "later-fire-vs-return-work",
+      "title": "提前退休 FIRE 之后：真正躺平自由了，还是又回去上班？",
+      "premise": "把在通州低欲望退休、辞职居家重估 FIRE，与攒够钱却因养娃/失序重返职场的真实故事摆在一起。",
+      "category": "later",
+      "topics": [
+        "later",
+        "retirement"
+      ],
+      "branches": [
+        {
+          "id": "stay-retired",
+          "name": "坚持低欲望提前退休",
+          "answers": [
+            {
+              "title": "搬到北京通州退休：拒绝高成本社交的取舍",
+              "author": "井开",
+              "summary": "分享在通州过极简退休生活的真实账本，指出砍掉无效聚餐与密室社交后，独处反而格外轻盈。",
+              "url": "https://zhuanlan.zhihu.com/p/1985648845552644997?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "title": "跨越 15 年的攒股 FIRE 计划",
+              "author": "孟希攒股FIRE",
+              "summary": "拆解如何让资产自由现金流逐步替代年薪三十万的劳动收入，把提前退休做成长期工程。",
+              "url": "https://zhuanlan.zhihu.com/p/2047052041957257754?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            }
+          ]
+        },
+        {
+          "id": "return-to-work",
+          "name": "尝试躺平后重返职场",
+          "answers": [
+            {
+              "title": "第一批提前退休的 80 后，回来上班了",
+              "author": "一条",
+              "summary": "重返职场反而让生活找回秩序感，当事人反思“穷 FIRE”最大的漏洞在于毫无抗病抗风险能力。",
+              "url": "https://zhuanlan.zhihu.com/p/18093162698?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "提前退休的年轻人，把头衔改成了“个体摊主”",
+              "author": "高恒说",
+              "summary": "从辞职时的骄傲到每天早起进货对付租金，坦言“以为自由是一种状态，现在才知道自由是一种能力”。",
+              "url": "https://zhuanlan.zhihu.com/p/1906204988469940404?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "攒够 300 万美元退休十年，因养娃重返职场",
+              "author": "英国那些事儿",
+              "summary": "“提早退休”运动代表人物因学区房与两个孩子的教育开销，十年后重新回归兼职工作。",
+              "url": "https://zhuanlan.zhihu.com/p/2018116544572437964?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "man"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

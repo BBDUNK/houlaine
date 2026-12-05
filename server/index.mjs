@@ -46,5 +46,5 @@ const server = createServer({ requestTimeout: 35000, headersTimeout: 15000 }, as
     res.end();
   }
 });
-server.listen(config.port, config.host, () => console.log('回到未来已启动，端口 ' + config.port));
+server.listen(config.port, config.host, () => console.log('后来呢已启动，端口 ' + config.port));
 

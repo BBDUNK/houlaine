@@ -4,31 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="回到未来 · 站在人生岔路口，沿着知乎过来人的真实时间轴，并排对照两条平行世界线的后来。">
-  <title>回到未来 · 知乎平行世界线</title>
+  <meta name="description" content="后来呢 · 站在人生岔路口，沿着知乎过来人的真实时间轴，并排对照两条乃至多条平行人生的后来。">
+  <title>后来呢 · 知乎平行人生时间轴</title>
   <link rel="icon" type="image/svg+xml" href="./book.svg">
 </head>
 <body>
   <a href="#main" class="skip" id="skip">跳到正文</a>
   <header class="topbar">
     <div class="wrap masthead">
-      <a href="#/" class="brand" aria-label="回到未来，返回首页">
+      <a href="#/" class="brand" aria-label="后来呢，返回首页">
         <img src="./book.svg" alt="" width="28" height="28">
-        <span class="brand-name">回到未来</span>
-        <span class="brand-tag">知乎平行世界线</span>
+        <span class="brand-name">后来呢</span>
+        <span class="brand-tag">知乎平行人生</span>
       </a>
       <nav aria-label="主导航">
-        <a href="#/" id="nav-plaza">世界线广场</a>
-        <a href="#/custom" id="nav-custom">专属提问</a>
-        <a href="#/audit" id="nav-audit">AI 溯源</a>
+        <a href="#/" id="nav-plaza"><span class="nav-full">平行广场</span><span class="nav-short">广场</span></a>
+        <a href="#/custom" id="nav-custom"><span class="nav-full">专属提问</span><span class="nav-short">提问</span></a>
+        <a href="#/audit" id="nav-audit"><span class="nav-full">AI 溯源</span><span class="nav-short">溯源</span></a>
+        <a href="#/kanshan" id="nav-kanshan" class="nav-kanshan"><span class="nav-full">我的刘看山</span><span class="nav-short">刘看山</span></a>
       </nav>
     </div>
+    <div class="read-progress" id="read-progress" aria-hidden="true"><span></span></div>
   </header>
-  <main id="main" tabindex="-1" class="wrap"><p class="loading-status" role="status">正在加载平行世界线档案…</p></main>
+  <main id="main" tabindex="-1" class="wrap"><p class="loading-status" role="status">正在加载平行人生档案…</p></main>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog id="manual" aria-labelledby="manual-title">
-    <h2 id="manual-title">发给朋友盲选</h2>
-    <p>复制下方邀请发给朋友。对方点开后会先看到岔路口，选完再展开完整平行对照，不会泄露你的选择。</p>
+    <h2 id="manual-title">分享给朋友</h2>
+    <p id="manual-desc">复制下方邀请发给朋友。对方点开后会先看到岔路口，选完再展开完整平行对照，不会泄露你的选择。</p>
     <textarea aria-label="邀请文案与问题链接" readonly rows="5"></textarea>
     <p id="copy-help" role="status" hidden></p>
     <form method="dialog">

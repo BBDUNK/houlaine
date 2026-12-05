@@ -1,16 +1,21 @@
 import { back, esc, sourceLink } from './common.js';
+import { laneTone } from '../comparison.js';
 
 export function answersView(collection) {
+  const count = collection.branches.length;
   return `<div class="theater-page">
     <div class="theater-crumb">${back}</div>
     <header class="theater-header">
-      <span class="pill-tag">知乎原答索引 · 左右对照速览</span>
+      <div class="card-badges">
+        <span class="pill-tag">知乎原答索引 · ${count} 轨对照速览</span>
+        ${count >= 3 ? `<span class="thread-badge thread-badge--tri">${count} 条分支并排</span>` : ''}
+      </div>
       <h1>${esc(collection.title)}</h1>
       <p class="theater-premise">${esc(collection.premise)}</p>
     </header>
-    <div class="answers-columns">
+    <div class="answers-columns answers-columns--${Math.min(count, 4)}">
       ${collection.branches.map((branch, idx) => {
-        const tone = idx % 2 === 0 ? 'a' : 'b';
+        const tone = laneTone(idx);
         return `<section class="answers-lane answers-lane--${tone}" aria-label="${esc(branch.name)}">
           <div class="answers-lane-head">
             <span class="lane-dot lane-dot--${tone}" aria-hidden="true"></span>
@@ -21,7 +26,7 @@ export function answersView(collection) {
             ${branch.answers.map(ans => `<article class="answer-card">
               <div class="answer-card-meta">
                 <strong>${esc(ans.author)}</strong>
-                <span>编辑导读</span>
+                <span>知乎编辑导读</span>
               </div>
               <h3>${esc(ans.title)}</h3>
               <p>${esc(ans.summary)}</p>

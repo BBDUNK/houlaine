@@ -4,13 +4,13 @@ export function parseHash(hash) {
   const path = delimiter === -1 ? hash : hash.slice(0, delimiter);
   const params = new URLSearchParams(delimiter === -1 ? '' : hash.slice(delimiter + 1));
 
-  if (path === '' || path === '#' || path === '#/' || path === '#/plaza' || path === '#/setup') {
+  if (path === '' || path === '#' || path === '#/' || path === '#/plaza') {
     return { page: 'plaza', filters: params };
   }
+  if (path === '#/kanshan' || path === '#/setup') return { page: 'kanshan' };
   if (path === '#/audit') return { page: 'audit' };
   if (path === '#/custom') return { page: 'custom', q: params.get('q') ?? '' };
 
-  // Unified Theater route: #/w/:id (also accepts legacy #/q/:id and #/compare/:id cleanly!)
   const match = /^#\/(w|q|compare|answers|orbit)\/([^/?#]+)(?:\/([^/?#]+))?$/.exec(path);
   if (match) {
     try {
@@ -54,7 +54,7 @@ export function answersLink(id) {
 
 export function plazaLink(filters = {}) {
   const query = new URLSearchParams(
-    Object.entries(filters).filter(([k, v]) => v && !(k === 'stage' && v === 'all'))
+    Object.entries(filters).filter(([k, v]) => v && !((k === 'stage' || k === 'threads') && v === 'all'))
   ).toString();
   return '#/' + (query ? '?' + query : '');
 }

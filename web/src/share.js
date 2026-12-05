@@ -1,25 +1,43 @@
-import { shareBlindLink } from './router.js';
+import { shareBlindLink, theaterLink } from './router.js';
 
-export async function copyInvitation(invitation, device) {
+export function buildInvitation(question, locationObj, { blind = true, params = null } = {}) {
+  const base = locationObj.href.split('#')[0];
+  if (blind) {
+    const url = base + shareBlindLink(question.id);
+    const routes = question.routes.map(r => `「${r.name}」`).join(' / ');
+    return {
+      url,
+      invitation: `《后来呢》平行人生盲选：${question.title}\n${routes}——如果是你，会先走哪一条？选完展开知乎过来人的真实后来：\n${url}`
+    };
+  }
+  const clean = new URLSearchParams(params ?? {});
+  clean.delete('pick');
+  const url = base + theaterLink(question, clean);
+  return {
+    url,
+    invitation: `《后来呢》平行时间轴对照：${question.title}\n这组知乎过来人的真实后来对照很有意思，点开直接看同屏对比：\n${url}`
+  };
+}
+
+export async function copyInvitation(text, nav = navigator) {
   try {
-    await device.clipboard.writeText(invitation);
+    await nav.clipboard.writeText(text);
     return true;
   } catch {
     return false;
   }
 }
 
-export async function shareQuestion(question, location, device) {
-  const url = location.origin + location.pathname + shareBlindLink(question.id);
-  const text = question.title + '\n如果此刻由你决定，你会先选哪条路？点开直接盲选，再对照两条平行人生。';
-  if (typeof device.share === 'function') {
+export async function shareQuestion(question, locationObj = location, nav = navigator, options = {}) {
+  const { url, invitation } = buildInvitation(question, locationObj, options);
+  if (typeof nav.share === 'function' && options.blind !== false) {
     try {
-      await device.share({ title: '回到未来', text, url });
-      return { status: 'shared' };
+      await nav.share({ title: question.title + ' · 后来呢', text: invitation, url });
+      return { status: 'shared', invitation };
     } catch (error) {
-      if (error.name === 'AbortError') return { status: 'cancelled' };
+      if (error?.name === 'AbortError') return { status: 'cancelled', invitation };
     }
   }
-  const invitation = text + '\n' + url;
-  return await copyInvitation(invitation, device) ? { status: 'copied' } : { status: 'manual', invitation };
+  if (await copyInvitation(invitation, nav)) return { status: 'copied', invitation };
+  return { status: 'manual', invitation };
 }

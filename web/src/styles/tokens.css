@@ -1,5 +1,5 @@
 :root {
-  /* Zhihu Native Editorial Palette */
+  /* Houlaine · Zhihu Native Editorial Palette (4-Track Multi-Thread Ready) */
   --bg: #f6f6f6;
   --surface: #ffffff;
   --surface-subtle: #f8f9fb;
@@ -13,19 +13,33 @@
   --border: #ebebeb;
   --border-strong: #d9dfe8;
 
-  /* Route A: Zhihu Signature Blue */
+  /* Track A: Zhihu Signature Blue */
   --lane-a: #0066ff;
   --lane-a-hover: #0052cc;
   --lane-a-soft: #eef5ff;
   --lane-a-border: #bfd9ff;
   --lane-a-ink: #0047b3;
 
-  /* Route B: Calm Deep Teal */
+  /* Track B: Calm Deep Teal */
   --lane-b: #0e7c66;
   --lane-b-hover: #0a6150;
   --lane-b-soft: #ebf7f4;
   --lane-b-border: #b3dfd4;
   --lane-b-ink: #095949;
+
+  /* Track C: Warm Ochre Amber (3rd Parallel Worldline) */
+  --lane-c: #c26d00;
+  --lane-c-hover: #9a5600;
+  --lane-c-soft: #fff6e8;
+  --lane-c-border: #f3d39e;
+  --lane-c-ink: #8a4b00;
+
+  /* Track D: Editorial Indigo (4th Parallel Worldline) */
+  --lane-d: #6d4aff;
+  --lane-d-hover: #5332d9;
+  --lane-d-soft: #f3f0ff;
+  --lane-d-border: #d3c7ff;
+  --lane-d-ink: #4c2fd6;
 
   /* Editorial Semantic Accents */
   --amber: #b45309;
@@ -40,7 +54,7 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Layout & Elevation */
-  --max-width: 1120px;
+  --max-width: 1140px;
   --topbar-height: 58px;
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -49,5 +63,5 @@
 
   --shadow-xs: 0 1px 2px rgba(18, 18, 18, 0.04);
   --shadow-sm: 0 2px 8px rgba(18, 18, 18, 0.05);
-  --shadow-md: 0 8px 24px rgba(18, 18, 18, 0.08);
+  --shadow-md: 0 10px 28px rgba(18, 18, 18, 0.1);
 }
