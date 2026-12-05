@@ -1,0 +1,84 @@
+import {sampleFromPayload} from '../shared/ask-schema.mjs';
+import {createQuestionAgent} from './services/questionAgent.mjs';
+
+const json=(payload,status=200)=>Response.json(payload,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+const responses=['GET','HEAD'];
+function reject(status,message) { return json({error:message},status); }
+async function readBody(req) {
+ if(!/^application\/json(?:\s*;|$)/i.test(req.headers.get('content-type')??''))return {response:reject(415,'请求格式必须是 JSON。')};
+ const max=2048;
+ if(Number(req.headers.get('content-length'))>max || !req.body)return {response:reject(413,'问题太长或为空。')};
+ const reader=req.body.getReader(), parts=[];let size=0;
+ try{
+  for(;;){
+   const {done,value}=await reader.read();
+   if(done)break;
+   size+=value.byteLength;
+   if(size>max){await reader.cancel().catch(()=>{});return {response:reject(413,'问题太长。')};}
+   parts.push(value);
+  }
+ }finally{reader.releaseLock();}
+ const data=new Uint8Array(size);let i=0;
+ for(const part of parts){data.set(part,i);i+=part.byteLength;}
+ try {return {body:JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(data))};}
+ catch {return {response:reject(400,'无法读取问题。')};}
+}
+
+export function makeSitesWorker(assetMap,{fetchImpl=fetch}={}) {
+ let service;
+ let lastSecret;
+ const rates=new Map();
+ return {async fetch(request,env={}) {
+  const u=new URL(request.url), path=u.pathname, user=request.headers.get('oai-authenticated-user-id');
+  if(path==='/api/health'&&request.method==='GET')return json({ok:true,askAvailable:Boolean(env.ZHIHU_ACCESS_SECRET),sampleStorage:Boolean(env.DB),generationAvailable:false});
+  if(path==='/api/ask/samples' && request.method==='GET'){
+   if(!user)return reject(401,'请登录知途验收账号。');
+   if(!env.DB)return json({samples:[]});
+   try{
+    const {results}=await env.DB.prepare('SELECT payload FROM ask_samples WHERE owner_id=? ORDER BY updated_at DESC LIMIT 40').bind(user).all();
+    const samples=(results??[]).flatMap(row=>{
+     try{const sample=sampleFromPayload(JSON.parse(row.payload));return sample?[sample]:[];}catch{return [];}
+    });
+    return json({samples});
+   }catch{return reject(503,'暂时无法读取已整理样本。');}
+  }
+  if(path==='/api/ask'){
+   if(request.method!=='POST')return reject(405,'请提交问题。');
+   if(!user)return reject(401,'请使用有权访问知途预览的账号登录。');
+   if(request.headers.get('origin')!==u.origin)return reject(403,'请从知途页面提交问题。');
+   const now=Date.now(), entry=rates.get(user);
+   const rate=entry?.until>now?entry:{count:0,until:now+60000};
+   if(rate.count>=5)return reject(429,'查询频繁，请稍后重试。');
+   rate.count++;rates.set(user,rate);
+   if(rates.size>24)rates.delete(rates.keys().next().value);
+   const result=await readBody(request);
+   if(result.response)return result.response;
+   const secret=typeof env.ZHIHU_ACCESS_SECRET==='string'?env.ZHIHU_ACCESS_SECRET.trim():undefined;
+   if(!service||lastSecret!==secret){lastSecret=secret;service=createQuestionAgent({secret,fetchImpl});}
+   try{
+    const data=await service.search(result.body?.question);
+    const sample=data.status==='created'?sampleFromPayload(data.sample):null;
+    let persisted=false;
+    if(sample && env.DB)try{
+     const put=env.DB.prepare('INSERT INTO ask_samples (owner_id,sample_id,payload,updated_at) VALUES (?,?,?,?) ON CONFLICT(owner_id,sample_id) DO UPDATE SET payload=excluded.payload, updated_at=excluded.updated_at')
+      .bind(user,sample.id,JSON.stringify(sample),now);
+     const trim=env.DB.prepare('DELETE FROM ask_samples WHERE owner_id=? AND sample_id NOT IN (SELECT sample_id FROM ask_samples WHERE owner_id=? ORDER BY updated_at DESC LIMIT 40)')
+      .bind(user,user);
+     await env.DB.batch([put,trim]);
+     persisted=true;
+    }catch{/* Browser fallback keeps this result readable; input is never stored. */}
+    return json({...data,persisted});
+   }
+   catch(e){return reject(e.status??502,e.status?e.message:'知乎接口暂未响应，本次不会跳转。');}
+  }
+  if(path.startsWith('/api/'))return reject(404,'未找到接口。');
+  if(!responses.includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
+  const asset=assetMap[path==='/'?'/index.html':path];
+  if(!Array.isArray(asset))return new Response('未找到页面',{status:404});
+  const [type,data,etag]=asset;
+  const headers={'Content-Type':type,'ETag':etag,'X-Content-Type-Options':'nosniff',
+   'Cache-Control':path.startsWith('/assets/')?'public, max-age=31536000, immutable':'no-cache'};
+  if(request.headers.get('if-none-match')===etag)return new Response(null,{status:304,headers});
+  return new Response(request.method==='HEAD'?null:Uint8Array.from(atob(data),c=>c.charCodeAt(0)),{headers});
+ }};
+}

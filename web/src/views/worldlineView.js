@@ -2,6 +2,7 @@ import { esc } from './common.js';
 import { reading } from '../store.js';
 import { branchLink, questionLink, nextReadingLink, readingLink } from '../router.js';
 import { authorCards, galaxyRow, wholeStory } from './compactReader.js';
+import { followUpLink } from '../askFlight.js';
 import { stepControls } from './stepControls.js';
 
 // Hand-reviewed links from an available answer's recorded outcome to another question.
@@ -35,7 +36,7 @@ export function worldlineView(q, state, options = {}) {
       ${explanation ? `<p class="compact-context">${esc(explanation)}</p>` : ''}
       ${choices.length ? `<ul class="compact-galaxies" aria-label="新的问题">${choices.map(item=>galaxyRow(item)).join('')}</ul>`
         : '<p class="compact-no-next">暂时没有能接上的下一站。</p>'}
-      <div class="compact-return">${goBack}</div>
+      <div class="compact-return button-row">${goBack}<a class="secondary" href="${esc(followUpLink(q.title))}">我想自己追问</a></div>
     </section>`;
   }
   return `<section class="compact-topic compact-reader">

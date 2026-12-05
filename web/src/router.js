@@ -8,6 +8,7 @@ export function parseHash(hash) {
   const delimiter = hash.indexOf('?');
   const path = delimiter === -1 ? hash : hash.slice(0, delimiter);
   const params = new URLSearchParams(delimiter === -1 ? '' : hash.slice(delimiter + 1));
+  if (path === '#/ask') return { page: 'ask', about: params.get('about') };
   if (path === '#/plaza') return { page: 'plaza', filters: params };
   const network = /^#\/network\/([a-z-]+)(?:\/([a-z-]+)(\/next)?)?$/.exec(path);
   if (network) return { page: 'network', id: network[1], person: network[2], next: Boolean(network[3]) };
@@ -67,7 +68,7 @@ function planetQuery(gender, person) {
 
 export const branchLink = (item, branch, gender, person) => {
   const root = item.format === 'answers' ? '#/answers/' + encodeURIComponent(item.id) : questionLink(item.id);
-  const actualBranch = branch || (item.readingMode === 'api-summary' ? item.branches?.[0]?.id : null);
+  const actualBranch = branch || (item.readingMode ? item.branches?.[0]?.id : null);
   const path = actualBranch ? root + '/' + encodeURIComponent(actualBranch) : root;
   return item.format === 'answers' ? path + planetQuery(gender, person) : path;
 };

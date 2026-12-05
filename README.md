@@ -109,3 +109,11 @@ node --test web/tests/comparison.test.mjs
 npm run build
 npm start
 ```
+
+### dot 私有验收：从具体问题出发
+
+首页的「我有想问的具体问题」优先检索站内已处理的问题；没有足够接近的结果时，`POST /api/ask` 使用知乎官方搜索、同题回答和直答整理。只有一组可确认的原文出处但整理未通过校验时，显示原文而不伪造新样本。只有检索成功且没找到匹配资料时，才引导到知乎官方登录并由读者点「提问」。
+
+- Node 本地运行时，把 `ZHIHU_ACCESS_SECRET` 通过运行环境配置；没有配置时，站内检索仍能使用。此接口先核验开放平台免费额度，失败与找不到分开处理。
+- 私人预览 Worker 从运行时密钥读取配置，并使用 `DB` 绑定为已登录的本人保存**整理后的题目与公开原答来源**，不记录原始提问。只有本地静态/Node 预览或写入失败时，才退回浏览器存储。
+- (不修改 `demo` 的部署) 先 `npm run build`，再 `node pipeline/sites-worker.mjs <绝对路径>/dist/server/index.js` 打包预览 Worker。站点部署配置需带原站点身份、`"d1": "DB"` 和 `drizzle/` 迁移。不要把密钥、原始搜索响应或构建文件提交 GitHub。

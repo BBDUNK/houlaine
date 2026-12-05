@@ -39,20 +39,21 @@ export function wholeStory(person) {
   return { paragraphs, evidence: [...evidence].map(([quote,url])=>({quote,url})) };
 }
 const n = new Intl.NumberFormat('zh-CN');
-export function authorCards(people, { open, nextHref, nextAction, galaxyHref, previousGalaxyHref, planetHref, backAction, editorial = false, readingMode } = {}) {
+export function authorCards(people, { open, nextHref, nextAction, galaxyHref, previousGalaxyHref, planetHref, backAction, followupHref, editorial = false, readingMode } = {}) {
   const columns = sortAuthors(people).map(person => {
     const count = votesFor(person);
     const { paragraphs, evidence } = (editorial || readingMode)
-      ? { paragraphs: String(person.summary ?? '').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean), evidence: [] }
+      ? { paragraphs: String(person.summary ?? '').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean), evidence:typeof person.evidence==='string' && sourceKey(person.url) ? [{quote:person.evidence,url:person.url}] : [] }
       : wholeStory(person);
     const url = person.sourceUrl ?? person.url;
     const originalLabel = url?.includes('/answer/') ? '知乎原答' : '知乎原文';
     const badge = (person.author ?? '').trim().slice(0,1) || '知';
     const preview = paragraphs[0];
-    const modeLabel = readingMode ? '基于知乎 API 摘要整理' : editorial ? '编辑导读' : 'AI 整理';
+    const modeLabel = readingMode==='zhida' ? '知乎直答整理 · 非全文' : readingMode ? '基于知乎材料的 AI 整理 · 非全文' : editorial ? '编辑导读' : 'AI 整理';
     const isOpen = open != null && open === person.id;
     const next = nextHref?.(person);
     const single = planetHref?.(person);
+    const followup=followupHref?.(person);
     return `<li><details class="compact-answer"${isOpen?' open':''} data-author-id="${esc(person.id)}"${single ? ` data-planet-href="${esc(single)}" data-galaxy-href="${esc(galaxyHref)}"` : ''}>
       <summary><span class="compact-planet" aria-hidden="true">${esc(badge)}</span><span class="compact-author-text"><strong>${esc(person.author)}</strong>
       ${(editorial || readingMode) && person.title ? `<span class="compact-answer-title">${esc(person.title)}</span>` : ''}
@@ -67,7 +68,7 @@ export function authorCards(people, { open, nextHref, nextAction, galaxyHref, pr
           ${previousGalaxyHref ? `<a class="secondary" href="${esc(previousGalaxyHref)}">返回上一个星系</a>`
             : backAction ? `<button class="secondary" type="button" data-action="${esc(backAction)}">返回上一个星系</button>` : ''}
         ${next ? `<a class="primary compact-next" href="${esc(next)}">前往下一个星系</a>`
-          : nextAction ? `<button class="primary compact-next" type="button" data-action="${esc(nextAction)}" data-author="${esc(person.id)}">前往下一个星系</button>` : ''}
+          : nextAction ? `<button class="primary compact-next" type="button" data-action="${esc(nextAction)}" data-author="${esc(person.id)}">前往下一个星系</button>` : followup ? `<a class="primary" href="${esc(followup)}">继续追问</a>` : ''}
         </div>
       </div>
     </details></li>`;

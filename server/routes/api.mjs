@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { createQuestionAgent } from '../services/questionAgent.mjs';
 import { memoryCache } from '../services/memoryCache.mjs';
 import { splitQuestion, worldlineBuilder, exampleQuestions } from '../services/worldlineBuilder.mjs';
 
@@ -36,6 +37,7 @@ async function readQuestion(req) {
 }
 
 export function api(client, config) {
+  const askAgent=createQuestionAgent({secret:process.env.ZHIHU_ACCESS_SECRET?.trim()});
   const cache = memoryCache(config.cacheSize);
   const rates = memoryCache(256);
   const pending = new Map();
@@ -116,6 +118,10 @@ export function api(client, config) {
     try {
       if (path === '/api/health' && req.method === 'GET') {
         json(res, 200, { ok: true, generationAvailable: Boolean(client) });
+      } else if(path==='/api/ask' && req.method==='POST'){
+        const origin=req.headers.origin;
+        if(origin && new URL(origin).host!==req.headers.host)throw requestError(403,'请从知途页面提交问题。');
+        json(res,200,await askAgent.search(await readQuestion(req)));
       } else if (path === '/api/hot-forks' && req.method === 'GET') {
         if (!client) throw requestError(503, '当前环境未启用知乎接口。');
         json(res, 200, await hot());

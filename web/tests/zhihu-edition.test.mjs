@@ -40,7 +40,7 @@ test('API batches render known votes first, real sources and an optional dedicat
  const next=people.find(p=>p.next?.includes('edition-drawing'));
  const reader=answersView(item,'discussion',first.id,null,{catalog});
  assert.match(reader,new RegExp(`class="compact-answer" open data-author-id="${first.id}"`));
- assert.match(reader,/基于知乎 API 摘要整理/);
+ assert.match(reader,/基于知乎材料的 AI 整理/);
  assert.match(reader,/知乎原答/);
  assert.match(reader,new RegExp(String(votesFor(first))+' 赞同'));
  const after=answersView(item,'discussion',next.id,null,{after:true,catalog});

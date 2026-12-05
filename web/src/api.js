@@ -53,3 +53,18 @@ export async function loadHotTopics() {
   try { const snapshot=await fetchList(import.meta.env.BASE_URL+'data/hot-snapshot.json',false); if(snapshot)return snapshot; } catch {}
   return {items:[]};
 }
+
+export async function askZhihu(question,signal) {
+ const response=await fetch(endpoint('ask'),{method:'POST',signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({question})});
+ const data=await response.json().catch(()=>null);
+ if(!response.ok || !data)throw new Error(data?.error??'该预览暂时无法实时检索知乎，请稍后再试。');
+ return data;
+}
+
+export async function loadPrivateSamples() {
+ try{
+  const response=await fetch(endpoint('ask/samples'),{signal:AbortSignal.timeout(1800),cache:'no-store'});
+  if(!response.ok)return [];
+  const data=await response.json();return Array.isArray(data?.samples)?data.samples:[];
+ }catch{return [];}
+}

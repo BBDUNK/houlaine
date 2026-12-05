@@ -36,7 +36,10 @@ export function journeyEntryView(selections, questions) {
       <div class="journey-entry-portrait" role="img" aria-label="刘看山">${companionFigure({}, 'home')}</div>
       ${topics ? `<nav class="journey-topics" aria-label="精选问题">${topics}</nav>` : ''}
     </div>
-    <a class="primary journey-entry-action" href="#/setup">定制自己的问题 <span aria-hidden="true">→</span></a>
+    <div class="journey-home-actions">
+      <a class="primary journey-entry-action" href="#/ask">我有想问的具体问题</a>
+      <a class="secondary journey-entry-action" href="#/setup">了解自己可能遇到的问题 <span aria-hidden="true">→</span></a>
+    </div>
   </section>`;
 }
 

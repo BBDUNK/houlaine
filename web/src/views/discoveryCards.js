@@ -3,6 +3,7 @@ import { branchLink } from '../router.js';
 import { esc, sourceLink } from './common.js';
 import { authorCards, galaxyRow } from './compactReader.js';
 import { stepControls } from './stepControls.js';
+import { followUpLink } from '../askFlight.js';
 import { eligibleBranches, galaxyPlanets } from '../galaxy.js';
 
 export function discoveryCard(item, gender = '', stats) {
@@ -32,27 +33,42 @@ export function answersView(item, branchId, personId, gender, options = {}) {
   const people = galaxy ? galaxyPlanets(galaxy, selectedGender).map(planet=>({...planet.person,id:planet.id})) : [];
   const tones = ['blue','jade','amber','violet'];
   const previousGalaxyHref = item.readingMode ? '#/plaza' : branchLink(item,undefined,selectedGender);
+  const linksFor=person=>{
+    const links=[...(person?.next??[]).map(to=>({to})),...(item.links??[])];
+    const seen=new Set((options.visited??[]).filter(id=>id!==item.id));
+    return links.flatMap(link=>{
+      const destination=options.catalog?.find(row=>row.id===link.to && row.id!==item.id);
+      if(!destination||seen.has(destination.id))return [];
+      seen.add(destination.id);
+      return [{destination,reason:link.reason}];
+    }).slice(0,3);
+  };
   const after = options.after && people.find(person=>person.id===personId);
   if (after) {
+    const links=linksFor(after);
     return `<section class="compact-topic compact-chooser">
       ${stepControls(options.nav,branchLink(item,galaxy.id,selectedGender,after.id))}
       <header class="page-head"><h1>接下来想看什么？</h1></header>
-      ${after.next?.length ? `<ul class="compact-galaxies" aria-label="选择下一站">${after.next.map((id,i)=>{
-        const destination=options.catalog?.find(row=>row.id===id && row.id!==item.id);
-        return destination ? galaxyRow({title:destination.title,href:branchLink(destination),tone:tones[i%4]}) : '';
-      }).join('')}</ul>` : '<p class="compact-no-next">暂时没有能接上的下一站。</p>'}
-      <div class="compact-return"><a class="secondary" href="${esc(branchLink(item,galaxy.id,selectedGender))}">回「${esc(galaxy.name)}」换答主</a></div>
+      ${links.length ? `<section class="compact-related" aria-label="选择下一站">
+        <ul class="compact-bridge-list">${links.map(({destination,reason},i)=>`<li><ul class="compact-galaxies">${galaxyRow({
+          title:destination.title,href:branchLink(destination),tone:tones[i%4]
+        })}</ul>${reason?`<p class="compact-next-context">${esc(reason)}</p>`:''}</li>`).join('')}</ul>
+      </section>` : ''}
+      <div class="compact-return button-row">
+        <a class="secondary" href="${esc(branchLink(item,galaxy.id,selectedGender))}">返回上一个星系</a>
+        <a class="secondary" href="${esc(followUpLink(item.title))}">我想自己追问</a>
+      </div>
     </section>`;
   }
   const nextHref = person => {
-    if(item.readingMode && !person.next?.length)return undefined;
+    if(!linksFor(person).length)return undefined;
     const link = branchLink(item,galaxy.id,selectedGender,person.id);
     return link + (link.includes('?') ? '&' : '?') + 'after=1';
   };
   return `<section class="compact-topic compact-reader">
     <div class="crumb">${item.readingMode ? stepControls(options.nav,'#/plaza') : galaxy ? `<a href="${esc(branchLink(item,undefined,selectedGender))}" class="back">返回路线</a>` : stepControls(options.nav)}</div>
     <header class="page-head"><h1>${esc(galaxy?.name ?? item.title)}</h1></header>
-    ${galaxy && people.length ? authorCards(people,{open:personId,editorial:true,readingMode:item.readingMode,nextHref, galaxyHref:branchLink(item,galaxy.id,selectedGender), previousGalaxyHref:item.readingMode?undefined:previousGalaxyHref,
+    ${galaxy && people.length ? authorCards(people,{open:personId,editorial:true,readingMode:item.readingMode,nextHref,followupHref:()=>followUpLink(item.title), galaxyHref:branchLink(item,galaxy.id,selectedGender), previousGalaxyHref:item.readingMode?undefined:previousGalaxyHref,
         planetHref:person=>branchLink(item,galaxy.id,selectedGender,person.id)})
       : item.isHot ? `<p>暂未收录可核实的同题回答。</p>${sourceLink(item.sourceUrl,'查看知乎原题')}`
       : galaxy ? '<p>暂无符合筛选的答主。</p>'
