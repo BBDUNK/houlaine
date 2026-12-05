@@ -7,6 +7,7 @@ import { branchLink, questionLink, nextReadingLink, readingLink } from '../route
 import { authorCards, galaxyRow, wholeStory } from './compactReader.js';
 import { followUpLink } from '../askFlight.js';
 import { stepControls } from './stepControls.js';
+import {readerHeading,readerTrail} from './galaxyScene.js';
 
 // Hand-reviewed links from an available answer's recorded outcome to another question.
 // Unreviewed answers intentionally don't produce a recommendation.
@@ -48,18 +49,20 @@ export function worldlineView(q, state, options = {}) {
       <div class="compact-return button-row">${goBack}<a class="secondary" href="${esc(followUpLink(q.title,q.id,route.id))}">我想自己追问</a></div>
     </section>`;
   }
-  return `<section class="compact-topic compact-reader">
+  return `<section class="compact-topic compact-reader scene-reader">
     <div class="crumb">${options.custom
       ? '<button class="back" type="button" data-action="choose-again">返回路线</button>'
       : `<a class="back" href="${esc(questionLink(q.id))}">返回路线</a>`}</div>
-    <header class="page-head"><h1>${esc(route.name)}</h1></header>
+    ${readerHeading(q,route,options)}
     ${whyThisFollows(carry)}
     ${options.dynamic?'<p class="exploration-live-tag">已有精选 · 来自真实知乎来源</p>':''}
+    <div class="scene-reader-columns"><div class="scene-reader-main">
     ${authorCards(route.narrators,{stateForPerson:options.dynamic?person=>stateFor(person,q,route):null,topicTitle:q.title,open:options.person,
       nextHref:options.custom?null:person=>options.dynamic&&!stateFor(person,q,route)?.end?undefined:preserve(nextReadingLink(q,route,person)),
       followupHref:options.dynamic?person=>continuationLink(q,person,route.id):null,
       galaxyHref:options.custom?null:preserve(root), previousGalaxyHref:options.custom?null:questionLink(q.id), planetHref:options.custom?null:person=>preserve(readingLink(q,route,person)),
       backAction:options.custom?'choose-again':null, nextAction:options.custom?'reader-next':null})}
     ${options.dynamic?'<a class="secondary exploration-report-link" href="#/report">生成探索报告</a>':''}
+    </div>${readerTrail(options.trail,options.trailCursor,q)}</div>
   </section>`;
 }

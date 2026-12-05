@@ -8,6 +8,7 @@ import { stateFor } from '../answerStates.js';
 import { attachCarry, carryFor, continuationLink } from '../exploration.js';
 import { continuationView, whyThisFollows } from './explorationView.js';
 import { eligibleBranches, galaxyPlanets } from '../galaxy.js';
+import {galaxyChoice,readerHeading,readerTrail} from './galaxyScene.js';
 
 export function discoveryCard(item, gender = '', stats) {
   const branches = eligibleBranches(item, gender);
@@ -73,16 +74,18 @@ export function answersView(item, branchId, personId, gender, options = {}) {
       </div>
     </section>`;
   }
+  if(!galaxy&&!item.isHot)return galaxyChoice(item,branches,{nav:options.nav,gender:selectedGender,selections:options.selections});
   const nextHref = person => {
     if(indexed||live ? !stateFor(person,item,galaxy)?.end : !linksFor(person).length)return undefined;
     const link = preserve(branchLink(item,galaxy.id,selectedGender,person.id));
     return link + (link.includes('?') ? '&' : '?') + 'after=1';
   };
-  return `<section class="compact-topic compact-reader">
+  return `<section class="compact-topic compact-reader scene-reader">
     <div class="crumb">${item.readingMode ? stepControls(options.nav,'#/plaza') : galaxy ? `<a href="${esc(branchLink(item,undefined,selectedGender))}" class="back">返回路线</a>` : stepControls(options.nav)}</div>
-    <header class="page-head"><h1>${esc(galaxy?.name ?? item.title)}</h1></header>
+    ${readerHeading(item,galaxy,options)}
     ${inherited}
     ${indexed||live?`<p class="exploration-live-tag">${live?'来自知乎实时检索':'已有精选 · 来自真实知乎来源'}${live&&item.fetchedAt?' · '+esc(item.fetchedAt.slice(0,10)):''}</p>`:''}
+    <div class="scene-reader-columns"><div class="scene-reader-main">
     ${galaxy && people.length ? authorCards(people,{expandedStates:live,stateForPerson:indexed?person=>stateFor(person,item,galaxy):null,topicTitle:item.title,open:personId,editorial:true,readingMode:item.readingMode,nextHref,followupHref:person=>indexed||live?continuationLink(item,person,galaxy.id):followUpLink(item.title,item.id,galaxy.id), galaxyHref:preserve(branchLink(item,galaxy.id,selectedGender)), previousGalaxyHref:item.readingMode?undefined:previousGalaxyHref,
         planetHref:person=>preserve(branchLink(item,galaxy.id,selectedGender,person.id))})
       : item.isHot ? `<p>暂未收录可核实的同题回答。</p>${sourceLink(item.sourceUrl,'查看知乎原题')}`
@@ -91,5 +94,6 @@ export function answersView(item, branchId, personId, gender, options = {}) {
            title:g.name,href:branchLink(item,g.id,selectedGender),tone:tones[i%4]
          })).join('')}</ul>`}
      ${indexed||live?'<a class="secondary exploration-report-link" href="#/report">生成探索报告</a>':''}
+     </div>${readerTrail(options.trail,options.trailCursor,item)}</div>
   </section>`;
 }

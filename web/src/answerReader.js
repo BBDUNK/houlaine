@@ -64,6 +64,7 @@ function loadOriginal(panel){
  }).catch(()=>{delete panel.dataset.originalLoaded;});
 }
 export function loadOpenedAnswers(root){
+ if(root.dataset.deferReaderFetch==='true')return;
  for(const panel of root.querySelectorAll('.compact-answer[open] .answer-reader,.dot-answer.is-open .answer-reader')){
   const card=panel.closest('.compact-answer,.dot-answer');
   if(card)loadOriginal(panel);
@@ -78,7 +79,7 @@ function switchReader(button,panel,ai){
 }
 export function bindAnswerReaders(root){
  root.addEventListener('toggle',event=>{
-  if(event.target.matches?.('.compact-answer[open]')){
+  if(root.dataset.deferReaderFetch!=='true'&&event.target.matches?.('.compact-answer[open]')){
    const panel=event.target.querySelector('.answer-reader');
    if(panel)loadOriginal(panel);
   }
