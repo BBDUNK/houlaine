@@ -58,8 +58,8 @@ export function worldlineView(q, state, nextQuestion, orbit) {
               ${scene.text.split(/\n\s*\n/).map(paragraph => `<p class="story-text">${esc(paragraph)}</p>`).join('')}
             </div>
             <div class="reader-evidence">
-              ${scene.evidenceQuote ? `<details><summary>本幕依据</summary><blockquote>${esc(scene.evidenceQuote)}</blockquote></details>` : ''}
-              ${sourceLink(scene.evidenceUrl || narrator.sourceUrl, '知乎原回答')}
+              ${scene.evidenceQuote ? `<details><summary>对照原文摘录</summary><blockquote>${esc(scene.evidenceQuote)}</blockquote></details>` : ''}
+              ${sourceLink(scene.evidenceUrl || narrator.sourceUrl, '查看知乎原文')}
             </div>
             <div class="reader-controls button-row">
               ${state.sceneIndex ? '<button class="secondary" type="button" data-action="previous">← 上一幕</button>' : ''}

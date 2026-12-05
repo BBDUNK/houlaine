@@ -23,8 +23,15 @@ async function staticPage(req,res,path) {
   if (!type || child === '..' || child.startsWith('..' + sep) || isAbsolute(child)) { res.writeHead(404).end(); return; }
   const info = await stat(file).catch(() => null);
   if (!info?.isFile()) { res.writeHead(404).end(); return; }
-  res.writeHead(200, { 'Content-Type': type, 'Content-Length': info.size,
-    'Cache-Control': pathName.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache' });
+  const version = `"${info.size.toString(16)}-${info.mtimeMs.toString(16)}"`;
+  res.setHeader('ETag', 'W/' + version);
+  res.setHeader('Cache-Control', pathName.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'no-cache');
+  const validators = req.headers['if-none-match']?.split(',').map(value => value.trim().replace(/^W\//, ''));
+  if (validators?.includes(version) || validators?.includes('*')) {
+    res.writeHead(304).end();
+    return;
+  }
+  res.writeHead(200, { 'Content-Type': type, 'Content-Length': info.size });
   if (req.method === 'HEAD') res.end();
   else {
     const stream = createReadStream(file);

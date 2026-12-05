@@ -1,5 +1,5 @@
 export function parseHash(hash) {
-  if (['', '#', '#/'].includes(hash)) return { page: 'setup', entry: true };
+  if (['', '#', '#/'].includes(hash)) return { page: 'home' };
   if (hash === '#/journey') return { page: 'journey' };
   if (hash === '#/setup') return { page: 'setup' };
   if (hash === '#/audit') return { page: 'audit' };

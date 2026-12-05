@@ -4,7 +4,8 @@ export function resolveActiveRouteIds(question, people) {
   const raw = people?.get?.('_lanes');
   const allIds = question.routes.map(route => route.id);
   if (!raw) return allIds;
-  const picked = raw.split(',').filter(id => allIds.includes(id));
+  const requested = new Set(raw.split(','));
+  const picked = allIds.filter(id => requested.has(id));
   return picked.length >= 2 ? picked : allIds;
 }
 
