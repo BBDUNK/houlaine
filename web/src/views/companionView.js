@@ -31,7 +31,10 @@ export function companionFigure(selections = {}, size = 'dressing') {
   const svgHat = hat && (hat.id === 'campus-grad' || hat.id === 'star-explorer') ? extraHatSvg(hat.id) : '';
   return `<span class="voyager voyager--${size}" aria-hidden="true">
     ${bag ? wearable('fork', bag) : ''}
-    <img src="${import.meta.env.BASE_URL}flight/kanshan-portrait.webp" width="320" height="320" alt="">
+    ${size === 'home' ? `<picture>
+      <source media="(prefers-reduced-motion: no-preference)" srcset="${import.meta.env.BASE_URL}kanshan/greet.gif">
+      <img src="${import.meta.env.BASE_URL}flight/kanshan-portrait.webp" width="320" height="320" alt="">
+    </picture>` : `<img src="${import.meta.env.BASE_URL}flight/kanshan-portrait.webp" width="320" height="320" alt="">`}
     ${hat && !svgHat ? wearable('childhood', hat) : ''}
     ${svgHat ? `<svg class="voyager-svg" viewBox="0 0 120 120">${svgHat}</svg>` : ''}
   </span>`;

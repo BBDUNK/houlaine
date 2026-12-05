@@ -67,6 +67,7 @@ function planetQuery(gender, person) {
 
 export const branchLink = (item, branch, gender, person) => {
   const root = item.format === 'answers' ? '#/answers/' + encodeURIComponent(item.id) : questionLink(item.id);
-  const path = branch ? root + '/' + encodeURIComponent(branch) : root;
+  const actualBranch = branch || (item.readingMode === 'api-summary' ? item.branches?.[0]?.id : null);
+  const path = actualBranch ? root + '/' + encodeURIComponent(actualBranch) : root;
   return item.format === 'answers' ? path + planetQuery(gender, person) : path;
 };

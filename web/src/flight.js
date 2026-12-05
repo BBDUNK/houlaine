@@ -1,10 +1,40 @@
 export const pilotId = 'study-domestic-vs-abroad';
 
-const ageRoutePriority = {
-  'under-18': ['education','domestic-grad','first-job'],
-  '18-24': ['education','domestic-grad','abroad-grad','first-job'],
+const byAge = {
+  'under-18': ['education','school-life','relationships'],
+  '18-24': ['education','domestic-grad','abroad-grad','first-job','city','relationships'],
   '25-plus': ['career-change','city','relationships','later'],
 };
+const byOrigin = {
+  rural: {
+    'under-18': ['school-life','education','relationships'],
+    '18-24': ['city','first-job','domestic-grad','education','relationships'],
+    '25-plus': ['city','career-change','family-care','later'],
+  },
+  'city-childhood': {
+    'under-18': ['education','school-life'],
+    '18-24': ['first-job','domestic-grad','abroad-grad','education','relationships'],
+    '25-plus': ['career-change','relationships','later','city'],
+  },
+  'moving-childhood': {
+    'under-18': ['school-life','education','new-environment'],
+    '18-24': ['city','abroad-grad','first-job','education','new-environment'],
+    '25-plus': ['city','career-change','new-environment','relationships','later'],
+  },
+};
+const cityLabels = {
+  rural: '留在大城市，还是回家发展',
+  'city-childhood': '继续留在熟悉的城市，还是换座城市',
+  'moving-childhood': '常年搬家，想选座城市定下来',
+};
+const earlyAdultOnly = new Set(['grad-four-paths','study-domestic-vs-abroad','work-vs-postgrad-retry','college-major']);
+export function isAgeAppropriate(item, age) {
+  const terms = [...(item.topics??[]), item.category];
+  if (age === '25-plus') return !earlyAdultOnly.has(item.id) && !['school','university'].includes(item.category)
+    && !(terms.includes('first-job') && !terms.some(t=>['career-change','later','city'].includes(t)));
+  if (age === 'under-18') return !earlyAdultOnly.has(item.id) && !['career','later','city','university'].includes(item.category);
+  return true;
+}
 
 export const flightSteps = [
   { id: 'age', label: '年龄段', prompt: '你现在大概多大？', detail: '只用来推荐适合你现在考虑的路口。', options: [
@@ -13,19 +43,22 @@ export const flightSteps = [
     { id:'25-plus', label:'25 岁及以上', topics:['career','work','career-change','city','relationships','later'] },
   ] },
   { id: 'childhood', label: '成长经历', prompt: '你大概在哪里长大？', detail: '选最接近自己的一项，给刘看山戴上帽子。', slot: '帽子', options: [
-    { id: 'rural', label: '乡村或小城', gear: '草帽', tone: 'green', topics: ['rural', 'small-town'] },
-    { id: 'city-childhood', label: '大城市', gear: '棒球帽', tone: 'blue' },
-    { id: 'moving-childhood', label: '在多地长大', gear: '飞行帽', tone: 'purple' },
+    { id: 'rural', label: '乡村或小城', gear: '草帽', tone: 'green', topics: ['rural', 'small-town', 'return-home'] },
+    { id: 'city-childhood', label: '大城市', gear: '棒球帽', tone: 'blue', topics: ['city-childhood','city','housing'] },
+    { id: 'moving-childhood', label: '在多地长大', gear: '飞行帽', tone: 'purple', topics: ['moving-childhood','relocate'] },
   ] },
   { id: 'fork', label: '现在', prompt: '你现在站在哪个路口？', detail: '选一件随身行囊，推荐星系会同步更新。', slot: '行囊', options: [
     { id: 'education', label: '选专业或规划升学', gear: '蓝边书包', tone: 'blue', topics: ['education', 'graduate', 'major'] },
     { id: 'domestic-grad', label: '考虑在国内读研', gear: '海蓝书匣', tone: 'blue', topics: ['graduate', 'education'] },
     { id: 'abroad-grad', label: '考虑出国读研', gear: '雾紫旅行包', tone: 'purple', topics: ['graduate', 'education'] },
+    { id: 'school-life', label: '走读、住校，或适应新学校', gear: '青色书包', tone: 'green', topics: ['school','day-school','boarding','next-school'] },
+    { id: 'new-environment', label: '到了陌生地方，想重新建立生活', gear: '轻便旅行包', tone: 'blue', topics: ['moving-childhood','relocate','city','housing'] },
     { id: 'first-job', label: '找第一份工作', gear: '松绿公文箱', tone: 'green', topics: ['first-job', 'work'] },
     { id: 'career-change', label: '换行业或换工作方式', gear: '紫色工具箱', tone: 'purple', topics: ['career-change', 'work'] },
     { id: 'city', label: '留一线、去新一线还是回家', gear: '琥珀登机箱', tone: 'amber', topics: ['city', 'relocate', 'return-home'] },
     { id: 'relationships', label: '感情、独居或家庭', gear: '珊瑚邮差包', tone: 'coral', topics: ['relationships', 'family', 'housing'] },
-    { id: 'later', label: '中年转折或提前 FIRE', gear: '湖绿望远镜', tone: 'green', topics: ['later', 'retirement'] },
+    { id: 'family-care', label: '想离家人近一些，兼顾工作与照护', gear: '青色邮差包', tone: 'green', topics: ['family','return-home','relationships','later'] },
+    { id: 'later', label: '重排生活重心或提前退休', gear: '湖绿望远镜', tone: 'green', topics: ['later', 'retirement'] },
   ] },
 ];
 
@@ -33,14 +66,29 @@ export function selectedGear(selections) {
   return flightSteps.filter(step=>step.slot).map(step => ({ step, option: step.options.find(option => option.id === selections?.[step.id]) }));
 }
 
-export function priorityForks(age) { return ageRoutePriority[age] ?? []; }
+export function priorityForks(age, origin) {
+  return byOrigin[origin]?.[age] ?? byAge[age] ?? [];
+}
 export function optionsForStep(step, selections) {
   if (step.id !== 'fork') return step.options;
-  const order = priorityForks(selections?.age);
-  return [...step.options].sort((a,b)=>(order.indexOf(a.id)+1 || 99)-(order.indexOf(b.id)+1 || 99));
+  const {age,childhood}=selections ?? {};
+  const order = priorityForks(age,childhood);
+  return (order.length ? order.map(id=>step.options.find(option=>option.id===id)) : step.options).map(option=>{
+    if(option.id==='city' && cityLabels[childhood])return {...option,label:cityLabels[childhood]};
+    if(option.id==='relationships' && age==='under-18')return {...option,label:'在学校里，怎么处理友谊或喜欢一个人',topics:['school-love','school','relationships']};
+    if(option.id==='new-environment' && age==='under-18')return {...option,label:'搬家或转学后，想适应新环境',topics:['school','childhood','moving-childhood','next-school']};
+    return option;
+  });
+}
+export function chooseFlightOption(selections, step, value) {
+  if(!optionsForStep(step,selections).some(option=>option.id===value))return false;
+  selections[step.id]=value;
+  if(step.id!=='fork' && selections.fork && !optionsForStep(flightSteps[2],selections).some(option=>option.id===selections.fork))delete selections.fork;
+  return true;
 }
 export function contextMatch(item, selections) {
-  const [{ option:origin },{ option:fork }] = selectedGear(selections);
+  const [{ option:origin }] = selectedGear(selections);
+  const fork=optionsForStep(flightSteps[2],selections).find(option=>option.id===selections?.fork);
   const age = flightSteps[0].options.find(option=>option.id===selections?.age);
   const topics = [...(item.topics??[]),item.category];
   const hit = option=>Boolean(option && (option.topics??[option.id]).some(t=>topics.includes(t)));
@@ -50,11 +98,13 @@ export function contextMatch(item, selections) {
 
 export function randomFlightSelections() {
   const pick = list => list[Math.floor(Math.random() * list.length)].id;
-  return Object.fromEntries(flightSteps.map(step => [step.id, pick(step.options)]));
+  const selections={};
+  for(const step of flightSteps)selections[step.id]=pick(optionsForStep(step,selections));
+  return selections;
 }
 
 export function recommendFlights(catalog, selections, skip = []) {
-  const ranked = catalog.map(item => {
+  const ranked = catalog.filter(item=>!item.isHot && isAgeAppropriate(item,selections?.age)).map(item => {
     const score=contextMatch(item,selections).score;
     const multiBonus = item.format === 'story' && item.branches.length >= 3 ? 2 : 0;
     return { item, score:score + (score ? multiBonus : 0) };
@@ -78,6 +128,7 @@ export function loadFlight() {
       const value = step.id === 'childhood' && stored === 'small-town' ? 'rural' : stored;
       return step.options.some(option => option.id === value) ? [[step.id, value]] : [];
     }));
+    if(selections.age && selections.fork && !optionsForStep(flightSteps[2],selections).some(option=>option.id===selections.fork))delete selections.fork;
     const rawStep = Number.isInteger(saved?.step) ? saved.step : 0;
     const step = Math.min(flightSteps.length, Math.max(0, rawStep));
     const completed = Array.isArray(saved?.completed)

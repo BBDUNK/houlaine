@@ -58,3 +58,4 @@ button:focus-visible,a:focus-visible,#dot-question:focus-visible,.dot-next:focus
 .dot-global-nav a{color:#395171;text-decoration:none;padding:9px 6px;border-radius:7px;white-space:nowrap}
 .dot-global-nav a[aria-current]{color:#175bd1;background:#e5effe;font-weight:700}
 @media(max-width:410px){.dot-header .dot-global-nav{flex:0 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}}
+.dot-brand{display:inline-flex;align-items:center;gap:7px}.dot-brand img{flex:none}

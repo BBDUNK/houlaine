@@ -3,6 +3,7 @@ import { eligibleBranches, matchesGender } from '../galaxy.js';
 import { discoveryCard } from './discoveryCards.js';
 import { esc } from './common.js';
 import { rankFeatured, plazaSorts } from '../plazaRank.js';
+import { editionLink, hotGroups } from '../zhihuEditions.js';
 
 const select = (name, label, options, selected, defaultLabel='全部') => `<label class="field">${label}
   <select name="${name}">
@@ -10,28 +11,15 @@ const select = (name, label, options, selected, defaultLabel='全部') => `<labe
     ${Object.entries(options).map(([value, title]) => `<option value="${value}" ${value===selected?'selected':''}>${title}</option>`).join('')}
   </select></label>`;
 
-const safeHotUrl = input=>{
-  try{
-    const url=new URL(input);
-    return url.origin==='https://www.zhihu.com'&&!url.username&&!url.password&&/^\/question\/\d+\/?$/.test(url.pathname)
-      ? url.origin+url.pathname : '';
-  }catch{return '';}
-};
-export function hotTopicsView(data) {
-  const seen=new Set();
-  const items=(Array.isArray(data?.items)?data.items:[]).flatMap(item=>{
-    const url=safeHotUrl(item?.sourceUrl);
-    if(!url||seen.has(url)||typeof item?.title!=='string'||!item.title.trim())return [];
-    seen.add(url);
-    return [{url,title:item.title,rank:item.rank}];
-  }).slice(0,8);
+export function hotTopicsView(data, groups = hotGroups(data)) {
   const date=new Date(data?.asOf??Number.NaN);
   const time=Number.isFinite(date.valueOf())?new Intl.DateTimeFormat('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Shanghai'}).format(date):'';
-  const hint=data?.loading?'正在读取知乎热榜…':data?.live?'知乎实时热榜':'最近一次知乎热榜';
   return `<section class="plaza-hot surface" aria-labelledby="plaza-hot-title">
-    <div class="plaza-hot-heading"><h2 id="plaza-hot-title">知乎热点</h2><span class="plaza-hot-time" role="status">${hint}${time?' · '+esc(time):''}</span></div>
-    ${items.length?`<ol class="plaza-hot-list">${items.map(({url,title,rank},i)=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">${Number.isSafeInteger(rank)&&rank>0?rank:i+1}</span><strong>${esc(title)}</strong></a></li>`).join('')}</ol>`
-      : data?.loading?'':'<p>热榜暂时不可用，仍可浏览下面的精华问题。</p>'}
+    <div class="plaza-hot-heading"><h2 id="plaza-hot-title">知乎热点</h2><span class="plaza-hot-time">固定热榜${time?' · '+esc(time):''}</span></div>
+    ${groups.length?`<ol class="plaza-hot-list">${groups.map((item,i)=>{
+      const count=item.branches[0].answers.length;
+      return `<li><a href="${editionLink(item)}"><span class="hot-rank" aria-hidden="true">${Number.isSafeInteger(item.rank)&&item.rank>0?item.rank:i+1}</span><strong>${esc(item.title)}</strong><small>${count?count+' 篇回答':'待收录'}</small></a></li>`;
+    }).join('')}</ol>`:'<p>热榜暂时不可用，仍可浏览下面的精华问题。</p>'}
   </section>`;
 }
 
@@ -60,10 +48,10 @@ export function plazaResults(catalog, filters, selections = {}) {
       '<div class="empty surface"><h3>没有匹配的主题</h3><button type="button" class="secondary" data-action="clear-filters">重置筛选</button></div>'}`;
 }
 
-export function plazaView(catalog, filters, selections={}, hot={}) {
+export function plazaView(catalog, filters, selections={}, hot={}, fixedHot=[]) {
   return `<div class="plaza-page">
     <header class="page-head"><h1>知识广场</h1></header>
-    <div id="plaza-hot">${hotTopicsView(hot)}</div>
+    <div id="plaza-hot">${hotTopicsView(hot, fixedHot)}</div>
     <section class="plaza-featured" aria-labelledby="plaza-featured-title">
       <header class="page-head"><h2 id="plaza-featured-title">精华问题</h2></header>
       <form id="plaza-filters" class="plaza-filters surface" role="search" aria-label="筛选精华问题">

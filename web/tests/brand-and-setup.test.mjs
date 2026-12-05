@@ -24,7 +24,7 @@ test('the website, pilot reader and shared text use 知途, with the choice-to-q
 });
 test('only the hat step is simplified; old small-town selections map to the broad group',()=>{
  assert.deepEqual(flightSteps[1].options.map(v=>v.label),['乡村或小城','大城市','在多地长大']);
- assert.equal(flightSteps[2].options.length,8);
+ assert.ok(flightSteps[2].options.some(option=>option.id==='family-care'));
  const backup=globalThis.localStorage;
  Object.defineProperty(globalThis,'localStorage',{value:{getItem(){return JSON.stringify({selections:{childhood:'small-town',fork:'first-job'}})}},configurable:true});
  try {

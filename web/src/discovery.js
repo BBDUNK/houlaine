@@ -1,7 +1,7 @@
 export const categories = {
   childhood: '童年与成长', school: '中学与升学', university: '大学与深造',
   career: '职场与转型', city: '城市与居住', relationships: '感情与家庭',
-  later: '中年与退休',
+  later: '中年与退休', hobbies: '兴趣与生活', tech: '科技与创作', culture: '社会与文化',
 };
 
 export const formats = { story: '亲历故事', answers: '原答对照' };

@@ -1,5 +1,5 @@
 import { homeDescription, homeFocus, homeLead } from '../brand.js';
-import { flightSteps, recommendFlights, selectedGear, optionsForStep, priorityForks } from '../flight.js';
+import { flightSteps, recommendFlights, selectedGear, optionsForStep } from '../flight.js';
 import { branchLink, questionLink } from '../router.js';
 import { esc } from './common.js';
 import { companionFigure, wearable } from './companionView.js';
@@ -33,7 +33,7 @@ export function journeyEntryView(selections, questions) {
       <p>${esc(homeDescription)}</p>
     </header>
     <div class="journey-entry-stage">
-      <div class="journey-entry-portrait" role="img" aria-label="刘看山">${companionFigure({})}</div>
+      <div class="journey-entry-portrait" role="img" aria-label="刘看山">${companionFigure({}, 'home')}</div>
       ${topics ? `<nav class="journey-topics" aria-label="精选问题">${topics}</nav>` : ''}
     </div>
     <a class="primary journey-entry-action" href="#/setup">定制自己的问题 <span aria-hidden="true">→</span></a>
@@ -99,6 +99,12 @@ export function setupView(flight) {
     <header class="setup-preview">
       <div id="companion-preview">${companionView(selections)}</div>
       <h1>搭配刘看山</h1>
+      <button type="button" class="setup-mascot-help" data-action="mascot-help" aria-haspopup="dialog"><span class="setup-mascot-icon" aria-hidden="true">!</span>什么是刘看山？</button>
+      <dialog class="setup-mascot-dialog" id="setup-mascot-dialog" aria-labelledby="setup-mascot-title">
+        <h2 id="setup-mascot-title">什么是刘看山？</h2>
+        <p>刘看山是一只来自北极的白色小狐狸，也是知乎的吉祥物。在知途里，它就是你的旅伴：戴上你选的帽子，背上行囊，陪你去看不同答主走过的路。</p>
+        <form method="dialog"><button class="secondary" autofocus>知道了</button></form>
+      </dialog>
       <p class="sr-only" id="equipment-status" role="status"></p>
     </header>
     <section class="setup-form surface" aria-label="搭配选项">
@@ -115,7 +121,7 @@ export function setupView(flight) {
           <div class="journey-options" role="group" aria-label="${stage.label}选项">${optionsForStep(stage,selections).map(option => `<label class="gear-option">
             <input type="radio" name="experience" value="${option.id}" ${selections[stage.id] === option.id ? 'checked' : ''} required>
             <span class="option-wearable">${stage.slot?wearable(stage.id, option):'<span class="age-step-symbol" aria-hidden="true"></span>'}</span>
-            <span><strong>${option.label}</strong>${option.gear?`<small>${option.gear}${stage.id==='fork' && priorityForks(selections.age).includes(option.id)?' · 推荐':''}</small>`:''}</span>
+            <span><strong>${option.label}</strong>${option.gear?`<small>${option.gear}</small>`:''}</span>
           </label>`).join('')}</div>
         </fieldset>
         <div class="setup-actions button-row">
@@ -125,7 +131,7 @@ export function setupView(flight) {
       </form>
     </section>
     <div class="button-row entry-links">
-      <a class="back" href="#/plaza">直接探索七大星区（46 组平行议题）</a>
+      <a class="back" href="#/plaza">去知识广场</a>
     </div>
   </div>`;
 }

@@ -1,6 +1,6 @@
 import { categories, genders } from '../discovery.js';
 import { branchLink } from '../router.js';
-import { esc } from './common.js';
+import { esc, sourceLink } from './common.js';
 import { authorCards, galaxyRow } from './compactReader.js';
 import { stepControls } from './stepControls.js';
 import { eligibleBranches, galaxyPlanets } from '../galaxy.js';
@@ -14,8 +14,8 @@ export function discoveryCard(item, gender = '', stats) {
   return `<article class="topic-card surface${multi ? ' topic-card--multi' : ''}">
     <a class="topic-card-link" href="${esc(href)}">
       <div class="topic-card-meta">
-        <span>${categories[item.category]} · ${branches.length} 种选择</span>
-        <span>${story ? people + ' 位答主' : people + ' 篇知乎原答'}${stats?.knownVotes ? ' · ' + new Intl.NumberFormat('zh-CN').format(stats.totalVotes) + ' 已核实赞同' : ''}</span>
+        <span>${categories[item.category]}${item.readingMode?'':' · '+branches.length+' 种选择'}</span>
+        <span>${story ? people + ' 位答主' : people + ' 篇知乎内容'}${stats?.knownVotes ? ' · ' + new Intl.NumberFormat('zh-CN').format(stats.totalVotes) + ' 已核实赞同' : ''}</span>
       </div>
       <h3>${esc(item.title)}</h3>
       <p>${esc(item.premise)}</p>
@@ -25,29 +25,36 @@ export function discoveryCard(item, gender = '', stats) {
 }
 
 export function answersView(item, branchId, personId, gender, options = {}) {
+  if(item.readingMode && !branchId)branchId=item.branches[0]?.id;
   const selectedGender = Object.hasOwn(genders, gender) ? gender : '';
-  const branches = eligibleBranches(item, selectedGender);
+  const branches = item.isHot ? item.branches : eligibleBranches(item, selectedGender);
   const galaxy = branches.find(branch => branch.id === branchId);
   const people = galaxy ? galaxyPlanets(galaxy, selectedGender).map(planet=>({...planet.person,id:planet.id})) : [];
   const tones = ['blue','jade','amber','violet'];
+  const previousGalaxyHref = item.readingMode ? '#/plaza' : branchLink(item,undefined,selectedGender);
   const after = options.after && people.find(person=>person.id===personId);
   if (after) {
     return `<section class="compact-topic compact-chooser">
       ${stepControls(options.nav,branchLink(item,galaxy.id,selectedGender,after.id))}
       <header class="page-head"><h1>接下来想看什么？</h1></header>
-      <p class="compact-no-next">暂时没有能接上的下一站。</p>
+      ${after.next?.length ? `<ul class="compact-galaxies" aria-label="选择下一站">${after.next.map((id,i)=>{
+        const destination=options.catalog?.find(row=>row.id===id && row.id!==item.id);
+        return destination ? galaxyRow({title:destination.title,href:branchLink(destination),tone:tones[i%4]}) : '';
+      }).join('')}</ul>` : '<p class="compact-no-next">暂时没有能接上的下一站。</p>'}
       <div class="compact-return"><a class="secondary" href="${esc(branchLink(item,galaxy.id,selectedGender))}">回「${esc(galaxy.name)}」换答主</a></div>
     </section>`;
   }
   const nextHref = person => {
+    if(item.readingMode && !person.next?.length)return undefined;
     const link = branchLink(item,galaxy.id,selectedGender,person.id);
     return link + (link.includes('?') ? '&' : '?') + 'after=1';
   };
   return `<section class="compact-topic compact-reader">
-    <div class="crumb">${galaxy ? `<a href="${esc(branchLink(item,undefined,selectedGender))}" class="back">返回路线</a>` : stepControls(options.nav)}</div>
+    <div class="crumb">${item.readingMode ? stepControls(options.nav,'#/plaza') : galaxy ? `<a href="${esc(branchLink(item,undefined,selectedGender))}" class="back">返回路线</a>` : stepControls(options.nav)}</div>
     <header class="page-head"><h1>${esc(galaxy?.name ?? item.title)}</h1></header>
-    ${galaxy && people.length ? authorCards(people,{open:personId,editorial:true,nextHref, galaxyHref:branchLink(item,galaxy.id,selectedGender), previousGalaxyHref:branchLink(item,undefined,selectedGender),
+    ${galaxy && people.length ? authorCards(people,{open:personId,editorial:true,readingMode:item.readingMode,nextHref, galaxyHref:branchLink(item,galaxy.id,selectedGender), previousGalaxyHref:item.readingMode?undefined:previousGalaxyHref,
         planetHref:person=>branchLink(item,galaxy.id,selectedGender,person.id)})
+      : item.isHot ? `<p>暂未收录可核实的同题回答。</p>${sourceLink(item.sourceUrl,'查看知乎原题')}`
       : galaxy ? '<p>暂无符合筛选的答主。</p>'
         : `<ul class="compact-galaxies" aria-label="选择路线">${branches.map((g,i)=>galaxyRow({
            title:g.name,href:branchLink(item,g.id,selectedGender),tone:tones[i%4]

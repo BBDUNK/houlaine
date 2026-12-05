@@ -12,13 +12,13 @@ import './styles/courses.css';
 import { branchLink, comparisonLink, parseHash, plazaLink, questionLink, readingLink } from './router.js';
 import { advance, atChoice, forReading, reading } from './store.js';
 import { copyInvitation, shareQuestion } from './share.js';
-import { generateWorldline, generationAvailable, loadHotTopics } from './api.js';
-import { hotTopicsView, plazaResults, plazaView } from './views/plazaView.js';
+import { generateWorldline, generationAvailable } from './api.js';
+import { plazaResults, plazaView } from './views/plazaView.js';
 import { answersView } from './views/discoveryCards.js';
 import { companionView, journeyEntryView, journeyMapView, journeyTone, journeyView, setupView } from './views/journeyView.js';
 import { orbitView } from './views/orbitView.js';
 import { categories, formats, genders, makeCatalog, threadModes } from './discovery.js';
-import { flightSteps, loadFlight, saveFlight } from './flight.js';
+import { chooseFlightOption, flightSteps, loadFlight, optionsForStep, saveFlight } from './flight.js';
 import { resolveActiveRouteIds } from './comparison.js';
 import { choiceView } from './views/choiceView.js';
 import { worldlineView } from './views/worldlineView.js';
@@ -33,6 +33,7 @@ import { networkView } from './views/networkView.js';
 import { registerPath, resetTrail } from './journeyPath.js';
 import { pickRandomGalaxy, randomView } from './views/randomView.js';
 import { plazaSorts } from './plazaRank.js';
+import { hotGroups } from './zhihuEditions.js';
 import { followStep, keepStepMarker, rememberStep } from './stepNavigation.js';
 
 const main = document.querySelector('main');
@@ -51,7 +52,7 @@ let comparisonReturn;
 let plazaReturn = '#/plaza';
 let availabilityCheck;
 let mapLocation, mapSignature, explicitTrailChoice = false, pendingAccordion;
-let hotData={loading:true}, hotPending, hotChecked=0, randomPending=false, navigationSection='journey';
+let hotData={}, fixedHot=[], randomPending=false, navigationSection='journey';
 const emptyFilters = { query: '', category: '', threads: '', format: '', gender: '', sort: '' };
 let filters = { ...emptyFilters };
 const locationKey = () => location.hash + '\n' + JSON.stringify(history.state?.houlaineReading ?? null);
@@ -159,15 +160,14 @@ function draw(moveFocus = true, fromPortrait) {
   }
   if (page === 'plaza') {
     title='知识广场';
-    main.innerHTML = plazaView(catalog, filters, flight.selections, hotData);
-    refreshPlazaHot();
+    main.innerHTML = plazaView(catalog.filter(item=>!item.isHot), filters, flight.selections, hotData, fixedHot);
   }
   if (page === 'random') {
     title='随机旅途';
     main.innerHTML=randomView(flight.selections);
   }
   if (page === 'answers') {
-    main.innerHTML = answersView(collection, branch, personId, answerGender, { after:parseHash(location.hash).after, nav });
+    main.innerHTML = answersView(collection, branch, personId, answerGender, { after:parseHash(location.hash).after, nav, catalog });
     title = collection.title;
   }
   if (page === 'orbit') {
@@ -311,7 +311,7 @@ function navigate(moveFocus, saved) {
   } else if (route.page !== 'orbit' || previousPage !== 'orbit' || collection !== previousCollection) {
     mapComparePeople = null;
   }
-  branch = route.branch;
+  branch = route.branch ?? (route.page==='answers' && collection?.readingMode ? collection.branches[0]?.id : undefined);
   personId = route.person;
   answerGender = route.gender;
   comparisonPeople = route.people;
@@ -459,7 +459,7 @@ async function onAction(event) {
     return;
   }
   const plain = !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
-  const newDestination = event.target.closest('a.compact-galaxy, a[data-journey-stop]');
+  const newDestination = event.target.closest('a.compact-galaxy, a[data-journey-stop], .plaza-hot-list a, .topic-card-link');
   if (plain && newDestination) {
     explicitTrailChoice = true;
     if (newDestination.hash.startsWith('#/network/')) {
@@ -479,7 +479,7 @@ async function onAction(event) {
     }
     return;
   }
-  if (page === 'plaza' && event.target.closest('.topic-card-link')) {
+  if (page === 'plaza' && event.target.closest('.topic-card-link, .plaza-hot-list a')) {
     history.replaceState(keepStepMarker({ plazaScroll: window.scrollY }), '');
   }
   const auditCard = event.target.closest('.audit-event-card');
@@ -501,7 +501,7 @@ async function onAction(event) {
     if(randomPending)return;
     let previous;
     try { previous=sessionStorage.getItem('zhitu-last-random'); } catch {}
-    const target=pickRandomGalaxy(catalog,previous);
+    const target=pickRandomGalaxy(catalog.filter(item=>!item.isHot),previous);
     if(!target)return;
     randomPending=true;
     const panel=main.querySelector('.random-journey');
@@ -527,6 +527,10 @@ async function onAction(event) {
     flight.step = 0;
     saveFlight(flight);
     location.hash = '#/setup';
+    return;
+  }
+  if (action === 'mascot-help') {
+    main.querySelector('#setup-mascot-dialog')?.showModal();
     return;
   }
   if (action === 'journey-goto') {
@@ -795,21 +799,11 @@ function drawJourneyStep() {
   main.querySelector('#journey-question')?.focus({ preventScroll: true });
 }
 
-function refreshPlazaHot() {
-  if(hotPending || Date.now()-hotChecked<60_000)return;
-  hotPending=loadHotTopics().then(data=>{
-    hotData=data;
-    hotChecked=Date.now();
-    const target=page==='plaza' && main.querySelector('#plaza-hot');
-    if(target)target.innerHTML=hotTopicsView(hotData);
-  }).finally(()=>{hotPending=null;});
-}
-
 function updateFilters(form) {
   const previousCategory = filters.category;
   for (const key of Object.keys(filters)) filters[key] = form.elements[key].value;
   savePlazaLocation();
-  main.querySelector('#plaza-results').innerHTML = plazaResults(catalog, filters, flight.selections);
+  main.querySelector('#plaza-results').innerHTML = plazaResults(catalog.filter(item=>!item.isHot), filters, flight.selections);
   if (previousCategory !== filters.category) {
     for (const sector of main.querySelectorAll('[data-action="plaza-sector"]')) {
       const active = sector.dataset.value === filters.category;
@@ -831,8 +825,7 @@ async function onSubmit(event) {
     event.preventDefault();
     const stage = flightSteps[flight.step];
     const value = event.target.elements.experience.value;
-    if (!stage?.options.some(option => option.id === value)) return;
-    flight.selections[stage.id] = value;
+    if (!stage || !chooseFlightOption(flight.selections,stage,value)) return;
     flight.step += 1;
     drawJourneyStep();
     return;
@@ -893,9 +886,14 @@ async function load(name) {
 
 async function start() {
   try {
-    const [stories, auditSample, answerCollections] = await Promise.all([load('worldlines'), load('audit-sample'), load('answer-collections')]);
+    const [stories, auditSample, answerCollections, snapshot, edition] = await Promise.all([
+      load('worldlines'), load('audit-sample'), load('answer-collections'),
+      load('hot-snapshot').catch(()=>null), load('zhihu-edition').catch(()=>null),
+    ]);
+    hotData=snapshot ?? {};
+    fixedHot=hotGroups(hotData,edition?.hotAnswers);
     questions = stories.worldlines.map(forReading);
-    catalog = makeCatalog(questions, answerCollections.collections);
+    catalog = makeCatalog(questions, [...answerCollections.collections,...(edition?.collections??[]),...fixedHot]);
     flight.stops = flight.stops.flatMap(stop => {
       if (!stop || typeof stop.href !== 'string' || !stop.href.startsWith('#/')) return [];
       const route = parseHash(stop.href);
@@ -931,9 +929,9 @@ async function start() {
       if (form?.id === 'plaza-filters' && event.target.tagName === 'SELECT') updateFilters(form);
       if (form?.id === 'journey-form' && event.target.name === 'experience') {
         const stage = flightSteps[flight.step];
-        const option = stage.options.find(item => item.id === event.target.value);
+        const option = optionsForStep(stage,flight.selections).find(item => item.id === event.target.value);
         if (!option) return;
-        flight.selections[stage.id] = option.id;
+        chooseFlightOption(flight.selections,stage,option.id);
         saveFlight(flight);
         if(!stage.slot){ main.querySelector('#equipment-status').textContent='已选择'+option.label; return; }
         const preview = main.querySelector('#companion-preview');

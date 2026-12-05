@@ -1,0 +1,1241 @@
+{
+  "version": 1,
+  "source": "知乎开放平台",
+  "hotAsOf": "2026-12-05T19:16:30.969Z",
+  "collections": [
+    {
+      "id": "edition-school-housing",
+      "category": "school",
+      "title": "高中走读还是住校？",
+      "topics": [
+        "day-school",
+        "boarding",
+        "next-school",
+        "rural",
+        "city-childhood"
+      ],
+      "premise": "上课之外，听听通勤、作息和宿舍相处对日常有什么影响。",
+      "readingMode": "api-summary",
+      "branches": [
+        {
+          "id": "discussion",
+          "name": "高中走读还是住校？",
+          "answers": [
+            {
+              "id": "2105423429084112456",
+              "url": "https://www.zhihu.com/question/2052892596494669141/answer/2105423429084112456",
+              "title": "家校只隔十分钟",
+              "author": "浅秋",
+              "summary": "孩子走读时在路上反复听英语课文。作者看重的是这个距离够短，既能回家，也留出一段可长期利用的时间。",
+              "voteUpCount": 4
+            },
+            {
+              "id": "2062170983524460250",
+              "url": "https://www.zhihu.com/question/2061284569123493584/answer/2062170983524460250",
+              "title": "住校省通勤，却不一定适合每个人",
+              "author": "橙子汽水",
+              "summary": "作者从高一住校，每周只回家一次。离教室近，清早不用奔波；但她并不认为必须住校才能学会独立。",
+              "voteUpCount": 36,
+              "next": [
+                "edition-school-options"
+              ]
+            },
+            {
+              "id": "2060282276185953443",
+              "url": "https://www.zhihu.com/question/2032838874620221239/answer/2060282276185953443",
+              "title": "把身心状态也算进条件",
+              "author": "离了歪斜的鸟窝儿",
+              "summary": "这位家长把孩子能否撑住高中的学习节奏放在首位。对他们而言，回家休息并不是分心，而是维持日常状态的方法。",
+              "voteUpCount": 78
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edition-school-options",
+      "category": "school",
+      "title": "中考之后，普高与中职怎么选？",
+      "topics": [
+        "next-school",
+        "education",
+        "vocational",
+        "rural"
+      ],
+      "premise": "从培养方向、家庭负担和可选班型来对照。",
+      "readingMode": "api-summary",
+      "branches": [
+        {
+          "id": "discussion",
+          "name": "中考之后，普高与中职怎么选？",
+          "answers": [
+            {
+              "id": "2108246071671575161",
+              "url": "https://zhuanlan.zhihu.com/p/2108246071671575161",
+              "title": "先想培养方向，不把分流当判决",
+              "author": "海淀爸爸聊升学",
+              "summary": "答主认为普高和职高分别更偏学术升学和职业技能。先问学生打算学什么、后续有哪些路径，再看志愿。",
+              "voteUpCount": 0
+            },
+            {
+              "id": "2055343951608017880",
+              "url": "https://www.zhihu.com/question/535914557/answer/2055343951608017880",
+              "title": "中职也不能只看校名",
+              "author": "沈羲浔",
+              "summary": "答主点出中职内部也分不同班型，课程和可参加的升学考试可能不同。对边缘分数的家庭，问清班型和学费跟问学校一样重要。",
+              "voteUpCount": 1
+            },
+            {
+              "id": "2038283821146232275",
+              "url": "https://www.zhihu.com/question/535914557/answer/2038283821146232275",
+              "title": "在分数线边缘，先算哪笔账",
+              "author": "智鸟职教观察",
+              "summary": "作者以一个一模成绩在普高线附近的咨询案例开头，讨论继续补课的成本和学生是否适合另一条路径。",
+              "voteUpCount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edition-change-major",
+      "category": "university",
+      "title": "大学转专业，换过去后会遇到什么？",
+      "topics": [
+        "major",
+        "education",
+        "university"
+      ],
+      "premise": "不仅看怎么转，也看转完要补什么。",
+      "readingMode": "api-summary",
+      "branches": [
+        {
+          "id": "discussion",
+          "name": "大学转专业，换过去后会遇到什么？",
+          "answers": [
+            {
+              "id": "1923824315356414216",
+              "url": "https://zhuanlan.zhihu.com/p/1923824315356414216",
+              "title": "转到计算机后，课程压力落到不同地方",
+              "author": "A-T",
+              "summary": "答主谈了几门实际修过的课：有的是复习路径较清楚，有的则要额外投入很多时间。转成之后依然需要重新分配精力。",
+              "voteUpCount": 28,
+              "next": [
+                "edition-open-source"
+              ]
+            },
+            {
+              "id": "2047762800114661375",
+              "url": "https://www.zhihu.com/question/2044736525443797506/answer/2047762800114661375",
+              "title": "转专业成功只是开始",
+              "author": "成就你的梦想",
+              "summary": "作者建议先把新专业的必修和选课节奏画出来，区分能提前学的课与难度高的课，避免集中到同一学期。",
+              "voteUpCount": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edition-career-pivot",
+      "category": "career",
+      "title": "已经工作五年，转行是什么体验？",
+      "topics": [
+        "work",
+        "career-change"
+      ],
+      "premise": "看跨行业、从照护回职场和转型做咨询的不同经历。",
+      "readingMode": "api-summary",
+      "branches": [
+        {
+          "id": "discussion",
+          "name": "已经工作五年，转行是什么体验？",
+          "answers": [
+            {
+              "id": "435261856",
+              "url": "https://zhuanlan.zhihu.com/p/435261856",
+              "title": "从嵌入式转去做后端",
+              "author": "程序员YT",
+              "summary": "通信专业毕业后，作者在嵌入式领域做了五年。看到原有岗位的上升空间后，他选择转向后端开发，并回顾这次试错。",
+              "voteUpCount": 622
+            },
+            {
+              "id": "2099841394525332394",
+              "url": "https://zhuanlan.zhihu.com/p/2099841394525332394",
+              "title": "从全职照护回到职场",
+              "author": "渡己手记",
+              "summary": "作者几次试岗不顺，中断求职回到照顾孩子，后来重新投简历，继续寻找能配合自己现阶段生活的工作。",
+              "voteUpCount": 9,
+              "next": [
+                "edition-career-gap"
+              ]
+            },
+            {
+              "id": "2053145675693549341",
+              "url": "https://zhuanlan.zhihu.com/p/2053145675693549341",
+              "title": "五年国企之后做职业规划",
+              "author": "热心市民包女士",
+              "summary": "答主从国企辞职后做了职业生涯规划。她把自己的迷茫和咨询里见到的案例放在一起看，认为不知道岗位的真实情况会放大决策困难。",
+              "voteUpCount": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edition-career-gap",
+      "category": "career",
+      "title": "裸辞后，空档半年怎么重新找工作？",
+      "topics": [
+        "work",
+        "career-change"
+      ],
+      "premise": "从休息、转换岗位到重新入职，看看过来人怎么走。",
+      "readingMode": "api-summary",
+      "branches": [
+        {
+          "id": "discussion",
+          "name": "裸辞后，空档半年怎么重新找工作？",
+          "answers": [
+            {
+              "id": "2048059356692865756",
+              "url": "https://zhuanlan.zhihu.com/p/2048059356692865756",
+              "title": "空档半年后跨到另一种产品岗位",
+              "author": "子非鱼",
+              "summary": "作者此前做企业数字化产品工作，离职休息半年后入职光伏企业，转做 AI 相关产品岗位。帖子是她对求职过程的回看。",
+              "voteUpCount": 9
+            },
+            {
+              "id": "56655977508",
+              "url": "https://www.zhihu.com/question/629081831/answer/56655977508",
+              "title": "离开旧公司后的头几天",
+              "author": "广州的裸辞life",
+              "summary": "作者转岗未成、厌倦出差后辞职。恢复日常的同时，她仍然投简历，并意外接到一位猎头推荐的新方向。",
+              "voteUpCount": 87
+            },
+            {
+              "id": "77474864",
+              "url": "https://zhuanlan.zhihu.com/p/77474864",
+              "title": "裸辞再学技能，时间和压力容易低估",
+              "author": "中科院猴子",
+              "summary": "作者回顾从资产评估转行的过程，认为从离职到补技能再到重新找到工作，比辞职时想的更耗时间，空窗本身也会带来压力。",
+              "voteUpCount": 35,
+              "next": [
+                "edition-career-pivot"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edition-county-return",
+      "category": "city",
+      "title": "大城市待久了，回县城适应吗？",
+      "topics": [
+        "city",
+        "rural",
+        "small-town",
+        "return-home",
+        "relocate",
+        "housing"
+      ],
+      "premise": "县城并非只有躺平或内卷两种可能。",
+      "readingMode": "api-summary",
+      "branches": [
+        {
+          "id": "discussion",
+          "name": "大城市待久了，回县城适应吗？",
+          "answers": [
+            {
+              "id": "2093978284023456103",
+              "url": "https://zhuanlan.zhihu.com/p/2093978284023456103",
+              "title": "有人更想用收入换回生活余地",
+              "author": "写手一条城",
+              "summary": "作者看重外部资源与工作压力之间的取舍，认为对一些人来说，小城生活所能保留的时间和自主性值得比较。",
+              "voteUpCount": 110
+            },
+            {
+              "id": "2106413499681460472",
+              "url": "https://www.zhihu.com/question/1923669526312096878/answer/2106413499681460472",
+              "title": "从购物到看病，逐项比较生活",
+              "author": "驿站",
+              "summary": "曾在多座大城市工作、后来定居县城的答主，比较了物流、连锁店和生活配套。不同事项的落差远不一样。",
+              "voteUpCount": 2,
+              "next": [
+                "edition-solo-living"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edition-solo-living",
+      "category": "relationships",
+      "title": "一个人住久了，会更自由还是更孤独？",
+      "topics": [
+        "housing",
+        "relationships",
+        "city",
+        "family"
+      ],
+      "premise": "同样是下班关上门，有人松口气，也有人觉得太安静。",
+      "readingMode": "api-summary",
+      "branches": [
+        {
+          "id": "discussion",
+          "name": "一个人住久了，会更自由还是更孤独？",
+          "answers": [
+            {
+              "id": "2101605256564155228",
+              "url": "https://www.zhihu.com/question/2042976832966899674/answer/2101605256564155228",
+              "title": "终于不用围着两个人的生活习惯打转",
+              "author": "我是一抖",
+              "summary": "独居多年后，作者感受到的不只是钱的变化，也是打理家务和磨合的成本下降。对她来说，一个人住并不等于不再社交。",
+              "voteUpCount": 68
+            },
+            {
+              "id": "1933549441341722675",
+              "url": "https://www.zhihu.com/question/547637416/answer/1933549441341722675",
+              "title": "五年独居之后，改变了采购和日常习惯",
+              "author": "会飞的鱼",
+              "summary": "从减少生鲜囤货到发展兴趣，作者用具体小事说明如何照顾一人份的日常，也提到初期会有孤单感。",
+              "voteUpCount": 2376,
+              "next": [
+                "edition-home-cooking"
+              ]
+            },
+            {
+              "id": "2101467998246721018",
+              "url": "https://www.zhihu.com/question/266364828/answer/2101467998246721018",
+              "title": "最难的反而是下班打开门那一刻",
+              "author": "身有寒湿向阳自暖",
+              "summary": "答主已经学会独自处理生活里的麻烦，却觉得无法随手分享一件小事，比许多实际家务更难挨。",
+              "voteUpCount": 15,
+              "next": [
+                "edition-cat-life"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edition-distance-love",
+      "category": "relationships",
+      "title": "异地恋为什么会走向不同结局？",
+      "topics": [
+        "relationships",
+        "relocate"
+      ],
+      "premise": "从失联感到保留个人空间，看看不同作者怎么理解距离。",
+      "readingMode": "api-summary",
+      "branches": [
+        {
+          "id": "discussion",
+          "name": "异地恋为什么会走向不同结局？",
+          "answers": [
+            {
+              "id": "27533756983",
+              "url": "https://www.zhihu.com/question/277457122/answer/27533756983",
+              "title": "从朋友、初恋一路走到分开",
+              "author": "djjd",
+              "summary": "作者回顾两地生活中的初恋：一段曾让自己感到被坚定选择的关系，最后仍没能一起走下去。",
+              "voteUpCount": 951
+            },
+            {
+              "id": "3341365858",
+              "url": "https://www.zhihu.com/question/630610928/answer/3341365858",
+              "title": "不把异地当作等待开始生活",
+              "author": "沈满月",
+              "summary": "答主认为异地省下了部分共处时间，也可以用来发展自己的兴趣、学业和工作。她看重的是减少彼此相处中的焦虑。",
+              "voteUpCount": 61
+            },
+            {
+              "id": "427993933",
+              "url": "https://www.zhihu.com/question/277457122/answer/427993933",
+              "title": "赶不上彼此生活里的转折，慢慢就没话了",
+              "author": "芊小桌儿",
+              "summary": "作者描写的不是某次争吵，而是日常里一次次错过沟通，最后连解释发生了什么都需要太多力气。",
+              "voteUpCount": 128
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edition-freelance-midlife",
+      "category": "later",
+      "title": "35 岁之后离开原岗位，怎么谋生？",
+      "topics": [
+        "later",
+        "career-change",
+        "work",
+        "retirement"
+      ],
+      "premise": "有人带着副业收入试一试，也有人先学相邻技能。",
+      "readingMode": "api-summary",
+      "branches": [
+        {
+          "id": "discussion",
+          "name": "35 岁之后离开原岗位，怎么谋生？",
+          "answers": [
+            {
+              "id": "2069108514644030271",
+              "url": "https://www.zhihu.com/question/2069079587674395825/answer/2069108514644030271",
+              "title": "先从相邻的技能重新起步",
+              "author": "晨之叶",
+              "summary": "作者建议重新找工作时盘点哪些旧技能还能迁移，认为从相关领域起步和彻底从零开始，付出的成本不同。",
+              "voteUpCount": 54
+            },
+            {
+              "id": "2057782011159487361",
+              "url": "https://www.zhihu.com/question/2051275925937972352/answer/2057782011159487361",
+              "title": "带着已有副业收入回乡做自由职业",
+              "author": "芝士青年OoO",
+              "summary": "作者在失业前已有少量写作收入，后来回乡全职做内容。三年后，他发现能做内容和建立稳定收入并不是一回事。",
+              "voteUpCount": 29,
+              "next": [
+                "edition-county-return"
+              ]
+            },
+            {
+              "id": "2107716377389818588",
+              "url": "https://www.zhihu.com/question/14573169303/answer/2107716377389818588",
+              "title": "身边几个人走出了完全不同的结果",
+              "author": "苏子安",
+              "summary": "答主列了亲友在失业后读研再创业、搬到外地提早退休、回乡转做网约车等多个例子，让资产和家庭条件的差别浮出水面。",
+              "voteUpCount": 87
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edition-first-hike",
+      "category": "hobbies",
+      "title": "第一次徒步，该从什么路线开始？",
+      "topics": [
+        "hobbies",
+        "city",
+        "relocate"
+      ],
+      "premise": "有人第一次走远线，也有人先学会规划一个周末。",
+      "readingMode": "api-summary",
+      "branches": [
+        {
+          "id": "discussion",
+          "name": "第一次徒步，该从什么路线开始？",
+          "answers": [
+            {
+              "id": "2039717615430543135",
+              "url": "https://zhuanlan.zhihu.com/p/2039717615430543135",
+              "title": "从熟悉的草原路线走到梅里山里",
+              "author": "leaf叶子",
+              "summary": "作者以自己第一次走进雨崩为线索，既写下向往已久的风景，也把旅途背后的疲惫和准备写进去。",
+              "voteUpCount": 14
+            },
+            {
+              "id": "2102333172457513152",
+              "url": "https://zhuanlan.zhihu.com/p/2102333172457513152",
+              "title": "别把入门级三个字理解成没有难度",
+              "author": "徒步帮旅行",
+              "summary": "答主提醒，即使商业宣传把线路叫作入门或新手友好，环境因素也不能靠标签忽略，应按实际条件评估。",
+              "voteUpCount": 2
+            },
+            {
+              "id": "2063600539145860579",
+              "url": "https://zhuanlan.zhihu.com/p/2063600539145860579",
+              "title": "先把一次一日徒步拆成完整流程",
+              "author": "川野无痕-jason",
+              "summary": "作者把周末轻徒步写成从出门到回家的过程，用来对照初次参与者往往没注意的准备环节。",
+              "voteUpCount": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edition-adult-english",
+      "category": "hobbies",
+      "title": "成年以后，零基础重学英语怎么开始？",
+      "topics": [
+        "hobbies",
+        "work",
+        "later",
+        "education"
+      ],
+      "premise": "用不同学习目标，对照几种起步方式。",
+      "readingMode": "api-summary",
+      "branches": [
+        {
+          "id": "discussion",
+          "name": "成年以后，零基础重学英语怎么开始？",
+          "answers": [
+            {
+              "id": "2109331794743006011",
+              "url": "https://zhuanlan.zhihu.com/p/2109331794743006011",
+              "title": "先快速过发音，再跟课文理解语法",
+              "author": "今天学英语了吗",
+              "summary": "作者先练到能分辨基础发音并开口读，语法则选用每篇课文带一个语法点的材料，不从纯规则书起步。",
+              "voteUpCount": 1
+            },
+            {
+              "id": "2041429748098786135",
+              "url": "https://www.zhihu.com/question/64708843/answer/2041429748098786135",
+              "title": "重学时发现自己需要的是输出",
+              "author": "南风吹",
+              "summary": "作者不是为了刷题而重学英语，所以先用说和写校准真实水平。要先把目标定清楚，才知道哪类材料适合自己。",
+              "voteUpCount": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edition-drawing",
+      "category": "hobbies",
+      "title": "没有美术基础，自学画画会发生什么？",
+      "topics": [
+        "hobbies",
+        "tech",
+        "education"
+      ],
+      "premise": "从第一次临摹到开始构思，看看不同人在哪些地方卡住。",
+      "readingMode": "api-summary",
+      "branches": [
+        {
+          "id": "discussion",
+          "name": "没有美术基础，自学画画会发生什么？",
+          "answers": [
+            {
+              "id": "3563329200",
+              "url": "https://www.zhihu.com/question/31859832/answer/3563329200",
+              "title": "从油画棒换到油画颜料",
+              "author": "明月逸妃",
+              "summary": "原本没学画的作者被油画棒吸引，从简单的临摹练起。更换媒材后先做试画、熟悉颜料，才尝试复杂作品。",
+              "voteUpCount": 28
+            },
+            {
+              "id": "663228275",
+              "url": "https://zhuanlan.zhihu.com/p/663228275",
+              "title": "用别人的学习路径反照自己的练习",
+              "author": "野蜂",
+              "summary": "作者回顾半年自学时，借同行者从无效临摹转向基础训练的过程，重新审视自己该怎样用公开课和练习。",
+              "voteUpCount": 228
+            },
+            {
+              "id": "655973462",
+              "url": "https://zhuanlan.zhihu.com/p/655973462",
+              "title": "把零基础的一年分成几个学习阶段",
+              "author": "杨柒恩",
+              "summary": "拿到平板才开始画画的作者，把第一阶段理解为培养兴趣而非追求完成度，再回看这一整年里练习方式怎么变。",
+              "voteUpCount": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edition-cat-life",
+      "category": "hobbies",
+      "title": "养猫之后，日常变了多少？",
+      "topics": [
+        "hobbies",
+        "family",
+        "housing"
+      ],
+      "premise": "从家里东西怎么放，到出远门之前先想什么。",
+      "readingMode": "api-summary",
+      "branches": [
+        {
+          "id": "discussion",
+          "name": "养猫之后，日常变了多少？",
+          "answers": [
+            {
+              "id": "2107033604089983352",
+              "url": "https://www.zhihu.com/question/2027708363971012278/answer/2107033604089983352",
+              "title": "从制定一堆规矩到重新布置家",
+              "author": "前前",
+              "summary": "养猫多年后，作者不再像起初那样介意家具边界，甚至在选购陶瓷杯时，也会先考虑猫把它碰倒的可能。",
+              "voteUpCount": 8
+            },
+            {
+              "id": "2095459605354754619",
+              "url": "https://www.zhihu.com/question/1934678791453664436/answer/2095459605354754619",
+              "title": "计划旅行前，先解决猫怎么照顾",
+              "author": "阿肥的报恩计划",
+              "summary": "作者发现远行首先要决定谁上门照料；即使有人代看，两只猫对主人不在家的反应也让旅行不再只关乎行程与预算。",
+              "voteUpCount": 16
+            },
+            {
+              "id": "2027472756543878954",
+              "url": "https://www.zhihu.com/question/2026980972491449613/answer/2027472756543878954",
+              "title": "下班有了新的期待",
+              "author": "紫苏",
+              "summary": "答主说收拾好的东西常被弄乱，但一想到猫卧在窗边，就觉得回家路上多了一个具体的盼头。",
+              "voteUpCount": 4,
+              "next": [
+                "edition-solo-living"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edition-parent-care",
+      "category": "later",
+      "title": "陪父母看病的一天，难在哪？",
+      "topics": [
+        "family",
+        "later",
+        "relationships"
+      ],
+      "premise": "看老人就医的实际环节，以及家属看不见的负担。",
+      "readingMode": "api-summary",
+      "branches": [
+        {
+          "id": "discussion",
+          "name": "陪父母看病的一天，难在哪？",
+          "answers": [
+            {
+              "id": "2108351542461985491",
+              "url": "https://www.zhihu.com/question/281745367/answer/2108351542461985491",
+              "title": "最难的是听见坏消息时还要先照顾长辈",
+              "author": "沉沦之刃",
+              "summary": "答主回忆陪母亲去医院检查，看到医生神情严肃后仍努力保持平静，扶母亲起身并继续询问下一项检查。",
+              "voteUpCount": 38
+            },
+            {
+              "id": "2104908917457401127",
+              "url": "https://zhuanlan.zhihu.com/p/2104908917457401127",
+              "title": "导诊、自助机和走路，都是陪诊的一部分",
+              "author": "小看山BBaf8qi",
+              "summary": "作者从搀扶行动不便的父亲，到找科室、挂号缴费，记下一个半天里那些看似琐碎却不能省的步骤。",
+              "voteUpCount": 1
+            },
+            {
+              "id": "2107078447482803357",
+              "url": "https://zhuanlan.zhihu.com/p/2107078447482803357",
+              "title": "照护不是保住一份工作或请一个护工就能解决",
+              "author": "江左梅娘",
+              "summary": "作者用报道中的照护者案例讨论夹在父母、孩子和工作中间的人，为什么即使付出时间和金钱也仍会感到吃力。",
+              "voteUpCount": 0,
+              "next": [
+                "edition-career-pivot"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edition-home-cooking",
+      "category": "hobbies",
+      "title": "自己做饭久了，除了省钱还改变什么？",
+      "topics": [
+        "hobbies",
+        "family",
+        "housing"
+      ],
+      "premise": "有人获得了厨房里的乐趣，也有人改变了与家人相处的方式。",
+      "readingMode": "api-summary",
+      "branches": [
+        {
+          "id": "discussion",
+          "name": "自己做饭久了，除了省钱还改变什么？",
+          "answers": [
+            {
+              "id": "2090366229081073089",
+              "url": "https://www.zhihu.com/question/1999815894617061159/answer/2090366229081073089",
+              "title": "孩子参与做饭后，比只端上一盘菜更愿意接触食材",
+              "author": "佛系逗妈",
+              "summary": "答主看重可以控制原料和口味，也让孩子做洗菜、剥蒜等简单小事；吃饭成了从准备阶段就能参与的过程。",
+              "voteUpCount": 353
+            },
+            {
+              "id": "2028164866788061337",
+              "url": "https://www.zhihu.com/question/1947540422718100707/answer/2028164866788061337",
+              "title": "厨房成了工作之外的爱好",
+              "author": "妥爸赵十三",
+              "summary": "作者喜欢逛早市、进入专注状态、尝试本地吃不到的菜，还享受家人尝完做出来的菜后给出的反馈。",
+              "voteUpCount": 114
+            },
+            {
+              "id": "2041982794218395139",
+              "url": "https://www.zhihu.com/question/1944004956207162060/answer/2041982794218395139",
+              "title": "做了几年家常饭，点外卖越来越少",
+              "author": "九月",
+              "summary": "作者发现家里做的味道更符合自己的偏好。出去尝到喜欢的菜时，回家反而有了想复刻的动力。",
+              "voteUpCount": 21,
+              "next": [
+                "edition-balcony-growing"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edition-running",
+      "category": "hobbies",
+      "title": "从跑几分钟到坚持跑步，怎么走过来的？",
+      "topics": [
+        "hobbies",
+        "later"
+      ],
+      "premise": "看习惯、挫折和跑步在生活里占的位置。",
+      "readingMode": "api-summary",
+      "branches": [
+        {
+          "id": "discussion",
+          "name": "从跑几分钟到坚持跑步，怎么走过来的？",
+          "answers": [
+            {
+              "id": "2110872762348847927",
+              "url": "https://zhuanlan.zhihu.com/p/2110872762348847927",
+              "title": "第一步是把几分钟跑完",
+              "author": "如风",
+              "summary": "作者起初跑几分钟就想停，慢慢发现短时间跑步是自己做得到的事，后来才把运动变成能坚持几年的日常。",
+              "voteUpCount": 64
+            },
+            {
+              "id": "666409651",
+              "url": "https://zhuanlan.zhihu.com/p/666409651",
+              "title": "记录表里，不是只有配速和比赛成绩",
+              "author": "Endeavor",
+              "summary": "答主按月记录训练、停跑和恢复。回头看那段空白，比只看成绩更能想起跑步也会经历挫败。",
+              "voteUpCount": 61
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edition-community-volunteer",
+      "category": "culture",
+      "title": "第一次当志愿者，实际在做什么？",
+      "topics": [
+        "community",
+        "school",
+        "education",
+        "work"
+      ],
+      "premise": "从熟悉动线，到在现场学会和别人协作。",
+      "readingMode": "api-summary",
+      "branches": [
+        {
+          "id": "discussion",
+          "name": "第一次当志愿者，实际在做什么？",
+          "answers": [
+            {
+              "id": "2102046310509568029",
+              "url": "https://zhuanlan.zhihu.com/p/2102046310509568029",
+              "title": "先搞清场馆和自己的职责",
+              "author": "酒乎",
+              "summary": "作者记下志愿培训先教场馆怎么分区、出口在哪，也明确不能凭猜测回答专业问题。这些准备往往比背介绍词更实际。",
+              "voteUpCount": 0
+            },
+            {
+              "id": "380016751",
+              "url": "https://zhuanlan.zhihu.com/p/380016751",
+              "title": "设备出问题后，从手忙脚乱到找到人处理",
+              "author": "守望最后一道光",
+              "summary": "答主第一次参加现场志愿服务，被分到忙碌岗位。设备开不了时，搭档找来工作人员，志愿者则先手写处理能继续做的事项。",
+              "voteUpCount": 4
+            },
+            {
+              "id": "1949254395909894431",
+              "url": "https://zhuanlan.zhihu.com/p/1949254395909894431",
+              "title": "在校园体测现场引导同学",
+              "author": "迷你",
+              "summary": "答主第一次做志愿者时，给来参加体测的同学指路、说明顺序，遇到紧张的人也会帮忙稳定一下情绪。",
+              "voteUpCount": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edition-balcony-growing",
+      "category": "hobbies",
+      "title": "阳台能种出菜吗？真的种起来是什么样？",
+      "topics": [
+        "hobbies",
+        "housing",
+        "city"
+      ],
+      "premise": "看看光照、作物选择和日常投入。",
+      "readingMode": "api-summary",
+      "branches": [
+        {
+          "id": "discussion",
+          "name": "阳台能种出菜吗？真的种起来是什么样？",
+          "answers": [
+            {
+              "id": "2106805427203856149",
+              "url": "https://www.zhihu.com/question/2078407410515960612/answer/2106805427203856149",
+              "title": "北向与光照充足的阳台不能照搬同一套做法",
+              "author": "捷森",
+              "summary": "答主种过散射光为主的北阳台，育苗期会关注补光；相反采光好的地方，还要留意天气炎热时的遮蔽。",
+              "voteUpCount": 2
+            },
+            {
+              "id": "2108508574209020506",
+              "url": "https://zhuanlan.zhihu.com/p/2108508574209020506",
+              "title": "一小块阳台，先看能持续采收什么",
+              "author": "无土栽培技术推广",
+              "summary": "作者记下自己收成的生菜和番茄，将快速见到结果与愿不愿意坚持联系起来，不从复杂系统起步。",
+              "voteUpCount": 0,
+              "next": [
+                "edition-home-cooking"
+              ]
+            },
+            {
+              "id": "2110133552478212330",
+              "url": "https://www.zhihu.com/question/2001790660479561930/answer/2110133552478212330",
+              "title": "种花和种菜不是非此即彼",
+              "author": "知语悠然",
+              "summary": "作者在同一阳台种花又种菜，认为只留少量花盆，也可以同时满足观赏和日常使用。",
+              "voteUpCount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edition-open-source",
+      "category": "tech",
+      "title": "学生第一次做开源，怎么从收藏变成贡献？",
+      "topics": [
+        "school",
+        "education",
+        "first-job",
+        "work",
+        "tech"
+      ],
+      "premise": "从挑仓库、读代码，到解决一个真实的问题。",
+      "readingMode": "api-summary",
+      "branches": [
+        {
+          "id": "discussion",
+          "name": "学生第一次做开源，怎么从收藏变成贡献？",
+          "answers": [
+            {
+              "id": "1997799572639082080",
+              "url": "https://www.zhihu.com/question/11379810074/answer/1997799572639082080",
+              "title": "每周选一个已收藏的项目读一会儿",
+              "author": "Soulflare",
+              "summary": "作者认为收藏并不等于学会，建议给自己留一点固定时间看看目录和一手文档，不让收藏列表成为终点。",
+              "voteUpCount": 7422
+            },
+            {
+              "id": "2070948581998080309",
+              "url": "https://www.zhihu.com/question/336820269/answer/2070948581998080309",
+              "title": "持续的小贡献比热门仓库的空链接更有说服力",
+              "author": "计算机Science",
+              "summary": "作者以招聘和项目实践的角度比较：能在有人用的项目里解决问题，比把知名项目放进简历却没实际动手更有价值。",
+              "voteUpCount": 0
+            },
+            {
+              "id": "1907751351598942056",
+              "url": "https://www.zhihu.com/question/1906001866191540704/answer/1907751351598942056",
+              "title": "先按兴趣、技术栈和难度挑项目",
+              "author": "NebulaGraph",
+              "summary": "NebulaGraph 以社区实践说明如何开始开源之夏。三种筛选条件中，作者特别强调如果没有真实兴趣，遇到困难很难持续推进。",
+              "voteUpCount": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "edition-postgrad-next",
+      "category": "university",
+      "title": "硕士毕业，继续读博还是工作？",
+      "topics": [
+        "university",
+        "education",
+        "graduate",
+        "first-job"
+      ],
+      "premise": "比较自己对科研的耐受度，以及工作与学业的机会成本。",
+      "readingMode": "api-summary",
+      "branches": [
+        {
+          "id": "discussion",
+          "name": "硕士毕业，继续读博还是工作？",
+          "answers": [
+            {
+              "id": "2049890860326711824",
+              "url": "https://www.zhihu.com/question/475302752/answer/2049890860326711824",
+              "title": "毕业前先看选择权与资源入口",
+              "author": "硕博自救研究社",
+              "summary": "作者认为刚毕业时能力边界未定，不必急于押注单一方向；已经积累多年经验的人，则可能更看重把某项技能做深。",
+              "voteUpCount": 12
+            },
+            {
+              "id": "2107483323761271337",
+              "url": "https://www.zhihu.com/question/1951371205836776495/answer/2107483323761271337",
+              "title": "读博之前听过的提醒，后来终于理解",
+              "author": "脚踏实地",
+              "summary": "作者起初没有听出慎重两个字的分量，真正进入研究才体会到实验反复与论文修改带来的不确定性。",
+              "voteUpCount": 2
+            },
+            {
+              "id": "1949051892459115330",
+              "url": "https://www.zhihu.com/question/1944003784842916893/answer/1949051892459115330",
+              "title": "研究方向看起来有前景，也不能跳过家庭条件",
+              "author": "cxy1985",
+              "summary": "作者把家庭缓冲、导师提供的机会以及行业前景的不确定放在一起，提醒不能简单从某一专业过去的行情推算几年后的机会。",
+              "voteUpCount": 18
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "hotAnswers": {
+    "2112653176428152060": [
+      {
+        "id": "2112657689486561401",
+        "url": "https://www.zhihu.com/question/2112653176428152060/answer/2112657689486561401",
+        "title": "把今天的下跌放回历史走势",
+        "author": "林先生",
+        "summary": "用几次过往的大幅下跌作比较，认为恐慌叙事在不同周期里反复出现。这是作者对走势的看法，不是对未来价格的判断。",
+        "voteUpCount": 207
+      },
+      {
+        "id": "2112710081192129618",
+        "url": "https://www.zhihu.com/question/2112653176428152060/answer/2112710081192129618",
+        "title": "休眠资产改变了市场预期",
+        "author": "曹多鱼",
+        "summary": "作者关心的是沉寂多年的大额资产重新活跃后，市场对流通供给和流动性的预期是否会变化。地址转移本身不等同于已经卖出。",
+        "voteUpCount": 100
+      },
+      {
+        "id": "2112674733925914316",
+        "url": "https://www.zhihu.com/question/2112653176428152060/answer/2112674733925914316",
+        "title": "这批地址过去有什么共同点",
+        "author": "全小鱼",
+        "summary": "从每个地址中一致的余额追溯早期区块奖励的规则；比起猜测持有人是谁，回答先整理能由链上记录观察到的现象。",
+        "voteUpCount": 12
+      }
+    ],
+    "2112271493606536661": [
+      {
+        "id": "2112578884772419310",
+        "url": "https://www.zhihu.com/question/2112271493606536661/answer/2112578884772419310",
+        "title": "需求未必消失，可能在等待大片",
+        "author": "风飞扬",
+        "summary": "把预售看作观众集中释放需求的例子。作者提到首日预售和难抢的影院座位，认为单一影片可以让原本观望的需求短时间集中出现。",
+        "voteUpCount": 469
+      },
+      {
+        "id": "2112561958536979884",
+        "url": "https://www.zhihu.com/question/2112271493606536661/answer/2112561958536979884",
+        "title": "影院上座和票价一起变了",
+        "author": "薄荷之夏176",
+        "summary": "同一家影院、同类影厅，此次预售价明显高于作者记得的其他影片。作者一边嫌票贵，一边观察到早场上座率很高。",
+        "voteUpCount": 89
+      },
+      {
+        "id": "2112639929117365412",
+        "url": "https://www.zhihu.com/question/2112271493606536661/answer/2112639929117365412",
+        "title": "超级英雄题材的热度不能一概而论",
+        "author": "森罗大面包",
+        "summary": "作者认为，这次预售势头不足以代表每一部超英片，却足以反驳类型已经失去观众的简单说法。",
+        "voteUpCount": 38
+      }
+    ],
+    "2111837763486218226": [
+      {
+        "id": "2112491234560317104",
+        "url": "https://www.zhihu.com/question/2111837763486218226/answer/2112491234560317104",
+        "title": "把错发和退款留下书面记录",
+        "author": "疯哥说法",
+        "summary": "认为及时把错账报告清楚，比私下归还后只有口头说法更容易复盘。答主讨论的是职场沟通，不是对这次解除劳动关系的结论。",
+        "voteUpCount": 56
+      },
+      {
+        "id": "2112102736116371512",
+        "url": "https://www.zhihu.com/question/2111837763486218226/answer/2112102736116371512",
+        "title": "错账和公司如何处理是两件事",
+        "author": "知乎答主 · 3",
+        "summary": "答主回忆过一笔工作款项错转，后续沟通让矛盾升级。用这个例子说明：只凭两件事接连发生，不能确认题主被辞退的具体原因。",
+        "next": [
+          "edition-career-gap"
+        ]
+      },
+      {
+        "id": "2111860979646588636",
+        "url": "https://www.zhihu.com/question/2111837763486218226/answer/2111860979646588636",
+        "title": "先区分已有事实与对动机的推测",
+        "author": "知乎答主 · 5",
+        "summary": "答主提出原本可能存在的裁员计划与后来给出的理由不一定相同。公开讨论没有绩效和解除记录，无法验证这一推测。"
+      }
+    ],
+    "2111675083508937299": [
+      {
+        "id": "2112497329722896542",
+        "url": "https://www.zhihu.com/question/2111675083508937299/answer/2112497329722896542",
+        "title": "先核对天气预报的出处",
+        "author": "野狸子",
+        "summary": "质疑热搜数字把个别预报写成了普遍实况，提醒区分手机预报与气象部门观测。",
+        "voteUpCount": 14
+      },
+      {
+        "id": "2112075244219393695",
+        "url": "https://www.zhihu.com/question/2111675083508937299/answer/2112075244219393695",
+        "title": "偏暖之后突然变冷，农业怎么看",
+        "author": "卡尔赫林",
+        "summary": "从冬季作物生长和后续低温两个环节讨论风险。作者认为不能只看某一天暖不暖，也要看暖后冷空气的变化。",
+        "voteUpCount": 84
+      },
+      {
+        "id": "2112332579865154265",
+        "url": "https://www.zhihu.com/question/2111675083508937299/answer/2112332579865154265",
+        "title": "惠州街头的开花观察",
+        "author": "知乎答主 · 2",
+        "summary": "答主记录了惠州路边的美丽异木棉在十二月开花。这是一个人的地方观察，不足以证明更大地区的长期趋势。",
+        "next": [
+          "edition-balcony-growing"
+        ]
+      }
+    ],
+    "2112550755710269093": [
+      {
+        "id": "2112630151531980433",
+        "url": "https://www.zhihu.com/question/2112550755710269093/answer/2112630151531980433",
+        "title": "留意报道中术语是否被误读",
+        "author": "知乎答主 · 3",
+        "summary": "作者质疑讨论里的一处译法，也质疑仅凭报道用语就认定试验性质。原题提到的试验没有因这篇回答得到独立证实。"
+      },
+      {
+        "id": "2112623190472134734",
+        "url": "https://www.zhihu.com/question/2112550755710269093/answer/2112623190472134734",
+        "title": "一次试验不是已经部署",
+        "author": "阿鹅鹅鹅饿",
+        "summary": "答主把报道所称实验和实际列装区分开。关于装备的猜测不作为这版摘要的事实。",
+        "voteUpCount": 28
+      }
+    ],
+    "2110839680786874920": [
+      {
+        "id": "2111475079922173583",
+        "url": "https://www.zhihu.com/question/2110839680786874920/answer/2111475079922173583",
+        "title": "制作成本影响角色的多样性",
+        "author": "青青",
+        "summary": "这位答主把相似脸部分归因于生成多套角色需要反复挑选，团队在时间和成本之间取舍时可能接受相似结果。",
+        "voteUpCount": 70
+      },
+      {
+        "id": "2112673331266823105",
+        "url": "https://www.zhihu.com/question/2110839680786874920/answer/2112673331266823105",
+        "title": "后训练可能偏爱某类审美",
+        "author": "小小将",
+        "summary": "从模型后训练的偏好反馈解释：如果评价体系反复奖励相似的人像特征，更有机会看到趋同的脸。这个解释不是对某一部剧的制作核实。",
+        "voteUpCount": 11
+      },
+      {
+        "id": "2112678916699711484",
+        "url": "https://www.zhihu.com/question/2110839680786874920/answer/2112678916699711484",
+        "title": "看同一部剧里主角和配角的差别",
+        "author": "知乎答主 · 3",
+        "summary": "答主用一部作品里的多组角色对照，指出人物体态和造型并不总是趋同，因此不能把所有相似现象都归为模型只能画同一张脸。",
+        "next": [
+          "edition-drawing"
+        ]
+      }
+    ],
+    "2110820591582306560": [
+      {
+        "id": "2112700354840229794",
+        "url": "https://www.zhihu.com/question/2110820591582306560/answer/2112700354840229794",
+        "title": "把注意力放在登记和伦理审查",
+        "author": "阿源老师",
+        "summary": "答主着重讨论临床研究在正式应用前是否经过完整登记与伦理审查；帖子观点不能作为个案责任认定或医疗建议。",
+        "voteUpCount": 12
+      },
+      {
+        "id": "2112112079515672947",
+        "url": "https://www.zhihu.com/question/2110820591582306560/answer/2112112079515672947",
+        "title": "宣传不能替代对风险的交代",
+        "author": "momo",
+        "summary": "答主质疑把手术描述为无风险的宣传，并提醒公众区分技术名词与可能的不良后果。这是公共监管讨论，不是诊疗意见。",
+        "voteUpCount": 627
+      }
+    ],
+    "2112589924520290297": [
+      {
+        "id": "2112684657464682010",
+        "url": "https://www.zhihu.com/question/2112589924520290297/answer/2112684657464682010",
+        "title": "共情之外，还有实际医疗工作",
+        "author": "Watt Hour",
+        "summary": "作者认为交流能力只是其中一部分。讨论替代之前，也要先看工具能否参与诊疗中的实际工作，以及技术应如何服务于人。",
+        "voteUpCount": 15
+      },
+      {
+        "id": "2112676635958953808",
+        "url": "https://www.zhihu.com/question/2112589924520290297/answer/2112676635958953808",
+        "title": "能给建议与能承担责任不同",
+        "author": "知乎答主 · 2",
+        "summary": "答主认为关键是出了错谁负责：辅助生成解释和对实际诊疗决定承担责任，是不同的问题。"
+      },
+      {
+        "id": "2112618864081123261",
+        "url": "https://www.zhihu.com/question/2112589924520290297/answer/2112618864081123261",
+        "title": "签字不代表家属真的理解了",
+        "author": "知乎答主 · 3",
+        "summary": "回答把焦点放在患者家属是否听懂充分的信息：单纯获得签字，并不能表明完成了有效沟通。",
+        "next": [
+          "edition-parent-care"
+        ]
+      }
+    ],
+    "2111131872831062199": [
+      {
+        "id": "2112632501088818106",
+        "url": "https://www.zhihu.com/question/2111131872831062199/answer/2112632501088818106",
+        "title": "把产能规划和投产进度分开看",
+        "author": "知乎答主 · 5",
+        "summary": "答主认为公告里的长期产能是规划，不等于工厂落地时就能量产到该规模。厂房建设和生产线投用是先后不同的阶段。"
+      },
+      {
+        "id": "2112433661069022369",
+        "url": "https://www.zhihu.com/question/2111131872831062199/answer/2112433661069022369",
+        "title": "产品不一定只面向仿赛市场",
+        "author": "知乎答主 · 4",
+        "summary": "作者关注新产品覆盖的品类，认为真正的考验不只是能不能卖出单一车型，而是能不能同时把多个产品做成熟。"
+      },
+      {
+        "id": "2111191486305980439",
+        "url": "https://www.zhihu.com/question/2111131872831062199/answer/2111191486305980439",
+        "title": "统计口径可能不同于宣传叫法",
+        "author": "John Galt",
+        "summary": "回答比较法规和统计里使用的产品分类，提醒不能直接把传播中的「机车」当作同一个统计口径。",
+        "voteUpCount": 42
+      }
+    ],
+    "2111811602169193812": [
+      {
+        "id": "2112204810694955456",
+        "url": "https://www.zhihu.com/question/2111811602169193812/answer/2112204810694955456",
+        "title": "展会的模型不等于已验证的产品",
+        "author": "熊议会",
+        "summary": "答主把航展展示和真正具备交付能力分开看。这里只保留对展出与成熟度的区分，不把帖子对型号发展的判断当作事实。",
+        "voteUpCount": 130
+      },
+      {
+        "id": "2111997080759816921",
+        "url": "https://www.zhihu.com/question/2111811602169193812/answer/2111997080759816921",
+        "title": "双形态是展示概念",
+        "author": "知乎答主 · 4",
+        "summary": "答主将展品理解为一种有人与无人两种形态的概念。仅凭展会资料，不能判断成品性能或交付时间。"
+      }
+    ],
+    "2112275417541501345": [
+      {
+        "id": "2112335049660146754",
+        "url": "https://www.zhihu.com/question/2112275417541501345/answer/2112335049660146754",
+        "title": "保健品和药品不能混用同一监管想象",
+        "author": "知乎答主 · 1",
+        "summary": "作者关注日本补充剂生产标准与药品标准的区别，以及消费者怎样理解厂商宣传里的认证范围。"
+      },
+      {
+        "id": "2112346853320802802",
+        "url": "https://www.zhihu.com/question/2112275417541501345/answer/2112346853320802802",
+        "title": "消费者不能凭包装判断生产安全",
+        "author": "知乎答主 · 3",
+        "summary": "答主指出，即使掌握专业知识，消费者也无法从包装辨别批次中的污染问题，因此产品追溯和监管比让个人识别风险更重要。"
+      },
+      {
+        "id": "2112463297232623382",
+        "url": "https://www.zhihu.com/question/2112275417541501345/answer/2112463297232623382",
+        "title": "跨境消费出了事，补偿渠道是另一道门槛",
+        "author": "阿汪",
+        "summary": "文章关注的是购买地、赔偿窗口与实际能否获得补偿的差异。相关流程仍需以适用的官方说明为准。",
+        "voteUpCount": 247
+      }
+    ],
+    "2111929392238806207": [
+      {
+        "id": "2112264764302935970",
+        "url": "https://www.zhihu.com/question/2111929392238806207/answer/2112264764302935970",
+        "title": "正式支持能省去哪些使用麻烦",
+        "author": "ZHU MING",
+        "summary": "从用户体验出发，答主最在意的是账号和接入不再那么折腾；其个人观察不代表所有模型、套餐都开放。",
+        "voteUpCount": 189
+      },
+      {
+        "id": "2112362589019697475",
+        "url": "https://www.zhihu.com/question/2111929392238806207/answer/2112362589019697475",
+        "title": "值得看的是工具服务范围的变化",
+        "author": "知乎答主 · 2",
+        "summary": "答主把港澳上线视作编程工具扩大可用范围的一次变化，而不只是用户能打开一个新网站。",
+        "next": [
+          "edition-open-source"
+        ]
+      },
+      {
+        "id": "2112103181106811178",
+        "url": "https://www.zhihu.com/question/2111929392238806207/answer/2112103181106811178",
+        "title": "所在地区可用，不等于每项功能都可用",
+        "author": "知乎答主 · 5",
+        "summary": "作者翻看了服务地区和订阅层级的说明，提醒把能登录、可用模型和配额分开核对。具体配置不在静态摘要里做保证。"
+      }
+    ],
+    "2112611460287414966": [
+      {
+        "id": "2112669639935268068",
+        "url": "https://www.zhihu.com/question/2112611460287414966/answer/2112669639935268068",
+        "title": "实体版和数字版的问题要分开谈",
+        "author": "蜜饯果脯",
+        "summary": "答主先讨论不同发行形式及平台选择，认为除了同一价签，玩家还会拿数字平台能否兑换等条件来衡量。",
+        "voteUpCount": 21
+      },
+      {
+        "id": "2112654688730478180",
+        "url": "https://www.zhihu.com/question/2112611460287414966/answer/2112654688730478180",
+        "title": "值不值要看重制的内容量",
+        "author": "鑫之助",
+        "summary": "拿自己玩原版和其他作品的经历作参照，答主关心重制实际增加了哪些内容，而不是只比较标价。",
+        "voteUpCount": 16
+      },
+      {
+        "id": "2112663116332920920",
+        "url": "https://www.zhihu.com/question/2112611460287414966/answer/2112663116332920920",
+        "title": "有人为旧记忆而买",
+        "author": "知乎答主 · 3",
+        "summary": "对这位老玩家来说，重制版让他有机会重新体验年轻时很在意的故事，价格之外还有个人情感因素。"
+      }
+    ],
+    "2112199853606434033": [
+      {
+        "id": "2112284826116035434",
+        "url": "https://www.zhihu.com/question/2112199853606434033/answer/2112284826116035434",
+        "title": "看连续建设，而非一年的数字",
+        "author": "中国核工业集团有限公司",
+        "summary": "中核集团给出的视角是：某一段时间建成投运若干项目，并不意味着这些项目在这段时间内才开始建设。持续交付要看更早启动的工程。",
+        "voteUpCount": 1806
+      },
+      {
+        "id": "2112286257413997353",
+        "url": "https://www.zhihu.com/question/2112199853606434033/answer/2112286257413997353",
+        "title": "先区分核电站、机组和统计口径",
+        "author": "刘昭廷",
+        "summary": "答主认为报道用语有所简化，主张先分清是电站还是机组、何谓新建，再比较两国建设节奏。",
+        "voteUpCount": 94
+      },
+      {
+        "id": "2112272203769304284",
+        "url": "https://www.zhihu.com/question/2112199853606434033/answer/2112272203769304284",
+        "title": "比较建设速度，也要看两国存量",
+        "author": "知乎答主 · 5",
+        "summary": "作者把已有机组和新增项目分开对照，认为不能仅凭一项建设速度来判断技术能力。"
+      }
+    ]
+  }
+}

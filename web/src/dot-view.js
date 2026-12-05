@@ -19,7 +19,7 @@ export function renderDot(state, snapshot = {}, showIntegratedRail = false, nav,
   }).join('') + '</nav>';
   const sections=[['journey','#/','私人旅程'],['plaza','#/plaza','知识广场'],['random','#/random','随机旅途']];
   const navigation=`<nav class="dot-global-nav" aria-label="主导航">${sections.map(([id,href,label])=>`<a href="${href}"${activeSection===id?' aria-current="page"':''}>${label}</a>`).join('')}</nav>`;
-  const shell = (body) => `<div class="dot-wrap"><header class="dot-header"><a class="dot-brand" href="#/" aria-label="${esc(productName)}，返回首页">${esc(productName)}</a>${navigation}${trail}</header><main class="dot-main">${body}</main></div>`;
+  const shell = (body) => `<div class="dot-wrap"><header class="dot-header"><a class="dot-brand" href="#/" aria-label="${esc(productName)}，返回首页"><img src="${import.meta.env?.BASE_URL ?? './'}kanshan-mark.svg" alt="" width="30" height="30">${esc(productName)}</a>${navigation}${trail}</header><main class="dot-main">${body}</main></div>`;
   if (stop.showNext && person) {
     const options = context.following.filter(g => !state.stops.some(s => s.galaxy === g.id));
     const label = esc(shortNames[galaxy.id] || galaxy.title);

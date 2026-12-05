@@ -25,3 +25,4 @@
 .random-status{min-height:1.2em}
 @media(prefers-reduced-motion:no-preference){.random-journey.is-launching .random-voyager .voyager{animation:random-lift 380ms ease-in both}}
 @keyframes random-lift{from{transform:none;opacity:1}to{transform:translateY(-92px) scale(.72);opacity:.13}}
+.plaza-hot-list a small{margin-inline-start:auto;align-self:center;flex:none;color:var(--ink-secondary);font-size:.74rem}

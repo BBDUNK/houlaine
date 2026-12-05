@@ -39,29 +39,30 @@ export function wholeStory(person) {
   return { paragraphs, evidence: [...evidence].map(([quote,url])=>({quote,url})) };
 }
 const n = new Intl.NumberFormat('zh-CN');
-export function authorCards(people, { open, nextHref, nextAction, galaxyHref, previousGalaxyHref, planetHref, backAction, editorial = false } = {}) {
+export function authorCards(people, { open, nextHref, nextAction, galaxyHref, previousGalaxyHref, planetHref, backAction, editorial = false, readingMode } = {}) {
   const columns = sortAuthors(people).map(person => {
     const count = votesFor(person);
-    const { paragraphs, evidence } = editorial
+    const { paragraphs, evidence } = (editorial || readingMode)
       ? { paragraphs: String(person.summary ?? '').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean), evidence: [] }
       : wholeStory(person);
     const url = person.sourceUrl ?? person.url;
     const originalLabel = url?.includes('/answer/') ? '知乎原答' : '知乎原文';
     const badge = (person.author ?? '').trim().slice(0,1) || '知';
     const preview = paragraphs[0];
+    const modeLabel = readingMode ? '基于知乎 API 摘要整理' : editorial ? '编辑导读' : 'AI 整理';
     const isOpen = open != null && open === person.id;
     const next = nextHref?.(person);
     const single = planetHref?.(person);
     return `<li><details class="compact-answer"${isOpen?' open':''} data-author-id="${esc(person.id)}"${single ? ` data-planet-href="${esc(single)}" data-galaxy-href="${esc(galaxyHref)}"` : ''}>
       <summary><span class="compact-planet" aria-hidden="true">${esc(badge)}</span><span class="compact-author-text"><strong>${esc(person.author)}</strong>
-      ${editorial && person.title ? `<span class="compact-answer-title">${esc(person.title)}</span>` : ''}
+      ${(editorial || readingMode) && person.title ? `<span class="compact-answer-title">${esc(person.title)}</span>` : ''}
       ${count === null ? '' : `<span class="compact-votes">${n.format(count)} 赞同</span>`}
       ${preview ? `<span class="compact-excerpt">${esc(preview)}</span>` : ''}</span>
       <span class="compact-expand" aria-hidden="true"></span></summary>
       <div class="compact-story">
         ${paragraphs.map(p=>`<p class="story-text">${esc(p)}</p>`).join('')}
         ${evidence.length ? `<details class="compact-evidence"><summary>原文依据</summary>${evidence.map(({quote,url:src})=>`<blockquote>${esc(quote)}${sourceKey(src) && sourceKey(src)!==sourceKey(url) ? sourceLink(src,'对应原文') : ''}</blockquote>`).join('')}</details>` : ''}
-        <div class="compact-sources">${editorial ? '<span>编辑导读</span>' : '<span>AI 整理</span>'}${sourceLink(url, originalLabel)}</div>
+        <div class="compact-sources"><span>${modeLabel}</span>${sourceLink(url, originalLabel)}</div>
         <div class="compact-story-actions">
           ${previousGalaxyHref ? `<a class="secondary" href="${esc(previousGalaxyHref)}">返回上一个星系</a>`
             : backAction ? `<button class="secondary" type="button" data-action="${esc(backAction)}">返回上一个星系</button>` : ''}

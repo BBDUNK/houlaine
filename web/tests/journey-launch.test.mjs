@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { flightSteps, optionsForStep, contextMatch, selectedGear } from '../src/flight.js';
+import { flightSteps, optionsForStep, contextMatch, selectedGear, chooseFlightOption, recommendFlights } from '../src/flight.js';
 import { rankFeatured } from '../src/plazaRank.js';
 import { hotTopicsView } from '../src/views/plazaView.js';
 import { pickRandomGalaxy } from '../src/views/randomView.js';
@@ -11,17 +11,26 @@ test('only the last four headline characters are assigned highlight text',()=>{
  assert.equal(homeLead,'有答案，就会有');
  assert.equal(homeFocus,'新的问题');
 });
-test('age, hat and crossroads all influence relevance; age prioritizes without excluding',()=>{
+test('age and childhood filter real options; old choices that become incompatible are cleared',()=>{
  assert.deepEqual(flightSteps.map(x=>x.id),['age','childhood','fork']);
  assert.equal(flightSteps[0].options.length,3);
  assert.equal(selectedGear({age:'25-plus'}).length,2);
- const young=optionsForStep(flightSteps[2],{age:'under-18'});
- const older=optionsForStep(flightSteps[2],{age:'25-plus'});
- assert.equal(young[0].id,'education');
- assert.equal(older[0].id,'career-change');
- assert.equal(young.length,older.length);
- assert.deepEqual(contextMatch({topics:['rural','major','work']},{age:'under-18',childhood:'rural',fork:'first-job'}),
+ const ids=(age,childhood)=>optionsForStep(flightSteps[2],{age,childhood}).map(x=>x.id);
+ assert.ok(ids('under-18','rural').includes('school-life'));
+ assert.ok(ids('18-24','rural').includes('first-job'));
+ assert.ok(!ids('25-plus','rural').includes('first-job'));
+ assert.ok(!ids('25-plus','rural').includes('domestic-grad'));
+ assert.ok(ids('25-plus','rural').includes('family-care'));
+ assert.ok(!ids('25-plus','city-childhood').includes('family-care'));
+ assert.ok(ids('25-plus','moving-childhood').includes('new-environment'));
+ assert.ok(!ids('25-plus','city-childhood').includes('new-environment'));
+ const selections={age:'18-24',childhood:'rural',fork:'first-job'};
+ assert.ok(chooseFlightOption(selections,flightSteps[0],'25-plus'));
+ assert.equal(selections.fork,undefined);
+ assert.equal(chooseFlightOption(selections,flightSteps[2],'first-job'),false);
+ assert.deepEqual(contextMatch({topics:['rural','major','school']},{age:'under-18',childhood:'rural',fork:'education'}),
   {age:true,origin:true,fork:true,score:15});
+ assert.deepEqual(recommendFlights([{id:'grad-four-paths',category:'university'},{id:'work',category:'career'}],selections).map(x=>x.item.id),['work']);
 });
 test('ranking can use all three inputs independently of the known-votes sort',()=>{
  const source='https://www.zhihu.com/question/1978781831131338077/answer/1987575112682206027';
@@ -32,14 +41,13 @@ test('ranking can use all three inputs independently of the known-votes sort',()
  assert.equal(rankFeatured(items,{selections,sort:'votes'})[0].item.id,'work');
  assert.equal(rankFeatured(items,{sort:'votes'})[1].knownVotes,0);
 });
-test('hot board distinguishes fresh results from snapshots and sanitizes external links',()=>{
- const data={asOf:'2026-12-05T19:00:00Z',items:[{sourceUrl:'https://www.zhihu.com/question/12?foo=bar',title:'<b>热榜题</b>'},{sourceUrl:'https://other.example/question/12',title:'伪装热榜'}]};
+test('hot edition stays fixed and opens supported topics in the internal reader',()=>{
+ const data={asOf:'2026-12-05T19:00:00Z',live:true,items:[{sourceUrl:'https://www.zhihu.com/question/12',title:'<b>热榜题</b>'},{sourceUrl:'https://other.example/question/12',title:'伪装热榜'}]};
  const page=hotTopicsView(data);
- assert.match(page,/最近一次知乎热榜/);
- assert.match(page,/https:\/\/www.zhihu.com\/question\/12"/);
+ assert.match(page,/固定热榜/);
+ assert.match(page,/#\/answers\/hot-12\/discussion"/);
  assert.match(page,/&lt;b&gt;热榜题/);
- assert.doesNotMatch(page,/伪装热榜/);
- assert.match(hotTopicsView({...data,live:true}),/知乎实时热榜/);
+ assert.doesNotMatch(page,/伪装热榜|知乎实时热榜|target="_blank"/);
 });
 test('random launch picks a different reachable galaxy if another exists',()=>{
  const catalog=[{id:'x',format:'story',branches:[{}]},{id:'y',format:'answers',branches:[{}]},{id:'invalid',format:'story',branches:[]}];
