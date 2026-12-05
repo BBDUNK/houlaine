@@ -65,10 +65,10 @@ export function authorCards(people, { open, nextHref, nextAction, galaxyHref, pr
       <div class="compact-story">
         ${answerReader({url,hint,author:person.author,excerpt,count,guide:paragraphs,guideLabel})}
         <div class="compact-story-actions">
-          ${previousGalaxyHref ? `<a class="secondary" href="${esc(previousGalaxyHref)}">返回上一个星系</a>`
-            : backAction ? `<button class="secondary" type="button" data-action="${esc(backAction)}">返回上一个星系</button>` : ''}
-        ${next ? `<a class="primary compact-next" href="${esc(next)}">前往下一个星系</a>`
-          : nextAction ? `<button class="primary compact-next" type="button" data-action="${esc(nextAction)}" data-author="${esc(person.id)}">前往下一个星系</button>` : followup ? `<a class="primary" href="${esc(followup)}">继续追问</a>` : ''}
+          ${previousGalaxyHref ? `<a class="secondary" href="${esc(previousGalaxyHref)}">返回上一个问题</a>`
+            : backAction ? `<button class="secondary" type="button" data-action="${esc(backAction)}">返回上一个问题</button>` : ''}
+        ${next ? `<a class="primary compact-next" href="${esc(next)}">前往下一个问题</a>`
+          : nextAction ? `<button class="primary compact-next" type="button" data-action="${esc(nextAction)}" data-author="${esc(person.id)}">前往下一个问题</button>` : followup ? `<a class="primary" href="${esc(followup)}">继续追问</a>` : ''}
         </div>
       </div>
     </details></li>`;

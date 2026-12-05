@@ -17,7 +17,7 @@ export function renderDot(state, snapshot = {}, showIntegratedRail = false, nav,
     return i < state.stops.length - 1 ? `<button type="button" data-action="back" data-value="${i}">${label}</button><span aria-hidden="true">›</span>`
       : `<span aria-current="step">${label}</span>`;
   }).join('') + '</nav>';
-  const sections=[['journey','#/','私人旅程'],['plaza','#/plaza','知识广场'],['random','#/random','随机旅途']];
+  const sections=[['journey','#/','私人旅途'],['plaza','#/plaza','知识广场'],['random','#/random','随机旅途']];
   const navigation=`<nav class="dot-global-nav" aria-label="主导航">${sections.map(([id,href,label])=>`<a href="${href}"${activeSection===id?' aria-current="page"':''}>${label}</a>`).join('')}</nav>`;
   const shell = (body) => `<div class="dot-wrap"><header class="dot-header"><a class="dot-brand" href="#/" aria-label="${esc(productName)}，返回首页"><img src="${import.meta.env?.BASE_URL ?? './'}kanshan-mark.svg" alt="" width="30" height="30">${esc(productName)}</a>${navigation}${trail}</header><main class="dot-main">${body}</main></div>`;
   if (stop.showNext && person) {
@@ -43,7 +43,7 @@ export function renderDot(state, snapshot = {}, showIntegratedRail = false, nav,
     const buttonId = 'dot-answer-' + esc(item.id);
     const detail = open ? `<div id="${storyId}" class="dot-story" role="region" aria-labelledby="${buttonId}">
       ${answerReader({url,hint:galaxy.title,author:item.author,count,guide:item.story})}
-      <div class="dot-story-actions"><button class="dot-back" type="button" data-action="previous-galaxy">返回上一个星系</button><button class="dot-primary" type="button" data-action="reveal">前往下一个星系</button></div>
+      <div class="dot-story-actions"><button class="dot-back" type="button" data-action="previous-galaxy">返回上一个问题</button><button class="dot-primary" type="button" data-action="reveal">前往下一个问题</button></div>
     </div>` : `<div id="${storyId}" hidden></div>`;
     return `<li class="dot-answer${open ? ' is-open' : ''}"><button id="${buttonId}" class="dot-card-button" type="button" data-action="pick" data-value="${esc(item.id)}" aria-expanded="${open}" aria-controls="${storyId}">
       ${planetMark}<span class="dot-card-text"><strong>${esc(item.title)}</strong><span class="dot-meta">${esc(item.author)} · <span class="answer-vote-label">${voteLabel(count)}</span></span></span><span class="dot-card-mark" aria-hidden="true">${open ? '−' : '+'}</span>

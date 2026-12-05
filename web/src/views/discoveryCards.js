@@ -55,7 +55,7 @@ export function answersView(item, branchId, personId, gender, options = {}) {
         })}</ul>${reason?`<p class="compact-next-context">${esc(reason)}</p>`:''}</li>`).join('')}</ul>
       </section>` : ''}
       <div class="compact-return button-row">
-        <a class="secondary" href="${esc(branchLink(item,galaxy.id,selectedGender))}">返回上一个星系</a>
+        <a class="secondary" href="${esc(branchLink(item,galaxy.id,selectedGender))}">返回上一个问题</a>
         <a class="secondary" href="${esc(followUpLink(item.title,item.id,galaxy.id))}">我想自己追问</a>
       </div>
     </section>`;

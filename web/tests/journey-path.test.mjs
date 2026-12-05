@@ -31,8 +31,8 @@ test('original link precedes opt-in analysis and back precedes onward, for the o
  const rendered=worldlineView(q,s,{person:route.narrators[0].id,questions:catalog});
  assert.ok(rendered.indexOf('阅读知乎原答全文')>=0);
  assert.ok(rendered.indexOf('阅读知乎原答全文')<rendered.indexOf('AI 分析'));
- assert.ok(rendered.indexOf('返回上一个星系')<rendered.indexOf('前往下一个星系'));
+ assert.ok(rendered.indexOf('返回上一个问题')<rendered.indexOf('前往下一个问题'));
  const pilot=renderDot(fromHash('#/network/shenzhen/rex'));
- assert.ok(pilot.indexOf('返回上一个星系')>=0);
- assert.ok(pilot.indexOf('返回上一个星系')<pilot.indexOf('前往下一个星系'));
+ assert.ok(pilot.indexOf('返回上一个问题')>=0);
+ assert.ok(pilot.indexOf('返回上一个问题')<pilot.indexOf('前往下一个问题'));
 });
