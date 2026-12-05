@@ -24,6 +24,8 @@ import { esc } from './views/common.js';
 import { auditView } from './views/auditView.js';
 import { notFoundView } from './views/notFoundView.js';
 import { renderFlightMaps } from './flightLines.js';
+import { networkContext } from './network.js';
+import { networkView } from './views/networkView.js';
 
 const main = document.querySelector('main');
 const journeyMap = document.querySelector('#journey-map');
@@ -96,7 +98,7 @@ function recordJourneyStop(topic) {
   const anchor = page === 'question' && history.state?.journeyStopHref;
   const continuing = anchor && flight.stops.find(stop => stop.id === topic.id && stop.href === anchor);
   if (continuing) return continuing;
-  const href = location.hash;
+  const href = topic.href ?? location.hash;
   const previous = flight.stops.find(visit => visit.id === topic.id);
   const existing = flight.stops.find(visit => visit.href === href);
   let title = topic.title;
@@ -116,14 +118,25 @@ function recordJourneyStop(topic) {
     saveFlight(flight);
     return existing;
   }
-  const stop = { id: topic.id, href, title, tone: previous?.tone ?? journeyTone(flight.stops) };
+  const stop = { id: topic.id, href, title, kind: topic.kind, tone: topic.tone ?? previous?.tone ?? journeyTone(flight.stops) };
   flight.stops.push(stop);
   saveFlight(flight);
   return stop;
 }
 
+function trimJourney(event) {
+  const link = event.target.closest('a');
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const index = link.hash === '#/journey' ? -1 : flight.stops.findIndex(stop => stop.href === link.hash);
+  if (index === -1 && link.hash !== '#/journey' || index === flight.stops.length - 1) return;
+  flight.stops = flight.stops.slice(0, index + 1);
+  saveFlight(flight);
+  if (link.hash === location.hash) draw(false);
+}
+
 function draw(moveFocus = true, fromPortrait) {
   let title = '浏览故事';
+  let networkStop;
   const topic = ['question', 'compare'].includes(page) ? question : ['orbit', 'answers'].includes(page) ? collection : null;
   if (page === 'home') {
     main.innerHTML = journeyEntryView(flight.selections, questions);
@@ -153,6 +166,15 @@ function draw(moveFocus = true, fromPortrait) {
   }
   if (page === 'audit') { main.innerHTML = auditView(audit); title = 'AI 溯源工坊'; }
   if (page === 'missing') { main.innerHTML = notFoundView(); title = '未收录的问题'; }
+  if (page === 'network') {
+    const context = networkContext(parseHash(location.hash));
+    const { galaxy, person, root, href } = context;
+    const base = { id: `network:${galaxy.id}`, href: root, title: galaxy.title, kind: 'galaxy', tone: galaxy.tone };
+    const galaxyStop = recordJourneyStop(base);
+    networkStop = person ? recordJourneyStop({ ...base, href, title: `${person.author}的星球`, kind: 'planet' }) : galaxyStop;
+    main.innerHTML = networkView(context);
+    title = person?.title ?? galaxy.title;
+  }
   if (page === 'question') {
     const isPilot = question.id === pilotId;
     if (state.routeId) rememberReading(isPilot);
@@ -160,8 +182,8 @@ function draw(moveFocus = true, fromPortrait) {
       : choiceView(question, { featured: true });
     title = question.title;
   }
-  const stop = topic && recordJourneyStop(topic);
-  if (stop) {
+  const stop = networkStop ?? (topic && recordJourneyStop(topic));
+  if (topic) {
     const lastScene = page === 'question' && state.routeId && state.sceneIndex === reading(question, state).narrator.scenes.length - 1;
     const later = page === 'compare' && main.querySelector('.phase-section[data-outcome="true"]');
     if (lastScene || later || (page === 'answers' && personId)) {
@@ -277,6 +299,7 @@ function navigate(moveFocus, saved) {
   answerGender = route.gender;
   comparisonPeople = route.people;
   page = route.page;
+  if (page === 'network' && !networkContext(route)) page = 'missing';
   if (page === 'compare' && !question) page = 'missing';
   if ((page === 'question' && (!question || branch && !question.routes.some(item => item.id === branch))) ||
       (['answers', 'orbit'].includes(page) && (!collection || branch && !collection.branches.some(item => item.id === branch)))) page = 'missing';
@@ -405,6 +428,7 @@ function runCustomReplay() {
 }
 
 async function onAction(event) {
+  if (event.target.closest('[data-journey-back]')) trimJourney(event);
   const destination = event.target.closest('a[data-journey-stop]');
   if (destination && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
     const item = catalog.find(entry => entry.id === destination.dataset.journeyStop);
@@ -814,8 +838,10 @@ async function start() {
     catalog = makeCatalog(questions, answerCollections.collections);
     flight.stops = flight.stops.flatMap(stop => {
       if (!stop || typeof stop.href !== 'string' || !stop.href.startsWith('#/')) return [];
+      const route = parseHash(stop.href);
+      if (route.page === 'network') return networkContext(route) ? [stop] : [];
       const item = catalog.find(entry => entry.id === stop.id);
-      return item && parseHash(stop.href).id === item.id ? [{ ...stop, title: typeof stop.title === 'string' ? stop.title : item.title }] : [];
+      return item && route.id === item.id ? [{ ...stop, title: typeof stop.title === 'string' ? stop.title : item.title }] : [];
     });
     audit = auditSample;
     navigate(false, history.state?.houlaineReading);
@@ -827,6 +853,7 @@ async function start() {
     window.addEventListener('keydown', onKeydown);
     window.addEventListener('resize', positionMapCompanion);
     main.addEventListener('click', onAction);
+    journeyMap.addEventListener('click', trimJourney);
     main.addEventListener('submit', onSubmit);
     main.addEventListener('change', event => {
       const select = event.target;

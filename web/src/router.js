@@ -8,6 +8,8 @@ export function parseHash(hash) {
   const path = delimiter === -1 ? hash : hash.slice(0, delimiter);
   const params = new URLSearchParams(delimiter === -1 ? '' : hash.slice(delimiter + 1));
   if (path === '#/plaza') return { page: 'plaza', filters: params };
+  const network = /^#\/network\/([a-z-]+)(?:\/([a-z-]+)(\/next)?)?$/.exec(path);
+  if (network) return { page: 'network', id: network[1], person: network[2], next: Boolean(network[3]) };
   const match = /^#\/(w|q|answers|orbit|compare)\/([^/?#]+)(?:\/([^/?#]+))?$/.exec(path);
   if (match) {
     try {

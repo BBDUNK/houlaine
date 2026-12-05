@@ -2,6 +2,8 @@ import { flightSteps, recommendFlights, selectedGear } from '../flight.js';
 import { orbitLink, questionLink } from '../router.js';
 import { esc } from './common.js';
 import { companionFigure, wearable } from './companionView.js';
+import { networkEntry } from '../network.js';
+import { galaxyIcon } from './networkView.js';
 
 const featuredTopics = [
   ['study-domestic-vs-abroad', '在国内读研，还是出国读研？'],
@@ -19,7 +21,7 @@ export function companionView(selections) {
 export function journeyEntryView(selections, questions) {
   const topics = featuredTopics.flatMap(([id, title]) => {
     if (!questions.some(question => question.id === id)) return [];
-    return `<a class="journey-topic" href="${esc(questionLink(id))}">
+    return `<a class="journey-topic" href="${id === 'city-choice' ? networkEntry : esc(questionLink(id))}">
       <strong>${esc(title)}</strong>
       <span class="journey-topic-arrow" aria-hidden="true">→</span>
     </a>`;
@@ -50,7 +52,7 @@ export function journeyMapView(stops, selections, active) {
       const here = stop.href === active;
       return `<li class="route-stop">
         <a href="${esc(stop.href)}" ${here ? 'aria-current="location"' : ''} title="${esc(stop.title)}">
-          ${stop.id ? planet(stop.tone) : '<span class="route-rocket" aria-hidden="true">🚀</span>'}
+          ${stop.kind === 'galaxy' ? galaxyIcon(stop.tone) : stop.id ? planet(stop.tone) : '<span class="route-rocket" aria-hidden="true">🚀</span>'}
           <span class="route-stop-name">${esc(stop.title)}</span>
         </a>
       </li>`;
@@ -72,7 +74,7 @@ export function journeySuggestions(flight, catalog, current) {
       const stop = flight.stops.findLast(visit => visit.id === item.id);
       const tone = stop?.tone ?? colors[nextColor++ % colors.length];
       const href = stop?.href ?? (item.format === 'story' ? questionLink(item.id) : orbitLink(item));
-      return `<li><a class="journey-suggestion surface" href="${esc(href)}" data-journey-stop="${esc(item.id)}" data-tone="${esc(tone)}">${planet(tone)}<span>${esc(item.title)}</span></a></li>`;
+      return `<li><a class="journey-suggestion surface" href="${esc(href)}" data-journey-stop="${esc(item.id)}" data-tone="${esc(tone)}">${galaxyIcon(tone)}<span>${esc(item.title)}</span></a></li>`;
     }).join('')}</ul>
   </section>`;
 }
@@ -86,6 +88,7 @@ export function journeyView(flight, catalog, resume) {
         <button type="button" class="secondary" data-action="journey-edit">${Object.keys(flight.selections).length ? '调整刘看山搭配' : '搭配刘看山'}</button>
       </div>
     </header>
+    <a class="journey-suggestion surface network-feature" href="${networkEntry}">${galaxyIcon('blue')}<span>在深圳工作多年，留下还是回老家？</span></a>
     ${resume ? `<a class="resume-card surface" href="${esc(resume.href)}"><span><b>继续上次阅读</b><small>${esc(resume.label)}</small></span><span aria-hidden="true">→</span></a>` : ''}
     ${journeySuggestions(flight, catalog)}
     ${flight.note ? `<details class="saved-flight-note surface"><summary>上次留下的笔记</summary><p>${esc(flight.note)}</p></details>` : ''}
