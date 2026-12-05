@@ -1,0 +1,70 @@
+import { esc, sourceLink } from './common.js';
+import voteSnapshot from '../dot-votes.js';
+
+const tones = ['blue', 'jade', 'amber', 'violet'];
+const safeTone = tone => tones.includes(tone) ? tone : 'blue';
+export function galaxyRow({ title, href, tone, action, value }) {
+  const body = `<span class="route-galaxy route-planet--${safeTone(tone)}" aria-hidden="true"></span><span>${esc(title)}</span><span class="compact-chevron" aria-hidden="true">›</span>`;
+  return `<li>${action
+    ? `<button type="button" class="journey-suggestion surface compact-galaxy" data-action="${esc(action)}" data-route="${esc(value)}">${body}</button>`
+    : `<a class="journey-suggestion surface compact-galaxy" href="${esc(href)}">${body}</a>`}</li>`;
+}
+export function sourceKey(url) {
+  try {
+    const u = new URL(url);
+    const match = u.origin === 'https://www.zhihu.com' && /^\/question\/\d+\/answer\/\d+\/?$/.test(u.pathname)
+      || u.origin === 'https://zhuanlan.zhihu.com' && /^\/p\/\d+\/?$/.test(u.pathname);
+    return match && !u.username && !u.password ? u.origin + u.pathname.replace(/\/$/, '') : '';
+  } catch { return ''; }
+}
+export function votesFor(person, snapshot = voteSnapshot) {
+  const count = snapshot[sourceKey(person.sourceUrl ?? person.url)] ?? person.voteUpCount;
+  return Number.isSafeInteger(count) && count >= 0 ? count : null;
+}
+export function sortAuthors(people, snapshot = voteSnapshot) {
+  return [...people].sort((a,b) => (votesFor(b, snapshot) ?? -1) - (votesFor(a, snapshot) ?? -1));
+}
+export function wholeStory(person) {
+  const paragraphs = (person.scenes ?? []).flatMap(scene => String(scene.text ?? '').split(/\n\s*\n/))
+    .map(p => p.trim()).filter(Boolean);
+  const evidence = new Map();
+  for (const scene of person.scenes ?? []) {
+    const quote = scene.evidenceQuote?.trim();
+    if (quote && !evidence.has(quote)) evidence.set(quote, scene.evidenceUrl || person.sourceUrl);
+  }
+  if (person.followUp?.quote?.trim()) {
+    const quote = person.followUp.quote.trim();
+    if (!evidence.has(quote)) evidence.set(quote, person.followUp.url || person.sourceUrl);
+  }
+  return { paragraphs, evidence: [...evidence].map(([quote,url])=>({quote,url})) };
+}
+const n = new Intl.NumberFormat('zh-CN');
+export function authorCards(people, { open, nextHref, nextAction, editorial = false } = {}) {
+  const columns = sortAuthors(people).map(person => {
+    const count = votesFor(person);
+    const { paragraphs, evidence } = editorial
+      ? { paragraphs: String(person.summary ?? '').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean), evidence: [] }
+      : wholeStory(person);
+    const url = person.sourceUrl ?? person.url;
+    const originalLabel = url?.includes('/answer/') ? '知乎原答' : '知乎原文';
+    const badge = (person.author ?? '').trim().slice(0,1) || '知';
+    const preview = paragraphs[0];
+    const isOpen = open != null && open === person.id;
+    const next = nextHref?.(person);
+    return `<li><details class="compact-answer"${isOpen?' open':''} data-author-id="${esc(person.id)}">
+      <summary><span class="compact-planet" aria-hidden="true">${esc(badge)}</span><span class="compact-author-text"><strong>${esc(person.author)}</strong>
+      ${editorial && person.title ? `<span class="compact-answer-title">${esc(person.title)}</span>` : ''}
+      ${count === null ? '' : `<span class="compact-votes">${n.format(count)} 赞同</span>`}
+      ${preview ? `<span class="compact-excerpt">${esc(preview)}</span>` : ''}</span>
+      <span class="compact-expand" aria-hidden="true"></span></summary>
+      <div class="compact-story">
+        ${paragraphs.map(p=>`<p class="story-text">${esc(p)}</p>`).join('')}
+        <div class="compact-sources">${editorial ? '<span>编辑导读</span>' : '<span>AI 整理</span>'}${sourceLink(url, originalLabel)}</div>
+        ${evidence.length ? `<details class="compact-evidence"><summary>原文依据</summary>${evidence.map(({quote,url:src})=>`<blockquote>${esc(quote)}${sourceKey(src) && sourceKey(src)!==sourceKey(url) ? sourceLink(src,'对应原文') : ''}</blockquote>`).join('')}</details>` : ''}
+        ${next ? `<a class="primary compact-next" href="${esc(next)}">读完了，选下一站</a>`
+          : nextAction ? `<button class="primary compact-next" type="button" data-action="${esc(nextAction)}" data-author="${esc(person.id)}">读完了，选下一站</button>` : ''}
+      </div>
+    </details></li>`;
+  });
+  return `<ul class="compact-author-list surface" aria-label="答主回答">${columns.join('')}</ul>`;
+}

@@ -22,6 +22,7 @@ export function parseHash(hash) {
         branch: match[3] ? decodeURIComponent(match[3]) : undefined,
         gender: ['answers', 'orbit'].includes(kind) ? params.get('gender') : null,
         person: params.get('person'),
+        after: params.get('after') === '1',
         stage: params.get('stage'),
         legacy: kind === 'q',
       };
@@ -52,6 +53,9 @@ export function readingLink(item, route, narrator, scene) {
   return branchLink(item, route.id) + (params.size ? '?' + params : '');
 }
 
+export function nextReadingLink(item, route, narrator) {
+  return readingLink(item, route, narrator) + (narrator ? '&' : '?') + 'after=1';
+}
 function planetQuery(gender, person) {
   const params = new URLSearchParams();
   if (gender) params.set('gender', gender);
