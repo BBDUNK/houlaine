@@ -4,7 +4,6 @@ import { reading } from '../store.js';
 import { compareJourneys } from '../comparison.js';
 import { planetFor } from '../planets.js';
 import { planetScene } from './planetScene.js';
-import { personaOption } from '../flight.js';
 
 function currentComparison(q, route, narrator, scene) {
   const people = new URLSearchParams({ _route: route.id, [route.id]: narrator.id });
@@ -28,7 +27,6 @@ export function worldlineView(q, state, nextQuestion, orbit) {
   const primary = nextScene ? `<button class="primary" type="button" data-action="next">下一幕 · ${esc(nextScene.stage)} →</button>`
     : compareUrl ? `<a class="primary" href="${esc(compareUrl)}">回到${multiName} →</a>`
       : nextNarrator ? `<button class="primary" type="button" data-action="next-story">读${esc(nextNarrator.author)}的经历 →</button>` : '';
-  const persona = personaOption(orbit.flight.selections);
   const routeTone = Math.max(0, q.routes.indexOf(route)) % 4;
   return `<div class="reader-page">
     <div class="crumb reader-crumb">${nextQuestion ? backToChoice(q.id) : ''}${backControl}<span class="crumb-current">${esc(q.title)}</span></div>
@@ -75,14 +73,13 @@ export function worldlineView(q, state, nextQuestion, orbit) {
               ${route.narrators.map((person, index) => index === state.narratorIndex ? '' :
                 `<button type="button" class="secondary" data-action="select-narrator" data-value="${index}">${esc(person.author)}</button>`).join('')}
             </div></details>` : ''}
-            ${nextQuestion ? `<a class="back" href="${esc(orbitLink(q, route.id, '', narrator.id))}">星系图</a>
+            ${nextQuestion ? `<a class="back" href="${esc(orbitLink(q, route.id, '', narrator.id))}">答主星系图</a>
               <button type="button" class="text-button" data-action="share">分享问题</button>` : ''}
           </div>
         </article>
         ${!nextScene && (narrator.followUp || q.followUp || nextQuestion) ? `<section class="afterword surface" aria-label="读完之后">
           ${narrator.followUp ? `<details><summary>知乎评论里的另一种看法</summary><blockquote>${esc(narrator.followUp.quote)}</blockquote><p>${esc(narrator.followUp.question)}</p></details>` : ''}
           ${q.followUp ? `<p>${esc(q.followUp)}</p>` : ''}
-          <p class="afterword-persona"><strong>刘看山（${esc(persona.label)}）：</strong>「${esc(persona.note)}」</p>
           ${orbit.journal && orbit.flight.completed.length === 2 ? `<form id="flight-note-form" class="flight-note-form">
             <label class="field">给这次阅读留个笔记<textarea name="note" rows="2" maxlength="160">${esc(orbit.flight.note)}</textarea></label>
             <div class="button-row"><button class="secondary" type="submit">保存笔记</button><span role="status"></span></div>

@@ -135,10 +135,8 @@
 .atlas-step:has([data-course-gap]) small { opacity: .78; }
 .phase-story { animation: phase-arrival 250ms ease-out both; }
 @keyframes phase-arrival { from { opacity: .9; transform: translateY(5px); } }
-.galaxy-map { --course-axis: vertical; }
-.galaxy-launch { margin-top: 9px; flex-direction: column-reverse; gap: 5px; }
-.galaxy-map-head { position: relative; z-index: 1; }
-.galaxy-map .galaxy-planets { margin-top: 5px; }
+.galaxy-map { --course-axis: radial; }
+.galaxy-map .galaxy-planets { margin-top: 0; }
 .reader-path button[aria-current] {
   color: var(--course-color);
   background: color-mix(in srgb, var(--course-color) 11%, transparent);
@@ -211,8 +209,8 @@
   .atlas-step .course-node { grid-row: span 2; align-self: center; }
   .atlas-step strong { font-size: var(--caption); }
   .atlas-step small { font-size: .72rem; }
-  .atlas-person { padding: 5px; gap: 3px; }
-  .atlas-person .planet-globe { --planet-size: 26px; }
+  .atlas-person { padding: 6px; gap: 6px; }
+  .atlas-person .planet-globe { --planet-size: 28px; width: 28px; height: 28px; }
   .custom-orbits { width: 105px; flex: none; }
   .custom-orbits .custom-companion { min-width: 0; }
   .custom-orbits .voyager, .custom-orbits .planet-globe { width: 47px; }

@@ -1,7 +1,7 @@
 import { alternativeForGap, compareJourneys } from '../comparison.js';
 import { orbitLink, readingLink } from '../router.js';
 import { planetFor, planetVisual } from '../planets.js';
-import { back, backToChoice, esc } from './common.js';
+import { back, backToChoice, esc, sourceLink } from './common.js';
 
 function readControl(question, route, narrator, scene, label, custom) {
   const name = esc(label + ' · ' + narrator.author + ' · ' + scene.timeLabel);
@@ -79,7 +79,10 @@ export function comparisonView(question, people, { custom = false } = {}) {
             <p class="phase-route">${esc(route.name)} <span>· ${esc(narrator.author)}</span></p>
             ${scene ? `<h3>${esc(scene.timeLabel)}</h3>
               <p>${esc(scene.text.split(/\n\s*\n/)[0])}</p>
-              ${readControl(question, route, narrator, scene, '着陆读完整这一幕', custom)}`
+              <div class="phase-card-foot">
+                ${readControl(question, route, narrator, scene, '着陆读完整这一幕', custom)}
+                ${sourceLink(scene.evidenceUrl || narrator.sourceUrl, '知乎原回答')}
+              </div>`
               : `<p class="phase-gap">${active.outcome ? '这位答主未交代后续。' : '这位答主未单独记录这一段。'}</p>
                 ${alt ? `<button type="button" class="text-button" data-action="compare-swap-gap" data-route="${esc(route.id)}" data-person="${esc(alt.id)}">换看记录此阶段的「${esc(alt.author)}」→</button>`
                   : (active.outcome && recent ? readControl(question, route, narrator, recent, '读最后一幕', custom) : '')}`}

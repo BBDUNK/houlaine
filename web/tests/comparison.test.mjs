@@ -47,9 +47,9 @@ test('multi-thread _lanes narrows 4-thread worldline cleanly and 4-step Kanshan 
   assert.equal(allLanes.length, 4);
   assert.equal(lanes.length, 2);
   assert.deepEqual(lanes.map(l => l.route.id), ['direct-tech', 'civil-entry']);
-  assert.equal(flightSteps.length, 4);
+  assert.equal(flightSteps.length, 2);
   const rand = randomFlightSelections();
-  assert.deepEqual(Object.keys(rand), ['childhood', 'fork', 'accessory', 'persona']);
+  assert.deepEqual(Object.keys(rand), ['childhood', 'fork']);
   const item = question('study-domestic-vs-abroad');
   const { lanes: dualLanes, stages } = compareJourneys(item, selections({ 'study-domestic': 'chem-grad', 'study-abroad': 'malaya-media' }));
   const turning = stages.find(s => s.label === '遇到转折时');

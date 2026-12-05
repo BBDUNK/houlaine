@@ -10,6 +10,19 @@ const select = (name, label, options, selected) => `<label class="field">${label
     ${Object.entries(options).map(([value, title]) => `<option value="${value}" ${value === selected ? 'selected' : ''}>${title}</option>`).join('')}
   </select></label>`;
 
+const FEATURED_ORDER = [
+  'grad-four-paths',
+  'study-domestic-vs-abroad',
+  'city-three-tiers',
+  'bigtech-vs-civil-service',
+  'post-cubicle-three',
+  'thirty-relationship-three',
+  'childhood-three-roots',
+  'work-vs-postgrad-retry',
+  'pivot-vs-stay-deep',
+  'city-choice',
+];
+
 export function plazaResults(catalog, filters) {
   const terms = filters.query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   const results = catalog.filter(item => {
@@ -24,6 +37,14 @@ export function plazaResults(catalog, filters) {
         .flatMap(answer => [answer.title, answer.author, answer.summary, answer.badge]),
     ])].join(' ').toLocaleLowerCase();
     return terms.every(term => text.includes(term));
+  }).sort((a, b) => {
+    const rank = item => {
+      const idx = FEATURED_ORDER.indexOf(item.id);
+      if (idx >= 0) return idx;
+      if (item.format === 'story') return 50;
+      return item.branches.length >= 3 ? 100 : 200;
+    };
+    return rank(a) - rank(b);
   });
   const totalSamples = results.reduce((sum, item) => sum + item.branches.reduce((bs, b) => bs + (b.narrators?.length ?? b.answers?.length ?? 0), 0), 0);
   return `<div class="section-head result-head"><h2>${categories[filters.category] ?? '全部星区'}</h2>

@@ -21,7 +21,8 @@
 .phase-story h3 { margin: 5px 0 8px; font-size: clamp(1.04rem, 2.3vw, 1.29rem); }
 .phase-story > p:not(.phase-route) { color: var(--ink-body); margin-bottom: 4px; }
 .phase-story .phase-gap { margin-top: 9px; }
-.phase-story :is(.back, .text-button) { color: var(--lane-ink); font-size: var(--small); margin-top: auto; }
+.phase-card-foot { width: 100%; margin-top: auto; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.phase-story :is(.back, .text-button) { color: var(--lane-ink); font-size: var(--small); }
 .phase-controls { justify-content: flex-end; margin-top: 12px; }
 
 .reader-page { max-width: 1030px; margin-inline: auto; }

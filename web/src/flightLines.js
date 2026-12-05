@@ -1,5 +1,5 @@
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const frameDuration = 680;
+const frameDuration = 720;
 let maps = [];
 
 function center(node, bounds) {
@@ -9,6 +9,23 @@ function center(node, bounds) {
 }
 
 function curve(from, to, axis) {
+  if (axis === 'radial') {
+    // Sweeping gravitational arc from galactic core outward to planet
+    const dx = to.x - from.x;
+    const dy = to.y - from.y;
+    const perpX = -dy * 0.22;
+    const perpY = dx * 0.22;
+    const cx = (from.x + to.x) / 2 + perpX;
+    const cy = (from.y + to.y) / 2 + perpY;
+    return Array.from({ length: 29 }, (_, index) => {
+      const t = index / 28;
+      const s = 1 - t;
+      return {
+        x: s * s * from.x + 2 * s * t * cx + t * t * to.x,
+        y: s * s * from.y + 2 * s * t * cy + t * t * to.y,
+      };
+    });
+  }
   const horizontal = axis !== 'vertical' && Math.abs(to.x - from.x) >= Math.abs(to.y - from.y);
   const midX = (from.x + to.x) / 2;
   const midY = (from.y + to.y) / 2;
@@ -41,6 +58,20 @@ function stroke(ctx, points, progress, tint, width, opacity, dashed) {
   return tip;
 }
 
+function makeStars(seed, count) {
+  // Deterministic lightweight starfield speckles (no Math.random flicker on resize)
+  let h = 2166136261;
+  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
+  const next = () => { h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967295; };
+  return Array.from({ length: count }, () => ({
+    x: next(),
+    y: next(),
+    r: 0.55 + next() * 1.35,
+    alpha: 0.22 + next() * 0.58,
+    phase: next() * Math.PI * 2,
+  }));
+}
+
 function mountMap(host, previous) {
   const canvas = host.querySelector('canvas[data-course-lines]');
   const ctx = canvas?.getContext('2d');
@@ -54,10 +85,13 @@ function mountMap(host, previous) {
   }
   const selections = new Map();
   const dark = Boolean(host.closest('.star-field'));
+  const isGalaxy = host.classList.contains('galaxy-cosmos');
+  const stars = dark ? makeStars(host.dataset.flightMap || 'star', isGalaxy ? 64 : 26) : [];
   let frame = 0;
   let started;
   let geometry;
   let width, height;
+
   function measure() {
     const bounds = canvas.getBoundingClientRect();
     width = bounds.width;
@@ -82,23 +116,36 @@ function mountMap(host, previous) {
       })) };
     });
   }
+
   function paint(now) {
     started ??= now;
     const progress = reduceMotion.matches ? 1 : Math.min(1, (now - started) / frameDuration);
     const ease = 1 - (1 - progress) ** 2;
     ctx.clearRect(0, 0, width, height);
+
+    if (stars.length) {
+      ctx.setLineDash([]);
+      for (const star of stars) {
+        ctx.globalAlpha = star.alpha;
+        ctx.fillStyle = star.r > 1.5 ? '#dbeafe' : '#b8d4ff';
+        ctx.beginPath();
+        ctx.arc(star.x * width, star.y * height, star.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
     for (const { from, end, segments, tint } of geometry) {
       const head = end < 0 ? -1 : from + (end - from) * ease;
       segments.forEach(({ points, gap }, index) => {
-        stroke(ctx, points, 1, tint, dark ? 1.7 : 1.25, dark ? .6 : .4, gap);
+        stroke(ctx, points, 1, tint, dark ? (isGalaxy ? 1.35 : 1.7) : 1.25, dark ? (isGalaxy ? .35 : .6) : .4, isGalaxy ? true : gap);
         const portion = Math.min(1, head - index);
         if (portion <= 0) return;
-        const tip = stroke(ctx, points, portion, tint, 2.5, .97, gap);
+        const tip = stroke(ctx, points, portion, tint, isGalaxy ? 2.6 : 2.5, .97, gap);
         if (progress < 1 && !gap && portion < 1) {
           ctx.globalAlpha = 1;
           ctx.fillStyle = dark ? '#ffffff' : tint;
           ctx.beginPath();
-          ctx.arc(tip.x, tip.y, 3.1, 0, 2 * Math.PI);
+          ctx.arc(tip.x, tip.y, 3.4, 0, 2 * Math.PI);
           ctx.fill();
         }
       });
@@ -106,6 +153,7 @@ function mountMap(host, previous) {
     ctx.globalAlpha = 1;
     if (progress < 1) frame = requestAnimationFrame(paint);
   }
+
   function refresh() {
     cancelAnimationFrame(frame);
     measure();

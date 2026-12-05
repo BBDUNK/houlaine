@@ -7,6 +7,7 @@
   position: relative;
   display: inline-block;
   width: var(--planet-size, 150px);
+  height: var(--planet-size, 150px);
   max-width: 100%;
   aspect-ratio: 1;
   flex: none;
@@ -43,14 +44,8 @@
 .voyager { position: relative; display: block; width: var(--voyager-size, 146px); aspect-ratio: 1; isolation: isolate; }
 .voyager img { position: relative; z-index: 1; width: 100%; height: 100%; display: block; }
 .voyager-svg { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
-.voyager-aura--blue { filter: drop-shadow(0 0 10px rgba(0, 99, 236, 0.28)); }
-.voyager-aura--green { filter: drop-shadow(0 0 10px rgba(11, 116, 98, 0.28)); }
-.voyager-aura--purple { filter: drop-shadow(0 0 10px rgba(122, 87, 173, 0.3)); }
-.voyager-aura--amber { filter: drop-shadow(0 0 10px rgba(194, 109, 0, 0.3)); }
 .wearable-svg-badge { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--surface-subtle); border: 1px solid var(--line); }
 .wearable-svg-badge svg { width: 30px; height: 30px; }
-.wearable-persona-ring { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--cloth); background: var(--cloth-light); }
-.wearable-persona-ring span { width: 10px; height: 10px; border-radius: 50%; background: var(--cloth-dark); }
 .voyager--surface { --voyager-size: 69px; }
 .gear-tone--green { --cloth: #58836d; --cloth-dark: #285540; --cloth-light: #a1c6a4; }
 .gear-tone--blue { --cloth: #4c82c7; --cloth-dark: #244c86; --cloth-light: #a2cafa; }

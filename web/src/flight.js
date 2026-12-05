@@ -19,29 +19,10 @@ export const flightSteps = [
     { id: 'relationships', label: '感情、独居或家庭', gear: '珊瑚邮差包', tone: 'coral', topics: ['relationships', 'family', 'housing'] },
     { id: 'later', label: '中年转折或提前 FIRE', gear: '湖绿望远镜', tone: 'green', topics: ['later', 'retirement'] },
   ] },
-  { id: 'accessory', label: '配饰', prompt: '想给刘看山戴上哪件配饰？', detail: '眼镜、围巾、领带或指南针，登舰与着陆星球全程可见。', slot: '配饰', options: [
-    { id: 'glasses', label: '细看每幕细节', gear: '黑框圆眼镜', tone: 'blue' },
-    { id: 'shades', label: '冷静跳出旁观', gear: '酷黑护目墨镜', tone: 'purple' },
-    { id: 'scarf', label: '温暖长途陪伴', gear: '暖红条纹围巾', tone: 'coral' },
-    { id: 'tie', label: '职场干练出征', gear: '知乎蓝领带', tone: 'blue' },
-    { id: 'bowtie', label: '沉稳思辨格调', gear: '松绿小领结', tone: 'green' },
-    { id: 'compass', label: '多轨岔口寻路', gear: '琥珀指南针挂坠', tone: 'amber' },
-  ] },
-  { id: 'persona', label: '风格', prompt: '希望刘看山怎样陪你看「后来呢」？', detail: '不仅改变航行光环色，也会改变刘看山的伴读提示语。', slot: '风格', options: [
-    { id: 'sharp', label: '犀利拆解派', gear: '知乎蓝星环 · 直指代价', tone: 'blue', note: '别只看上岸那天的高光，多翻翻第 2 幕大家最想放弃的瞬间。' },
-    { id: 'gentle', label: '温柔共情派', gear: '松绿星环 · 慢慢对照', tone: 'green', note: '站在岔路口发慌很正常，借过来人的星球喘口气，你的节奏同样算数。' },
-    { id: 'data', label: '冷静账本派', gear: '雾紫星环 · 算清退路', tone: 'purple', note: '把时间跨度、现金流和可逆性并排摊开，最坏情况能兜底的路才走得稳。' },
-    { id: 'witty', label: '轻松吐槽派', gear: '暖橙星环 · 人间清醒', tone: 'amber', note: '没有哪颗星球是纯爽文——大厂有大厂的卷，县城有县城的烦，挑个你能忍的就行。' },
-  ] },
 ];
 
 export function selectedGear(selections) {
   return flightSteps.map(step => ({ step, option: step.options.find(option => option.id === selections?.[step.id]) }));
-}
-
-export function personaOption(selections) {
-  const step = flightSteps.find(s => s.id === 'persona');
-  return step.options.find(o => o.id === selections?.persona) ?? step.options[0];
 }
 
 export function randomFlightSelections() {

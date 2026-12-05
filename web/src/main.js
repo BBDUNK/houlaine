@@ -561,9 +561,24 @@ function showComparisonStage(index, focus = true) {
 }
 
 function onKeydown(event) {
-  if (!question || !state?.routeId || custom.comparing && page === 'custom' || manual.open) return;
+  if (!question || manual.open) return;
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
   if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const inCompare = page === 'compare' || (page === 'custom' && custom.comparing);
+  if (inCompare && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {
+    const people = page === 'custom' ? custom.people : comparisonPeople;
+    const total = main.querySelectorAll('.atlas-track:first-of-type .atlas-step').length;
+    if (!total) return;
+    const cur = Math.min(total - 1, Math.max(0, Number(people.get('_stage')) || 0));
+    const next = cur + (event.key === 'ArrowRight' ? 1 : -1);
+    if (next >= 0 && next < total) {
+      event.preventDefault();
+      rememberComparisonStage(String(next));
+      draw(false);
+    }
+    return;
+  }
+  if (!state?.routeId || (custom.comparing && page === 'custom')) return;
   if (event.key === 'ArrowRight') {
     const updated = advance(question, state, 'next');
     if (updated !== state) {

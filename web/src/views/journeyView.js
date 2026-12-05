@@ -1,5 +1,5 @@
 import { categories } from '../discovery.js';
-import { flightSteps, personaOption, recommendFlights, selectedGear } from '../flight.js';
+import { flightSteps, recommendFlights, selectedGear } from '../flight.js';
 import { branchLink, comparisonLink, orbitLink } from '../router.js';
 import { esc } from './common.js';
 import { planetFor, planetVisual } from '../planets.js';
@@ -7,10 +7,8 @@ import { companionFigure, wearable } from './companionView.js';
 
 export function companionView(selections) {
   const gear = selectedGear(selections);
-  const persona = personaOption(selections);
   return `<div class="companion-portrait">${companionFigure(selections)}</div>
-    <dl class="companion-gear">${gear.map(({ step, option }) => `<div><dt>${step.slot}</dt><dd>${option?.gear ?? '待选择'}</dd></div>`).join('')}</dl>
-    ${selections.persona ? `<p class="companion-note">「${esc(persona.note)}」</p>` : ''}`;
+    <dl class="companion-gear">${gear.map(({ step, option }) => `<div><dt>${step.slot}</dt><dd>${option?.gear ?? '待选择'}</dd></div>`).join('')}</dl>`;
 }
 
 function recommendation({ item, reason, planet }, index) {
@@ -24,6 +22,7 @@ function recommendation({ item, reason, planet }, index) {
       ${reason ? `<small>与你关注的「${esc(reason)}」相关</small>` : ''}
       <span class="launch-choices">
         ${story && count >= 3 ? `<a class="back" href="${esc(comparisonLink(item))}">同屏对照 ${count} 条路 <span aria-hidden="true">→</span></a>` : ''}
+        <a class="back" href="${esc(orbitLink(item))}">进星系图 <span aria-hidden="true">→</span></a>
         ${item.branches.map(branch => {
           const href = story ? branchLink(item, branch.id) : orbitLink(item, branch.id);
           return `<a class="back" href="${esc(href)}">${esc(branch.name)} <span aria-hidden="true">→</span></a>`;
@@ -41,10 +40,9 @@ export function journeyView(flight, catalog, resume) {
     shownTiles.add(planet.tiles[planet.phase]);
     return { ...suggestion, planet };
   });
-  const persona = personaOption(flight.selections);
   return `<div class="home-page">
     <header class="page-head">
-      <div><h1>我的航线</h1><p>刘看山（${esc(persona.label)}）：「${esc(persona.note)}」</p></div>
+      <div><h1>我的航线</h1><p>挑一座平行星系启程，看看走过另一条路的知乎过来人后来怎样。</p></div>
       <div class="button-row"><button type="button" class="secondary" data-action="journey-edit">调整装备</button>
         <a class="primary" href="#/plaza">探索七大星区 →</a></div>
     </header>
@@ -55,7 +53,7 @@ export function journeyView(flight, catalog, resume) {
       <div class="launch-layout course-layer">
         <div class="launch-origin">
           <div class="launch-dock" data-course-origin>${companionFigure(flight.selections, 'launch')}</div>
-          <p>刘看山 · ${esc(persona.label)}</p>
+          <p>刘看山 · 你的起点</p>
         </div>
         <div class="launch-destinations">${suggestions.map(recommendation).join('')}</div>
       </div>
@@ -70,7 +68,7 @@ export function setupView(flight, resume) {
   return `<div class="setup-page">
     ${flight.done ? '<div class="crumb"><a class="back" href="#/journey">← 我的航线</a></div>' : ''}
     <header class="page-head">
-      <div><h1>如果当初选了另一条路，后来呢？</h1><p>4 步自由装配你的刘看山（帽子、行囊、配饰与伴读风格），启程探索七大人生星区与多轨平行世界线。</p></div>
+      <div><h1>如果当初选了另一条路，后来呢？</h1><p>选一顶出发帽子和一件行囊，和刘看山一起启程探索七大人生星区与多轨平行世界线。</p></div>
     </header>
     <div class="setup-layout">
       <aside class="setup-preview surface" aria-label="刘看山装备预览">
@@ -104,7 +102,7 @@ export function setupView(flight, resume) {
             <button class="primary" type="submit">${step === flightSteps.length - 1 ? '出发，查看我的航线' : '下一步'} <span aria-hidden="true">→</span></button>
           </div>
         </form>
-        ${Object.keys(selections).length ? '<button type="button" class="text-button setup-reset" data-action="journey-reset">清空全部装备</button>' : ''}
+        ${Object.keys(selections).length ? '<button type="button" class="text-button setup-reset" data-action="journey-reset">清空装备</button>' : ''}
       </section>
     </div>
     <div class="button-row entry-links">
