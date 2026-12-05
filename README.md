@@ -13,7 +13,7 @@ $env:ZHIHU_USE_LOCAL_CLI = '1'
 npm.cmd start
 ```
 
-打开 `http://127.0.0.1:8787/` 可以试读真实故事或进入刘看山的两步搭配。顶部「浏览故事」（`#/plaza`）打开题目列表，「推荐与续读」（`#/journey`）打开推荐和最近阅读记录。点开题目后可选路、比较历程或查看答主星系，原答类题目进入答主星系。`#/compare/study-domestic-vs-abroad` 是读研双线历程，`#/orbit/study-domestic-vs-abroad` 是读研星系，`#/custom` 可实时生成，`#/audit` 展示内容溯源。已有分幕和分享链接继续可用。开发时可保留后端运行，再在另一个终端进入 `web` 执行 `npm.cmd run dev`，Vite 会代理本机 API。
+打开 `http://127.0.0.1:8787/` 可以从刘看山周围的精选气泡打开题目，或点击「定制自己的问题」进入提问页。顶部「浏览故事」（`#/plaza`）打开题目列表，「推荐与续读」（`#/journey`）打开推荐和最近阅读记录，也可在这里搭配刘看山。点开题目后可选路、比较历程或查看答主星系，原答类题目进入答主星系。`#/compare/study-domestic-vs-abroad` 是读研双线历程，`#/orbit/study-domestic-vs-abroad` 是读研星系，`#/custom` 可实时生成，`#/audit` 展示内容溯源。已有分幕和分享链接继续可用。开发时可保留后端运行，再在另一个终端进入 `web` 执行 `npm.cmd run dev`，Vite 会代理本机 API。
 
 ## 体验和数据
 
@@ -26,6 +26,8 @@ npm.cmd start
 - 国内外读研主章和末章精选评论按接口可见的中文材料核对。原有中文专栏《从看别人的故事到自己写故事》按搜索索引可见的正文核对。
 
 ## 部署配置
+
+Cloudflare Workers 静态预览使用根目录的 `wrangler.jsonc`。在根目录执行 `npm --prefix web ci` 和 `npm run build`，再用 `npx wrangler@4.171.0 deploy` 上传 `web/dist` 到已登录的 Cloudflare 账号。站点使用 `workers.dev` 地址，支持浏览精选、续读、装配和提问演示。实时生成仍需单独部署知乎 API 后端。
 
 服务入口为 `node server/index.mjs`，启动前生成 `web/dist`。托管环境中在服务端设置 `ZHIHU_ACCESS_SECRET`，使用平台分配的 `PORT`，监听地址按平台要求设置 `HOST=0.0.0.0`。本机通过 `ZHIHU_USE_LOCAL_CLI=1` 使用已有的 Windows 凭证库。AI Works 或 CloudBase 的线上启动、密钥配置与微信真机访问需要部署后验证。
 
@@ -93,7 +95,9 @@ node extract.mjs raw/sample-zmpy.txt --author "Zmpy" --url "https://www.zhihu.co
 
 ## 队友协作
 
-在各自电脑用本人账号登录 Codex，打开团队基线的独立检出。开始任务前读 [AGENTS.md](AGENTS.md)、[项目目标](docs/PROJECT.md)、[架构](docs/ARCHITECTURE.md)、[任务表](docs/TASKS.md) 和 [交接](docs/HANDOFF.md)。已有私有 `origin` 时，从默认分支建任务分支，推自己的分支，通过 PR 互审。获得用于本项目的 bundle 时，可用 `git clone -b docs/team-setup ./houlaine-team.bundle houlaine-team` 启动离线副本。若拿到旧包 `houlaine-git.bundle`，其中的 `main` 是早期 Demo。
+在各自电脑用本人账号登录 Codex，打开团队基线的独立检出。开始任务前读 [AGENTS.md](AGENTS.md)、[项目目标](docs/PROJECT.md)、[架构](docs/ARCHITECTURE.md)、[任务表](docs/TASKS.md) 和 [交接](docs/HANDOFF.md)。先 `git fetch origin`，从 `origin/demo` 建任务分支，推自己的分支，提交以 `demo` 为目标的 PR 并互审。获得用于本项目的 bundle 时，可用 `git clone -b docs/team-setup ./houlaine-team.bundle houlaine-team` 启动离线副本。若拿到旧包 `houlaine-git.bundle`，其中的 `main` 是早期 Demo。
+
+要让 Cloudflare Worker 随合并更新，在 Workers Builds 连接 GitHub 仓库，把生产分支设为 `demo`，根目录使用仓库根目录，构建命令使用 `npm --prefix web ci && npm run build`，部署命令使用 `npx wrangler@4.171.0 deploy`。启用分支预览后，个人分支的推送会更新对应预览。
 
 无知乎凭据时，新终端可直接执行下面的命令。默认监听 `127.0.0.1:8787`，精选和审计可体验，`/api/health` 会返回 `generationAvailable:false`。如环境已注入知乎配置，先在该终端取消 `ZHIHU_ACCESS_SECRET` 和 `ZHIHU_USE_LOCAL_CLI`。PowerShell 使用 `npm.cmd`。
 

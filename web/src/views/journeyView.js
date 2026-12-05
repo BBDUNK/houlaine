@@ -1,9 +1,16 @@
 import { categories } from '../discovery.js';
 import { flightSteps, recommendFlights, selectedGear } from '../flight.js';
-import { orbitLink, questionLink, readingLink } from '../router.js';
+import { orbitLink, questionLink } from '../router.js';
 import { esc } from './common.js';
 import { planetFor, planetVisual } from '../planets.js';
 import { companionFigure, wearable } from './companionView.js';
+
+const featuredTopics = [
+  ['study-domestic-vs-abroad', '在国内读研，还是出国读研？'],
+  ['city-choice', '留在深圳，还是回老家？'],
+  ['bigtech-vs-civil-service', '进互联网大厂，还是考公？'],
+  ['high-school-love', '高中喜欢的人，后来怎样了？'],
+];
 
 export function companionView(selections) {
   const gear = selectedGear(selections);
@@ -11,20 +18,24 @@ export function companionView(selections) {
     <dl class="companion-gear">${gear.map(({ step, option }) => `<div><dt>${step.slot}</dt><dd>${option?.gear ?? '待选择'}</dd></div>`).join('')}</dl>`;
 }
 
-export function journeyEntryView(selections, previewQuestion) {
-  const route = previewQuestion?.routes.find(item => item.id === 'back-home');
-  const narrator = route?.narrators.find(item => item.id === 'zmpy');
-  const scene = narrator?.scenes.find(item => item.stage === '后来');
-  const previewHref = scene ? readingLink(previewQuestion, route, narrator, scene) : '#/plaza';
+export function journeyEntryView(selections, questions) {
+  const topics = featuredTopics.flatMap(([id, title]) => {
+    if (!questions.some(question => question.id === id)) return [];
+    return `<a class="journey-topic" href="${esc(questionLink(id))}">
+      <strong>${esc(title)}</strong>
+      <span class="journey-topic-arrow" aria-hidden="true">→</span>
+    </a>`;
+  }).join('');
   return `<section class="journey-entry surface" aria-labelledby="journey-entry-title">
-    <div class="journey-entry-copy">
-      <h1 id="journey-entry-title">如果当初选了<span>那一条路</span>，后来呢？</h1>
-      <div class="button-row">
-        <a class="primary" href="${esc(previewHref)}">直接看一段故事 <span aria-hidden="true">→</span></a>
-        <a class="secondary" href="#/setup">进行搭配 <span aria-hidden="true">→</span></a>
-      </div>
+    <header class="journey-entry-copy">
+      <h1 id="journey-entry-title">如果当初选了另一条路，<span>后来呢？</span></h1>
+      <p>读知乎答主的真实经历，对照同一个人生路口的不同选择。</p>
+    </header>
+    <div class="journey-entry-stage">
+      <div class="journey-entry-portrait" role="img" aria-label="刘看山">${companionFigure(selections)}</div>
+      ${topics ? `<nav class="journey-topics" aria-label="精选问题">${topics}</nav>` : ''}
     </div>
-    <div class="journey-entry-portrait" aria-hidden="true">${companionFigure(selections)}</div>
+    <a class="primary journey-entry-action" href="#/custom">定制自己的问题 <span aria-hidden="true">→</span></a>
   </section>`;
 }
 

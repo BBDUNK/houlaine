@@ -47,8 +47,7 @@ const custom = { input: '', available: null, error: '', result: null, question: 
 function draw(moveFocus = true) {
   let title = '浏览故事';
   if (page === 'home') {
-    const previewQuestion = questions.find(item => item.id === 'city-choice');
-    main.innerHTML = journeyEntryView(flight.selections, previewQuestion);
+    main.innerHTML = journeyEntryView(flight.selections, questions);
     title = '首页';
   }
   if (page === 'recommendations') {
