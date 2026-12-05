@@ -1,6 +1,6 @@
 import { categories } from '../discovery.js';
 import { flightSteps, recommendFlights, selectedGear } from '../flight.js';
-import { branchLink, comparisonLink, orbitLink } from '../router.js';
+import { branchLink, comparisonLink, orbitLink, readingLink } from '../router.js';
 import { esc } from './common.js';
 import { planetFor, planetVisual } from '../planets.js';
 import { companionFigure, wearable } from './companionView.js';
@@ -9,6 +9,23 @@ export function companionView(selections) {
   const gear = selectedGear(selections);
   return `<div class="companion-portrait">${companionFigure(selections)}</div>
     <dl class="companion-gear">${gear.map(({ step, option }) => `<div><dt>${step.slot}</dt><dd>${option?.gear ?? '待选择'}</dd></div>`).join('')}</dl>`;
+}
+
+export function journeyEntryView(selections, previewQuestion) {
+  const route = previewQuestion?.routes.find(item => item.id === 'back-home');
+  const narrator = route?.narrators.find(item => item.id === 'zmpy');
+  const scene = narrator?.scenes.find(item => item.stage === '后来');
+  const previewHref = scene ? readingLink(previewQuestion, route, narrator, scene) : '#/plaza';
+  return `<section class="journey-entry surface" aria-labelledby="journey-entry-title">
+    <div class="journey-entry-copy">
+      <h1 id="journey-entry-title">如果当初选了<span>那一条路</span>，后来呢？</h1>
+      <div class="button-row">
+        <a class="primary" href="${esc(previewHref)}">直接看一段故事 <span aria-hidden="true">→</span></a>
+        <a class="secondary" href="#/setup">进行搭配 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="journey-entry-portrait" aria-hidden="true">${companionFigure(selections)}</div>
+  </section>`;
 }
 
 function recommendation({ item, reason, planet }, index) {
@@ -66,9 +83,9 @@ export function setupView(flight, resume) {
   const { step, selections } = flight;
   const stage = flightSteps[step];
   return `<div class="setup-page">
-    ${flight.done ? '<div class="crumb"><a class="back" href="#/journey">← 我的航线</a></div>' : ''}
+    <div class="crumb"><a class="back" href="#/journey">← 我的航线</a></div>
     <header class="page-head">
-      <div><h1>如果当初选了另一条路，后来呢？</h1><p>选一顶出发帽子和一件行囊，和刘看山一起启程探索七大人生星区与多轨平行世界线。</p></div>
+      <h1>装配刘看山</h1>
     </header>
     <div class="setup-layout">
       <aside class="setup-preview surface" aria-label="刘看山装备预览">

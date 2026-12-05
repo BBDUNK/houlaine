@@ -84,12 +84,13 @@ test('a shared comparison restores each author and tolerates unknown values', ()
   assert.deepEqual(parseHash('#/compare/%'), { page: 'missing' });
 });
 
-test('plaza filters round-trip and the home route opens setup directly', () => {
+test('plaza filters round-trip and journey entry, setup, and recommendations have separate routes', () => {
   const filters = { query: '带娃 & 工作', format: 'answers', category: 'relationships', gender: 'woman' };
   const route = parseHash(plazaLink(filters));
   assert.equal(route.page, 'plaza');
   assert.deepEqual(Object.fromEntries(route.filters), filters);
   assert.equal(plazaLink({ query: '', category: '' }), '#/plaza');
   assert.deepEqual(parseHash('#/setup'), { page: 'setup' });
-  for (const home of ['', '#', '#/']) assert.deepEqual(parseHash(home), { page: 'setup', entry: true });
+  for (const entry of ['', '#', '#/', '#/journey']) assert.deepEqual(parseHash(entry), { page: 'journey' });
+  assert.deepEqual(parseHash('#/journey/recommendations'), { page: 'recommendations' });
 });

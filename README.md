@@ -13,7 +13,7 @@ $env:ZHIHU_USE_LOCAL_CLI = '1'
 npm.cmd start
 ```
 
-打开 `http://127.0.0.1:8787/`，页面以「如果当初选了这条路，未来会怎么样」为标题，直接显示刘看山装配。完成两步后，可以从推荐题目直接选择想看的路线。装配页也可进入广场或提出自己的问题。`#/plaza` 是世界线广场，`#/compare/study-domestic-vs-abroad` 是读研双线历程，`#/orbit/study-domestic-vs-abroad` 是读研星系，`#/custom` 可实时生成，`#/audit` 展示内容溯源。已有分幕和分享链接继续可用。开发时可保留后端运行，再在另一个终端进入 `web` 执行 `npm.cmd run dev`，Vite 会代理本机 API。
+打开 `http://127.0.0.1:8787/` 或进入「我的航线」，页面会问「如果当初选了那一条路，后来呢？」。可以直接看一段真实故事，也可以进入两步装配，完成后从推荐题目中选路。装配页也可进入广场或提出自己的问题。`#/plaza` 是世界线广场，`#/compare/study-domestic-vs-abroad` 是读研双线历程，`#/orbit/study-domestic-vs-abroad` 是读研星系，`#/custom` 可实时生成，`#/audit` 展示内容溯源。已有分幕和分享链接继续可用。开发时可保留后端运行，再在另一个终端进入 `web` 执行 `npm.cmd run dev`，Vite 会代理本机 API。
 
 ## 体验和数据
 

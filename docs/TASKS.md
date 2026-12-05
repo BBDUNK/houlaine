@@ -11,5 +11,6 @@
 | ENG-06 | 基于星球版（ENG-04）更名「后来呢」、知乎七大星区扩库至 46 题 223 样本、支持 3/4 线程多轨对照、真实宇宙星系轨道图与 2 步 6 帽刘看山装配、合入后端 P0 修复 | A（工程） | `web/index.html`、`web/src/`、`web/public/data/`、`web/tests/`、`server/`、`package.json`、`.github/workflows/demo-checks.yml` | 基于 `origin/feat/ENG-04-simplify-entry`（`e733ab3`），完整保留星球图集与星图航线 | 两份数据校验 0 提醒、`npm test`（10/10）、`npm run build` 与无凭据服务 1280px/360px 零报错零溢出实测通过 | `feat/ENG-06-houlaine-planets` | 待审查 |
 | CNT-01 | 逐幕复核升学首章，记录出处和演示动作，提交必要的短引文修订 | B（内容） | `web/public/data/` 与内容说明；不改前后端接口 | 现有升学首章 JSON 和中文来源，不依赖 ENG-01 | 两线下每位答主逐幕核对出处，保留授权范围内短引文；两份数据校验通过 | `docs/CNT-01-source-review` | 待开始 |
 | INT-01 | 合并两条工作线并录下演示与降级证据 | A 执行，B 复核 | 集成验证与 `docs/HANDOFF.md` | ENG-01、CNT-01；公网另行授权 | 两人互审；干净克隆构建；手机打开精选，两条线能阅读、打开出处，记录是否可真机访问 | `docs/INT-01-demo-verification` | 待开始 |
+| ENG-07 | 首页和「我的航线」提供试读与两步搭配入口 | A | 首页、装配、推荐与分幕入口 | 基于 ENG-06 的 `198009a`，复用分幕链接和已保存的装备 | 320、390、1280 像素实测双入口、试读出处、装配恢复和推荐页通过 | `feat/ENG-07-story-preview` | 待审查 |
 
 接手时在表中更新状态和 PR 链接；每项工作说明预期变更、依赖与复现步骤。可用状态为待开始、进行中、待审查、已完成、阻塞。

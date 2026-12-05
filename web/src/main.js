@@ -11,7 +11,7 @@ import { copyInvitation, shareQuestion } from './share.js';
 import { generateWorldline, generationAvailable } from './api.js';
 import { plazaResults, plazaView } from './views/plazaView.js';
 import { answersView } from './views/discoveryCards.js';
-import { companionView, journeyView, setupView } from './views/journeyView.js';
+import { companionView, journeyEntryView, journeyView, setupView } from './views/journeyView.js';
 import { orbitView } from './views/orbitView.js';
 import { categories, formats, genders, makeCatalog, threadModes } from './discovery.js';
 import { flightSteps, loadFlight, pilotId, randomFlightSelections, saveFlight } from './flight.js';
@@ -47,6 +47,11 @@ const custom = { input: '', available: null, error: '', result: null, question: 
 function draw(moveFocus = true) {
   let title = '世界线广场';
   if (page === 'journey') {
+    const previewQuestion = questions.find(item => item.id === 'city-choice');
+    main.innerHTML = journeyEntryView(flight.selections, previewQuestion);
+    title = '我的航线';
+  }
+  if (page === 'recommendations') {
     main.innerHTML = journeyView(flight, catalog, resumableReading());
     title = '我的航线';
   }
@@ -97,7 +102,8 @@ function draw(moveFocus = true) {
     }
   }
   document.title = title + ' · 后来呢';
-  const active = ['question', 'answers', 'orbit', 'compare'].includes(page) ? 'nav-plaza' : page === 'setup' ? 'nav-journey' : `nav-${page}`;
+  const active = ['question', 'answers', 'orbit', 'compare'].includes(page) ? 'nav-plaza'
+    : ['setup', 'recommendations'].includes(page) ? 'nav-journey' : `nav-${page}`;
   for (const item of document.querySelectorAll('.masthead nav a, #nav-audit')) {
     if (item.id === active && page !== 'missing') item.setAttribute('aria-current', 'page');
     else item.removeAttribute('aria-current');
@@ -140,16 +146,8 @@ function navigate(moveFocus, saved) {
   const previousPerson = personId;
   const previousQuestion = question;
   const previousComparison = comparisonReturn;
-  let route = parseHash(location.hash);
-  if (route.page === 'setup' && flight.step >= flightSteps.length) {
-    if (route.entry) {
-      flight.step = 0;
-    } else {
-      history.replaceState(null, '', '#/journey');
-      route = { page: 'journey' };
-    }
-  }
-  if (route.page === 'journey' && !flight.done) route = { page: 'setup' };
+  const route = parseHash(location.hash);
+  if (route.page === 'setup' && flight.step >= flightSteps.length) flight.step = 0;
   if (route.legacy) {
     const canonical = questionLink(route.id) + (route.branch ? '/' + encodeURIComponent(route.branch) : '');
     history.replaceState(history.state, '', canonical);
@@ -202,7 +200,7 @@ function navigate(moveFocus, saved) {
     if (sceneIndex >= 0) state = { ...state, sceneIndex };
   }
   if (question && saved?.questionId === question.id && reading(question, saved).scene) state = saved;
-  if (['orbit', 'journey', 'compare'].includes(previousPage) && (state.routeId || page === 'answers')) {
+  if (['orbit', 'recommendations', 'compare'].includes(previousPage) && (state.routeId || page === 'answers')) {
     orbitReading.travel = 'landing';
   }
   if (manual.open) manual.close();
@@ -604,7 +602,7 @@ function drawJourneyStep() {
   if (flight.step >= flightSteps.length) {
     flight.done = true;
     saveFlight(flight);
-    history.replaceState(null, '', '#/journey');
+    history.replaceState(null, '', '#/journey/recommendations');
     navigate(true);
     return;
   }
