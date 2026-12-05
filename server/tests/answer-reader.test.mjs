@@ -14,7 +14,7 @@ function stub({mismatch=false,bad=false,unauth=false,discovery=false}={}){
  const calls=[];
  const fetchImpl=async(u,o)=>{
   assert.equal(u.origin,'https://developer.zhihu.com');
-  assert.equal(o.redirect,'error');
+  assert.equal(o.redirect,'manual');
   if(unauth)assert.fail('should not have fetched upstream');
   calls.push([u.pathname,u.searchParams]);
   if(u.pathname==='/api/v1/quota')return Response.json({Code:0,Data:['zhihu_search','question_discovery','zhida_openai'].map(APIID=>({APIID,RemainingQuota:80}))});

@@ -39,3 +39,10 @@
 .exploration-live-tag,.exploration-report-link{margin:.7rem 0}
 .exploration-live-tag{color:#486181;font-size:.92rem}
 @media(max-width:460px){.journey-live-start>div{grid-template-columns:minmax(0,1fr)}.journey-live-start button{width:100%}}
+.journey-personal-entry{margin:.6rem auto 0;width:min(100%,39rem);text-align:left}
+.journey-personal-link{display:inline-flex;align-items:center;min-height:44px;color:#155ba2;font-weight:700}
+.journey-personal-entry p{margin:.3rem 0 0;font-size:.89rem;color:#475d7a;line-height:1.5}
+.interest-recommendations{max-width:740px;margin:auto}
+.interest-starters{list-style:none;padding:0;margin:.7rem 0 1.15rem;display:grid;gap:.6rem}
+.interest-starter{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;min-height:53px;text-align:left;white-space:normal;align-items:center;gap:.7rem}
+.interest-starter span:nth-child(2){overflow-wrap:anywhere}

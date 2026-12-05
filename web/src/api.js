@@ -57,7 +57,14 @@ export async function loadHotTopics() {
 export async function askZhihu(question,signal,context={}) {
  const response=await fetch(endpoint('ask'),{method:'POST',signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({question,...context})});
  const data=await response.json().catch(()=>null);
- if(!response.ok || !data)throw new Error(data?.error??'该预览暂时无法实时检索知乎，请稍后再试。');
+ if(!response.ok || !data){
+  const error=new Error(data?.error??(response.status===401?'请使用有权限的 ChatGPT 账号重新打开预览。':'该预览暂时无法实时检索知乎，请稍后再试。'));
+  error.status=response.status;
+  error.code=data?.code;
+  const retry=Number(response.headers.get('retry-after')??data?.retryAfter??data?.retryAfterSeconds);
+  if(Number.isFinite(retry)&&retry>0)error.retryAfter=Math.min(Math.ceil(retry),300);
+  throw error;
+ }
  return data;
 }
 

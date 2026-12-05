@@ -1,5 +1,6 @@
 import { coreText, questionAffinity, questionText } from '../../shared/question-match.mjs';
 import { cleanAnswerJourney, sourceRef } from '../../shared/ask-schema.mjs';
+import {platformFetch,providerError,safeProviderDetails,transportError} from './providerRuntime.mjs';
 
 const origin='https://developer.zhihu.com';
 const entities={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' '};
@@ -161,32 +162,58 @@ function rewriteResult(group,rows,response,question,record) {
   return [{...(journey?{journey}:{}),url:row.ref.url,author:row.author??'知乎答主 · '+(index+1),voteUpCount:row.votes,title,evidence,summary:paragraphs.join('\n\n')}];
  });
 }
-export function createQuestionAgent({ secret, fetchImpl=fetch, now=Date.now, minGapMs=880, onJourneyDiagnostic }={}) {
+export function createQuestionAgent({ secret, fetchImpl=platformFetch, now=Date.now, minGapMs=880, onJourneyDiagnostic, onProviderDiagnostic }={}) {
  const record=reason=>{try{onJourneyDiagnostic?.(reason);}catch{/* Diagnostics cannot affect a search. */}};
+ const diagnostics=(error,extra={})=>{try{onProviderDiagnostic?.({...safeProviderDetails(error),...extra});}catch{/* Logging must not affect a search. */}};
  let next=0;
  const pending=new Map(),done=new Map();
  async function askApi(path,{params,body,timeout=9500}={}) {
-  if(!secret)throw safeError(503,'当前预览未配置知乎实时检索。');
-  const u=new URL(path,origin);
-  if(u.origin!==origin)throw Error('invalid official endpoint');
-  for(const [k,v] of Object.entries(params??{}))u.searchParams.set(k,String(v));
-  const r=await fetchImpl(u,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+secret,'X-Request-Timestamp':String(Math.floor(now()/1000)),'Content-Type':'application/json'},
-    ...(body?{body:JSON.stringify(body)}:{}),redirect:'error',signal:AbortSignal.timeout(timeout)});
-  if(!r.ok)throw safeError(r.status===429?429:502,'知乎暂未响应，请稍后重试。');
-  const data=await r.json();
-  if(!body && data?.Code!==0)throw safeError(data?.Code===30001?429:502,data?.Code===30001?'知乎限流，请稍后再试。':'知乎检索未成功，暂不能确认是否已有相关问题。');
-  return data;
+  const stage=path.endsWith('/quota')?'quota':path.endsWith('/zhihu_search')?'search':path.endsWith('/question_answers')?'answers':'completions';
+  if(!secret)throw providerError(503,'当前预览未配置知乎实时检索。','missing_secret',stage);
+  try{
+   const u=new URL(path,origin);
+   if(u.origin!==origin)throw providerError(502,'知乎查询地址无效。','invalid_provider_route',stage);
+   for(const [k,v] of Object.entries(params??{}))u.searchParams.set(k,String(v));
+   let r;
+   try{
+    r=await fetchImpl(u,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+secret,'X-Request-Timestamp':String(Math.floor(now()/1000)),'Content-Type':'application/json'},
+     ...(body?{body:JSON.stringify(body)}:{}),redirect:'manual',signal:AbortSignal.timeout(timeout)});
+   }catch(error){throw transportError(error,stage);}
+   if(!r.ok){
+    const retryHint=r.headers.get('retry-after');
+    const retryAfter=/^\d{1,5}$/.test(retryHint??'')?Math.max(1,Math.min(3600,Number(retryHint))):25;
+    if(r.status>=300&&r.status<400)throw providerError(502,'知乎接口重定向，未继续请求。','provider_redirect',stage,{upstreamStatus:r.status});
+    if(r.status===429)throw providerError(429,'知乎限流，请稍后再试。','provider_busy',stage,{retryAfter,upstreamStatus:r.status});
+    if([401,403].includes(r.status))throw providerError(503,'当前知乎接口鉴权不可用。','provider_auth',stage,{upstreamStatus:r.status});
+    throw providerError(502,'知乎暂未响应，请稍后重试。','provider_http',stage,{upstreamStatus:r.status});
+   }
+   let data;
+   try{data=await r.json();}
+   catch{throw providerError(502,'知乎返回了无法读取的数据。','provider_json',stage);}
+   if(!body&&data?.Code!==0){
+    if(data?.Code===30001)throw providerError(429,'知乎限流，请稍后再试。','provider_busy',stage);
+    throw providerError(502,'知乎检索未成功，暂不能确认是否已有相关问题。','provider_rejected',stage,{upstreamCode:Number.isInteger(data?.Code)?data.Code:undefined});
+   }
+   return data;
+  }catch(error){
+   diagnostics(error,{...(Number.isInteger(error?.upstreamStatus)?{upstreamStatus:error.upstreamStatus}:{}),...(Number.isInteger(error?.upstreamCode)?{upstreamCode:error.upstreamCode}:{})});
+   throw error;
+  }
+ }
+ async function queryQuota(timeout){
+  const {Data}=await askApi('/api/v1/quota',{params:{APIIDs:'zhihu_search,question_discovery,zhida_openai'},timeout});
+  if(!Array.isArray(Data))throw providerError(502,'知乎未返回可用额度状态。','provider_shape','quota');
+  return Object.fromEntries(Data.map(x=>[x?.APIID,Number(x?.RemainingQuota)]));
  }
  async function run(question,{excluded,endState}) {
   if(unsafeJourney.test(question))throw safeError(422,'这个问题不适合生成可操作的探索路径。');
-  const {Data:quotas}=await askApi('/api/v1/quota',{params:{APIIDs:'zhihu_search,question_discovery,zhida_openai'}});
-  const available=Object.fromEntries((Array.isArray(quotas)?quotas:[]).map(x=>[x.APIID,Number(x.RemainingQuota)]));
-  if(!(available.zhihu_search>=1))throw safeError(429,'知乎搜索的免费额度暂不可用。');
+  const available=await queryQuota();
+  if(!(available.zhihu_search>=1))throw providerError(429,'知乎搜索的免费额度暂不可用。','provider_quota','quota');
   const search=async query=>{
    const date=now();if(date<next)await new Promise(resolve=>setTimeout(resolve,next-date));
    next=now()+minGapMs;
    const {Data}=await askApi('/api/v1/content/zhihu_search',{params:{Query:query,Count:10}});
-   if(!Array.isArray(Data?.Items))throw safeError(502,'知乎未返回完整检索结果。');
+   if(!Array.isArray(Data?.Items))throw providerError(502,'知乎未返回完整检索结果。','provider_shape','search');
    return Data.Items;
   };
   let excludedCount=0;
@@ -254,7 +281,13 @@ export function createQuestionAgent({ secret, fetchImpl=fetch, now=Date.now, min
    :{status:'sources',reason:'model-unverified',sources:links};
  }
  return {
-  search(input) {
+  async health() {
+   try{
+    const available=await queryQuota(5_000);
+    return {ok:true,searchAvailable:available.zhihu_search>=1,analysisAvailable:available.zhida_openai>=1};
+   }catch(error){return {ok:false,...safeProviderDetails(error)};}
+  },
+  search(input,{reserve}={}) {
    const question=questionText(typeof input==='string'?input:input?.question);
    const options=continuation(input,question);
    const key=JSON.stringify([question.toLocaleLowerCase('zh-CN').replace(/[?!.。！？]+$/u,''),[...options.excluded].sort(),options.endState]);
@@ -263,8 +296,11 @@ export function createQuestionAgent({ secret, fetchImpl=fetch, now=Date.now, min
    if(cached?.until>now())return Promise.resolve(cached.value);
    if(cached)done.delete(key);
    if(pending.has(key))return pending.get(key);
-   if(pending.size>=1)throw safeError(429,'已有问题正在查询，请稍后再试。');
+   if(pending.size>=1)throw providerError(429,'已有不同的问题正在搜索，请稍后再试。','request_busy','scheduler');
+   const settle=reserve?.();
+   let accepted=false;
    const request=run(question,options).then(value=>{
+    accepted=value.status==='created'||value.status==='not_found'||value.status==='sources'&&!['model-quota','model-unverified','source-unavailable','search-budget'].includes(value.reason);
     const ttl=value.status==='created'?15*60_000:value.status==='not_found'?45_000:
       ['nearby','search-inconclusive','no-answer-text','visited-only'].includes(value.reason)?2*60_000:0;
     if(ttl){
@@ -272,7 +308,7 @@ export function createQuestionAgent({ secret, fetchImpl=fetch, now=Date.now, min
      if(done.size>32)done.delete(done.keys().next().value);
     }
     return value;
-   }).finally(()=>pending.delete(key));
+   }).finally(()=>{pending.delete(key);settle?.(accepted);});
    pending.set(key,request);return request;
   }
  };

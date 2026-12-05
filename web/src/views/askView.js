@@ -44,7 +44,7 @@ export function askView(state, {nav,samples=[],catalog=[],carry=null}={}) {
       <textarea id="ask-question" name="question" rows="3" maxlength="160" required placeholder="例如：买二手手机，见面验机要检查什么？">${esc(state.input??'')}</textarea>
       ${destination?`<div class="ask-context-choice"><span id="ask-galaxy-caption">${caption}</span><ul class="compact-galaxies" aria-labelledby="ask-galaxy-caption">${galaxyRow({title:topic.title,href:destination})}</ul>${state.phase==='local'?'<button class="text-button ask-other-search" type="button" data-action="ask-expand-search">不是这题？继续查知乎</button>':''}</div>`:''}
       <p class="ask-privacy">搜索内容会发给知乎，请勿输入手机号、住址等个人信息。</p>
-      <button class="primary" type="submit"${state.phase==='loading'?' disabled aria-busy="true"':''}>查找回答</button>
+      <button id="ask-submit" class="primary" type="submit"${state.phase==='loading'?' disabled aria-busy="true"':state.retrySeconds>0?' disabled':''}>${state.phase==='loading'?'正在查找…':state.retrySeconds>0?'等 '+state.retrySeconds+' 秒再查':'查找回答'}</button>
     </form>
     ${state.phase==='idle'&&!state.about? `<div class="ask-examples" aria-label="示例问题">${examples.map(q=>`<button type="button" class="secondary" data-action="ask-example" data-value="${esc(q)}">${esc(q)}</button>`).join('')}</div>`:''}
     <div id="ask-result" tabindex="-1">${resultView(state)}</div>

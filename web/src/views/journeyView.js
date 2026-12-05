@@ -1,3 +1,4 @@
+import {interestStarters} from '../interestStarters.js';
 import { homeFocus, homeLead } from '../brand.js';
 import { flightSteps, recommendFlights, selectedGear, optionsForStep } from '../flight.js';
 import { branchLink } from '../router.js';
@@ -22,12 +23,16 @@ export function journeyEntryView() {
       <div><input id="start-zhihu-question" name="question" type="text" minlength="4" maxlength="160" required placeholder="例如：长距离通勤，搬近一点值得吗？">
       <button type="submit" class="primary">用知乎开始探索</button></div>
     </form>
+    <div class="journey-personal-entry">
+      <a class="secondary journey-personal-link" href="#/setup">了解自己可能遇到的问题</a>
+      <p>选三个简单选项，先看看有哪些问题适合从现在开始探索。</p>
+    </div>
     <div class="journey-entry-stage">
       <div class="journey-entry-portrait" role="img" aria-label="刘看山">${companionFigure({}, 'home')}</div>
     </div>
     <div class="journey-home-actions journey-live-secondary">
       <a class="secondary journey-entry-action" href="#/report">我的探索报告</a>
-      <a class="text-button" href="#/setup">按我的情况找起点</a>
+
     </div>
   </section>`;
 }
@@ -76,11 +81,17 @@ export function journeySuggestions(flight, catalog, current) {
   </section>`;
 }
 
-export function journeyView(flight, catalog) {
-  return `<div class="home-page">
-    ${journeySuggestions(flight, catalog)}
-    ${flight.note ? `<details class="saved-flight-note surface"><summary>上次留下的笔记</summary><p>${esc(flight.note)}</p></details>` : ''}
-  </div>`;
+export function journeyView(flight) {
+ const starts=interestStarters(flight.selections);
+ const phase=optionsForStep(flightSteps[2],flight.selections).find(o=>o.id===flight.selections.fork);
+ return `<section class="home-page interest-recommendations">
+   <header class="page-head"><h1>为你推荐的问题</h1>
+     ${starts.length?`<p>从「${esc(phase.label)}」出发。选一题，实时去知乎找答案。</p>`:'<p>先选年龄段、成长经历和当前路口，找到值得探索的问题。</p>'}</header>
+   <ul class="interest-starters" aria-label="推荐问题">
+    ${starts.map((title,i)=>`<li><a class="journey-suggestion surface interest-starter" href="#/ask" data-start-query="${esc(title)}">${galaxyIcon(tones[i%tones.length])}<span>${esc(title)}</span><span aria-hidden="true">›</span></a></li>`).join('')}
+   </ul>
+   <div class="button-row"><a class="secondary" href="#/setup">${starts.length?'重新选择':'了解自己可能遇到的问题'}</a><a class="text-button" href="#/ask">我自己提问</a></div>
+ </section>`;
 }
 
 export function setupView(flight) {
@@ -118,7 +129,7 @@ export function setupView(flight) {
         </fieldset>
         <div class="setup-actions button-row">
           ${step ? '<button type="button" class="secondary" data-action="journey-previous">上一步</button>' : ''}
-          <button class="primary" type="submit">${step === flightSteps.length - 1 ? '查看推荐故事' : '下一步'} <span aria-hidden="true">→</span></button>
+          <button class="primary" type="submit">${step === flightSteps.length - 1 ? '看看我可能感兴趣的问题' : '下一步'} <span aria-hidden="true">→</span></button>
         </div>
       </form>
     </section>

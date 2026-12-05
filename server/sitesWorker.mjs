@@ -2,10 +2,15 @@ import {sampleFromPayload} from '../shared/ask-schema.mjs';
 import {createQuestionAgent} from './services/questionAgent.mjs';
 
 import {createAnswerReader} from './services/answerReader.mjs';
+import {createStartLimiter,platformFetch,safeProviderDetails} from './services/providerRuntime.mjs';
 
-const json=(payload,status=200)=>Response.json(payload,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+const json=(payload,status=200,extra={})=>Response.json(payload,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...extra}});
 const responses=['GET','HEAD'];
 function reject(status,message) { return json({error:message},status); }
+function rejectProvider(error){
+ const {status,code,stage,retryAfter}=safeProviderDetails(error);
+ return json({error:error?.status?error.message:'知乎接口暂未响应，本次不会跳转。',code,stage,...(retryAfter?{retryAfter}:{})},status,retryAfter?{'Retry-After':String(retryAfter)}:{});
+}
 async function readBody(req) {
  if(!/^application\/json(?:\s*;|$)/i.test(req.headers.get('content-type')??''))return {response:reject(415,'请求格式必须是 JSON。')};
  const max=2048;
@@ -26,13 +31,38 @@ async function readBody(req) {
  catch {return {response:reject(400,'无法读取问题。')};}
 }
 
-export function makeSitesWorker(assetMap,{fetchImpl=fetch}={}) {
+export function makeSitesWorker(assetMap,{fetchImpl=platformFetch,observeProvider=info=>console.warn('zhitu.provider',JSON.stringify(info))}={}) {
  let service, answerService, answerSecret;
- let lastSecret;
- const rates=new Map();
+ let lastSecret, healthResult, healthPending;
+ const rates=new Map(), reserveAsk=createStartLimiter();
+ function asking(env){
+  const secret=typeof env.ZHIHU_ACCESS_SECRET==='string'?env.ZHIHU_ACCESS_SECRET.trim():undefined;
+  if(!service||lastSecret!==secret){
+   lastSecret=secret;
+   service=createQuestionAgent({secret,fetchImpl,onProviderDiagnostic:observeProvider});
+   healthResult=undefined;
+   healthPending=undefined;
+  }
+  return service;
+ }
+ async function providerHealth(env){
+  const engine=asking(env);
+  if(healthResult?.until>Date.now())return healthResult.value;
+  if(healthPending)return healthPending;
+  const pending=engine.health().then(value=>{
+   if(service===engine)healthResult={value,until:Date.now()+(value.ok?60_000:15_000)};
+   return value;
+  }).finally(()=>{if(healthPending===pending)healthPending=undefined;});
+  healthPending=pending;
+  return pending;
+ }
  return {async fetch(request,env={}) {
   const u=new URL(request.url), path=u.pathname, user=request.headers.get('oai-authenticated-user-id');
-  if(path==='/api/health'&&request.method==='GET')return json({ok:true,askAvailable:Boolean(env.ZHIHU_ACCESS_SECRET),sampleStorage:Boolean(env.DB),answerReaderAvailable:Boolean(env.ZHIHU_ACCESS_SECRET),generationAvailable:false});
+  if(path==='/api/health'&&request.method==='GET'){
+   const data={ok:true,askAvailable:Boolean(env.ZHIHU_ACCESS_SECRET),sampleStorage:Boolean(env.DB),answerReaderAvailable:Boolean(env.ZHIHU_ACCESS_SECRET),generationAvailable:false};
+   if(u.searchParams.get('check')==='zhihu')data.provider=await providerHealth(env);
+   return json(data);
+  }
   if(path==='/api/ask/samples' && request.method==='GET'){
    if(!user)return reject(401,'请登录知途验收账号。');
    if(!env.DB)return json({samples:[]});
@@ -48,17 +78,11 @@ export function makeSitesWorker(assetMap,{fetchImpl=fetch}={}) {
    if(request.method!=='POST')return reject(405,'请提交问题。');
    if(!user)return reject(401,'请使用有权访问知途预览的账号登录。');
    if(request.headers.get('origin')!==u.origin)return reject(403,'请从知途页面提交问题。');
-   const now=Date.now(), entry=rates.get(user);
-   const rate=entry?.until>now?entry:{count:0,until:now+60000};
-   if(rate.count>=5)return reject(429,'查询频繁，请稍后重试。');
-   rate.count++;rates.set(user,rate);
-   if(rates.size>24)rates.delete(rates.keys().next().value);
    const result=await readBody(request);
    if(result.response)return result.response;
-   const secret=typeof env.ZHIHU_ACCESS_SECRET==='string'?env.ZHIHU_ACCESS_SECRET.trim():undefined;
-   if(!service||lastSecret!==secret){lastSecret=secret;service=createQuestionAgent({secret,fetchImpl});}
    try{
-    const data=await service.search(result.body);
+    const data=await asking(env).search(result.body,{reserve:()=>reserveAsk(user)});
+    const now=Date.now();
     const sample=data.status==='created'?sampleFromPayload(data.sample):null;
     let persisted=false;
     if(sample && env.DB)try{
@@ -71,7 +95,7 @@ export function makeSitesWorker(assetMap,{fetchImpl=fetch}={}) {
     }catch{/* Browser fallback keeps this result readable; input is never stored. */}
     return json({...data,persisted});
    }
-   catch(e){return reject(e.status??502,e.status?e.message:'知乎接口暂未响应，本次不会跳转。');}
+   catch(e){return rejectProvider(e);}
   }
   if(path==='/api/answer/original' || path==='/api/answer/analyze'){
    if(request.method!=='POST')return reject(405,'请从知途回答页提交。');

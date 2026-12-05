@@ -1,3 +1,4 @@
+import {platformFetch} from './providerRuntime.mjs';
 import {sourceRef} from '../../shared/ask-schema.mjs';
 
 const base='https://developer.zhihu.com';
@@ -13,7 +14,7 @@ const parse=value=>{
  return JSON.parse(fenced??(start>=0&&end>start?body.slice(start,end+1):body));
 };
 
-export function createAnswerReader({secret,fetchImpl=fetch,now=Date.now}={}) {
+export function createAnswerReader({secret,fetchImpl=platformFetch,now=Date.now}={}) {
  const sources=new Map(), finished=new Map(), fetching=new Map(), generating=new Map();
  let quota, nextSearch=0;
  async function api(path,params,body) {
@@ -21,7 +22,7 @@ export function createAnswerReader({secret,fetchImpl=fetch,now=Date.now}={}) {
   const u=new URL(path,base);
   for(const [k,v] of Object.entries(params??{}))u.searchParams.set(k,v);
   const response=await fetchImpl(u,{
-   method:body?'POST':'GET',redirect:'error',signal:AbortSignal.timeout(body?33000:9000),
+   method:body?'POST':'GET',redirect:'manual',signal:AbortSignal.timeout(body?33000:9000),
    headers:{Authorization:'Bearer '+secret,'X-Request-Timestamp':String(Math.floor(now()/1000)),'Content-Type':'application/json'},
    ...(body?{body:JSON.stringify(body)}:{})
   });

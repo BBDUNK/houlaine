@@ -63,7 +63,7 @@ let availabilityCheck;
 let mapLocation, mapSignature, explicitTrailChoice = false, pendingAccordion;
 let hotData={}, fixedHot=[], randomPending=false, navigationSection='journey';
 const ask={phase:'idle',input:'',about:'',request:null};
-let pendingLiveSearch=null;
+let pendingLiveSearch=null, askCooldownTimer=0, askCooldownUntil=0;
 const savedSamples=()=>catalog?.filter(item=>item.isPrivateImport)??[];
 const emptyFilters = { query: '', category: '', threads: '', format: '', gender: '', sort: '' };
 let filters = { ...emptyFilters };
@@ -163,8 +163,8 @@ function draw(moveFocus = true, fromPortrait) {
     title = '首页';
   }
   if (page === 'recommendations') {
-    main.innerHTML = journeyView(flight, catalog);
-    title = '推荐与续读';
+    main.innerHTML = journeyView(flight);
+    title = '为你推荐的问题';
   }
   if (page === 'setup') {
     main.innerHTML = setupView(flight);
@@ -176,7 +176,7 @@ function draw(moveFocus = true, fromPortrait) {
   }
   if (page === 'ask') {
     title='我有想问的具体问题';
-    main.innerHTML=askView(ask,{nav,samples:savedSamples(),catalog,carry:liveRequestContext(catalog,flight,ask.topic,ask.from)});
+    main.innerHTML=askView({...ask,retrySeconds:Math.max(0,Math.ceil((askCooldownUntil-Date.now())/1000))},{nav,samples:savedSamples(),catalog,carry:liveRequestContext(catalog,flight,ask.topic,ask.from)});
   }
   if(page==='report'){
     title='我的探索报告';
@@ -379,6 +379,7 @@ function navigate(moveFocus, saved) {
   const accordion = pendingAccordion;
   pendingAccordion = null;
   draw(moveFocus && !sameMap && !accordion, entryPortrait);
+  if(page==='ask')refreshAskCooldown();
   if(page==='ask' && pendingLiveSearch){
     const pending=pendingLiveSearch;pendingLiveSearch=null;
     if(pending.href===location.hash){
@@ -502,6 +503,10 @@ async function onAction(event) {
     return;
   }
   const plain = !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+  const profileQuestion=event.target.closest('a[data-start-query]');
+  if(plain&&profileQuestion){
+    pendingLiveSearch={href:profileQuestion.hash,question:profileQuestion.dataset.startQuery,start:true};
+  }
   const liveLink=event.target.closest('a[data-live-transition]');
   if(plain && liveLink){
     const next=parseHash(liveLink.hash);
@@ -898,9 +903,23 @@ function showAskResult(focus=true){
   draw(false);
   if(focus)main.querySelector(ask.phase==='local'||ask.phase==='created'?'.ask-context-choice a':'#ask-result')?.focus({preventScroll:true});
 }
+function refreshAskCooldown(){
+  clearTimeout(askCooldownTimer);
+  if(page!=='ask')return;
+  const remaining=Math.max(0,Math.ceil((askCooldownUntil-Date.now())/1000));
+  const button=main.querySelector('#ask-submit');
+  if(button&&ask.phase!=='loading'){
+    button.disabled=remaining>0;
+    button.textContent=remaining>0?`等 ${remaining} 秒再查`:'查找回答';
+  }
+  if(remaining>0)askCooldownTimer=setTimeout(refreshAskCooldown,1000);
+}
 async function runAsk(input,remoteOnly=false) {
   if(ask.request)return;
   ask.input=questionText(input);
+  if(askCooldownUntil>Date.now()){
+    Object.assign(ask,{phase:'error',error:ask.backoffMessage??'稍等一下再查知乎。'});showAskResult();refreshAskCooldown();return;
+  }
   if(ask.input.length<4){
     Object.assign(ask,{phase:'error',error:'再写具体一点，例如「买二手手机怎么验机？」'});
     showAskResult();return;
@@ -933,8 +952,13 @@ async function runAsk(input,remoteOnly=false) {
     showAskResult();
   }catch(error){
     if(ask.request!==request)return;
-    Object.assign(ask,{phase:'error',error:error.name==='AbortError'?'知乎查询超时，请再试一次。':String(error.message).slice(0,180)});
-    showAskResult();
+    const problem=error.name==='AbortError'?'这次等知乎回复超时了。可以重试，问题会保留。':String(error.message).slice(0,180);
+    Object.assign(ask,{phase:'error',error:problem});
+    if(error.status===429 && (error.retryAfter || error.code==='request_busy' || !error.code)){
+      askCooldownUntil=Date.now()+1000*(error.retryAfter??4);
+      ask.backoffMessage=problem;
+    }
+    showAskResult();refreshAskCooldown();
   }finally{clearTimeout(timer);if(ask.request===request)ask.request=null;}
 }
 async function onSubmit(event) {

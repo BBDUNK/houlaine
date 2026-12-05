@@ -1,3 +1,4 @@
+import {createStartLimiter,safeProviderDetails} from '../services/providerRuntime.mjs';
 import { createHash } from 'node:crypto';
 import { createQuestionAgent } from '../services/questionAgent.mjs';
 import { createAnswerReader } from '../services/answerReader.mjs';
@@ -40,6 +41,7 @@ async function readPayload(req) {
 const readQuestion=async req=>(await readPayload(req))?.question;
 
 export function api(client, config) {
+  const reserveAsk=createStartLimiter();
   const readAnswer=createAnswerReader({secret:process.env.ZHIHU_ACCESS_SECRET?.trim()});
   const askAgent=createQuestionAgent({secret:process.env.ZHIHU_ACCESS_SECRET?.trim()});
   const cache = memoryCache(config.cacheSize);
@@ -125,7 +127,13 @@ export function api(client, config) {
       } else if(path==='/api/ask' && req.method==='POST'){
         const origin=req.headers.origin;
         if(origin && new URL(origin).host!==req.headers.host)throw requestError(403,'请从知途页面提交问题。');
-        json(res,200,await askAgent.search(await readPayload(req)));
+        try{
+          json(res,200,await askAgent.search(await readPayload(req),{reserve:()=>reserveAsk(clientIp(req,config))}));
+        }catch(error){
+          const {status,code,stage,retryAfter}=safeProviderDetails(error);
+          if(retryAfter)res.setHeader('Retry-After',String(retryAfter));
+          json(res,status,{error:error?.status?error.message:'知乎接口暂未响应，本次不会跳转。',code,stage,...(retryAfter?{retryAfter}:{})});
+        }
       } else if ((path==='/api/answer/original'||path==='/api/answer/analyze') && req.method==='POST'){
         const origin=req.headers.origin;
         if(origin && new URL(origin).host!==req.headers.host)throw requestError(403,'请从知途页面提交。');

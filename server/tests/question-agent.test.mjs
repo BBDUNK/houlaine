@@ -14,7 +14,7 @@ function adapter({list=[row],code=0,model=4,reply=group}={}){
  const seen=[];
  return {seen,fetchImpl:async(url,init)=>{
   assert.equal(url.origin,'https://developer.zhihu.com');
-  assert.equal(init.redirect,'error');
+  assert.equal(init.redirect,'manual');
   seen.push(url.pathname);
   if(url.pathname.endsWith('/quota'))return quota(model);
   if(url.pathname.endsWith('/zhihu_search'))return ret({Code:code,Data:{Items:list}});
@@ -216,4 +216,58 @@ test('title reordering keeps two concrete constraints but a generic overlap is n
  assert.ok(directTitleFit('年终奖没发该不该先提离职？','年底想跳槽,年终奖到底要不要等发了再走？离职怎么算')>=5);
  assert.ok(directTitleFit('网盘里的RAW格式照片怎么预览和管理？','FilesBox，能够预览编辑RAW图像的企业网盘')>=5);
  assert.equal(directTitleFit('网盘里的RAW格式照片怎么预览和管理？','有哪些比较好的网盘推荐使用？'),0);
+});
+
+test('worker retries failed provider preflight without consuming caller burst, reports only safe stage data',async()=>{
+ const origin='https://site.test';
+ let real=false;
+ const observations=[];
+ const mock=adapter();
+ const worker=makeSitesWorker({},{
+  observeProvider:x=>observations.push(x),
+  async fetchImpl(u,init){
+   if(!real)throw new TypeError('Illegal invocation; fixture text must not surface');
+   return mock.fetchImpl(u,init);
+  },
+ });
+ const env={ZHIHU_ACCESS_SECRET:'not-visible'};
+ const ask=()=>new Request(origin+'/api/ask',{method:'POST',headers:{origin,'content-type':'application/json','oai-authenticated-user-id':'tester'},body:JSON.stringify({question})});
+ const bad=await worker.fetch(ask(),env);
+ assert.equal(bad.status,502);
+ assert.deepEqual(await bad.json(),{error:'暂时连不上知乎，请稍后重试。',code:'transport_binding',stage:'quota'});
+ for(let i=0;i<6;i++)assert.equal((await worker.fetch(ask(),env)).status,502);
+ assert.ok(observations.every(x=>x.code==='transport_binding'&&x.stage==='quota'&&Object.keys(x).length===3));
+ real=true;
+ assert.equal((await worker.fetch(ask(),env)).status,200);
+ const health=await worker.fetch(new Request(origin+'/api/health?check=zhihu'),env);
+ const data=await health.json();
+ assert.deepEqual(data.provider,{ok:true,searchAvailable:true,analysisAvailable:true});
+ assert.doesNotMatch(JSON.stringify(data),/not-visible|RemainingQuota/);
+});
+
+test('Worker fetch rejects redirect without forwarding a credential; provider busy preserves bounded Retry-After',async()=>{
+ let n=0;
+ const events=[];
+ const origin='https://site.test';
+ const worker=makeSitesWorker({},{
+  observeProvider:x=>events.push(x),
+  async fetchImpl(url,init){
+   assert.equal(url.origin,'https://developer.zhihu.com');
+   assert.equal(init.redirect,'manual');
+   n++;
+   return n===1?new Response(null,{status:307,headers:{Location:'https://fixture.example/never-follow'}}):
+     new Response(null,{status:429,headers:{'Retry-After':'19'}});
+  },
+ });
+ const env={ZHIHU_ACCESS_SECRET:'fixture'};
+ const ask=()=>new Request(origin+'/api/ask',{method:'POST',headers:{origin,'content-type':'application/json','oai-authenticated-user-id':'tester'},body:JSON.stringify({question})});
+ const redirect=await worker.fetch(ask(),env);
+ assert.equal(redirect.status,502);
+ assert.equal((await redirect.json()).code,'provider_redirect');
+ assert.equal(n,1);
+ const busy=await worker.fetch(ask(),env);
+ assert.equal(busy.status,429);
+ assert.equal(busy.headers.get('retry-after'),'19');
+ assert.equal((await busy.json()).retryAfter,19);
+ assert.equal(events[1].upstreamStatus,429);
 });
