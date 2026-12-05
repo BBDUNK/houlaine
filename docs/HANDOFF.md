@@ -150,6 +150,6 @@
 
 ## INT-01 团队演示分支
 
-- `demo` 从已推送的导航修订 `50c31f4` 建立。新版首页和 Cloudflare 配置从 `feat/INT-01-cloudflare-preview` 发起 PR 后由队友互审。各自开发分支保留，通过后续 PR 集成。
+- `demo` 从已推送的导航修订 `50c31f4` 建立。新版首页和 Cloudflare 配置从 `feat/INT-01-cloudflare-preview` 提交 [PR #4](https://github.com/BBDUNK/houlaine/pull/4)，等待队友互审。各自开发分支通过后续 PR 集成。
 - 以后说「看最新版」默认先取远端 `origin/demo` 的最新提交。公网预览切到自动更新前，需要在 Cloudflare 的 Builds 设置中授权 GitHub 并选择 `demo`，再验证一次成功构建后的公网版本。
 
