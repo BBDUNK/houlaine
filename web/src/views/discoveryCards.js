@@ -1,3 +1,4 @@
+import {exploreMenu} from './exploreView.js';
 import { categories, genders } from '../discovery.js';
 import { branchLink } from '../router.js';
 import { esc, sourceLink } from './common.js';
@@ -33,27 +34,12 @@ export function answersView(item, branchId, personId, gender, options = {}) {
   const people = galaxy ? galaxyPlanets(galaxy, selectedGender).map(planet=>({...planet.person,id:planet.id})) : [];
   const tones = ['blue','jade','amber','violet'];
   const previousGalaxyHref = item.readingMode ? '#/plaza' : branchLink(item,undefined,selectedGender);
-  const linksFor=person=>{
-    const links=[...(person?.next??[]).map(to=>({to})),...(item.links??[])];
-    const seen=new Set((options.visited??[]).filter(id=>id!==item.id));
-    return links.flatMap(link=>{
-      const destination=options.catalog?.find(row=>row.id===link.to && row.id!==item.id);
-      if(!destination||seen.has(destination.id))return [];
-      seen.add(destination.id);
-      return [{destination,reason:link.reason}];
-    }).slice(0,3);
-  };
   const after = options.after && people.find(person=>person.id===personId);
   if (after) {
-    const links=linksFor(after);
     return `<section class="compact-topic compact-chooser">
       ${stepControls(options.nav,branchLink(item,galaxy.id,selectedGender,after.id))}
       <header class="page-head"><h1>接下来想看什么？</h1></header>
-      ${links.length ? `<section class="compact-related" aria-label="选择下一站">
-        <ul class="compact-bridge-list">${links.map(({destination,reason},i)=>`<li><ul class="compact-galaxies">${galaxyRow({
-          title:destination.title,href:branchLink(destination),tone:tones[i%4]
-        })}</ul>${reason?`<p class="compact-next-context">${esc(reason)}</p>`:''}</li>`).join('')}</ul>
-      </section>` : ''}
+      ${options.catalog?exploreMenu(item,after,galaxy,{...options,trail:options.trail??(options.visited??[]).map(id=>({id}))}):''}
       <div class="compact-return button-row">
         <a class="secondary" href="${esc(branchLink(item,galaxy.id,selectedGender))}">返回上一个问题</a>
         <a class="secondary" href="${esc(followUpLink(item.title,item.id,galaxy.id))}">我想自己追问</a>
@@ -61,16 +47,16 @@ export function answersView(item, branchId, personId, gender, options = {}) {
     </section>`;
   }
   const nextHref = person => {
-    if(!linksFor(person).length)return undefined;
     const link = branchLink(item,galaxy.id,selectedGender,person.id);
     return link + (link.includes('?') ? '&' : '?') + 'after=1';
   };
   return `<section class="compact-topic compact-reader">
     <div class="crumb">${item.readingMode ? stepControls(options.nav,'#/plaza') : galaxy ? `<a href="${esc(branchLink(item,undefined,selectedGender))}" class="back">返回路线</a>` : stepControls(options.nav)}</div>
     <header class="page-head"><h1>${esc(galaxy?.name ?? item.title)}</h1></header>
+    ${item.exploreGuide?`<p class="explore-source-note"><strong>阅读线索：</strong>${esc(item.exploreGuide)}</p>`:''}
     ${galaxy && people.length ? authorCards(people,{topicTitle:item.title,open:personId,editorial:true,readingMode:item.readingMode,nextHref,followupHref:()=>followUpLink(item.title,item.id,galaxy.id), galaxyHref:branchLink(item,galaxy.id,selectedGender), previousGalaxyHref:item.readingMode?undefined:previousGalaxyHref,
         planetHref:person=>branchLink(item,galaxy.id,selectedGender,person.id)})
-      : item.isHot ? `<p>暂未收录可核实的同题回答。</p>${sourceLink(item.sourceUrl,'查看知乎原题')}`
+      : item.isHot ? `<p>暂未收录可核实的同题回答。</p>${sourceLink(item.sourceUrl,'查看知乎原题')}${exploreMenu(item,null,galaxy,options)}`
       : galaxy ? '<p>暂无符合筛选的答主。</p>'
         : `<ul class="compact-galaxies" aria-label="选择路线">${branches.map((g,i)=>galaxyRow({
            title:g.name,href:branchLink(item,g.id,selectedGender),tone:tones[i%4]

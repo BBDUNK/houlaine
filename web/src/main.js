@@ -1,3 +1,6 @@
+import {asExploreCollections,sourceFamily} from '../../shared/explore-sources.mjs';
+import {activeVisit,keepExploreSession,readExploreSession,makeExploreSeed,nextExplore,exploreIndex} from './explore.js';
+import {exploreRows,pilotExploreView} from './views/exploreView.js';
 import {bindAnswerReaders,loadOpenedAnswers} from './answerReader.js';
 import './styles/tokens.css';
 import { homeFocus, homeLead, productName } from './brand.js';
@@ -48,7 +51,7 @@ const notice = document.querySelector('#notice');
 const manual = document.querySelector('#manual');
 const copyField = manual.querySelector('textarea');
 const copyHelp = document.querySelector('#copy-help');
-let questions, catalog, audit, page, question, collection, branch, personId, answerGender, state, noticeTimer, renderedLocation;
+let questions, catalog, exploreEnabled=false, exploreRequest=null, audit, page, question, collection, branch, personId, answerGender, state, noticeTimer, renderedLocation;
 const flight = loadFlight();
 let orbitReading = {};
 let orbitPaused = false;
@@ -168,7 +171,7 @@ function draw(moveFocus = true, fromPortrait) {
   }
   if (page === 'plaza') {
     title='知识广场';
-    main.innerHTML = plazaView(catalog.filter(item=>!item.isHot), filters, flight.selections, hotData, fixedHot);
+    main.innerHTML = plazaView(catalog.filter(item=>!item.isHot&&!item.provenance), filters, flight.selections, hotData, fixedHot);
   }
   if (page === 'ask') {
     title='我有想问的具体问题';
@@ -178,8 +181,9 @@ function draw(moveFocus = true, fromPortrait) {
     title='随机旅途';
     main.innerHTML=randomView(flight.selections);
   }
+  const exploreOptions={catalog,trail:activeVisit(flight),live:exploreEnabled};
   if (page === 'answers') {
-    main.innerHTML = answersView(collection, branch, personId, answerGender, { after:parseHash(location.hash).after, nav, catalog, visited:flight.stops.slice(0,Math.max(0,flight.stops.findIndex(stop=>stop.href===flight.trailCursor))).map(stop=>stop.id) });
+    main.innerHTML = answersView(collection, branch, personId, answerGender, { after:parseHash(location.hash).after, nav, ...exploreOptions });
     title = collection.title;
   }
   if (page === 'orbit') {
@@ -193,6 +197,11 @@ function draw(moveFocus = true, fromPortrait) {
   }
   if (page === 'audit') { main.innerHTML = auditView(audit); title = 'AI 溯源工坊'; }
   if (page === 'missing') { main.innerHTML = notFoundView(); title = '未收录的问题'; }
+  if (page === 'pilot-explore') {
+    const context=networkContext(parseHash(location.hash));
+    main.innerHTML=pilotExploreView(context,{nav,...exploreOptions});
+    title='相关问题';
+  }
   if (page === 'network') {
     const context = networkContext(parseHash(location.hash));
     const { galaxy, person, root, href } = context;
@@ -205,7 +214,7 @@ function draw(moveFocus = true, fromPortrait) {
   if (page === 'question') {
     const readerRoute = parseHash(location.hash);
     main.innerHTML = state.routeId
-      ? worldlineView(question, state, { person:readerRoute.person, after:readerRoute.after && readerRoute.person, questions, nav })
+      ? worldlineView(question, state, { person:readerRoute.person, after:readerRoute.after && readerRoute.person, questions, nav, ...exploreOptions })
       : choiceView(question, { featured: true, nav });
     title = question.title;
   }
@@ -229,7 +238,7 @@ function draw(moveFocus = true, fromPortrait) {
         : custom.result.mode === 'zhida' ? '知乎直答 · 引文已核验' : '知乎检索候选';
       const partial = custom.result.incomplete ? ' · 另一条线暂缺合适来源' : '';
       const view = custom.comparing ? comparisonView(question, custom.people, { custom: true })
-        : state.routeId ? worldlineView(question, state, { custom:true, after:custom.readerAfter, questions })
+        : state.routeId ? worldlineView(question, state, { custom:true, after:custom.readerAfter, questions, ...exploreOptions })
           : choiceView(question);
       main.innerHTML = (state.routeId ? '' : `<div class="custom-result-bar"><p>${esc(mode + partial)}</p>
         <button class="text-button" data-action="new-question">再问一个问题</button></div>`) + view;
@@ -344,7 +353,7 @@ function navigate(moveFocus, saved) {
   comparisonPeople = route.people;
   page = route.page;
   if(page!=='random') randomPending=false;
-  if (page === 'network' && !networkContext(route)) page = 'missing';
+  if ((page === 'network' && !networkContext(route)) || (page==='pilot-explore'&&!networkContext(route)?.person)) page = 'missing';
   if (page === 'compare' && !question) page = 'missing';
   if ((page === 'question' && (!question || branch && !question.routes.some(item => item.id === branch))) ||
       (['answers', 'orbit'].includes(page) && (!collection || branch && !collection.branches.some(item => item.id === branch)))) page = 'missing';
@@ -523,6 +532,7 @@ async function onAction(event) {
   const button = event.target.closest('button[data-action]');
   if (!button || button.disabled) return;
   const action = button.dataset.action;
+  if(action==='explore-live'){await searchFromExplore(button);return;}
 
   if(action==='launch-random' && page==='random'){
     if(randomPending)return;
@@ -843,7 +853,7 @@ function updateFilters(form) {
   const previousCategory = filters.category;
   for (const key of Object.keys(filters)) filters[key] = form.elements[key].value;
   savePlazaLocation();
-  main.querySelector('#plaza-results').innerHTML = plazaResults(catalog.filter(item=>!item.isHot), filters, flight.selections);
+  main.querySelector('#plaza-results').innerHTML = plazaResults(catalog.filter(item=>!item.isHot&&!item.provenance), filters, flight.selections);
   if (previousCategory !== filters.category) {
     for (const sector of main.querySelectorAll('[data-action="plaza-sector"]')) {
       const active = sector.dataset.value === filters.category;
@@ -979,6 +989,38 @@ async function onSubmit(event) {
   }
 }
 
+async function searchFromExplore(button){
+ const box=button.closest('[data-explore-query]');
+ if(!box||button.disabled||exploreRequest)return;
+ const home=location.hash;
+ const status=box.querySelector('[data-explore-status]');
+ const out=box.querySelector('[data-explore-results]');
+ const request=new AbortController();
+ const timer=setTimeout(()=>request.abort(),12000);
+ exploreRequest=request;button.disabled=true;status.hidden=false;status.textContent='正在知乎查找……';
+ try{
+  const r=await fetch('/api/explore',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({question:box.dataset.exploreQuery}),signal:request.signal});
+  if(!r.ok)throw Object.assign(new Error('search unavailable'),{status:r.status});
+  const rows=(await r.json()).groups;
+  if(location.hash!==home||!box.isConnected)return;
+  const known=new Set(exploreIndex(catalog).flatMap(x=>x.sources));
+  const fresh=Array.isArray(rows)?rows.filter(r=>!known.has(sourceFamily(r?.sourceUrl))):[];
+  const newItems=makeCatalog([],keepExploreSession(fresh));
+  catalog=[...catalog,...newItems];
+  const current=catalog.find(x=>x.id===box.dataset.exploreOrigin)??{id:box.dataset.exploreOrigin,title:box.dataset.exploreQuery};
+  const seed=makeExploreSeed(current);
+  const choices=nextExplore(seed,newItems,activeVisit(flight),4).filter(c=>c.tier>=2);
+  out.innerHTML=choices.length?exploreRows(choices):'';
+  status.textContent=choices.length?'找到新的知乎来源。':'这次没有新的相关来源，可以继续看上面的固定样本。';
+ }catch(e){
+  if(location.hash===home&&box.isConnected)status.textContent=e.status===429?'知乎查询暂时限流，已保留上面的固定样本。':'实时检索暂不可用，已保留上面的固定样本。';
+ }finally{
+  clearTimeout(timer);if(exploreRequest===request)exploreRequest=null;
+  if(box.isConnected)button.disabled=false;
+ }
+}
+
 async function load(name) {
   const response = await fetch(import.meta.env.BASE_URL + 'data/' + name + '.json');
   if (!response.ok) throw new Error(name);
@@ -987,15 +1029,18 @@ async function load(name) {
 
 async function start() {
   try {
-    const [stories, auditSample, answerCollections, snapshot, edition, samples, privateSamples] = await Promise.all([
+    const [stories, auditSample, answerCollections, snapshot, edition, samples, privateSamples, exploreArchive, health] = await Promise.all([
       load('worldlines'), load('audit-sample'), load('answer-collections'),
       load('hot-snapshot').catch(()=>null), load('zhihu-edition').catch(()=>null), load('knowledge-samples').catch(()=>null), loadPrivateSamples(),
+      load('explore-archive').catch(()=>null),
+      fetch('/api/explore/status',{signal:AbortSignal.timeout(2000)}).then(r=>r.ok?r.json():null).catch(()=>null),
     ]);
+    exploreEnabled=health?.available===true;
     hotData=snapshot ?? {};
     fixedHot=hotGroups(hotData,edition?.hotAnswers);
     questions = stories.worldlines.map(forReading);
     const privateCatalog=[...new Map([...getSamples(),...privateSamples.map(sampleFromPayload).filter(Boolean)].map(sample=>[sample.id,sample])).values()];
-    catalog = makeCatalog(questions, [...answerCollections.collections,...(edition?.collections??[]),...(samples?.collections??[]),...fixedHot,...privateCatalog.map(sampleAsCollection)]);
+    catalog = makeCatalog(questions, [...answerCollections.collections,...(edition?.collections??[]),...(samples?.collections??[]),...fixedHot,...privateCatalog.map(sampleAsCollection),...asExploreCollections(exploreArchive?.groups),...readExploreSession()]);
     flight.stops = flight.stops.flatMap(stop => {
       if (!stop || typeof stop.href !== 'string' || !stop.href.startsWith('#/')) return [];
       const route = parseHash(stop.href);
@@ -1008,7 +1053,7 @@ async function start() {
     try { navigationSection=sessionStorage.getItem('zhitu-primary-section') || 'journey'; } catch {}
     navigate(false, history.state?.houlaineReading);
     const syncHistory = () => {
-      if (locationKey() !== renderedLocation) navigate(true, history.state?.houlaineReading);
+      if (locationKey() !== renderedLocation) {exploreRequest?.abort();navigate(true, history.state?.houlaineReading);}
     };
     window.addEventListener('hashchange', syncHistory);
     window.addEventListener('popstate', syncHistory);

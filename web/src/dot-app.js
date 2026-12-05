@@ -118,6 +118,11 @@ root.addEventListener('click', event => {
   if (!btn || !root.contains(btn)) return;
   const { action, value } = btn.dataset;
   const previousPerson = current(state).stop.person;
+  if(action==='reveal'&&previousPerson){
+    savePosition();
+    location.hash='#/explore/pilot/'+current(state).stop.galaxy+'/'+previousPerson;
+    return;
+  }
   const next = transition(state, action, value);
   if (next === state) return;
   markHistory(true, window.scrollY);
