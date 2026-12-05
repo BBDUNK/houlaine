@@ -152,4 +152,6 @@
 
 - `demo` 从已推送的导航修订 `50c31f4` 建立。新版首页和 Cloudflare 配置从 `feat/INT-01-cloudflare-preview` 提交 [PR #4](https://github.com/BBDUNK/houlaine/pull/4)，等待队友互审。各自开发分支通过后续 PR 集成。
 - 以后说「看最新版」默认先取远端 `origin/demo` 的最新提交。公网预览切到自动更新前，需要在 Cloudflare 的 Builds 设置中授权 GitHub 并选择 `demo`，再验证一次成功构建后的公网版本。
+- 已在当前 Cloudflare 账户把 `houlaine` Worker 连接到 `BBDUNK/houlaine`，生产分支为 `demo`。验证提交 `9da8a49` 由 GitHub 推送触发自动构建，成功发布版本 `9482a03f-015c-4461-aa92-1c9374557f1d`。已核对[正式预览](https://houlaine.zxgyy-dash.workers.dev/)首页、JS、故事数据返回 200，JS 含新版定制提问入口。后续由 `demo` 推送自动更新，线上真机和实时生成仍待验证。
+- 队友取最新版直接 `git fetch origin && git switch -c demo origin/demo`，按 README 的无凭据步骤安装、校验、构建和启动。本分支已核对：依赖安装、两份数据校验、10 项测试、生产构建与本地服务首页及健康接口通过。
 
