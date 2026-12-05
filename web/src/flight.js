@@ -30,7 +30,7 @@ export function randomFlightSelections() {
   return Object.fromEntries(flightSteps.map(step => [step.id, pick(step.options)]));
 }
 
-export function recommendFlights(catalog, selections) {
+export function recommendFlights(catalog, selections, skip = []) {
   const [{ option: origin }, { option: fork }] = selectedGear(selections);
   const ranked = catalog.map(item => {
     const originTopics = origin?.topics ?? (origin ? [origin.id] : []);
@@ -43,13 +43,14 @@ export function recommendFlights(catalog, selections) {
   const related = ranked.filter(result => result.score > 0);
   const suggestions = ['grad-four-paths', 'city-three-tiers', pilotId, 'post-cubicle-three'].map(id =>
     ranked.find(result => result.item.id === id && !result.score));
-  return [...related, ...suggestions.filter(Boolean)].slice(0, 4);
+  return [...new Set([...related, ...suggestions.filter(Boolean), ...ranked])]
+    .filter(({ item }) => !skip.includes(item.id)).slice(0, 4);
 }
 
 const key = 'back-to-future-flight-v1';
 
 export function loadFlight() {
-  const empty = { step: 0, done: false, selections: {}, completed: [], lastReading: null, note: '' };
+  const empty = { step: 0, done: false, selections: {}, completed: [], stops: [], lastReading: null, note: '' };
   try {
     const saved = JSON.parse(localStorage.getItem(key));
     const old = saved ? null : JSON.parse(sessionStorage.getItem('back-to-future-journey-v1'));
@@ -61,7 +62,8 @@ export function loadFlight() {
     const step = Math.min(flightSteps.length, Math.max(0, rawStep));
     const completed = Array.isArray(saved?.completed)
       ? [...new Set(saved.completed.filter(id => ['study-domestic', 'study-abroad'].includes(id)))] : [];
-    return { step, done: saved?.done === true || step === flightSteps.length, selections, completed, lastReading: saved?.lastReading ?? null,
+    const stops = Array.isArray(saved?.stops) ? saved.stops : [];
+    return { step, done: saved?.done === true || step === flightSteps.length, selections, completed, stops, lastReading: saved?.lastReading ?? null,
       note: typeof saved?.note === 'string' ? saved.note.slice(0, 160) : '' };
   } catch {
     return empty;

@@ -1,8 +1,6 @@
-import { categories } from '../discovery.js';
 import { flightSteps, recommendFlights, selectedGear } from '../flight.js';
 import { orbitLink, questionLink } from '../router.js';
 import { esc } from './common.js';
-import { planetFor, planetVisual } from '../planets.js';
 import { companionFigure, wearable } from './companionView.js';
 
 const featuredTopics = [
@@ -39,45 +37,57 @@ export function journeyEntryView(selections, questions) {
   </section>`;
 }
 
-function recommendation({ item, reason, planet }, index) {
-  const count = item.branches.length;
-  const href = item.format === 'story' ? questionLink(item.id) : orbitLink(item);
-  return `<a class="launch-route course-tone-${index % 4}" href="${esc(href)}">
-    <span class="launch-planet" data-course="${esc(item.id)}" data-course-active>${planetVisual(planet)}</span>
-    <span class="launch-caption">
-      <small>${categories[item.category]} · ${count} 种选择</small>
-      <strong>${esc(item.title)}</strong>
-      ${reason ? `<small>与你关注的「${esc(reason)}」相关</small>` : ''}
-      <span class="launch-action">查看题目 <span aria-hidden="true">→</span></span>
-    </span>
-  </a>`;
+const tones = ['blue', 'jade', 'amber', 'violet', 'rose', 'cyan'];
+const planet = tone => `<span class="route-planet ${tones.includes(tone) ? `route-planet--${tone}` : ''}" aria-hidden="true"></span>`;
+export function journeyTone(stops) {
+  return tones.find(tone => !stops.some(stop => stop.tone === tone))
+    ?? tones[(tones.indexOf(stops.at(-1)?.tone) + 1) % tones.length];
+}
+
+export function journeyMapView(stops, selections, active) {
+  return `<ol class="journey-map-rail">
+    ${[{ id: '', title: '主基地', href: '#/journey' }, ...stops].map(stop => {
+      const here = stop.href === active;
+      return `<li class="route-stop">
+        <a href="${esc(stop.href)}" ${here ? 'aria-current="location"' : ''} title="${esc(stop.title)}">
+          ${stop.id ? planet(stop.tone) : '<span class="route-rocket" aria-hidden="true">🚀</span>'}
+          <span class="route-stop-name">${esc(stop.title)}</span>
+        </a>
+      </li>`;
+    }).join('')}
+  </ol><span class="map-kanshan">${companionFigure(selections)}</span>`;
+}
+
+export function journeySuggestions(flight, catalog, current) {
+  const visited = flight.stops.map(stop => stop.id);
+  const suggestions = recommendFlights(catalog, flight.selections, current ? visited : []);
+  const items = suggestions.length || !current ? suggestions : recommendFlights(catalog, flight.selections, [current]);
+  const used = new Set(flight.stops.map(stop => stop.tone));
+  const currentTone = flight.stops.find(stop => stop.id === current)?.tone;
+  const colors = [...tones.filter(tone => !used.has(tone)), ...tones.filter(tone => used.has(tone) && tone !== currentTone)];
+  let nextColor = 0;
+  return `<section class="journey-suggestions" aria-labelledby="journey-suggestions-title">
+    <h2 id="journey-suggestions-title">${current ? '接下来想看哪个问题？' : '为你推荐的问题'}</h2>
+    <ul>${items.map(({ item }) => {
+      const stop = flight.stops.findLast(visit => visit.id === item.id);
+      const tone = stop?.tone ?? colors[nextColor++ % colors.length];
+      const href = stop?.href ?? (item.format === 'story' ? questionLink(item.id) : orbitLink(item));
+      return `<li><a class="journey-suggestion surface" href="${esc(href)}" data-journey-stop="${esc(item.id)}" data-tone="${esc(tone)}">${planet(tone)}<span>${esc(item.title)}</span></a></li>`;
+    }).join('')}</ul>
+  </section>`;
 }
 
 export function journeyView(flight, catalog, resume) {
-  const shownTiles = new Set();
-  const suggestions = recommendFlights(catalog, flight.selections).map((suggestion, index) => {
-    const planet = planetFor(suggestion.item, undefined, undefined, index);
-    planet.phase = Math.max(0, planet.tiles.findIndex(tile => !shownTiles.has(tile)));
-    shownTiles.add(planet.tiles[planet.phase]);
-    return { ...suggestion, planet };
-  });
   return `<div class="home-page">
     <header class="page-head">
       <h1>推荐与续读</h1>
-      <button type="button" class="secondary" data-action="journey-edit">${Object.keys(flight.selections).length ? '调整刘看山搭配' : '搭配刘看山'}</button>
+      <div class="button-row">
+        ${flight.stops.length ? '<button type="button" class="text-button" data-action="journey-clear-stops">清空航线</button>' : ''}
+        <button type="button" class="secondary" data-action="journey-edit">${Object.keys(flight.selections).length ? '调整刘看山搭配' : '搭配刘看山'}</button>
+      </div>
     </header>
     ${resume ? `<a class="resume-card surface" href="${esc(resume.href)}"><span><b>继续上次阅读</b><small>${esc(resume.label)}</small></span><span aria-hidden="true">→</span></a>` : ''}
-    <section class="launch-board star-field" data-flight-map="home" aria-labelledby="launch-title">
-      <canvas class="course-canvas" data-course-lines aria-hidden="true"></canvas>
-      <header class="launch-head course-layer"><h2 id="launch-title">推荐故事</h2></header>
-      <div class="launch-layout course-layer">
-        <div class="launch-origin">
-          <div class="launch-dock" data-course-origin>${companionFigure(flight.selections, 'launch')}</div>
-          <p>刘看山 · 你的起点</p>
-        </div>
-        <div class="launch-destinations">${suggestions.map(recommendation).join('')}</div>
-      </div>
-    </section>
+    ${journeySuggestions(flight, catalog)}
     ${flight.note ? `<details class="saved-flight-note surface"><summary>上次留下的笔记</summary><p>${esc(flight.note)}</p></details>` : ''}
   </div>`;
 }

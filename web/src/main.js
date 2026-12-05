@@ -11,7 +11,7 @@ import { copyInvitation, shareQuestion } from './share.js';
 import { generateWorldline, generationAvailable } from './api.js';
 import { plazaResults, plazaView } from './views/plazaView.js';
 import { answersView } from './views/discoveryCards.js';
-import { companionView, journeyEntryView, journeyView, setupView } from './views/journeyView.js';
+import { companionView, journeyEntryView, journeyMapView, journeySuggestions, journeyTone, journeyView, setupView } from './views/journeyView.js';
 import { orbitView } from './views/orbitView.js';
 import { categories, formats, genders, makeCatalog, threadModes } from './discovery.js';
 import { flightSteps, loadFlight, pilotId, randomFlightSelections, saveFlight } from './flight.js';
@@ -26,6 +26,7 @@ import { notFoundView } from './views/notFoundView.js';
 import { renderFlightMaps } from './flightLines.js';
 
 const main = document.querySelector('main');
+const journeyMap = document.querySelector('#journey-map');
 const notice = document.querySelector('#notice');
 const manual = document.querySelector('#manual');
 const copyField = manual.querySelector('textarea');
@@ -39,13 +40,91 @@ let comparisonPeople;
 let comparisonReturn;
 let plazaReturn = '#/plaza';
 let availabilityCheck;
+let mapLocation;
 const emptyFilters = { query: '', category: '', threads: '', format: '', gender: '' };
 let filters = { ...emptyFilters };
 const locationKey = () => location.hash + '\n' + JSON.stringify(history.state?.houlaineReading ?? null);
 const custom = { input: '', available: null, error: '', result: null, question: null, request: null, comparing: false, people: null, replayTimers: [], replaying: false };
 
-function draw(moveFocus = true) {
+function moveCompanion(portrait, from, jump = false) {
+  if (!from?.width || !portrait?.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const to = portrait.getBoundingClientRect();
+  const x = from.left - to.left;
+  const y = from.top - to.top;
+  const scale = from.width / to.width;
+  const frames = [{ transform: `translate(${x}px, ${y}px) scale(${scale})` }];
+  if (jump) frames.push({ transform: `translate(${x / 2}px, ${y / 2 - 18}px) scale(1.12)` });
+  frames.push({ transform: 'none' });
+  portrait.animate(frames, { duration: 560, easing: 'cubic-bezier(.22, .72, .2, 1)' });
+}
+
+function positionMapCompanion() {
+  if (journeyMap.hidden) return;
+  const bounds = journeyMap.getBoundingClientRect();
+  const node = journeyMap.querySelector('[aria-current="location"]').getBoundingClientRect();
+  const companion = journeyMap.querySelector('.map-kanshan');
+  const center = node.left + node.width / 2;
+  companion.style.left = `${center - bounds.left}px`;
+  companion.style.visibility = center > bounds.left && center < bounds.right ? '' : 'hidden';
+}
+
+function drawJourneyMap(stop, from) {
+  const visible = page === 'recommendations' || Boolean(stop);
+  journeyMap.hidden = !visible;
+  if (!visible) { mapLocation = undefined; return; }
+
+  const id = stop?.href ?? '#/journey';
+  const changed = id !== mapLocation;
+  const previousRail = journeyMap.querySelector('.journey-map-rail');
+  const scroll = previousRail?.scrollLeft ?? 0;
+  const origin = from ?? (changed && mapLocation !== undefined ? journeyMap.querySelector('.map-kanshan .voyager')?.getBoundingClientRect() : null);
+  if (!changed && previousRail?.children.length === flight.stops.length + 1) return;
+  journeyMap.innerHTML = journeyMapView(flight.stops, flight.selections, id);
+  const rail = journeyMap.firstElementChild;
+  const current = rail.querySelector('[aria-current="location"]').parentElement;
+  rail.scrollLeft = scroll;
+  const bounds = rail.getBoundingClientRect();
+  const node = current.getBoundingClientRect();
+  if (node.left < bounds.left || node.right > bounds.right) rail.scrollLeft += node.left - bounds.left - (rail.clientWidth - node.width) / 2;
+  positionMapCompanion();
+  rail.addEventListener('scroll', positionMapCompanion, { passive: true });
+  moveCompanion(journeyMap.querySelector('.map-kanshan .voyager'), origin, Boolean(origin && !from));
+  mapLocation = id;
+}
+
+function recordJourneyStop(topic) {
+  const anchor = page === 'question' && history.state?.journeyStopHref;
+  const continuing = anchor && flight.stops.find(stop => stop.id === topic.id && stop.href === anchor);
+  if (continuing) return continuing;
+  const href = location.hash;
+  const previous = flight.stops.find(visit => visit.id === topic.id);
+  const existing = flight.stops.find(visit => visit.href === href);
+  let title = topic.title;
+  if (page === 'question' && state.routeId) {
+    const { route, scene } = reading(question, state);
+    title = `${route.name} · ${scene.timeLabel}`;
+  }
+  if (page === 'compare') title = `对照 · ${main.querySelector('.phase-section h2')?.textContent.trim() ?? topic.title}`;
+  if (page === 'orbit') {
+    const selected = personId ? main.querySelector('#landing-panel h2') : main.querySelector('.galaxy-option[aria-current]');
+    title = selected ? `${personId ? '星球' : '星系'} · ${selected.textContent.trim()}` : '答主星系图';
+  }
+  if (page === 'answers') title = `知乎原答 · ${main.querySelector('.answer-body h2')?.textContent.trim() ?? topic.title}`;
+  if (existing?.title === title) return existing;
+  if (existing) {
+    existing.title = title;
+    saveFlight(flight);
+    return existing;
+  }
+  const stop = { id: topic.id, href, title, tone: previous?.tone ?? journeyTone(flight.stops) };
+  flight.stops.push(stop);
+  saveFlight(flight);
+  return stop;
+}
+
+function draw(moveFocus = true, fromPortrait) {
   let title = '浏览故事';
+  const topic = ['question', 'compare'].includes(page) ? question : ['orbit', 'answers'].includes(page) ? collection : null;
   if (page === 'home') {
     main.innerHTML = journeyEntryView(flight.selections, questions);
     title = '首页';
@@ -75,12 +154,19 @@ function draw(moveFocus = true) {
   if (page === 'audit') { main.innerHTML = auditView(audit); title = 'AI 溯源工坊'; }
   if (page === 'missing') { main.innerHTML = notFoundView(); title = '未收录的问题'; }
   if (page === 'question') {
-    const next = questions[(questions.indexOf(question) + 1) % questions.length];
     const isPilot = question.id === pilotId;
     if (state.routeId) rememberReading(isPilot);
-    main.innerHTML = state.routeId ? worldlineView(question, state, next, { ...orbitReading, flight, journal: isPilot, comparisonReturn })
+    main.innerHTML = state.routeId ? worldlineView(question, state, undefined, { ...orbitReading, flight, journal: isPilot, comparisonReturn, journey: true })
       : choiceView(question, { featured: true });
     title = question.title;
+  }
+  const stop = topic && recordJourneyStop(topic);
+  if (stop) {
+    const lastScene = page === 'question' && state.routeId && state.sceneIndex === reading(question, state).narrator.scenes.length - 1;
+    const later = page === 'compare' && main.querySelector('.phase-section[data-outcome="true"]');
+    if (lastScene || later || (page === 'answers' && personId)) {
+      main.insertAdjacentHTML('beforeend', journeySuggestions(flight, catalog, stop.id));
+    }
   }
   if (page === 'custom') {
     title = '我的专属世界线';
@@ -101,7 +187,7 @@ function draw(moveFocus = true) {
     }
   }
   document.title = title + ' · 知径';
-  const active = ['question', 'answers', 'orbit', 'compare'].includes(page) ? 'nav-plaza'
+  const active = stop ? 'nav-journey' : ['question', 'answers', 'orbit', 'compare'].includes(page) ? 'nav-plaza'
     : ['setup', 'recommendations'].includes(page) ? 'nav-journey' : `nav-${page}`;
   for (const item of document.querySelectorAll('.masthead nav a, #nav-audit')) {
     if (item.id === active && page !== 'missing') item.setAttribute('aria-current', 'page');
@@ -109,7 +195,8 @@ function draw(moveFocus = true) {
   }
   for (const link of main.querySelectorAll('[data-return-plaza]')) link.setAttribute('href', plazaReturn);
   renderFlightMaps(main);
-  if (moveFocus && page !== 'setup') main.firstElementChild?.classList.add('course-arrival');
+  drawJourneyMap(stop, page === 'recommendations' ? fromPortrait : null);
+  if (moveFocus && page !== 'setup' && page !== 'recommendations') main.firstElementChild?.classList.add('course-arrival');
   if (moveFocus) { main.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'instant' }); }
   delete orbitReading.previous;
   delete orbitReading.travel;
@@ -132,10 +219,12 @@ function rememberReading(isPilot) {
   saveFlight(flight);
 }
 
-function setReadingHistory(next, push = false) {
+function setReadingHistory(next, push = false, keepStop = false) {
   const { route, narrator, scene } = reading(question, next);
   const url = page === 'question' && scene ? readingLink(question, route, narrator, scene) : '';
-  history[push ? 'pushState' : 'replaceState']({ houlaineReading: next }, '', url);
+  const saved = { houlaineReading: next };
+  if (keepStop && page === 'question') saved.journeyStopHref = history.state?.journeyStopHref ?? location.hash;
+  history[push ? 'pushState' : 'replaceState'](saved, '', url);
 }
 
 function navigate(moveFocus, saved) {
@@ -146,8 +235,9 @@ function navigate(moveFocus, saved) {
   const previousQuestion = question;
   const previousComparison = comparisonReturn;
   const route = parseHash(location.hash);
-  const entryPortrait = previousPage === 'home' && route.page === 'setup' && !matchMedia('(prefers-reduced-motion: reduce)').matches
-    ? main.querySelector('.journey-entry-portrait .voyager')?.getBoundingClientRect() : null;
+  const entryPortrait = previousPage === 'home' && route.page === 'setup'
+    ? main.querySelector('.journey-entry-portrait .voyager')?.getBoundingClientRect() : previousPage === 'setup' && route.page === 'recommendations'
+      ? main.querySelector('.companion-portrait .voyager')?.getBoundingClientRect() : null;
   if (route.page === 'setup' && flight.step >= flightSteps.length) flight.step = 0;
   if (route.legacy) {
     const canonical = questionLink(route.id) + (route.branch ? '/' + encodeURIComponent(route.branch) : '');
@@ -212,17 +302,9 @@ function navigate(moveFocus, saved) {
     orbitReading.travel = 'jump';
     orbitReading.previousPerson = previousPerson;
   }
-  draw(moveFocus && !sameMap);
-  if (entryPortrait?.width) {
-    const portrait = main.querySelector('.companion-portrait .voyager');
-    const dock = portrait.getBoundingClientRect();
-    const x = entryPortrait.left - dock.left;
-    const y = entryPortrait.top - dock.top;
-    const scale = entryPortrait.width / dock.width;
-    portrait.animate?.([
-      { transform: `translate(${x}px, ${y}px) scale(${scale})` },
-      { transform: 'none' },
-    ], { duration: 560, easing: 'cubic-bezier(.22, .72, .2, 1)' });
+  draw(moveFocus && !sameMap, entryPortrait);
+  if (page === 'setup' && entryPortrait?.width && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    moveCompanion(main.querySelector('.companion-portrait .voyager'), entryPortrait);
     main.querySelector('.setup-form').animate?.([{ opacity: 0 }, { opacity: 1 }],
       { duration: 260, delay: 190, fill: 'backwards', easing: 'ease-out' });
   }
@@ -323,6 +405,14 @@ function runCustomReplay() {
 }
 
 async function onAction(event) {
+  const destination = event.target.closest('a[data-journey-stop]');
+  if (destination && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    const item = catalog.find(entry => entry.id === destination.dataset.journeyStop);
+    if (item && !flight.stops.some(stop => stop.id === item.id)) {
+      flight.stops.push({ id: item.id, title: item.title, href: destination.hash, tone: destination.dataset.tone });
+      saveFlight(flight);
+    }
+  }
   if (page === 'plaza' && event.target.closest('.topic-card-link')) {
     history.replaceState({ plazaScroll: window.scrollY }, '');
   }
@@ -341,6 +431,12 @@ async function onAction(event) {
   if (!button || button.disabled) return;
   const action = button.dataset.action;
 
+  if (action === 'journey-clear-stops') {
+    flight.stops = [];
+    saveFlight(flight);
+    draw();
+    return;
+  }
   if (action === 'journey-edit') {
     flight.step = 0;
     saveFlight(flight);
@@ -535,7 +631,7 @@ async function onAction(event) {
     orbitReading.travel = 'landing';
     setReadingHistory(updated, true);
   } else if (updated.routeId) {
-    setReadingHistory(updated);
+    setReadingHistory(updated, false, action === 'next' || action === 'previous');
   }
   state = updated;
   if (leap || ['jump', 'next', 'previous'].includes(action)) {
@@ -596,7 +692,7 @@ function onKeydown(event) {
     if (updated !== state) {
       event.preventDefault();
       orbitReading = { back: orbitReading.back, previous: state };
-      setReadingHistory(updated);
+      setReadingHistory(updated, false, true);
       state = updated;
       drawReadingArrival();
     }
@@ -605,7 +701,7 @@ function onKeydown(event) {
     if (updated !== state) {
       event.preventDefault();
       orbitReading = { back: orbitReading.back, previous: state };
-      setReadingHistory(updated);
+      setReadingHistory(updated, false, true);
       state = updated;
       drawReadingArrival();
     }
@@ -716,6 +812,11 @@ async function start() {
     const [stories, auditSample, answerCollections] = await Promise.all([load('worldlines'), load('audit-sample'), load('answer-collections')]);
     questions = stories.worldlines.map(forReading);
     catalog = makeCatalog(questions, answerCollections.collections);
+    flight.stops = flight.stops.flatMap(stop => {
+      if (!stop || typeof stop.href !== 'string' || !stop.href.startsWith('#/')) return [];
+      const item = catalog.find(entry => entry.id === stop.id);
+      return item && parseHash(stop.href).id === item.id ? [{ ...stop, title: typeof stop.title === 'string' ? stop.title : item.title }] : [];
+    });
     audit = auditSample;
     navigate(false, history.state?.houlaineReading);
     const syncHistory = () => {
@@ -724,6 +825,7 @@ async function start() {
     window.addEventListener('hashchange', syncHistory);
     window.addEventListener('popstate', syncHistory);
     window.addEventListener('keydown', onKeydown);
+    window.addEventListener('resize', positionMapCompanion);
     main.addEventListener('click', onAction);
     main.addEventListener('submit', onSubmit);
     main.addEventListener('change', event => {

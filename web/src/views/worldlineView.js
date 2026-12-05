@@ -73,11 +73,11 @@ export function worldlineView(q, state, nextQuestion, orbit) {
               ${route.narrators.map((person, index) => index === state.narratorIndex ? '' :
                 `<button type="button" class="secondary" data-action="select-narrator" data-value="${index}">${esc(person.author)}</button>`).join('')}
             </div></details>` : ''}
-            ${nextQuestion ? `<a class="back" href="${esc(orbitLink(q, route.id, '', narrator.id))}">答主星系图</a>
+            ${nextQuestion || orbit.journey ? `<a class="back" href="${esc(orbitLink(q, route.id, '', narrator.id))}">答主星系图</a>
               <button type="button" class="text-button" data-action="share">分享问题</button>` : ''}
           </div>
         </article>
-        ${!nextScene && (narrator.followUp || q.followUp || nextQuestion) ? `<section class="afterword surface" aria-label="读完之后">
+        ${!nextScene && (narrator.followUp || q.followUp || nextQuestion || orbit.journal && orbit.flight.completed.length === 2) ? `<section class="afterword surface" aria-label="读完之后">
           ${narrator.followUp ? `<details><summary>知乎评论里的另一种看法</summary><blockquote>${esc(narrator.followUp.quote)}</blockquote><p>${esc(narrator.followUp.question)}</p></details>` : ''}
           ${q.followUp ? `<p>${esc(q.followUp)}</p>` : ''}
           ${orbit.journal && orbit.flight.completed.length === 2 ? `<form id="flight-note-form" class="flight-note-form">
