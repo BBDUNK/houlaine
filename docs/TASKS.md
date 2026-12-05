@@ -10,6 +10,7 @@
 | ENG-04 | 首页直达两步装配，推荐题目可直接选路 | A | 首页、选路、主导航和装配入口 | 基于 ENG-03，复用阅读与双线历程 | 320、390、1280 像素可从首页装配、直接选路和重进装配 | `feat/ENG-04-simplify-entry` | 待审查 |
 | ENG-06 | 基于星球版（ENG-04）更名「后来呢」、知乎七大星区扩库至 46 题 223 样本、支持 3/4 线程多轨对照、真实宇宙星系轨道图与 2 步 6 帽刘看山装配、合入后端 P0 修复 | A（工程） | `web/index.html`、`web/src/`、`web/public/data/`、`web/tests/`、`server/`、`package.json`、`.github/workflows/demo-checks.yml` | 基于 `origin/feat/ENG-04-simplify-entry`（`e733ab3`），完整保留星球图集与星图航线 | 两份数据校验 0 提醒、`npm test`（10/10）、`npm run build` 与无凭据服务 1280px/360px 零报错零溢出实测通过 | `feat/ENG-06-houlaine-planets` | 待审查 |
 | ENG-07 | 首页直接阅读、阶段对照、广场筛选和离线提问 | A（工程） | 前端视图、静态服务、单测与交接 | ENG-06 `198009a`，沿用原数据及生成协议 | Edge 320/390/1280 与 WebKit 390 实际路径通过；数据校验、测试、生产构建与无凭据服务通过 | `feat/ENG-07-reading-experience` | [PR #2](https://github.com/BBDUNK/houlaine/pull/2) 待审查 |
+| ENG-08 | 重做知径回答网络、关切交叉阅读、提问与摘录 | A（工程） | 新前端、回归与交接 | ENG-07 `3f04d28`，沿用知乎服务和数据契约 | 349 个阅读深链及多宽度浏览，热榜与生成协议、降级、出处、笔记恢复 | `feat/ENG-08-answer-atlas` | [PR #3](https://github.com/BBDUNK/houlaine/pull/3) 待审查 |
 | CNT-01 | 逐幕复核升学首章，记录出处和演示动作，提交必要的短引文修订 | B（内容） | `web/public/data/` 与内容说明；不改前后端接口 | 现有升学首章 JSON 和中文来源，不依赖 ENG-01 | 两线下每位答主逐幕核对出处，保留授权范围内短引文；两份数据校验通过 | `docs/CNT-01-source-review` | 待开始 |
 | INT-01 | 合并两条工作线并录下演示与降级证据 | A 执行，B 复核 | 集成验证与 `docs/HANDOFF.md` | ENG-01、CNT-01；公网另行授权 | 两人互审；干净克隆构建；手机打开精选，两条线能阅读、打开出处，记录是否可真机访问 | `docs/INT-01-demo-verification` | 待开始 |
 
