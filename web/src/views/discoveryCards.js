@@ -44,7 +44,8 @@ export function answersView(item, branchId, personId, gender, options = {}) {
   return `<section class="compact-topic compact-reader">
     <div class="crumb">${galaxy ? `<a href="${esc(branchLink(item,undefined,selectedGender))}" class="back">返回路线</a>` : back}</div>
     <header class="page-head"><h1>${esc(galaxy?.name ?? item.title)}</h1></header>
-    ${galaxy && people.length ? authorCards(people,{open:personId,editorial:true,nextHref})
+    ${galaxy && people.length ? authorCards(people,{open:personId,editorial:true,nextHref, galaxyHref:branchLink(item,galaxy.id,selectedGender),
+        planetHref:person=>branchLink(item,galaxy.id,selectedGender,person.id)})
       : galaxy ? '<p>暂无符合筛选的答主。</p>'
         : `<ul class="compact-galaxies" aria-label="选择路线">${branches.map((g,i)=>galaxyRow({
            title:g.name,href:branchLink(item,g.id,selectedGender),tone:tones[i%4]

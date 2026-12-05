@@ -34,3 +34,6 @@
 .compact-context,.compact-no-next{font-size:1rem;line-height:1.65;margin:.3rem 0 .85rem;color:#3d526d}
 .compact-answer-title{font-size:.94rem;color:#273e59}
 @media(min-width:650px){.compact-story{padding-left:3.8rem;padding-right:1.2rem}}
+
+.compact-story-actions{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;margin-top:.75rem}
+.compact-story-actions .compact-next{margin-top:0}

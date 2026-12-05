@@ -1,24 +1,68 @@
-import { current, fromHash, normalize, starting, toHash, transition } from './dot-route.js';
+import { current, fromHash, getGalaxy, normalize, starting, toHash, transition } from './dot-route.js';
 import { renderDot } from './dot-view.js';
+import { loadFlight, saveFlight } from './flight.js';
+import { registerPath } from './journeyPath.js';
+import { journeyMapView } from './views/journeyView.js';
 import votes from './dot-votes.js';
+import './styles/tokens.css';
+import './styles/flight.css';
+import './styles/planets.css';
 import './dot.css';
 
 const root = document.querySelector('#dot-app');
-const storageKey = 'houlaine.dot.reader.v1';
-const readSaved = () => {
-  try { return JSON.parse(localStorage.getItem(storageKey)); } catch { return null; }
-};
-const setSaved = () => {
-  try { localStorage.setItem(storageKey, JSON.stringify({ state, y: window.scrollY })); } catch { /* browsing still works */ }
-};
-const saved = readSaved();
+const flight = loadFlight();
+try { localStorage.removeItem('houlaine.dot.reader.v1'); } catch {}
 const deep = fromHash(location.hash);
-const matchesPage = candidate => candidate && (!deep || toHash(candidate) === location.hash);
-const entrySnapshot = history.state?.dot;
-const resume = matchesPage(entrySnapshot) ? entrySnapshot : matchesPage(saved?.state) ? saved.state : null;
-let state = resume ? normalize(resume) : deep ?? starting();
-let scrollTimer;
-const paint = () => { root.innerHTML = renderDot(state, votes); };
+const snapshot = history.state?.dot;
+const resume = snapshot && toHash(snapshot) === location.hash;
+let state = resume ? normalize(snapshot) : deep ?? starting();
+let scrollTimer, positionRail;
+window.addEventListener('resize',()=>positionRail?.());
+function networkTrail(fork = false) {
+  if (!state.active) return null;
+  const nodes = state.stops.flatMap(stop => {
+    const ctx = getGalaxy(stop.galaxy,stop.person);
+    const base = {id:ctx.galaxy.id,href:ctx.root,title:ctx.galaxy.title,kind:'galaxy',tone:ctx.galaxy.tone};
+    return ctx.person ? [base,{...base,href:ctx.href,title:ctx.person.author,kind:'planet'}] : [base];
+  });
+  const stop = registerPath(flight,nodes,fork);
+  saveFlight(flight);
+  return stop;
+}
+function paint(fork = false) {
+  const prior = root.querySelector('.map-kanshan .voyager')?.getBoundingClientRect();
+  const scroll = root.querySelector('.journey-map-rail')?.scrollLeft ?? 0;
+  const stop = networkTrail(fork);
+  root.innerHTML = renderDot(state, votes, Boolean(stop));
+  if (!stop) { positionRail=undefined; return; }
+  const nav = document.createElement('nav');
+  nav.className='journey-map';
+  nav.setAttribute('aria-label','已走过的航线');
+  nav.innerHTML = journeyMapView(flight.stops,flight.selections,stop.href);
+  root.querySelector('.dot-header').append(nav);
+  const rail = nav.querySelector('.journey-map-rail');
+  const node = nav.querySelector('[aria-current="location"]');
+  const mascot = nav.querySelector('.map-kanshan');
+  const position = () => {
+    const box = nav.getBoundingClientRect();
+    const active = node.getBoundingClientRect();
+    const center = active.left + active.width/2;
+    mascot.style.left = (center-box.left)+'px';
+    mascot.style.visibility = center >= box.left && center <= box.right ? '' : 'hidden';
+  };
+  rail.scrollLeft=scroll;
+  const bounds=rail.getBoundingClientRect(), active=node.getBoundingClientRect();
+  if(active.left<bounds.left || active.right>bounds.right)rail.scrollLeft += active.left-bounds.left-(rail.clientWidth-active.width)/2;
+  positionRail=position;
+  position();
+  rail.addEventListener('scroll',position,{passive:true});
+  const voyager=mascot.querySelector('.voyager');
+  const to=voyager.getBoundingClientRect();
+  if(prior?.width && voyager.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    voyager.animate([{transform:`translate(${prior.left-to.left}px,${prior.top-to.top}px)`},{transform:'none'}],
+      {duration:510,easing:'cubic-bezier(.22,.72,.2,1)'});
+  }
+}
 function focus(selector, top = false) {
   if (top) window.scrollTo(0, 0);
   const el = root.querySelector(selector);
@@ -31,34 +75,55 @@ function markHistory(replace, y = 0) {
   else history.pushState(next, '', toHash(state));
 }
 history.scrollRestoration = 'manual';
-paint();
-const y = resume === entrySnapshot ? history.state?.dotY : resume ? saved.y : 0;
+let initialFork = false;
+try {
+  initialFork = sessionStorage.getItem('zhijing-explicit-network-choice') === location.hash;
+  sessionStorage.removeItem('zhijing-explicit-network-choice');
+} catch {}
+paint(initialFork);
+const y = resume ? history.state?.dotY : 0;
 markHistory(true, Number.isFinite(y) ? y : 0);
 if (Number.isFinite(y)) requestAnimationFrame(() => window.scrollTo(0, y));
+
 root.addEventListener('click', event => {
+  const anchor = event.target.closest('.journey-map a');
+  if (anchor && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    const target = fromHash(anchor.hash);
+    if (target) {
+      event.preventDefault();
+      const requested = current(target).stop;
+      const index = state.stops.findIndex(stop=>stop.galaxy===requested.galaxy);
+      const prefix = index >= 0 ? state.stops.slice(0,index) : [];
+      markHistory(true,window.scrollY);
+      state = { active:true,stops:[...prefix,requested] };
+      markHistory(false);
+      paint();
+      focus('#dot-question',true);
+      return;
+    }
+  }
   const btn = event.target.closest('button[data-action]');
   if (!btn || !root.contains(btn)) return;
   const { action, value } = btn.dataset;
+  const previousPerson = current(state).stop.person;
   const next = transition(state, action, value);
   if (next === state) return;
   markHistory(true, window.scrollY);
   state = next;
   markHistory(!['reveal','advance','back','alternate'].includes(action));
-  paint();
+  paint(action === 'advance' || action === 'pick' && previousPerson !== value);
   if (['reveal','advance','back','alternate'].includes(action)) focus('#dot-question', true);
   else if (action === 'pick') focus('#dot-answer-' + CSS.escape(value));
   else focus('.dot-card-button');
-  setSaved();
 });
 function restore() {
   const route = fromHash(location.hash);
-  if (!route && !['','#/','#/dot'].includes(location.hash)) return;
-  const snapshot = history.state?.dot;
-  state = snapshot && toHash(snapshot) === (location.hash || '#/') ? normalize(snapshot) : route ?? starting();
+  if (!route && location.hash !== '#/dot') return;
+  const entry = history.state?.dot;
+  state = entry && toHash(entry) === location.hash ? normalize(entry) : route ?? starting();
   paint();
   focus('#dot-question', true);
-  if (snapshot && Number.isFinite(history.state.dotY)) window.scrollTo(0, history.state.dotY);
-  setSaved();
+  if (entry && Number.isFinite(history.state.dotY)) window.scrollTo(0, history.state.dotY);
 }
 let popHash;
 window.addEventListener('popstate', () => {
@@ -72,9 +137,8 @@ window.addEventListener('hashchange', () => {
 function savePosition() {
   if (location.hash && location.hash !== toHash(state)) return;
   markHistory(true, window.scrollY);
-  setSaved();
 }
-window.addEventListener('pagehide', savePosition);
+window.addEventListener('pagehide',savePosition);
 window.addEventListener('scroll', () => {
   clearTimeout(scrollTimer);
   scrollTimer = setTimeout(savePosition, 140);

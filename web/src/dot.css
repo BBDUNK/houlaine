@@ -48,3 +48,9 @@ button:focus-visible,a:focus-visible,#dot-question:focus-visible,.dot-next:focus
 .dot-back{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;background:transparent;border:1px solid #cad6eb;border-radius:9px;color:var(--dot-blue);font-size:15px;font-weight:650}
 
 .dot-brand{text-decoration:none}
+
+.dot-story-actions{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;margin-top:.7rem}
+.dot-story-actions .dot-primary{margin-top:0}
+.dot-header>.journey-map{flex:0 0 100%;width:100%;min-width:0;margin-top:4px}
+.dot-header>.journey-map ol{margin:0}
+.dot-header .route-stop a{text-decoration:none}

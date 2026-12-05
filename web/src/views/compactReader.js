@@ -39,7 +39,7 @@ export function wholeStory(person) {
   return { paragraphs, evidence: [...evidence].map(([quote,url])=>({quote,url})) };
 }
 const n = new Intl.NumberFormat('zh-CN');
-export function authorCards(people, { open, nextHref, nextAction, editorial = false } = {}) {
+export function authorCards(people, { open, nextHref, nextAction, galaxyHref, planetHref, backAction, editorial = false } = {}) {
   const columns = sortAuthors(people).map(person => {
     const count = votesFor(person);
     const { paragraphs, evidence } = editorial
@@ -51,7 +51,8 @@ export function authorCards(people, { open, nextHref, nextAction, editorial = fa
     const preview = paragraphs[0];
     const isOpen = open != null && open === person.id;
     const next = nextHref?.(person);
-    return `<li><details class="compact-answer"${isOpen?' open':''} data-author-id="${esc(person.id)}">
+    const single = planetHref?.(person);
+    return `<li><details class="compact-answer"${isOpen?' open':''} data-author-id="${esc(person.id)}"${single ? ` data-planet-href="${esc(single)}" data-galaxy-href="${esc(galaxyHref)}"` : ''}>
       <summary><span class="compact-planet" aria-hidden="true">${esc(badge)}</span><span class="compact-author-text"><strong>${esc(person.author)}</strong>
       ${editorial && person.title ? `<span class="compact-answer-title">${esc(person.title)}</span>` : ''}
       ${count === null ? '' : `<span class="compact-votes">${n.format(count)} 赞同</span>`}
@@ -59,10 +60,14 @@ export function authorCards(people, { open, nextHref, nextAction, editorial = fa
       <span class="compact-expand" aria-hidden="true"></span></summary>
       <div class="compact-story">
         ${paragraphs.map(p=>`<p class="story-text">${esc(p)}</p>`).join('')}
-        <div class="compact-sources">${editorial ? '<span>编辑导读</span>' : '<span>AI 整理</span>'}${sourceLink(url, originalLabel)}</div>
         ${evidence.length ? `<details class="compact-evidence"><summary>原文依据</summary>${evidence.map(({quote,url:src})=>`<blockquote>${esc(quote)}${sourceKey(src) && sourceKey(src)!==sourceKey(url) ? sourceLink(src,'对应原文') : ''}</blockquote>`).join('')}</details>` : ''}
-        ${next ? `<a class="primary compact-next" href="${esc(next)}">读完了，选下一站</a>`
-          : nextAction ? `<button class="primary compact-next" type="button" data-action="${esc(nextAction)}" data-author="${esc(person.id)}">读完了，选下一站</button>` : ''}
+        <div class="compact-sources">${editorial ? '<span>编辑导读</span>' : '<span>AI 整理</span>'}${sourceLink(url, originalLabel)}</div>
+        <div class="compact-story-actions">
+          ${galaxyHref ? `<a class="secondary" href="${esc(galaxyHref)}">返回上一个星系</a>`
+            : backAction ? `<button class="secondary" type="button" data-action="${esc(backAction)}">返回上一个星系</button>` : ''}
+        ${next ? `<a class="primary compact-next" href="${esc(next)}">前往下一个星系</a>`
+          : nextAction ? `<button class="primary compact-next" type="button" data-action="${esc(nextAction)}" data-author="${esc(person.id)}">前往下一个星系</button>` : ''}
+        </div>
       </div>
     </details></li>`;
   });

@@ -32,7 +32,7 @@ export function journeyEntryView(selections, questions) {
       <p>读知乎答主的真实经历，对照同一个人生路口的不同选择。</p>
     </header>
     <div class="journey-entry-stage">
-      <div class="journey-entry-portrait" role="img" aria-label="刘看山">${companionFigure(selections)}</div>
+      <div class="journey-entry-portrait" role="img" aria-label="刘看山">${companionFigure({})}</div>
       ${topics ? `<nav class="journey-topics" aria-label="精选问题">${topics}</nav>` : ''}
     </div>
     <a class="primary journey-entry-action" href="#/setup">定制自己的问题 <span aria-hidden="true">→</span></a>
@@ -47,14 +47,18 @@ export function journeyTone(stops) {
 }
 
 export function journeyMapView(stops, selections, active) {
+  const cursor = stops.findIndex(stop=>stop.href===active);
   return `<ol class="journey-map-rail">
-    ${[{ id: '', title: '主基地', href: '#/journey' }, ...stops].map(stop => {
+    ${[{ id:'', title:'主基地', href:'#/journey', kind:'base' },...stops].map((stop,i)=>{
       const here = stop.href === active;
-      return `<li class="route-stop">
-        <a href="${esc(stop.href)}" ${here ? 'aria-current="location"' : ''} title="${esc(stop.title)}">
-          ${stop.kind === 'galaxy' ? galaxyIcon(stop.tone) : stop.id ? planet(stop.tone) : '<span class="route-rocket" aria-hidden="true">🚀</span>'}
-          <span class="route-stop-name">${esc(stop.title)}</span>
-        </a>
+      const future = i > cursor+1;
+      const mark = stop.kind === 'galaxy' ? galaxyIcon(stop.tone) : stop.kind === 'base'
+        ? '<span class="route-rocket" aria-hidden="true">🚀</span>' : planet(stop.tone);
+      const title = esc(stop.title);
+      const type = stop.kind === 'galaxy' ? '星系 · ' : stop.kind === 'planet' ? '星球 · ' : '';
+      return `<li class="route-stop${future?' route-stop--future':''}" data-stop-kind="${esc(stop.kind ?? 'galaxy')}" data-stop-href="${esc(stop.href)}">
+        ${future ? `<span class="route-stop-link" aria-hidden="true">${mark}<span class="route-stop-name">${title}</span></span>`
+          : `<a href="${esc(stop.href)}" ${here?'aria-current="location"':''} title="${type+title}">${mark}<span class="route-stop-name">${title}</span></a>`}
       </li>`;
     }).join('')}
   </ol><span class="map-kanshan">${companionFigure(selections)}</span>`;
@@ -79,15 +83,14 @@ export function journeySuggestions(flight, catalog, current) {
   </section>`;
 }
 
-export function journeyView(flight, catalog, resume) {
+export function journeyView(flight, catalog) {
   return `<div class="home-page">
-    ${resume ? `<a class="resume-card surface" href="${esc(resume.href)}"><span><b>继续上次阅读</b><small>${esc(resume.label)}</small></span><span aria-hidden="true">→</span></a>` : ''}
     ${journeySuggestions(flight, catalog)}
     ${flight.note ? `<details class="saved-flight-note surface"><summary>上次留下的笔记</summary><p>${esc(flight.note)}</p></details>` : ''}
   </div>`;
 }
 
-export function setupView(flight, resume) {
+export function setupView(flight) {
   const { step, selections } = flight;
   const stage = flightSteps[step];
   return `<div class="setup-page">
@@ -129,7 +132,6 @@ export function setupView(flight, resume) {
     <div class="button-row entry-links">
       <a class="back" href="#/plaza">直接探索七大星区（46 组平行议题）</a>
       <a class="back" href="#/custom">写下自己的问题</a>
-      ${resume ? `<a class="back" href="${esc(resume.href)}" title="${esc(resume.label)}">继续上次阅读</a>` : ''}
     </div>
   </div>`;
 }

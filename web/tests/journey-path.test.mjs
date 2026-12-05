@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { registerPath, resetTrail, visitTrail } from '../src/journeyPath.js';
+import { forReading, atChoice, advance } from '../src/store.js';
+import { worldlineView } from '../src/views/worldlineView.js';
+import { renderDot } from '../src/dot-view.js';
+import { fromHash } from '../src/dot-route.js';
+import fs from 'node:fs';
+const catalog=JSON.parse(fs.readFileSync(new URL('../public/data/worldlines.json',import.meta.url),'utf-8')).worldlines.map(forReading);
+const fresh=()=>({stops:[],trailCursor:null});
+const stop=(href,kind='galaxy')=>({href,title:href,kind});
+test('rewind preserves a temporary tail; picking again discards it, even when revisiting the same answer',()=>{
+ const path=fresh(),question=stop('question'),group=stop('branch'),first=stop('answer-a','planet'),next=stop('next');
+ registerPath(path,[question,group,first]);visitTrail(path,next,true);
+ visitTrail(path,group);
+ assert.equal(path.trailCursor,'branch');
+ assert.deepEqual(path.stops.map(s=>s.href),['question','branch','answer-a','next']);
+ visitTrail(path,first,true);
+ assert.deepEqual(path.stops.map(s=>s.href),['question','branch','answer-a']);
+ visitTrail(path,group);
+ const other=stop('answer-b','planet');
+ visitTrail(path,other,true);
+ assert.deepEqual(path.stops.map(s=>s.href),['question','branch','answer-b']);
+ resetTrail(path);
+ assert.deepEqual(path,fresh());
+});
+test('original evidence precedes attribution and back precedes onward, for the ordinary and Shenzhen readers',()=>{
+ const q=catalog.find(x=>x.id==='grad-four-paths');
+ const route=q.routes[0];
+ const s=advance(q,atChoice(q.id),'choose',route.id);
+ const rendered=worldlineView(q,s,{person:route.narrators[0].id,questions:catalog});
+ assert.ok(rendered.indexOf('原文依据')>=0);
+ assert.ok(rendered.indexOf('原文依据')<rendered.indexOf('AI 整理'));
+ assert.ok(rendered.indexOf('返回上一个星系')<rendered.indexOf('前往下一个星系'));
+ const pilot=renderDot(fromHash('#/network/shenzhen/rex'));
+ assert.ok(pilot.indexOf('返回上一个星系')>=0);
+ assert.ok(pilot.indexOf('返回上一个星系')<pilot.indexOf('前往下一个星系'));
+});

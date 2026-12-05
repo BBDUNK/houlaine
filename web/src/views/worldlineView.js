@@ -1,6 +1,6 @@
 import { esc } from './common.js';
 import { reading } from '../store.js';
-import { branchLink, questionLink, nextReadingLink } from '../router.js';
+import { branchLink, questionLink, nextReadingLink, readingLink } from '../router.js';
 import { authorCards, galaxyRow, wholeStory } from './compactReader.js';
 
 // Hand-reviewed links from an available answer's recorded outcome to another question.
@@ -42,6 +42,7 @@ export function worldlineView(q, state, options = {}) {
       : `<a class="back" href="${esc(questionLink(q.id))}">返回路线</a>`}</div>
     <header class="page-head"><h1>${esc(route.name)}</h1></header>
     ${authorCards(route.narrators,{open:options.person,nextHref:options.custom?null:person=>nextReadingLink(q,route,person),
-      nextAction:options.custom?'reader-next':null})}
+      galaxyHref:options.custom?null:root, planetHref:options.custom?null:person=>readingLink(q,route,person),
+      backAction:options.custom?'choose-again':null, nextAction:options.custom?'reader-next':null})}
   </section>`;
 }

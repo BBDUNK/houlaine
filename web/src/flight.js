@@ -50,7 +50,7 @@ export function recommendFlights(catalog, selections, skip = []) {
 const key = 'back-to-future-flight-v1';
 
 export function loadFlight() {
-  const empty = { step: 0, done: false, selections: {}, completed: [], stops: [], lastReading: null, note: '' };
+  const empty = { step: 0, done: false, selections: {}, completed: [], stops: [], trailCursor: null, note: '' };
   try {
     const saved = JSON.parse(localStorage.getItem(key));
     const old = saved ? null : JSON.parse(sessionStorage.getItem('back-to-future-journey-v1'));
@@ -63,7 +63,7 @@ export function loadFlight() {
     const completed = Array.isArray(saved?.completed)
       ? [...new Set(saved.completed.filter(id => ['study-domestic', 'study-abroad'].includes(id)))] : [];
     const stops = Array.isArray(saved?.stops) ? saved.stops : [];
-    return { step, done: saved?.done === true || step === flightSteps.length, selections, completed, stops, lastReading: saved?.lastReading ?? null,
+    return { step, done: saved?.done === true || step === flightSteps.length, selections, completed, stops, trailCursor: stops.some(stop=>stop?.href===saved?.trailCursor) ? saved.trailCursor : null,
       note: typeof saved?.note === 'string' ? saved.note.slice(0, 160) : '' };
   } catch {
     return empty;

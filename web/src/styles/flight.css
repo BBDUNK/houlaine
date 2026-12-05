@@ -249,7 +249,7 @@
   background: var(--zhihu-border);
   pointer-events: none;
 }
-.route-stop a {
+.route-stop :is(a,.route-stop-link) {
   position: relative;
   z-index: 1;
   display: grid;
@@ -332,3 +332,5 @@
 .network-actions, .network-return { margin-top: 12px; }
 .network-end { padding: 13px 16px; margin-bottom: 18px; }
 .network-end strong { display: block; margin-bottom: 4px; }
+.route-stop--future {opacity:.26;pointer-events:none}
+.route-stop--future::before {opacity:.65}
