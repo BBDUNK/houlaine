@@ -14,7 +14,7 @@ const featuredTopics = [
 
 export function companionView(selections) {
   const gear = selectedGear(selections);
-  return `<div class="companion-portrait">${companionFigure(selections)}</div>
+  return `<div class="companion-portrait" role="img" aria-label="刘看山">${companionFigure(selections)}</div>
     <dl class="companion-gear">${gear.map(({ step, option }) => `<div><dt>${step.slot}</dt><dd>${option?.gear ?? '待选择'}</dd></div>`).join('')}</dl>`;
 }
 
@@ -35,7 +35,7 @@ export function journeyEntryView(selections, questions) {
       <div class="journey-entry-portrait" role="img" aria-label="刘看山">${companionFigure(selections)}</div>
       ${topics ? `<nav class="journey-topics" aria-label="精选问题">${topics}</nav>` : ''}
     </div>
-    <a class="primary journey-entry-action" href="#/custom">定制自己的问题 <span aria-hidden="true">→</span></a>
+    <a class="primary journey-entry-action" href="#/setup">定制自己的问题 <span aria-hidden="true">→</span></a>
   </section>`;
 }
 
@@ -87,44 +87,40 @@ export function setupView(flight, resume) {
   const stage = flightSteps[step];
   return `<div class="setup-page">
     <div class="crumb"><a class="back" href="#/journey">← 推荐与续读</a></div>
-    <header class="page-head">
-      <h1>装配刘看山</h1>
+    <header class="setup-preview">
+      <div id="companion-preview">${companionView(selections)}</div>
+      <h1>搭配刘看山</h1>
+      <p class="sr-only" id="equipment-status" role="status"></p>
     </header>
-    <div class="setup-layout">
-      <aside class="setup-preview surface" aria-label="刘看山装备预览">
-        <div class="setup-preview-head">
-          <h2>登舰前的刘看山</h2>
-          <button type="button" class="text-button" data-action="journey-random">🎲 随机搭配</button>
+    <section class="setup-form surface" aria-label="搭配选项">
+      <ol class="setup-steps" aria-label="搭配步骤">${flightSteps.map((item, index) =>
+        `<li ${index === step ? 'aria-current="step"' : ''} data-done="${Boolean(selections[item.id]) || index < step}">
+          <button type="button" class="setup-step-btn" data-action="journey-goto" data-value="${index}">
+            <span>${selections[item.id] ? '✓' : index + 1}</span>${item.label}
+          </button>
+        </li>`).join('')}</ol>
+      <form id="journey-form">
+        <fieldset>
+          <legend id="journey-question" tabindex="-1">${stage.prompt}</legend>
+          <p class="setup-hint">${stage.detail}</p>
+          <div class="journey-options" role="group" aria-label="${stage.label}选项">${stage.options.map(option => `<label class="gear-option">
+            <input type="radio" name="experience" value="${option.id}" ${selections[stage.id] === option.id ? 'checked' : ''} required>
+            <span class="option-wearable">${wearable(stage.id, option)}</span>
+            <span><strong>${option.label}</strong><small>${option.gear}</small></span>
+          </label>`).join('')}</div>
+          <p class="setup-scroll-hint">左右滑动查看更多选项</p>
+        </fieldset>
+        <div class="setup-actions button-row">
+          ${step ? '<button type="button" class="secondary" data-action="journey-previous">上一步</button>' : ''}
+          <button type="button" class="text-button" data-action="journey-skip">跳过这一步</button>
+          <button class="primary" type="submit">${step === flightSteps.length - 1 ? '查看推荐故事' : '下一步'} <span aria-hidden="true">→</span></button>
         </div>
-        <div id="companion-preview">${companionView(selections)}</div>
-        <p class="sr-only" id="equipment-status" role="status"></p>
-      </aside>
-      <section class="setup-form surface">
-        <ol class="setup-steps" aria-label="装配步骤">${flightSteps.map((item, index) =>
-          `<li ${index === step ? 'aria-current="step"' : ''} data-done="${Boolean(selections[item.id]) || index < step}">
-            <button type="button" class="setup-step-btn" data-action="journey-goto" data-value="${index}">
-              <span>${selections[item.id] ? '✓' : index + 1}</span>${item.label}
-            </button>
-          </li>`).join('')}</ol>
-        <form id="journey-form">
-          <fieldset>
-            <legend id="journey-question" tabindex="-1">${stage.prompt}</legend>
-            <p class="setup-hint">${stage.detail}</p>
-            <div class="journey-options">${stage.options.map(option => `<label class="gear-option">
-              <input type="radio" name="experience" value="${option.id}" ${selections[stage.id] === option.id ? 'checked' : ''} required>
-              <span class="option-wearable">${wearable(stage.id, option)}</span>
-              <span><strong>${option.label}</strong><small>${option.gear}</small></span>
-            </label>`).join('')}</div>
-          </fieldset>
-          <div class="setup-actions button-row">
-            ${step ? '<button type="button" class="secondary" data-action="journey-previous">上一步</button>' : ''}
-            <button type="button" class="text-button" data-action="journey-skip">跳过这一步</button>
-            <button class="primary" type="submit">${step === flightSteps.length - 1 ? '查看推荐故事' : '下一步'} <span aria-hidden="true">→</span></button>
-          </div>
-        </form>
-        ${Object.keys(selections).length ? '<button type="button" class="text-button setup-reset" data-action="journey-reset">清空装备</button>' : ''}
-      </section>
-    </div>
+      </form>
+      <div class="button-row setup-tools">
+        <button type="button" class="text-button" data-action="journey-random">随机搭配</button>
+        ${Object.keys(selections).length ? '<button type="button" class="text-button" data-action="journey-reset">清空装备</button>' : ''}
+      </div>
+    </section>
     <div class="button-row entry-links">
       <a class="back" href="#/plaza">直接探索七大星区（46 组平行议题）</a>
       <a class="back" href="#/custom">写下自己的问题</a>

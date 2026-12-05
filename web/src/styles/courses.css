@@ -177,8 +177,6 @@
 #companion-preview[data-equipped=childhood] .wearable--childhood,
 #companion-preview[data-equipped=fork] .wearable--fork { animation: fit-equipment 400ms cubic-bezier(.16,.72,.23,1.22) both; }
 @keyframes fit-equipment { from { opacity: .1; scale: .78; translate: 0 -8px; } to { opacity: 1; scale: 1; translate: 0; } }
-.setup-form { animation: phase-arrival 260ms ease-out both; }
-.setup-preview .companion-portrait { background: radial-gradient(ellipse at 50% 49%, #fff 14%, #eef5ff 80%); }
 
 @media (max-width: 720px) {
   .reader-path button { display: grid; justify-items: center; gap: 3px; line-height: 1.3; }
@@ -213,6 +211,6 @@
   .custom-orbits .voyager, .custom-orbits .planet-globe { width: 47px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .course-arrival, .phase-story, .setup-form, #companion-preview[data-equipped] .wearable, .signal-progress::after,
+  .course-arrival, .phase-story, #companion-preview[data-equipped] .wearable, .signal-progress::after,
   .planet-scene[data-travel] .planet-scene-art::after { animation: none; }
 }

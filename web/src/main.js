@@ -56,7 +56,7 @@ function draw(moveFocus = true) {
   }
   if (page === 'setup') {
     main.innerHTML = setupView(flight, resumableReading());
-    title = `装配刘看山 · 第 ${flight.step + 1} 步`;
+    title = `搭配刘看山 · 第 ${flight.step + 1} 步`;
   }
   if (page === 'plaza') main.innerHTML = plazaView(catalog, filters);
   if (page === 'answers') {
@@ -100,7 +100,7 @@ function draw(moveFocus = true) {
       main.innerHTML = customView(flagship, custom, flight.selections);
     }
   }
-  document.title = title + ' · 后来呢';
+  document.title = title + ' · 知径';
   const active = ['question', 'answers', 'orbit', 'compare'].includes(page) ? 'nav-plaza'
     : ['setup', 'recommendations'].includes(page) ? 'nav-journey' : `nav-${page}`;
   for (const item of document.querySelectorAll('.masthead nav a, #nav-audit')) {
@@ -109,7 +109,7 @@ function draw(moveFocus = true) {
   }
   for (const link of main.querySelectorAll('[data-return-plaza]')) link.setAttribute('href', plazaReturn);
   renderFlightMaps(main);
-  if (moveFocus) main.firstElementChild?.classList.add('course-arrival');
+  if (moveFocus && page !== 'setup') main.firstElementChild?.classList.add('course-arrival');
   if (moveFocus) { main.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'instant' }); }
   delete orbitReading.previous;
   delete orbitReading.travel;
@@ -146,6 +146,8 @@ function navigate(moveFocus, saved) {
   const previousQuestion = question;
   const previousComparison = comparisonReturn;
   const route = parseHash(location.hash);
+  const entryPortrait = previousPage === 'home' && route.page === 'setup' && !matchMedia('(prefers-reduced-motion: reduce)').matches
+    ? main.querySelector('.journey-entry-portrait .voyager')?.getBoundingClientRect() : null;
   if (route.page === 'setup' && flight.step >= flightSteps.length) flight.step = 0;
   if (route.legacy) {
     const canonical = questionLink(route.id) + (route.branch ? '/' + encodeURIComponent(route.branch) : '');
@@ -211,6 +213,19 @@ function navigate(moveFocus, saved) {
     orbitReading.previousPerson = previousPerson;
   }
   draw(moveFocus && !sameMap);
+  if (entryPortrait?.width) {
+    const portrait = main.querySelector('.companion-portrait .voyager');
+    const dock = portrait.getBoundingClientRect();
+    const x = entryPortrait.left - dock.left;
+    const y = entryPortrait.top - dock.top;
+    const scale = entryPortrait.width / dock.width;
+    portrait.animate?.([
+      { transform: `translate(${x}px, ${y}px) scale(${scale})` },
+      { transform: 'none' },
+    ], { duration: 560, easing: 'cubic-bezier(.22, .72, .2, 1)' });
+    main.querySelector('.setup-form').animate?.([{ opacity: 0 }, { opacity: 1 }],
+      { duration: 260, delay: 190, fill: 'backwards', easing: 'ease-out' });
+  }
   if (page === 'plaza' && Number.isFinite(history.state?.plazaScroll)) {
     window.scrollTo({ top: history.state.plazaScroll, behavior: 'instant' });
   }
