@@ -1,46 +1,43 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f7fc">
-  <meta name="description" content="后来呢 · 沿着知乎过来人的真实亲历与星球航线，对照同一个人生岔路口的两条乃至多条平行世界线。">
-  <title>后来呢 · 知乎平行世界线</title>
-  <link rel="icon" type="image/svg+xml" href="./book.svg">
-</head>
-<body>
-  <a href="#main" class="skip" id="skip">跳到正文</a>
-  <header class="topbar">
-    <div class="wrap masthead">
-      <a href="#/" class="brand" aria-label="后来呢，返回首页">
-        <img src="./book.svg" alt="" width="32" height="32">
-        <span class="brand-text">
-          <span class="brand-name">后来呢</span>
-        </span>
-      </a>
-      <nav aria-label="主导航">
-        <a href="#/plaza" id="nav-plaza">找问题</a>
-        <a href="#/custom" id="nav-custom">提问</a>
-        <a href="#/journey" id="nav-journey">我的航线</a>
-      </nav>
-    </div>
-  </header>
-  <main id="main" tabindex="-1" class="wrap"><p class="loading-status" role="status">正在加载平行世界线星图…</p></main>
-  <footer class="site-footer wrap">
-    <span>后来呢 <span aria-hidden="true">·</span> 知乎黑客松 S3</span>
-    <a href="#/audit" id="nav-audit">内容如何溯源</a>
-  </footer>
-  <div id="notice" role="status" aria-live="polite"></div>
-  <dialog id="manual" aria-labelledby="manual-title">
-    <h2 id="manual-title">发给朋友选</h2>
-    <p>复制邀请发给朋友。链接会打开同一个问题。</p>
-    <textarea aria-label="邀请文案与问题链接" readonly rows="5"></textarea>
-    <p id="copy-help" role="status" hidden></p>
-    <form method="dialog">
-      <button type="button" class="secondary" id="retry-copy">重试复制</button>
-      <button class="primary">完成</button>
-    </form>
-  </dialog>
-  <script type="module" src="./src/main.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="知径，把知乎答主的经历连成一个可以探索的问题网络。" />
+    <link rel="icon" href="./book.svg" />
+    <title>知径 · 回答探索</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="top">
+      <div class="bar">
+        <a href="#/" class="wordmark" aria-label="知径首页"
+          ><img alt="" src="./book.svg" width="31" height="31" />知径</a
+        >
+        <nav aria-label="主导航">
+          <a data-nav="map" href="#/">探索网络</a><a data-nav="find" href="#/find">问题索引</a
+          ><a data-nav="notes" href="#/notes">我的摘录</a>
+        </nav>
+        <div class="bar-end">
+          <form class="top-search" data-search role="search">
+            <input
+              type="search"
+              name="q"
+              placeholder="搜索问题、答主或原句"
+              aria-label="搜索问题、答主或原句"
+              maxlength="160"
+            /><button aria-label="搜索">⌕</button>
+          </form>
+          <a class="primary ask-entry" data-nav="ask" href="#/ask">＋ 提问</a>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="wrap" tabindex="-1"><p role="status">正在整理回答网络…</p></main>
+    <footer class="wrap foot">
+      <span>知径 · 知乎黑客松 S3 独立参赛作品</span><a href="#/evidence">查看内容溯源 ↗</a>
+    </footer>
+    <div id="notice" role="status"></div>
+    <script type="module" src="./src/explorer.js"></script>
+  </body>
 </html>
