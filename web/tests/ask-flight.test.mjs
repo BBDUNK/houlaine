@@ -2,10 +2,11 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {localMatches} from '../../shared/question-match.mjs';
-import {getSamples,saveSample,sampleAsCollection,followUpLink,zhihuAskUrl} from '../src/askFlight.js';
+import {getSamples,saveSample,sampleAsCollection,followUpLink,followUpTopic,followUpReaderLink,zhihuAskUrl} from '../src/askFlight.js';
 import {askView} from '../src/views/askView.js';
 import {parseHash,branchLink} from '../src/router.js';
 import {makeCatalog} from '../src/discovery.js';
+import {hotGroups} from '../src/zhihuEditions.js';
 import {answersView} from '../src/views/discoveryCards.js';
 
 const load=name=>JSON.parse(readFileSync(new URL('../public/data/'+name+'.json',import.meta.url),'utf8'));
@@ -38,13 +39,33 @@ test('only the confirmed nothing-found state offers asking on Zhihu',()=>{
  assert.doesNotMatch(askView({phase:'error',error:'服务超时'}),/去知乎提问/);
  assert.doesNotMatch(askView({phase:'sources',sources:[]}),/去知乎提问/);
 });
-test('the selected prior question is recoverable under the empty input, not repeated as decoration',()=>{
- const topic=load('hot-snapshot').items[0].title;
- const route=parseHash(followUpLink(topic));
- assert.equal(route.about,topic);
- const page=askView({phase:'idle',about:route.about,input:''});
- const textareaEnd=page.indexOf('</textarea>');
- const preset=page.indexOf('data-value="'+topic+'"');
- assert.ok(textareaEnd>0 && preset>textareaEnd);
- assert.doesNotMatch(page,/从这里继续问：/);
+test('the Bitcoin follow-up shows just one galaxy that goes straight to answer authors',()=>{
+ const snapshot=load('hot-snapshot');
+ const groups=makeCatalog([],hotGroups(snapshot,load('zhihu-edition').hotAnswers));
+ const item=groups[0];
+ const route=parseHash(followUpLink(item.title,item.id,'discussion'));
+ const state={phase:'idle',about:route.about,topic:route.topic,fromBranch:route.fromBranch,input:''};
+ const page=askView(state,{catalog:groups});
+ assert.equal(route.about,item.title);
+ assert.ok(page.indexOf('</textarea>')<page.indexOf('可直接追问'));
+ assert.equal((page.match(/class="journey-suggestion surface compact-galaxy"/g)??[]).length,1);
+ assert.match(page,/#\/answers\/hot-2112653176428152060\/discussion/);
+ assert.doesNotMatch(page,/沿用上一题|data-action="ask-example"|知途里已经有相近的问题/);
+ assert.match(answersView(item,'discussion',null,null,{catalog:groups}),/aria-label="答主回答"/);
+ const matched=askView({...state,phase:'local',items:[item,groups[1]]},{catalog:groups});
+ assert.equal((matched.match(/class="journey-suggestion surface compact-galaxy"/g)??[]).length,1);
+ assert.doesNotMatch(matched,/可直接追问|复仇者联盟/);
+ assert.match(matched,/不是这题？继续查知乎/);
+});
+test('a follow-up retains its original branch; unknown titles do not create fake galaxy links',()=>{
+ const topic={id:'topic1',format:'answers',title:'熟悉的问题？',branches:[
+  {id:'empty',answers:[]},{id:'a',answers:[{}]},{id:'b',answers:[{}]}
+ ]};
+ assert.equal(followUpTopic([topic],'熟悉的问题?',topic.id),topic);
+ assert.equal(followUpReaderLink(topic,'b'),'#/answers/topic1/b');
+ assert.equal(followUpReaderLink(topic,'invalid'),'#/answers/topic1/a');
+ assert.equal(followUpTopic([topic],'不认识的题',topic.id),null);
+ const page=askView({phase:'idle',about:'不认识的题'},{catalog:[topic]});
+ assert.doesNotMatch(page,/可直接追问|compact-galaxy/);
+ assert.match(page,/查找回答/);
 });

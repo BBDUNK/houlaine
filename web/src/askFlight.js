@@ -1,3 +1,5 @@
+import {questionText} from '../../shared/question-match.mjs';
+import {branchLink} from './router.js';
 import {sampleFromPayload} from '../../shared/ask-schema.mjs';
 const key='zhitu-private-samples-v1';
 const limit=20;
@@ -20,8 +22,25 @@ export function sampleAsCollection(row) {
 }
 // Zhihu documents web creation as 首页 → 提问; no stable public form URL is documented.
 export const zhihuAskUrl='https://www.zhihu.com/signin?next=%2F';
-export function followUpLink(context) {
+export function followUpLink(context, itemId, branchId) {
  const q=new URLSearchParams();
  if(context?.trim())q.set('about',context.trim().slice(0,160));
+ if(itemId)q.set('topic',itemId);
+ if(branchId)q.set('branch',branchId);
  return '#/ask'+(q.size?'?'+q:'');
+}
+
+export function followUpTopic(catalog, about, topicId) {
+ const title=questionText(about);
+ if(!title)return null;
+ const matching=catalog.filter(item=>questionText(item.title)===title && readBranches(item).length);
+ return matching.find(item=>item.id===topicId)??matching[0]??null;
+}
+function readBranches(item) {
+ return (item?.branches??[]).filter(branch=>(branch.narrators??branch.answers??[]).length);
+}
+export function followUpReaderLink(item, fromBranch) {
+ const branches=readBranches(item);
+ const branch=branches.find(row=>row.id===fromBranch)??branches[0];
+ return branch?branchLink(item,branch.id):null;
 }

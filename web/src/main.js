@@ -172,7 +172,7 @@ function draw(moveFocus = true, fromPortrait) {
   }
   if (page === 'ask') {
     title='我有想问的具体问题';
-    main.innerHTML=askView(ask,{nav,samples:savedSamples()});
+    main.innerHTML=askView(ask,{nav,samples:savedSamples(),catalog});
   }
   if (page === 'random') {
     title='随机旅途';
@@ -297,9 +297,9 @@ function navigate(moveFocus, saved) {
   }
   if(route.page==='ask'){
     const about=typeof route.about==='string'?route.about.trim().replace(/\s+/g,' ').slice(0,160):'';
-    if(ask.about!==about){
+    if(ask.about!==about || ask.topic!==route.topic || ask.fromBranch!==route.fromBranch || previousPage!=='ask'){
       stopAskRedirect(); ask.request?.abort();ask.request=null;
-      Object.assign(ask,{phase:'idle',about,input:'',error:null});
+      Object.assign(ask,{phase:'idle',about,topic:route.topic,fromBranch:route.fromBranch,input:'',error:null});
     }
     if(previousPage!== 'ask' && !ask.input)try{
       const draft=sessionStorage.getItem('zhitu-ask-draft');
@@ -867,7 +867,7 @@ function stopAskRedirect(){
 function showAskResult(focus=true){
   if(page!=='ask')return;
   draw(false);
-  if(focus)main.querySelector('#ask-result')?.focus({preventScroll:true});
+  if(focus)main.querySelector(ask.phase==='local'||ask.phase==='created'?'.ask-context-choice a':'#ask-result')?.focus({preventScroll:true});
 }
 function goToZhihu(){
   if(page!=='ask'||ask.phase!=='not_found'||!ask.redirecting)return;
