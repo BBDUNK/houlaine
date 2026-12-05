@@ -17,16 +17,18 @@ export function orbitView(item, { branchId, personId, gender, flight, paused, tr
   if (galaxy) comparison.set('_route', galaxy.id);
   if (personId && person) comparison.set(galaxy.id, person.id);
   const entry = selected && (isStory ? readingLink(item, galaxy, person) : branchLink(item, galaxy.id, filter, selected.id));
+  const toneIndex = Math.max(0, item.branches.indexOf(galaxy)) % 4;
+  const multiLabel = item.branches.length >= 3 ? `返回 ${item.branches.length} 线历程` : '返回双线历程';
   return `<div class="map-page">
     <div class="crumb">${isStory ? backToChoice(item.id) : ''}${back}</div>
     <header class="page-head">
-      <div><p class="eyebrow">${categories[item.category]} · 答主星系</p><h1>${esc(item.title)}</h1></div>
-      ${isStory ? `<a class="secondary" href="${esc(comparisonLink(item, comparison))}">返回双线历程</a>` : ''}
+      <div><p class="eyebrow">${categories[item.category]} · 答主星系${branches.length >= 3 ? `（共 ${branches.length} 条分支）` : ''}</p><h1>${esc(item.title)}</h1></div>
+      ${isStory ? `<a class="secondary" href="${esc(comparisonLink(item, comparison))}">${multiLabel}</a>` : ''}
     </header>
     ${branches.length ? `<nav class="galaxy-picker" aria-label="选择路线">${branches.map(branch => `<a class="galaxy-option" href="${esc(orbitLink(item, branch.id, filter))}" ${branch === galaxy ? 'aria-current="true"' : ''}>${esc(branch.name)} <small>${galaxyPlanets(branch, filter).length} 位答主</small></a>`).join('')}</nav>` : ''}
     ${filter ? `<p class="filter-note">${genders[filter]}讲述者 <a class="back" href="${esc(orbitLink(item, galaxy?.id, '', selected?.id))}">查看全部</a></p>` : ''}
     ${selected ? `<div class="orbit-layout">
-      <section class="galaxy-map star-field course-tone-${item.branches.indexOf(galaxy) % 2}"
+      <section class="galaxy-map star-field course-tone-${toneIndex}"
         aria-label="${esc(galaxy.name)}星系" data-paused="${paused}" data-flight-map="orbit-${esc(item.id)}-${esc(galaxy.id)}">
         <canvas class="course-canvas" data-course-lines aria-hidden="true"></canvas>
         <header class="galaxy-map-head">

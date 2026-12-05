@@ -6,6 +6,7 @@ export const categories = {
 
 export const formats = { story: '分幕故事', answers: '原答对照' };
 export const genders = { woman: '女性', man: '男性', undisclosed: '未注明' };
+export const threadModes = { multi: '三线 / 四线多轨', dual: '经典双线' };
 
 export const discoveryTopics = [
   'rural', 'small-town', 'city-childhood', 'moving-childhood', 'childhood',
@@ -16,15 +17,21 @@ export const discoveryTopics = [
 ];
 
 const featured = {
+  'grad-four-paths': ['university', 'graduate', 'education', 'first-job', 'work'],
   'study-domestic-vs-abroad': ['university', 'graduate', 'education'],
   'work-vs-postgrad-retry': ['university', 'graduate', 'education', 'first-job', 'work'],
   'bigtech-vs-civil-service': ['career', 'first-job', 'career-change', 'work'],
   'pivot-vs-stay-deep': ['career', 'career-change', 'work', 'later'],
+  'post-cubicle-three': ['later', 'career-change', 'work', 'retirement', 'later'],
+  'city-three-tiers': ['city', 'relocate', 'return-home', 'housing', 'city'],
   'city-choice': ['city', 'relocate', 'return-home', 'city'],
-  'high-school-love': ['relationships', 'school-love', 'relationships'],
+  'thirty-relationship-three': ['relationships', 'family', 'relationships'],
+  'childhood-three-roots': ['childhood', 'rural', 'small-town', 'moving-childhood', 'family', 'childhood'],
+  'high-school-love': ['school', 'school-love', 'relationships'],
   'college-major': ['university', 'major', 'next-school', 'education'],
   'roommate-friends': ['city', 'housing', 'relationships', 'city'],
 };
+
 export function makeCatalog(questions, collections) {
   return [
     ...questions.map(question => {

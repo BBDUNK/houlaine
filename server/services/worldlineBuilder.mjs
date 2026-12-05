@@ -4,15 +4,45 @@ export const exampleQuestions = options;
 
 export function splitQuestion(question) {
   const text = question.normalize('NFKC').replace(/\s+/g, ' ').trim();
-  if (text.length < 6 || text.length > 160) return null;
-  const parts = text.replace(/[?？。！!]+$/u, '').split(/还是|或者|或是|(?:\s+vs\.?\s+)/i);
-  if (parts.length !== 2) return null;
-  const lead = parts[0].split(/[，,。；;：:]/);
-  const left = lead.at(-1).replace(/^(?:我)?(?:在纠结|纠结|想知道|想比较|比较|考虑|该|要不要|应该|是)+/, '').trim();
-  const right = parts[1].split(/[，,。；;：:]/)[0].trim();
-  if ([left,right].some(item => item.length < 2 || item.length > 42) || left === right) return null;
-  const context = lead.slice(0, -1).join(' ').trim().slice(-48);
-  return { title: left + '，还是' + right + '？', choices: [left, right], context };
+  if (text.length < 5 || text.length > 160) return null;
+  const cleaned = text.replace(/[?？。！!]+$/u, '').trim();
+
+  // Pattern 1: "A 还是/或者/或是/vs B"
+  const parts = cleaned.split(/还是|或者|或是|(?:\s+vs\.?\s+)/i);
+  if (parts.length === 2) {
+    const lead = parts[0].split(/[，,。；;：:]/);
+    const left = lead.at(-1).replace(/^(?:我)?(?:在纠结|纠结|想知道|想比较|比较|考虑|该|要不要|应该|是)+/, '').trim();
+    const right = parts[1].split(/[，,。；;：:]/)[0].trim();
+    if ([left, right].every(item => item.length >= 2 && item.length <= 42) && left !== right) {
+      const context = lead.slice(0, -1).join(' ').trim().slice(-48);
+      return { title: left + '，还是' + right + '？', choices: [left, right], context };
+    }
+  }
+
+  // Pattern 2: "A 和/与/跟 B 怎么选/选哪个/哪个好/对比"
+  const pairMatch = /^(?:(.*?)[，,。；;：:])?([^，,。；;：:]{2,30}?)\s*(?:和|与|跟)\s*([^，,。；;：:]{2,30}?)\s*(?:怎么选|如何选|选哪个|哪个好|哪个更值得|对比|怎么抉择|该如何选择)$/.exec(cleaned);
+  if (pairMatch) {
+    const context = (pairMatch[1] ?? '').trim().slice(-48);
+    const left = pairMatch[2].replace(/^(?:在|去|选择|比较)+/, '').trim();
+    const right = pairMatch[3].trim();
+    if ([left, right].every(item => item.length >= 2 && item.length <= 42) && left !== right) {
+      return { title: left + '，还是' + right + '？', choices: [left, right], context };
+    }
+  }
+
+  // Pattern 3: "要不要/该不该/值不值得/应不应该 X"
+  const yesNoMatch = /^(?:(.*?)[，,。；;：:])?(?:我)?(?:到底)?(?:要不要|该不该|值不值得|应不应该|是否应该|应否)\s*([^，,。；;：:]{2,36})$/.exec(cleaned);
+  if (yesNoMatch) {
+    const context = (yesNoMatch[1] ?? '').trim().slice(-48);
+    const action = yesNoMatch[2].trim();
+    const left = '选择' + action;
+    const right = '暂不' + action;
+    if (action.length >= 2 && action.length <= 36) {
+      return { title: (context ? context + '，' : '') + action + '：选择还是放弃？', choices: [left, right], context };
+    }
+  }
+
+  return null;
 }
 
 function sourceUrl(value) {

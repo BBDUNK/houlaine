@@ -22,6 +22,23 @@ const routeStyles = {
   'wait-until-graduation': ['violet', 4, 6, 7],
   'live-with-friends': ['amber', 1, 7, 4],
   'find-a-room': ['indigo', 6, 5, 8],
+  // ENG-06 Multi-thread routes (3-thread & 4-thread galaxies)
+  'direct-tech': ['indigo', 6, 7, 3],
+  'domestic-grad': ['teal', 2, 4, 3],
+  'abroad-study': ['amber', 8, 5, 6],
+  'civil-entry': ['violet', 1, 7, 2],
+  'stay-tier1': ['indigo', 7, 5, 8],
+  'move-newtier1': ['teal', 5, 7, 2],
+  'return-county': ['amber', 0, 1, 7],
+  'early-marry': ['indigo', 1, 7, 8],
+  'late-marry': ['teal', 5, 2, 7],
+  'stay-single': ['amber', 3, 4, 8],
+  'foreign-corp': ['indigo', 5, 7, 8],
+  'freelance-path': ['teal', 6, 3, 1],
+  'fire-path': ['amber', 0, 5, 8],
+  'rural-roots': ['indigo', 0, 6, 1],
+  'multi-sibling': ['teal', 1, 7, 2],
+  'only-child': ['amber', 4, 5, 8],
 };
 
 const categoryStyles = {
@@ -38,7 +55,7 @@ export function planetFor(item, route, scene, memberIndex = 0) {
   const siblings = item.branches ?? item.routes ?? [];
   const index = Math.max(0, siblings.findIndex(branch => branch.id === route?.id));
   const [baseTone, ...baseTiles] = categoryStyles[item.category] ?? categoryStyles.university;
-  const otherTone = ['teal', 'violet', 'amber', 'indigo'].filter(tone => tone !== baseTone);
+  const otherTone = ['teal', 'amber', 'violet', 'indigo'].filter(tone => tone !== baseTone);
   const categoryTiles = [...baseTiles.slice(index % baseTiles.length), ...baseTiles.slice(0, index % baseTiles.length)];
   const [tone, ...routeTiles] = routeStyles[route?.id] ?? [index ? otherTone[(index - 1) % otherTone.length] : baseTone, ...categoryTiles];
   const shift = memberIndex % routeTiles.length;

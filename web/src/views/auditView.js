@@ -1,16 +1,22 @@
 import { back, esc, sourceLink } from './common.js';
 
 const categoryStyles = { '亲历': 'experience', '建议': 'advice', '设想': 'hypothesis' };
+const categoryVerdict = {
+  '亲历': '✓ 已通过核验 · 写入上线分幕',
+  '建议': '✕ 已拦截 · 自我建议不写成既定事实',
+  '设想': '✕ 已拦截 · 未来设想不写成最终结局',
+};
 
 function markedExcerpt(raw, events) {
-  const quotes = events.map(event => event.quote).filter(Boolean);
+  const indexed = events.map((event, idx) => ({ quote: event.quote, idx, cat: event.category })).filter(x => x.quote);
   let pos = 0;
   let html = '';
   while (pos < raw.length) {
-    const match = quotes.map(quote => ({ quote, start: raw.indexOf(quote, pos) }))
+    const match = indexed.map(item => ({ ...item, start: raw.indexOf(item.quote, pos) }))
       .filter(hit => hit.start >= 0).sort((a, b) => a.start - b.start || b.quote.length - a.quote.length)[0];
     if (!match) return html + esc(raw.slice(pos));
-    html += esc(raw.slice(pos, match.start)) + '<mark>' + esc(match.quote) + '</mark>';
+    const tone = categoryStyles[match.cat] ?? 'other';
+    html += esc(raw.slice(pos, match.start)) + `<mark class="audit-mark audit-mark--${tone}" data-audit-idx="${match.idx}">${esc(match.quote)}</mark>`;
     pos = match.start + match.quote.length;
   }
   return html;
@@ -22,9 +28,9 @@ export function auditView(sample) {
   return `<div class="audit-page">
     <div class="crumb">${back}</div>
     <header class="page-head">
-      <div><h1>内容如何溯源</h1><p>用一条实际收录的知乎回答，查看原句、提取记录和发布文案。</p></div>
+      <div><h1>内容如何溯源</h1><p>用一条实际收录的知乎回答，一屏对照原文、知乎直答分类提取与最终上线分幕。点击或悬停下方分类条目可联动高亮原文依据。</p></div>
     </header>
-    <section class="audit-sheet surface" aria-labelledby="audit-example">
+    <section class="audit-sheet surface" id="audit-workbench" aria-labelledby="audit-example">
       <div class="audit-identity">
         <p class="eyebrow">${esc(sample.author)} · ${esc(sample.routeLabel)}</p>
         <h2 id="audit-example">${esc(sample.questionTitle)}</h2>
@@ -48,20 +54,25 @@ export function auditView(sample) {
             ${scene.text.split(/\n\s*\n/).map(paragraph => `<p>${esc(paragraph)}</p>`).join('')}</li>`).join('')}</ol>
         </section>
       </div>
-      <details class="audit-details">
-        <summary>查看提取与编辑记录</summary>
+      <details class="audit-details" open>
+        <summary>知乎直答分类提取与编辑复核（点击条目联动高亮上方原文）</summary>
         <p>${esc(sample.extractionNote)}</p>
         <dl><dt>当时处境</dt><dd>${esc(model.situation)}</dd><dt>实际选择</dt><dd>${esc(model.chosenAction)}</dd></dl>
-        <ul class="audit-list">${model.events.map(event => `<li>
-          <div class="event-meta"><b class="category category--${categoryStyles[event.category] ?? 'other'}">${esc(event.category)}</b><span>${esc(event.timeBasis || '原文未注明日期')}</span></div>
-          <p>${esc(event.summary)}</p><q>${esc(event.quote)}</q>
-        </li>`).join('')}</ul>
+        <ul class="audit-list audit-event-list">${model.events.map((event, idx) => {
+          const style = categoryStyles[event.category] ?? 'other';
+          const verdict = categoryVerdict[event.category] ?? '';
+          return `<li class="audit-event-card" data-audit-idx="${idx}" tabindex="0">
+            <div class="event-meta"><b class="category category--${style}">${esc(event.category)}</b><span>${esc(event.timeBasis || '原文未注明日期')}</span></div>
+            <p>${esc(event.summary)}</p><q>${esc(event.quote)}</q>
+            ${verdict ? `<span class="audit-verdict audit-verdict--${style}">${verdict}</span>` : ''}
+          </li>`;
+        }).join('')}</ul>
         <h3>编辑复核</h3><ul>${notes.map(note => `<li>${esc(note)}</li>`).join('')}</ul>
       </details>
     </section>
     <section class="audit-method surface">
-      <h2>专属世界线怎样使用知乎</h2>
-      <p>系统检索两个选择的知乎材料，通过知乎直答提取有原文支持的节点。系统逐字核对引文。实际返回检索候选时，页面标明来源和材料状态。</p>
+      <h2>「后来呢」怎样使用知乎开放平台</h2>
+      <p>系统并行检索多条选择的知乎真实亲历，通过知乎直答（zhida-fast-1p5）区分「亲历 / 建议 / 设想」并逐字核对引文。离线或仅返回检索候选时，页面如实标明来源与材料状态。</p>
       <a class="back" href="#/custom">试着提出自己的问题 →</a>
     </section>
   </div>`;

@@ -143,6 +143,8 @@ summary { min-height: 44px; padding-block: 10px; color: var(--ink-secondary); fo
 }
 .lane-0 { --lane-ink: var(--zhihu-hover); --lane-bg: var(--surface-blue); --lane-line: var(--zhihu-border); }
 .lane-1 { --lane-ink: var(--teal-hover); --lane-bg: var(--surface-teal); --lane-line: var(--teal-border); }
+.lane-2 { --lane-ink: #8a4b00; --lane-bg: #fff6e8; --lane-line: #f0cf99; }
+.lane-3 { --lane-ink: #533696; --lane-bg: #f3f0ff; --lane-line: #cfc2f5; }
 #notice:not(:empty) {
   position: fixed;
   bottom: max(14px, env(safe-area-inset-bottom));
@@ -168,7 +170,7 @@ dialog form { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-en
 @media (max-width: 550px) {
   :root { --scroll-offset: 108px; }
   .masthead { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 0 5px; }
-  .masthead nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .masthead nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .masthead nav a { min-height: 42px; padding-inline: 4px; font-size: var(--small); }
   .page-head > div { flex-basis: 100%; }
 }

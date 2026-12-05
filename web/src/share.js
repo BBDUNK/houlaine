@@ -11,10 +11,10 @@ export async function copyInvitation(invitation, device) {
 
 export async function shareQuestion(question, location, device) {
   const url = location.origin + location.pathname + questionLink(question.id);
-  const text = question.title + '\n你最想知道哪条路的后来？打开选一条。';
+  const text = `《后来呢》${question.title}\n你最想知道哪条路的后来？打开选一颗星球着陆看看。`;
   if (typeof device.share === 'function') {
     try {
-      await device.share({ title: '回到未来', text, url });
+      await device.share({ title: '后来呢', text, url });
       return { status: 'shared' };
     } catch (error) {
       if (error.name === 'AbortError') return { status: 'cancelled' };

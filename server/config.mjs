@@ -11,7 +11,8 @@ export const config = {
   host: process.env.HOST ?? '127.0.0.1',
   port: integer('PORT', 8787, 1, 65535),
   transport,
-  perMinute: integer('WORLDLINE_PER_MINUTE', 5, 1, 60),
+  trustProxy: process.env.TRUST_PROXY === '1',
+  perMinute: integer('WORLDLINE_PER_MINUTE', 12, 1, 120),
   cacheSize: integer('WORLDLINE_CACHE_SIZE', 64, 1, 500),
   cacheMs: integer('WORLDLINE_CACHE_SECONDS', 3600, 60, 86400) * 1000,
   dailyModel: integer('WORLDLINE_DAILY_MODEL', 68, 0, 100)

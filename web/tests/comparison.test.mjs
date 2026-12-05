@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { compareJourneys } from '../src/comparison.js';
+import { alternativeForGap, compareJourneys } from '../src/comparison.js';
 import { comparisonLink, parseHash, plazaLink } from '../src/router.js';
 import { advance, atChoice, forReading, reading } from '../src/store.js';
+import { flightSteps, randomFlightSelections } from '../src/flight.js';
 
 const questions = JSON.parse(readFileSync(new URL('../public/data/worldlines.json', import.meta.url))).worldlines.map(forReading);
 const question = id => questions.find(item => item.id === id);
@@ -24,10 +25,13 @@ test('crossing from any scene starts the other route at its first scene', () => 
   }
 });
 
-test('default comparisons favor authors who describe the outcome', () => {
+test('default comparisons support 2, 3, and 4 parallel worldlines and favor authors who describe the outcome', () => {
+  assert.ok(questions.length >= 13);
+  assert.ok(questions.some(q => q.routes.length === 3));
+  assert.ok(questions.some(q => q.routes.length === 4));
   for (const item of questions) {
     const { lanes, stages } = compareJourneys(item, selections());
-    assert.equal(lanes.length, 2, item.id);
+    assert.equal(lanes.length, item.routes.length, item.id);
     assert.equal(stages.at(-1).label, '后来怎样');
     assert.ok(stages.at(-1).scenes.every(Boolean), item.id);
     for (const [index, { narrator }] of lanes.entries()) {
@@ -35,6 +39,22 @@ test('default comparisons favor authors who describe the outcome', () => {
       assert.deepEqual(displayed, narrator.scenes, item.id);
     }
   }
+});
+
+test('multi-thread _lanes narrows 4-thread worldline cleanly and 4-step Kanshan setup works', () => {
+  const quad = question('grad-four-paths');
+  const { lanes, allLanes } = compareJourneys(quad, selections({ _lanes: 'direct-tech,civil-entry' }));
+  assert.equal(allLanes.length, 4);
+  assert.equal(lanes.length, 2);
+  assert.deepEqual(lanes.map(l => l.route.id), ['direct-tech', 'civil-entry']);
+  assert.equal(flightSteps.length, 4);
+  const rand = randomFlightSelections();
+  assert.deepEqual(Object.keys(rand), ['childhood', 'fork', 'accessory', 'persona']);
+  const item = question('study-domestic-vs-abroad');
+  const { lanes: dualLanes, stages } = compareJourneys(item, selections({ 'study-domestic': 'chem-grad', 'study-abroad': 'malaya-media' }));
+  const turning = stages.find(s => s.label === '遇到转折时');
+  const alt = alternativeForGap(dualLanes[1].route, dualLanes[1].narrator, turning, dualLanes[1].outcome);
+  assert.ok(alt && alt.id !== 'malaya-media');
 });
 
 test('choosing a different narrator keeps their gaps on that same life story', () => {
