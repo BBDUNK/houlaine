@@ -98,8 +98,4 @@
 }
 @media (prefers-reduced-motion:reduce){.scene-companion{transition:none}}
 :root[data-kanshan-motion="off"] .scene-companion{transition:none}
-@media (prefers-color-scheme:dark){
- .galaxy-stage{background:radial-gradient(ellipse at 48% 49%,#253956,#152940 85%);color:#8eb7dc}
- .scene-planet-button{color:#dbeafb}
- .scene-planet-button[aria-pressed=true]{color:#145393;background:#eef7ff}
-}
+

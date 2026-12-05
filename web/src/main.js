@@ -21,6 +21,8 @@ import './styles/courses.css';
 import './styles/visual-scenes.css';
 import './styles/kanshan-motion.css';
 import './styles/visual-language.css';
+import './styles/reader-revision.css';
+import {createReaderContinue} from './readerContinue.js';
 import {createKanshanMotion} from './kanshanMotion.js';
 import {bindGalaxyScenes} from './views/galaxyScene.js';
 import { branchLink, comparisonLink, parseHash, plazaLink, questionLink, readingLink } from './router.js';
@@ -29,7 +31,7 @@ import { copyInvitation, shareQuestion } from './share.js';
 import { askZhihu, generateWorldline, generationAvailable, loadPrivateSamples } from './api.js';
 import { plazaResults, plazaView } from './views/plazaView.js';
 import { answersView } from './views/discoveryCards.js';
-import { companionView, journeyEntryView, journeyMapView, journeyTone, journeyView, setupView } from './views/journeyView.js';
+import { journeyEntryView, journeyMapView, journeyTone, journeyView, setupView } from './views/journeyView.js';
 import { orbitView } from './views/orbitView.js';
 import { categories, formats, genders, makeCatalog, threadModes } from './discovery.js';
 import { chooseFlightOption, flightSteps, loadFlight, optionsForStep, saveFlight } from './flight.js';
@@ -74,7 +76,7 @@ function readyDestination(link) {
   if (!item || !['answers','question'].includes(route.page) || !route.person) return null;
   return carryFor(catalog,item,route.via,route.from,route.person) ? {route,item} : null;
 }
-function enterEvidence(link) {
+function enterEvidence(link, anchor=link) {
   const ready = readyDestination(link);
   if (!ready) { showNotice('这条连接暂时缺少可核实的原文，留在当前页。'); return; }
   const forgettable = !flight.stops.some(stop=>stop.id===ready.item.id);
@@ -83,7 +85,7 @@ function enterEvidence(link) {
     location.hash = link.hash;
     return;
   }
-  motion.run({ready:true,href:link.hash,title:ready.item.title,selections:flight.selections,anchor:link,
+  motion.run({ready:true,href:link.hash,title:ready.item.title,selections:flight.selections,anchor,
     commit:href=>{ arriving = true; explicitTrailChoice = true; location.hash = href; }});
 }
 let orbitReading = {};
@@ -97,6 +99,25 @@ let mapLocation, mapSignature, explicitTrailChoice = false, pendingAccordion;
 let hotData={}, fixedHot=[], randomPending=false, navigationSection='journey';
 const ask={phase:'idle',input:'',about:'',request:null};
 let pendingLiveSearch=null, askCooldownTimer=0, askCooldownUntil=0;
+const readerContinue = createReaderContinue({
+  getCatalog:()=>catalog, getFlight:()=>flight, hash:()=>location.hash,
+  search:askZhihu, importSample,
+  onRateLimit:noteAskCooldown, cooldown:()=>askCooldownUntil>Date.now(),
+  enter:(href,element)=>enterEvidence({hash:href},element),
+});
+function noteAskCooldown(error,problem){
+  if(error.status===429 && (error.retryAfter || error.code==='request_busy' || !error.code)){
+    askCooldownUntil=Date.now()+1000*(error.retryAfter??4);
+    ask.backoffMessage=problem;
+  }
+}
+function importSample(raw){
+  const saved=saveSample(raw);
+  if(!saved)throw Error('取得了知乎材料，但新样本未通过校验。');
+  const [item]=makeCatalog([],[sampleAsCollection(saved)]);
+  catalog=[...catalog.filter(row=>row.id!==item.id),item];
+  return item;
+}
 const savedSamples=()=>catalog?.filter(item=>item.isPrivateImport)??[];
 const emptyFilters = { query: '', category: '', threads: '', format: '', gender: '', sort: '' };
 let filters = { ...emptyFilters };
@@ -191,7 +212,7 @@ function draw(moveFocus = true, fromPortrait) {
     ? { ...question, href: branch ? questionLink(question.id) + '/' + encodeURIComponent(branch) : questionLink(question.id), kind: 'galaxy' }
     : ['question', 'compare'].includes(page) ? question : ['orbit', 'answers'].includes(page) ? collection : null;
   if (page === 'home') {
-    main.innerHTML = journeyEntryView();
+    main.innerHTML = journeyEntryView(flight,catalog);
     title = '首页';
   }
   if (page === 'recommendations') {
@@ -305,6 +326,7 @@ function draw(moveFocus = true, fromPortrait) {
   loadOpenedAnswers(main);
   renderedLocation = locationKey();
   renderedHash=location.hash;
+  readerContinue.bind(main.querySelector('[data-reader-end]'));
 }
 
 function setReadingHistory(next, push = false, keepStop = false) {
@@ -330,11 +352,15 @@ function navigate(moveFocus, saved) {
     ? main.querySelector('.journey-entry-portrait .voyager')?.getBoundingClientRect() : previousPage === 'setup' && route.page === 'recommendations'
       ? main.querySelector('.companion-portrait .voyager')?.getBoundingClientRect() : previousPage === 'random' && ['question','answers'].includes(route.page)
         ? main.querySelector('.random-voyager .voyager')?.getBoundingClientRect() : null;
-  if (route.page === 'setup' && previousPage !== 'setup') {
-    flight.step = 0;
-    flight.done = false;
-    flight.selections = {};
+  if (route.page === 'setup' && route.edit) {
+    flight.step=0;
+    flight.done=false;
+    flight.selections={};
     saveFlight(flight);
+    history.replaceState(history.state,'','#/setup');
+  } else if (route.page === 'setup' && flight.done) {
+    location.replace('#/journey');
+    return;
   }
   if (route.page === 'home' || route.page === 'recommendations' && previousPage !== 'recommendations') {
     resetTrail(flight);
@@ -635,12 +661,17 @@ async function onAction(event) {
     draw();
     return;
   }
-  if (action === 'journey-edit') {
-    flight.step = 0;
-    saveFlight(flight);
-    location.hash = '#/setup';
+  if (action === 'journey-edit') {location.hash='#/setup?edit=1';return;}
+  if (action === 'journey-select' && page==='setup') {
+    const stage=flightSteps[flight.step];
+    if(stage&&chooseFlightOption(flight.selections,stage,button.dataset.value)){
+      flight.step+=1;
+      drawJourneyStep();
+    }
     return;
   }
+  if (action === 'reader-continue') {readerContinue.start(true);return;}
+  if (action === 'reader-stay') {readerContinue.stop(true);motion.cancel({restoreFocus:true});return;}
   if(action==='ask-cancel'){
     ask.request?.abort(); ask.request=null;
     Object.assign(ask,{phase:'cancelled',analyzing:false});
@@ -1049,10 +1080,7 @@ async function runAsk(input,remoteOnly=false) {
     if(ask.request!==request)return;
     const problem=error.name==='AbortError'?'这次等知乎回复超时了。可以重试，问题会保留。':String(error.message).slice(0,180);
     Object.assign(ask,{phase:'error',error:problem,analyzing:false});
-    if(error.status===429 && (error.retryAfter || error.code==='request_busy' || !error.code)){
-      askCooldownUntil=Date.now()+1000*(error.retryAfter??4);
-      ask.backoffMessage=problem;
-    }
+    noteAskCooldown(error,problem);
     showAskResult();refreshAskCooldown();
   }finally{clearTimeout(timer);if(ask.request===request)ask.request=null;}
 }
@@ -1068,15 +1096,6 @@ async function onSubmit(event) {
   if(event.target.id==='ask-form'){
     event.preventDefault();
     await runAsk(event.target.elements.question.value);
-    return;
-  }
-  if (event.target.id === 'journey-form') {
-    event.preventDefault();
-    const stage = flightSteps[flight.step];
-    const value = event.target.elements.experience.value;
-    if (!stage || !chooseFlightOption(flight.selections,stage,value)) return;
-    flight.step += 1;
-    drawJourneyStep();
     return;
   }
   if (event.target.id === 'flight-note-form') {
@@ -1161,7 +1180,7 @@ async function start() {
     revealShell();
     navigate(false, history.state?.houlaineReading);
     const syncHistory = () => {
-      if (locationKey() !== renderedLocation) { rememberScroll(); motion.cancel(); navigate(true, history.state?.houlaineReading); }
+      if (locationKey() !== renderedLocation) { rememberScroll(); readerContinue.stop(); motion.cancel(); navigate(true, history.state?.houlaineReading); }
     };
     window.addEventListener('hashchange', syncHistory);
     window.addEventListener('popstate', syncHistory);
@@ -1169,11 +1188,12 @@ async function start() {
     main.addEventListener('galaxy-hop',event=>motion.move(event.target.closest('[data-galaxy-scene]')?.querySelector('[data-motion-character]'),'hop'));
     const motionPref=document.querySelector('#motion-preference');
     if(motionPref)motion.bindPreference(motionPref);
-    window.addEventListener('scroll',rememberScroll,{passive:true});
+    window.addEventListener('scroll',()=>{rememberScroll();readerContinue.scroll();},{passive:true});
     journeyMap.addEventListener('click',rememberScroll);
     window.addEventListener('resize', positionMapCompanion);
     bindAnswerReaders(main);
     main.addEventListener('click', onAction);
+    main.addEventListener('click',event=>{if(event.target.closest('.reader-report')){readerContinue.stop();motion.cancel();}},true);
     journeyMap.addEventListener('click', resetAtBase);
     main.addEventListener('submit', onSubmit);
     main.addEventListener('change', event => {
@@ -1188,18 +1208,7 @@ async function start() {
       }
       const form = event.target.form;
       if (form?.id === 'plaza-filters' && event.target.tagName === 'SELECT') updateFilters(form);
-      if (form?.id === 'journey-form' && event.target.name === 'experience') {
-        const stage = flightSteps[flight.step];
-        const option = optionsForStep(stage,flight.selections).find(item => item.id === event.target.value);
-        if (!option) return;
-        chooseFlightOption(flight.selections,stage,option.id);
-        saveFlight(flight);
-        if(!stage.slot){ main.querySelector('#equipment-status').textContent='已选择'+option.label; return; }
-        const preview = main.querySelector('#companion-preview');
-        preview.innerHTML = companionView(flight.selections);
-        preview.dataset.equipped = stage.id;
-        main.querySelector('#equipment-status').textContent = '已装备' + option.gear;
-      }
+
     });
     main.addEventListener('mouseover', event => {
       const card = event.target.closest('.audit-event-card');

@@ -29,8 +29,9 @@ test('new samples survive reload and keep a canonical reader URL, with no raw qu
  assert.equal(branchLink(item),'#/answers/live-111/discussion');
  assert.equal(saveSample({...sample,answers:[{...sample.answers[0],url:'https://www.zhihu.com/question/333/answer/44'}]},storage),null);
  const page=answersView(item,'discussion','22',null,{catalog:[item]});
- assert.match(page,/继续追问/);
- assert.match(page,/阅读知乎原答全文/);
+ assert.match(page,/reader-continue/);
+ assert.equal((page.match(/>知乎原文</g)||[]).length,1);
+ assert.doesNotMatch(page,/阅读知乎原答全文|查看依据/);
  assert.match(page,/AI 分析/);
 });
 test('only the confirmed nothing-found state offers asking on Zhihu',()=>{
@@ -55,7 +56,7 @@ test('the Bitcoin follow-up shows just one galaxy that goes straight to answer a
  const matched=askView({...state,phase:'local',items:[item,groups[1]]},{catalog:groups});
  assert.equal((matched.match(/class="journey-suggestion surface compact-galaxy"/g)??[]).length,1);
  assert.doesNotMatch(matched,/可直接追问|复仇者联盟/);
- assert.match(matched,/不是这题？继续查知乎/);
+ assert.match(matched,/查更多知乎回答/);
 });
 test('a follow-up retains its original branch; unknown titles do not create fake galaxy links',()=>{
  const topic={id:'topic1',format:'answers',title:'熟悉的问题？',branches:[

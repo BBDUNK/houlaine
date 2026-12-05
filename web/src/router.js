@@ -3,6 +3,7 @@ export function parseHash(hash) {
   if (['#/journey', '#/journey/recommendations'].includes(hash)) return { page: 'recommendations' };
   if (hash === '#/random') return { page: 'random' };
   if (hash === '#/setup') return { page: 'setup' };
+  if (hash === '#/setup?edit=1') return { page: 'setup', edit:true };
   if (hash === '#/report') return { page:'report' };
   if (hash === '#/audit') return { page: 'audit' };
   if (hash === '#/custom') return { page: 'custom' };

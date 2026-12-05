@@ -2,7 +2,7 @@ import {companionFigure} from './views/companionView.js';
 import {esc} from './views/common.js';
 
 export const WORMHOLE_DURATION = 780;
-const preferenceKey = 'zhitu-motion-enabled-v1';
+const preferenceKey = 'zhitu-motion-enabled-v2';
 const easing = 'cubic-bezier(.22,.72,.2,1)';
 const actionMotion = Object.freeze({
   idle:[800,['translateY(0)','translateY(-3px)','translateY(0)']],
@@ -141,7 +141,7 @@ export function createKanshanMotion(options = {}) {
     for(const [button,handler] of preferences){
       if(!button.isConnected){button.removeEventListener('click',handler);preferences.delete(button);continue;}
       button.setAttribute('aria-pressed',String(enabled));
-      button.textContent=enabled?'旅途动画：开':'旅途动画：关';
+      button.setAttribute('aria-label','旅途动画');
       button.title=motionQuery?.matches?'系统已启用减少动态效果':'打开或关闭旅途动画';
     }
   }

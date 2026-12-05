@@ -12,19 +12,19 @@ const ensureMemo=(map,key,load)=>{
  }
  return map.get(key);
 };
-export function answerReader({url,hint,author,excerpt,count,guide,guideLabel='AI 整理'}) {
+export function answerReader({url,hint,author,excerpt,count,guide,guideLabel='AI 整理',quiet=false}) {
  const ref=sourceRef(url);
  const exact=ref?.id;
  const label=ref?.qid?'阅读知乎原答全文':'阅读知乎原文全文';
  const withheld=['2112550755710269093','2111811602169193812'].includes(ref?.qid);
  const quote=withheld?'':Array.from(excerpt??'').slice(0,24).join('');
- return `<section class="answer-reader" data-source="${esc(exact?ref.url:'')}" data-hint="${esc(hint)}" data-author="${esc(author)}" data-known-votes="${countOf(count)!==null}">
+ return `<section class="answer-reader" data-source="${esc(exact?ref.url:'')}" data-hint="${esc(hint)}" data-author="${esc(author)}" data-quiet="${quiet}" data-known-votes="${countOf(count)!==null}">
    ${guide?.length?`<div class="answer-guide">${guide.map(p=>`<p class="story-text">${esc(p)}</p>`).join('')}
-      ${quote?`<details class="compact-evidence"><summary>原文依据</summary><blockquote>${esc(quote)}…</blockquote></details>`:''}
-      <div class="compact-sources"><span>${esc(guideLabel)}</span>${sourceLink(ref?.url,label)}</div></div>`:''}
+      ${!quiet&&quote?`<details class="compact-evidence"><summary>原文依据</summary><blockquote>${esc(quote)}…</blockquote></details>`:''}
+      ${quiet?'':`<div class="compact-sources"><span>${esc(guideLabel)}</span>${sourceLink(ref?.url,label)}</div>`}</div>`:''}
    <div class="answer-original"${guide?.length?' hidden':''}>
     ${exact?`<blockquote class="answer-original-quote"${quote?'':' hidden'}>${esc(quote)}${quote?'…':''}</blockquote>
-    <p class="answer-original-note">${quote?'原帖摘录 · 非全文':'在知乎查看完整原帖'}</p>${sourceLink(ref.url,label)}`:'<p class="answer-original-note">暂未取得可核实的原帖。</p>'}
+    <p class="answer-original-note">${quote?'原帖摘录 · 非全文':'在知乎查看完整原帖'}</p>${quiet?'':sourceLink(ref.url,label)}`:'<p class="answer-original-note">暂未取得可核实的原帖。</p>'}
    </div>
    <div class="answer-analysis" hidden></div>
    ${exact&&!withheld?'<button type="button" class="secondary answer-mode">AI 分析</button>':''}
@@ -101,7 +101,7 @@ export function bindAnswerReaders(root){
    if(!Array.isArray(result.paragraphs)||!result.comment)throw Error('知乎未返回可用的分析。');
    output.innerHTML=`<p class="answer-original-note">AI 分析 · 基于知乎可取得的原帖材料</p>
      ${result.paragraphs.map(p=>`<p class="story-text">${esc(p)}</p>`).join('')}
-     ${result.evidence?`<details class="compact-evidence"><summary>原文依据</summary><blockquote>${esc(result.evidence)}</blockquote></details>`:''}
+     ${panel.dataset.quiet!=='true'&&result.evidence?`<details class="compact-evidence"><summary>原文依据</summary><blockquote>${esc(result.evidence)}</blockquote></details>`:''}
      <p class="answer-comment"><strong>AI 短评</strong> ${esc(result.comment)}</p>`;
    panel.dataset.generated='true';
    patchVotes(panel,result.voteUpCount);

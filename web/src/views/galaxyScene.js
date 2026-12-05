@@ -100,5 +100,5 @@ export function readerTrail(trail=[],cursor,currentItem) {
  const visited=open.filter(stop=>stop.kind==='galaxy'&&stop.symbol!=='route'&&/^#\/(?:w|answers|network)\//.test(stop.href)).slice(-5);
  if(!visited.length)return '';
  const last=visited.at(-1)?.id===currentItem?.id?visited.at(-1):null;
- return `<aside class="scene-trail" aria-label="刚刚走过的问题"><h2>我的来路</h2><ol>${visited.map(row=>`<li>${row===last?`<span aria-current="location">${esc(row.title)}</span>`:`<a href="${esc(row.href)}">${esc(row.title)}</a>`}</li>`).join('')}</ol><a class="scene-trail-report" href="#/report">查看探索报告 <span aria-hidden="true">→</span></a></aside>`;
+ return `<aside class="scene-trail" aria-label="刚刚走过的问题"><h2>我的来路</h2><ol>${visited.map(row=>`<li>${row===last?`<span aria-current="location">${esc(row.title)}</span>`:`<a href="${esc(row.href)}">${esc(row.title)}</a>`}</li>`).join('')}</ol></aside>`;
 }

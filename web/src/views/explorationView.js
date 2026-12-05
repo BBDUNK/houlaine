@@ -1,46 +1,26 @@
 import {esc, sourceLink} from './common.js';
-import {choicesFrom,continuationLink,publicSource,pathDifference} from '../exploration.js';
+import {pathDifference} from '../exploration.js';
 import {stepControls} from './stepControls.js';
 
-export function stateSummary(person,ctx) {
- const url=publicSource(person);
- if(!ctx||!url)return '';
- const fields=[['起点',ctx.start],['选择',ctx.choice],[ctx.kind==='outcome'?'后来':ctx.kind==='advice'?'建议':'取舍',ctx.end]].filter(([,value])=>value);
- return `<aside class="exploration-state" aria-label="这段经历的起点和后来">
-  <dl>${fields.map(([key,value])=>`<div><dt>${key}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
-  <details><summary>查看依据</summary>${[...new Set([ctx.startQuote,ctx.endQuote,ctx.quote].filter(Boolean))].map(q=>`<blockquote>${esc(q)}</blockquote>`).join('')}${sourceLink(url,'查看知乎原帖')}</details></aside>`;
+export function readerEnd() {
+ return `<footer class="reader-end" data-reader-end>
+   <div class="reader-next-actions">
+     <button type="button" class="primary" data-action="reader-continue">前往下一个问题</button>
+     <button type="button" class="text-button" data-action="reader-stay" hidden>留在这一篇</button>
+   </div>
+   <p role="status" data-reader-status hidden></p>
+   <ul data-reader-sources hidden></ul>
+   <a class="text-button" data-reader-manual hidden>我想自己追问</a>
+   <a class="text-button reader-report" href="#/report">结束旅途，生成探索报告</a>
+ </footer>`;
 }
-export function evidencePair(edge) {
- return `<div class="exploration-option-reason"><strong>${edge.kind==='state_match'?'处境接续':'相关取舍'}</strong> <span>${edge.target.provenance==='live'?'知乎实时检索':'已有精选'}</span>
- <p>${esc(edge.reason)}</p><details><summary>看两端的原文依据</summary>
-  <p>上篇：${sourceLink(edge.origin.source,edge.origin.author??'原帖')}「${esc(edge.origin.end.evidence)}」</p>
-  <p>下篇：${sourceLink(edge.target.source,edge.target.author??'原帖')}「${esc(edge.target.start.evidence)}」</p></details></div>`;
-}
-export function nextEvidenceCards(edges){
- if(!edges.length)return '<p class="compact-no-next">已有材料还不能支撑下一站。你可以去知乎继续找，或换一个答主。</p>';
- return `<ul class="exploration-choices" aria-label="有依据的下一问题">${edges.map(edge=>`<li class="exploration-option">
- <a class="exploration-option-link" href="${esc(edge.href)}" data-evidence-next data-journey-stop="${esc(edge.id)}"><span class="evidence-gate" aria-hidden="true"><i></i><i></i></span><strong>${esc(edge.title)}</strong><span aria-hidden="true">›</span></a>
- ${evidencePair(edge)}</li>`).join('')}</ul>`;
-}
-export function whyThisFollows(carry) {
- if(!carry)return '';
- return `<aside class="exploration-carry"><strong>${carry.edge.kind==='state_match'?'接过来的处境':'从上一题延伸：相关取舍'}</strong>
-  <p>${esc(carry.origin.end.description)}</p>${evidencePair(carry.edge)}</aside>`;
-}
-export function continuationView(item,branch,person,state,options={}){
- const edges=choicesFrom(item,person,options.catalog??[],options.visited??[]);
- const suggested=state?.nextQuestion;
- const search=continuationLink(item,person,branch.id,suggested);
+
+export function continuationView(item,branch,person,state,options={}) {
  return `<section class="compact-topic compact-chooser">
    ${stepControls(options.nav,options.readerHref)}
-   <header class="page-head"><p class="visual-kicker">下一站 · 知识接续</p><h1>从这篇回答，继续探索</h1><p>下一站由两篇知乎材料的依据连接，不是对你未来的预测。</p></header>
-   ${stateSummary(person,state)}
-   ${nextEvidenceCards(edges)}
-   <div class="compact-return button-row">
-    <a class="secondary" href="${esc(options.backHref)}">返回上一个问题</a>
-    <a class="text-button" href="${esc(search)}"${suggested?' data-live-transition':''}>${state?.end?'去知乎找相近处境':'自己写下一个问题'}</a>
-    <a class="text-button" href="#/report">生成探索报告</a>
-   </div>
+   <header class="page-head"><h1>${esc(item.title)}</h1></header>
+   <a class="text-button" href="${esc(options.readerHref)}">回到刚才的回答</a>
+   ${readerEnd()}
  </section>`;
 }
 const list=(rows,tag='visited')=>rows.length?`<ol class="exploration-history">${rows.map((row,i)=>`<li id="${tag}-${i}" tabindex="-1"><a href="${esc(row.href)}">${esc(row.title)}</a><strong>${esc(row.author)}</strong>${row.outcome?`<p>${row.kind==='outcome'?'后来：':'取舍：'}${esc(row.outcome)}</p>`:''}

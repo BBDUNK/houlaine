@@ -4,11 +4,13 @@ import {interestStarters} from '../src/interestStarters.js';
 import {journeyEntryView,journeyView} from '../src/views/journeyView.js';
 import {askView} from '../src/views/askView.js';
 
-test('personal journey appears above the mascot along with free-form real search',()=>{
+test('homepage offers direct real search and resumes the saved profile',()=>{
  const html=journeyEntryView();
- assert.ok(html.includes('用知乎开始探索'));
- assert.ok(html.indexOf('了解自己可能遇到的问题')<html.indexOf('journey-entry-stage'));
+ assert.ok(html.includes('去知乎找答案'));
+ assert.ok(html.indexOf('了解自己可能遇到的问题')>html.indexOf('journey-entry-stage'));
  assert.match(html,/#\/setup/);
+ assert.match(journeyEntryView({done:true}),/href="#\/journey">了解自己/);
+ assert.doesNotMatch(html,/报告|浏览已有问题/);
 });
 test('age, upbringing and current situation determine local prompts without exposing profile fields',()=>{
  const a=interestStarters({age:'18-24',childhood:'rural',fork:'first-job'});

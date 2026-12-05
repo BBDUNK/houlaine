@@ -36,7 +36,7 @@ export function indexExperiences(catalog) {
   authorsOf(branch).flatMap(person=>{const value=experienceFor(person,item,branch);return value?[value]:[];})));
  cache.set(catalog,out);return out;
 }
-function readerHref(x){
+export function readerHref(x){
  const href=branchLink(x.item,x.branchId);
  if(x.item.format==='answers')return branchLink(x.item,x.branchId,null,x.personId);
  return href+'?'+new URLSearchParams({person:x.personId});

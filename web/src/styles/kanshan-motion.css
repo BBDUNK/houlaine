@@ -91,10 +91,7 @@
 .kanshan-wormhole-controls button:focus-visible { outline:2px solid var(--focus,#005ddd);outline-offset:2px; }
 [data-kanshan-motion="off"] .kanshan-wormhole * { animation:none!important; }
 @media (prefers-reduced-motion: reduce) { .kanshan-wormhole, .kanshan-wormhole * { animation:none!important; } }
-@media (prefers-color-scheme: dark) {
-  .kanshan-wormhole-scene { color:#87bcff;background:radial-gradient(ellipse at 51% 80%,#2b4365,#122239 88%); }
-  .kanshan-wormhole-gate i { border-color:#83bbff; }
-}
+
 @keyframes kanshan-panel-in { from { opacity:0; transform:translateY(8px); } }
 @keyframes kanshan-gate-enter {
   0%,12%,63%,100% { opacity:0;transform:rotate(-17deg) scale(.72); }

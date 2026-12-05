@@ -130,11 +130,13 @@ export function loadFlight() {
     }));
     if(selections.age && selections.fork && !optionsForStep(flightSteps[2],selections).some(option=>option.id===selections.fork))delete selections.fork;
     const rawStep = Number.isInteger(saved?.step) ? saved.step : 0;
-    const step = Math.min(flightSteps.length, Math.max(0, rawStep));
+    const incomplete = flightSteps.findIndex(stage=>!selections[stage.id]);
+    const done = incomplete < 0 && (saved?.done === true || rawStep >= flightSteps.length);
+    const step = done ? flightSteps.length : Math.min(flightSteps.length-1, Math.max(0, rawStep), incomplete<0?flightSteps.length-1:incomplete);
     const completed = Array.isArray(saved?.completed)
       ? [...new Set(saved.completed.filter(id => ['study-domestic', 'study-abroad'].includes(id)))] : [];
     const stops = Array.isArray(saved?.stops) ? saved.stops : [];
-    return { step, done: saved?.done === true || step === flightSteps.length, selections, completed, stops, trailCursor: stops.some(stop=>stop?.href===saved?.trailCursor) ? saved.trailCursor : null,
+    return { step, done, selections, completed, stops, trailCursor: stops.some(stop=>stop?.href===saved?.trailCursor) ? saved.trailCursor : null,
       note: typeof saved?.note === 'string' ? saved.note.slice(0, 160) : '' };
   } catch {
     return empty;

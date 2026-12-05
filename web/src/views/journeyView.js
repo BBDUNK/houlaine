@@ -15,29 +15,22 @@ export function companionView(selections) {
     <dl class="companion-gear">${gear.map(({ step, option }) => `<div><dt>${step.slot}</dt><dd>${option?.gear ?? '待选择'}</dd></div>`).join('')}</dl>`;
 }
 
-export function journeyEntryView() {
+export function journeyEntryView(flight={}, catalog=[]) {
+  const highlights=['grad-four-paths','study-domestic-vs-abroad','shenzhen-housing','work-vs-postgrad-retry'];
+  const bubbles=highlights.map(id=>catalog.find(item=>item.id===id)).filter(Boolean);
+  if(bubbles.length<4)bubbles.push(...catalog.filter(item=>item.title&&!item.isHot&&!item.isPrivateImport&&!bubbles.includes(item)).slice(0,4-bubbles.length));
   return `<section class="journey-entry surface" aria-labelledby="journey-entry-title">
-    <header class="journey-entry-copy">
-      <p class="visual-kicker">知途 · 私人旅途</p>
-      <h1 id="journey-entry-title">${esc(homeLead)}<span>${esc(homeFocus)}</span></h1>
-      <p>顺着知乎答主的真实经历，看一个答案怎样带出下一个问题。</p>
-    </header>
-    <form id="start-live-exploration" class="journey-live-start" aria-label="开始实时探索">
-      <label for="start-zhihu-question">你现在想问什么？</label>
-      <div><input id="start-zhihu-question" name="question" type="text" minlength="4" maxlength="160" required placeholder="例如：长距离通勤，搬近一点值得吗？">
-      <button type="submit" class="primary">用知乎开始探索</button></div>
-    </form>
-    <div class="journey-personal-entry">
-      <a class="secondary journey-personal-link" href="#/setup">了解自己可能遇到的问题</a>
-      <p>选三个简单选项，先看看有哪些问题适合从现在开始探索。</p>
-    </div>
+    <header class="journey-entry-copy"><h1 id="journey-entry-title">${esc(homeLead)}<span>${esc(homeFocus)}</span></h1></header>
     <div class="journey-entry-stage">
-      <div class="journey-entry-portrait" role="img" aria-label="刘看山">${renderCharacter({})}</div>
+      <div class="journey-entry-portrait" role="img" aria-label="刘看山">${companionFigure(flight.selections, 'home')}</div>
+      ${bubbles.map((topic,i)=>`<a class="home-question-bubble home-question-bubble--${i}" href="${esc(branchLink(topic))}"><span>${esc(topic.title)}</span></a>`).join('')}
     </div>
-    <div class="journey-home-actions journey-live-secondary">
-      <a class="secondary journey-entry-action" href="#/report">我的探索报告</a><a class="text-button" href="#/plaza">浏览已有问题</a>
-
-    </div>
+    <form id="start-live-exploration" class="journey-live-start" aria-label="开始实时探索">
+      <label class="sr-only" for="start-zhihu-question">你现在想问什么？</label>
+      <div><input id="start-zhihu-question" name="question" type="text" minlength="4" maxlength="160" required placeholder="你现在想问什么？">
+      <button type="submit" class="primary">去知乎找答案</button></div>
+    </form>
+    <a class="secondary journey-personal-link" href="${flight.done?'#/journey':'#/setup'}">了解自己可能遇到的问题</a>
   </section>`;
 }
 
@@ -97,7 +90,7 @@ export function journeyView(flight,catalog=[]) {
    <ul class="interest-starters" aria-label="推荐问题">
     ${starts.map((title,i)=>`<li><a class="journey-suggestion surface interest-starter" href="#/ask" data-start-query="${esc(title)}">${galaxyIcon(tones[i%tones.length])}<span>${esc(title)}<small> · 待检索</small></span><span aria-hidden="true">›</span></a></li>`).join('')}
    </ul>
-   <div class="button-row"><a class="secondary" href="#/setup">${starts.length?'重新选择':'了解自己可能遇到的问题'}</a><a class="text-button" href="#/ask">我自己提问</a></div>
+   <div class="button-row"><a class="secondary" href="${flight.done?'#/setup?edit=1':'#/setup'}">${flight.done?'重新配置':'了解自己可能遇到的问题'}</a><a class="text-button" href="#/ask">我自己提问</a></div>
  </section>`;
 }
 
@@ -128,15 +121,13 @@ export function setupView(flight) {
         <fieldset>
           <legend id="journey-question" tabindex="-1">${stage.prompt}</legend>
           <p class="setup-hint">${stage.detail}</p>
-          <div class="journey-options" role="group" aria-label="${stage.label}选项">${optionsForStep(stage,selections).map(option => `<label class="gear-option">
-            <input type="radio" name="experience" value="${option.id}" ${selections[stage.id] === option.id ? 'checked' : ''} required>
+          <div class="journey-options" role="group" aria-label="${stage.label}选项">${optionsForStep(stage,selections).map(option => `<button type="button" class="gear-option" data-action="journey-select" data-value="${esc(option.id)}"${selections[stage.id]===option.id?' data-selected':''}>
             <span class="option-wearable">${stage.slot?wearable(stage.id, option):'<span class="age-step-symbol" aria-hidden="true"></span>'}</span>
             <span><strong>${option.label}</strong>${option.gear?`<small>${option.gear}</small>`:''}</span>
-          </label>`).join('')}</div>
+          </button>`).join('')}</div>
         </fieldset>
         <div class="setup-actions button-row">
           ${step ? '<button type="button" class="secondary" data-action="journey-previous">上一步</button>' : ''}
-          <button class="primary" type="submit">${step === flightSteps.length - 1 ? '看看我可能感兴趣的问题' : '下一步'} <span aria-hidden="true">→</span></button>
         </div>
       </form>
     </section>

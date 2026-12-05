@@ -41,18 +41,17 @@ export function askView(state, {nav,samples=[],catalog=[],carry=null,selections=
    <section class="ask-panel surface" aria-labelledby="ask-heading">
     <header class="page-head ask-scene-heading"><div><h1 id="ask-heading">${carry?'跟着这个结局继续问':'从知乎回答开始探索'}</h1>
     <p>${carry?'这次会避开已读过的问题。':'先找已有、可核实的知乎内容；不够再实时查找。'}</p></div><div data-motion-character>${renderCharacter(selections,state.phase==='loading'?'search':state.phase==='error'?'error':'idle')}</div></header>
-    ${carry?`<aside class="exploration-carry"><strong>接过来的处境</strong><p>${esc(carry.state.end)}</p>${sourceLink(carry.origin.person.url,'看上一篇原帖')}</aside>`:''}
     <form id="ask-form">
       <label for="ask-question">你想问什么？</label>
       <textarea id="ask-question" name="question" rows="3" maxlength="160" required placeholder="例如：买二手手机，见面验机要检查什么？">${esc(state.input??'')}</textarea>
-      ${destination?`<div class="ask-context-choice"><span id="ask-galaxy-caption">${caption}</span><ul class="compact-galaxies" aria-labelledby="ask-galaxy-caption">${state.resultHref?`<li><a class="compact-galaxy" data-live-ready href="${esc(destination)}">${esc(topic.title)}<span aria-hidden="true"> ›</span></a></li>`:galaxyRow({title:topic.title,href:destination})}</ul>${state.phase==='local'?'<button class="text-button ask-other-search" type="button" data-action="ask-expand-search">不是这题？继续查知乎</button>':''}</div>`:''}
+      ${destination?`<div class="ask-context-choice"><span id="ask-galaxy-caption">${caption}</span><ul class="compact-galaxies" aria-labelledby="ask-galaxy-caption">${state.resultHref?`<li><a class="compact-galaxy" data-live-ready href="${esc(destination)}">${esc(topic.title)}<span aria-hidden="true"> ›</span></a></li>`:galaxyRow({title:topic.title,href:destination})}</ul>${state.phase==='local'?'<button class="text-button ask-other-search" type="button" data-action="ask-expand-search">查更多知乎回答</button>':''}</div>`:''}
       <p class="ask-privacy">搜索内容会发给知乎，请勿输入手机号、住址等个人信息。</p>
       <button id="ask-submit" class="primary" type="submit"${(state.phase==='loading'||state.analyzing)?' disabled aria-busy="true"':state.retrySeconds>0?' disabled':''}>${(state.phase==='loading'||state.analyzing)?'正在查找…':state.retrySeconds>0?'等 '+state.retrySeconds+' 秒再查':'查找回答'}</button>
       ${state.phase==='loading'||state.analyzing?'<button class="secondary" type="button" data-action="ask-cancel">停止等待</button>':''}
     </form>
     ${state.phase==='idle'&&!state.about? `<div class="ask-examples" aria-label="示例问题">${examples.map(q=>`<button type="button" class="secondary" data-action="ask-example" data-value="${esc(q)}">${esc(q)}</button>`).join('')}</div>`:''}
     <div id="ask-result" tabindex="-1">${resultView(state)}</div>
-    ${carry?`<div class="button-row ask-after-actions">${returnHref?`<a class="text-button" href="${esc(returnHref)}">回到刚才的回答</a>`:''}<a class="text-button exploration-report-link" href="#/report">生成探索报告</a></div>`:''}
+    ${carry?`<div class="button-row ask-after-actions">${returnHref?`<a class="text-button" href="${esc(returnHref)}">回到刚才的回答</a>`:''}</div>`:''}
    </section>
    ${!state.live&&!state.about&&samples.some(item=>item.id!==topic?.id)?`<section class="ask-saved" aria-label="我新增的问题"><h2>我新增的问题</h2><ul class="compact-galaxies">${samples.filter(item=>item.id!==topic?.id).map(item=>galaxyRow({title:item.title,href:branchLink(item)})).join('')}</ul></section>`:''}
  </section>`;

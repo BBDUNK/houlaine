@@ -8,8 +8,8 @@ import { parseHash } from '../src/router.js';
 import { homeLead, homeFocus } from '../src/brand.js';
 
 test('only the last four headline characters are assigned highlight text',()=>{
- assert.equal(homeLead,'每一个答案，都是');
- assert.equal(homeFocus,'另一个世界的入口');
+ assert.equal(homeLead,'有答案，就有');
+ assert.equal(homeFocus,'新的问题');
 });
 test('age and childhood filter real options; old choices that become incompatible are cleared',()=>{
  assert.deepEqual(flightSteps.map(x=>x.id),['age','childhood','fork']);
