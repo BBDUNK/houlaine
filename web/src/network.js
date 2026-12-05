@@ -9,7 +9,7 @@ const galaxies = [
         story: [
           '年轻时，Rex 给深圳这段生活设过一个期限。他想先在这里攒些钱，然后回老家买房发展。后来有了孩子，去哪里生活，也变成了孩子在哪里上学、在哪里落户的问题。',
           '写下回答时，他在深圳已经待了十年，两个孩子也在深圳上学。他倾向于继续留下，住房却还没有定下来。他考虑过在深圳继续租房，也提到将来可以去东莞或惠州买房。',
-        ], end: { key: 'housing-undecided', text: '打算留在深圳，两个孩子已在这里上学，住房还没定。' } },
+        ], end: { keys: ['housing-undecided', 'schooling-family'], text: '打算留在深圳，两个孩子已在这里上学，住房还没定。' } },
       { id: 'zmpy', author: 'Zmpy', title: '回县城成家，还是想念深圳的工作机会',
         source: 'https://www.zhihu.com/question/332917869/answer/1023509445',
         start: '在深圳工作五年后回到长沙下辖的县城。',
@@ -54,6 +54,15 @@ const galaxies = [
     ] },
 ];
 
+// Reuse an existing story to exercise a second destination during the interaction pass.
+galaxies.push({
+  id: 'schooling',
+  startKey: 'schooling-family',
+  title: '住在深圳，孩子的上学怎么安排？',
+  tone: 'blue',
+  people: galaxies.find(item => item.id === 'housing').people.filter(person => person.id === 'sanrenxing'),
+});
+
 export function networkContext(route) {
   const galaxy = galaxies.find(item => item.id === route.id);
   if (!galaxy) return null;
@@ -62,5 +71,5 @@ export function networkContext(route) {
   const root = `#/network/${galaxy.id}`;
   const href = person ? `${root}/${person.id}` : root;
   return { galaxy, person, root, href, next: route.next,
-    following: person?.end.key ? galaxies.filter(item => item.startKey === person.end.key) : [] };
+    following: person ? galaxies.filter(item => (person.end.keys ?? [person.end.key]).some(key => key && item.startKey === key)) : [] };
 }

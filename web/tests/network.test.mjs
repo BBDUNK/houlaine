@@ -10,7 +10,7 @@ test('the Shenzhen pilot connects recorded end states to the next galaxy', () =>
   const rex = read(`${networkEntry}/rex/next`);
   assert.equal(rex.next, true);
   assert.equal(rex.href, `${networkEntry}/rex`);
-  assert.deepEqual(rex.following.map(galaxy => galaxy.id), ['housing']);
+  assert.deepEqual(rex.following.map(galaxy => galaxy.id), ['housing', 'schooling']);
   assert.deepEqual(read('#/network/shenzhen/zmpy/next').following, []);
   const housing = read('#/network/housing/xiafeng/next');
   assert.deepEqual(housing.following.map(galaxy => galaxy.id), ['commute']);

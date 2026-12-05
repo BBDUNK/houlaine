@@ -55,6 +55,11 @@ export function current(state) {
   const stop = stateAt(state);
   return { stop, context: getGalaxy(stop.galaxy, stop.person) };
 }
+export function toHash(state) {
+  const stop = stateAt(state);
+  if (!state.active) return '#/';
+  return '#/network/' + stop.galaxy + (stop.person ? '/' + stop.person : '') + (stop.showNext ? '/next' : '');
+}
 export function transition(state, action, target) {
   const { stop, context } = current(state);
   const keep = state.stops.slice(0, -1);
@@ -82,6 +87,6 @@ export function transition(state, action, target) {
 }
 
 export const bridgeCopy = {
-  rex: '孩子已在深圳上学，住处却没定。接着看留在深圳工作的人，后来把家安在哪里。',
+  rex: '孩子已在深圳上学，住处却没定。可以看看其他家庭怎样安排住房或上学。',
   xiafeng: '房子买在惠阳，工作还在深圳。接着看两地生活的人，怎么安排每天的往返。',
 };

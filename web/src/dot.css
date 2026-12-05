@@ -41,3 +41,8 @@ button:focus-visible,a:focus-visible,#dot-question:focus-visible,.dot-next:focus
 .dot-next-option{padding:11px 9px;margin:6px 0 5px;font-weight:650;overflow-wrap:anywhere}
 .dot-next-tag{display:block;font-weight:450;margin-bottom:2px}
 @media(min-width:600px){.dot-main{margin-top:20px}.dot-story{padding:0 52px 24px}.dot-card-button{padding:18px 16px;gap:10px}}
+.dot-choice{max-width:600px;margin:0 auto}
+.dot-bridge,.dot-no-path{font-size:16px;line-height:1.7;margin:0 0 18px;color:#43526b}
+.dot-destinations{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
+.dot-destinations .dot-next-option{margin:0;padding:14px 12px;font-size:16px;min-height:52px}
+.dot-back{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;background:transparent;border:1px solid #cad6eb;border-radius:9px;color:var(--dot-blue);font-size:15px;font-weight:650}

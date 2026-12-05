@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { firstGalaxy, starting, transition as t, current, fromHash, normalize, getGalaxy, sortPeople, vote, sourceUrl } from '../src/dot-route.js';
+import { firstGalaxy, starting, transition as t, current, fromHash, normalize, getGalaxy, sortPeople, vote, sourceUrl, toHash } from '../src/dot-route.js';
 import { renderDot } from '../src/dot-view.js';
 
 const atHome = () => t(starting(), 'enter');
@@ -18,7 +18,7 @@ test('the road hides future questions until the reader reveals them', () => {
   assert.match(renderDot(opened), /还有|回来|还没有定下来/);
   assert.doesNotMatch(renderDot(opened), /data-action="advance"/);
   assert.equal(t(opened, 'advance', 'housing'), opened);
-  assert.match(renderDot(answer(atHome(), 'rex')), /下一站 · 其他答主/);
+  assert.match(renderDot(answer(atHome(), 'rex')), /接下来想看什么/);
   assert.match(renderDot(answer(atHome(), 'rex')), /孩子已在深圳上学，住处却没定/);
 });
 
@@ -56,4 +56,20 @@ test('sort known vote counts descending and preserve missing as unknown', () => 
   assert.equal(sourceUrl(a.source + '?utm_source=zhihu'), a.source);
   assert.equal(sourceUrl('https://www.zhihu.com.example.com/question/1/answer/2'), '');
   assert.equal(sourceUrl('https://name@www.zhihu.com/question/1/answer/2'), '');
+});
+
+test('choice screen is separate and offers either new question or return to the current source galaxy', () => {
+ const reading = t(atHome(), 'pick', 'rex');
+ const chooser = t(reading, 'reveal');
+ assert.equal(toHash(chooser), '#/network/shenzhen/rex/next');
+ assert.doesNotMatch(renderDot(chooser), /dot-story|知乎原答/);
+ assert.match(renderDot(chooser), /data-value="housing"/);
+ assert.match(renderDot(chooser), /data-value="schooling"/);
+ assert.match(renderDot(chooser), /回「深圳去留」换答主/);
+ const school = t(chooser, 'advance', 'schooling');
+ assert.equal(toHash(school), '#/network/schooling');
+ assert.equal(current(t(chooser, 'alternate')).stop.person, null);
+ const homeChoice = answer(toHousing(), 'xiafeng');
+ assert.match(renderDot(homeChoice), /回「住房」换答主/);
+ assert.equal(current(t(homeChoice, 'alternate')).stop.galaxy, 'housing');
 });
