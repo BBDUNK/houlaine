@@ -1,7 +1,7 @@
 # dot 验收版
 
 基线：`demo@3c7223b`。工作只进入 `dot`，不合并、不更新既有 Cloudflare 演示站。
-分支首页和 `#/dot` 进入精简体验。旧的 `#/network/…` 链接定位到新的答主卡。其他旧分享链接依然使用旧界面；不从验收首页提供入口。
+分支首页保留 demo 的完整入口；点「留在深圳，还是回老家？」进入精简阅读。直接链接 `#/dot` 也可进入该体验。旧的 `#/network/…` 链接定位到新的答主卡。其他旧分享链接依然使用旧界面；不从验收首页提供入口。
 
 ## 路线
 
@@ -28,7 +28,7 @@ npm run build
 npm start
 ```
 
-纯 HTML 预览：`node pipeline/dot-preview.mjs /tmp/dot-preview.html`。它只包含与该路线有关的界面和样本，不包含旧站或任何凭据。
+单文件开发样例（不是完整验收站，不用于线上预览）：`node pipeline/dot-preview.mjs /tmp/dot-preview.html`。它只包含与该路线有关的界面和样本，不包含旧站或任何凭据。
 
 ## 第二步：独立选路页
 

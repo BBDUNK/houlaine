@@ -57,7 +57,7 @@ export function current(state) {
 }
 export function toHash(state) {
   const stop = stateAt(state);
-  if (!state.active) return '#/';
+  if (!state.active) return '#/dot';
   return '#/network/' + stop.galaxy + (stop.person ? '/' + stop.person : '') + (stop.showNext ? '/next' : '');
 }
 export function transition(state, action, target) {

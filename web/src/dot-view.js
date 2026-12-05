@@ -15,7 +15,7 @@ export function renderDot(state, snapshot = {}) {
     return i < state.stops.length - 1 ? `<button type="button" data-action="back" data-value="${i}">${label}</button><span aria-hidden="true">›</span>`
       : `<span aria-current="step">${label}</span>`;
   }).join('') + '</nav>';
-  const shell = (body) => `<div class="dot-wrap"><header class="dot-header"><span class="dot-brand">知径</span>${trail}</header><main class="dot-main">${body}</main></div>`;
+  const shell = (body) => `<div class="dot-wrap"><header class="dot-header"><a class="dot-brand" href="#/" aria-label="知径，返回首页">知径</a>${trail}</header><main class="dot-main">${body}</main></div>`;
   if (stop.showNext && person) {
     const options = context.following.filter(g => !state.stops.some(s => s.galaxy === g.id));
     const label = esc(shortNames[galaxy.id] || galaxy.title);
