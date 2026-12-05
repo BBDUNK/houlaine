@@ -56,10 +56,9 @@ export function plazaResults(catalog, filters) {
 
 export function plazaView(catalog, filters) {
   const counts = Object.fromEntries(Object.keys(categories).map(id => [id, catalog.filter(item => item.category === id).length]));
-  const multiCount = catalog.filter(item => item.branches.length >= 3).length;
   return `<div class="plaza-page">
     <header class="page-head">
-      <div><h1>后来呢 · 星区广场</h1><p>已收录 ${catalog.length} 组人生岔路口（含 ${multiCount} 组三线/四线多轨对照），点亮任意一片星区启程。</p></div>
+      <div><h1>浏览故事</h1><p>从 ${catalog.length} 个问题里，看看选了不同道路的人后来怎样。</p></div>
       <a class="secondary" href="#/custom">自己提一个问题</a>
     </header>
     <nav class="sector-board star-field" aria-label="按七大星区筛选" data-flight-map="sectors">

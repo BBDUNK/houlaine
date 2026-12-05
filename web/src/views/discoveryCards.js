@@ -1,35 +1,25 @@
 import { categories, genders } from '../discovery.js';
-import { branchLink, comparisonLink, orbitLink } from '../router.js';
+import { branchLink, orbitLink, questionLink } from '../router.js';
 import { esc, sourceLink } from './common.js';
 import { planetFor, planetVisual } from '../planets.js';
 import { planetScene } from './planetScene.js';
 import { eligibleBranches, galaxyPlanets } from '../galaxy.js';
 
-function laneCountLabel(count) {
-  if (count === 2) return '比较两条历程';
-  if (count === 3) return '三线历程对照';
-  if (count === 4) return '四线全景对照';
-  return `比较 ${count} 条历程`;
-}
-
 export function discoveryCard(item, gender = '') {
   const branches = eligibleBranches(item, gender);
   const story = item.format === 'story';
   const people = branches.reduce((sum, branch) => sum + galaxyPlanets(branch, gender).length, 0);
-  const href = story ? comparisonLink(item) : orbitLink(item, '', gender);
+  const href = story ? questionLink(item.id) : orbitLink(item, '', gender);
   const multi = branches.length >= 3;
   return `<article class="topic-card surface${multi ? ' topic-card--multi' : ''}">
     <a class="topic-card-link" href="${esc(href)}">
       <div class="topic-card-meta">
-        <span>${categories[item.category]}${multi ? ` · <b>${branches.length} 轨并行</b>` : ''}</span>
+        <span>${categories[item.category]} · ${branches.length} 种选择</span>
         <span>${story ? people + ' 位答主' : people + ' 篇知乎原答'}</span>
       </div>
       <h3>${esc(item.title)}</h3>
       <p>${esc(item.premise)}</p>
-      <div class="topic-routes">
-        ${branches.map((branch, index) => `<span class="topic-route topic-route--${index % 4}">${esc(branch.name)}</span>`).join('')}
-      </div>
-      <span class="topic-card-action">${story ? laneCountLabel(branches.length) : '查看答主星球与原答'} <span aria-hidden="true">→</span></span>
+      <span class="topic-card-action">查看题目 <span aria-hidden="true">→</span></span>
     </a>
   </article>`;
 }

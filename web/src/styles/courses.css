@@ -25,7 +25,6 @@
 }
 
 .launch-board { padding: clamp(16px, 3vw, 32px); border-radius: var(--radius-lg); overflow: hidden; }
-.home-page > .page-head .button-row { justify-content: flex-end; }
 .launch-head { margin-bottom: 6px; }
 .launch-head h2 { font-size: clamp(1.16rem, 3vw, 1.44rem); }
 .launch-layout { display: grid; grid-template-columns: minmax(148px, .62fr) minmax(0, 1.85fr); gap: clamp(12px, 6vw, 84px); align-items: center; }
@@ -44,15 +43,14 @@
   min-height: 114px; border: 1px solid #91b9f342; border-radius: 12px; padding: 5px 12px;
   background: linear-gradient(90deg, transparent, #132648dd 74%);
 }
-.launch-route:focus-within { border-color: var(--course-color); background: #172c53b0; }
+.launch-route:is(:hover, :focus-visible) { border-color: var(--course-color); background: #172c53b0; }
 .launch-route:nth-child(2) { margin-left: clamp(12px, 4vw, 42px); }
 .launch-planet { display: grid; place-items: center; min-width: 0; }
 .launch-planet .planet-globe { --planet-size: clamp(83px, 10vw, 125px); width: calc(var(--planet-size) * var(--planet-scale)); filter: drop-shadow(0 5px 12px #0c152bc0); }
 .launch-caption { display: grid; gap: 3px; overflow-wrap: anywhere; }
 .launch-caption strong { color: #fff; font-size: clamp(.93rem, 2vw, 1.14rem); line-height: 1.4; }
 .launch-caption small { color: #d0dff8; font-size: var(--caption); }
-.launch-choices { display: flex; flex-wrap: wrap; gap: 0 12px; }
-.launch-choices .back { color: var(--course-color); font-size: var(--small); }
+.launch-action { color: var(--course-color); font-size: var(--small); font-weight: 650; }
 .home-page > .saved-flight-note { padding: 5px 12px; margin-top: 12px; }
 
 .sector-board { --course-axis: vertical; padding: 11px 12px 13px; border-radius: var(--radius-md); margin-bottom: 11px; text-align: center; }
@@ -70,7 +68,6 @@
 }
 .sector:hover, .sector[aria-pressed="true"] { border-color: var(--course-color); color: var(--course-color); background: #19345f; }
 .sector .planet-globe { --planet-size: 32px; margin: 0; }
-.topic-route::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; margin: 0 4px 2px 0; background: currentColor; }
 
 .comparison-atlas { border-radius: var(--radius-md); overflow: hidden; }
 .sector-count { font-size: .72rem; color: #b9d2f7; opacity: .9; }

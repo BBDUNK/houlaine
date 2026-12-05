@@ -1,6 +1,6 @@
 import { categories } from '../discovery.js';
 import { flightSteps, recommendFlights, selectedGear } from '../flight.js';
-import { branchLink, comparisonLink, orbitLink, readingLink } from '../router.js';
+import { orbitLink, questionLink, readingLink } from '../router.js';
 import { esc } from './common.js';
 import { planetFor, planetVisual } from '../planets.js';
 import { companionFigure, wearable } from './companionView.js';
@@ -29,24 +29,17 @@ export function journeyEntryView(selections, previewQuestion) {
 }
 
 function recommendation({ item, reason, planet }, index) {
-  const story = item.format === 'story';
   const count = item.branches.length;
-  return `<article class="launch-route course-tone-${index % 4}">
+  const href = item.format === 'story' ? questionLink(item.id) : orbitLink(item);
+  return `<a class="launch-route course-tone-${index % 4}" href="${esc(href)}">
     <span class="launch-planet" data-course="${esc(item.id)}" data-course-active>${planetVisual(planet)}</span>
     <span class="launch-caption">
-      <small>${categories[item.category]}${count >= 3 ? ` · ${count} 轨平行` : ''}</small>
+      <small>${categories[item.category]} · ${count} 种选择</small>
       <strong>${esc(item.title)}</strong>
       ${reason ? `<small>与你关注的「${esc(reason)}」相关</small>` : ''}
-      <span class="launch-choices">
-        ${story && count >= 3 ? `<a class="back" href="${esc(comparisonLink(item))}">同屏对照 ${count} 条路 <span aria-hidden="true">→</span></a>` : ''}
-        <a class="back" href="${esc(orbitLink(item))}">进星系图 <span aria-hidden="true">→</span></a>
-        ${item.branches.map(branch => {
-          const href = story ? branchLink(item, branch.id) : orbitLink(item, branch.id);
-          return `<a class="back" href="${esc(href)}">${esc(branch.name)} <span aria-hidden="true">→</span></a>`;
-        }).join('')}
-      </span>
+      <span class="launch-action">查看题目 <span aria-hidden="true">→</span></span>
     </span>
-  </article>`;
+  </a>`;
 }
 
 export function journeyView(flight, catalog, resume) {
@@ -59,14 +52,13 @@ export function journeyView(flight, catalog, resume) {
   });
   return `<div class="home-page">
     <header class="page-head">
-      <div><h1>我的航线</h1><p>挑一座平行星系启程，看看走过另一条路的知乎过来人后来怎样。</p></div>
-      <div class="button-row"><button type="button" class="secondary" data-action="journey-edit">调整装备</button>
-        <a class="primary" href="#/plaza">探索七大星区 →</a></div>
+      <h1>推荐与续读</h1>
+      <button type="button" class="secondary" data-action="journey-edit">${Object.keys(flight.selections).length ? '调整刘看山搭配' : '搭配刘看山'}</button>
     </header>
     ${resume ? `<a class="resume-card surface" href="${esc(resume.href)}"><span><b>继续上次阅读</b><small>${esc(resume.label)}</small></span><span aria-hidden="true">→</span></a>` : ''}
     <section class="launch-board star-field" data-flight-map="home" aria-labelledby="launch-title">
       <canvas class="course-canvas" data-course-lines aria-hidden="true"></canvas>
-      <header class="launch-head course-layer"><h2 id="launch-title">${suggestions.some(item => item.reason) ? '为你推荐的平行星系' : '从一座平行星系出发'}</h2></header>
+      <header class="launch-head course-layer"><h2 id="launch-title">推荐故事</h2></header>
       <div class="launch-layout course-layer">
         <div class="launch-origin">
           <div class="launch-dock" data-course-origin>${companionFigure(flight.selections, 'launch')}</div>
@@ -83,7 +75,7 @@ export function setupView(flight, resume) {
   const { step, selections } = flight;
   const stage = flightSteps[step];
   return `<div class="setup-page">
-    <div class="crumb"><a class="back" href="#/journey">← 我的航线</a></div>
+    <div class="crumb"><a class="back" href="#/journey">← 推荐与续读</a></div>
     <header class="page-head">
       <h1>装配刘看山</h1>
     </header>
@@ -116,7 +108,7 @@ export function setupView(flight, resume) {
           <div class="setup-actions button-row">
             ${step ? '<button type="button" class="secondary" data-action="journey-previous">上一步</button>' : ''}
             <button type="button" class="text-button" data-action="journey-skip">跳过这一步</button>
-            <button class="primary" type="submit">${step === flightSteps.length - 1 ? '出发，查看我的航线' : '下一步'} <span aria-hidden="true">→</span></button>
+            <button class="primary" type="submit">${step === flightSteps.length - 1 ? '查看推荐故事' : '下一步'} <span aria-hidden="true">→</span></button>
           </div>
         </form>
         ${Object.keys(selections).length ? '<button type="button" class="text-button setup-reset" data-action="journey-reset">清空装备</button>' : ''}

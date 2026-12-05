@@ -91,6 +91,6 @@ test('plaza filters round-trip and journey entry, setup, and recommendations hav
   assert.deepEqual(Object.fromEntries(route.filters), filters);
   assert.equal(plazaLink({ query: '', category: '' }), '#/plaza');
   assert.deepEqual(parseHash('#/setup'), { page: 'setup' });
-  for (const entry of ['', '#', '#/', '#/journey']) assert.deepEqual(parseHash(entry), { page: 'journey' });
-  assert.deepEqual(parseHash('#/journey/recommendations'), { page: 'recommendations' });
+  for (const entry of ['', '#', '#/']) assert.deepEqual(parseHash(entry), { page: 'home' });
+  for (const entry of ['#/journey', '#/journey/recommendations']) assert.deepEqual(parseHash(entry), { page: 'recommendations' });
 });

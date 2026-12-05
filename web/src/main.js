@@ -45,15 +45,15 @@ const locationKey = () => location.hash + '\n' + JSON.stringify(history.state?.h
 const custom = { input: '', available: null, error: '', result: null, question: null, request: null, comparing: false, people: null, replayTimers: [], replaying: false };
 
 function draw(moveFocus = true) {
-  let title = '世界线广场';
-  if (page === 'journey') {
+  let title = '浏览故事';
+  if (page === 'home') {
     const previewQuestion = questions.find(item => item.id === 'city-choice');
     main.innerHTML = journeyEntryView(flight.selections, previewQuestion);
-    title = '我的航线';
+    title = '首页';
   }
   if (page === 'recommendations') {
     main.innerHTML = journeyView(flight, catalog, resumableReading());
-    title = '我的航线';
+    title = '推荐与续读';
   }
   if (page === 'setup') {
     main.innerHTML = setupView(flight, resumableReading());
@@ -602,7 +602,7 @@ function drawJourneyStep() {
   if (flight.step >= flightSteps.length) {
     flight.done = true;
     saveFlight(flight);
-    history.replaceState(null, '', '#/journey/recommendations');
+    history.replaceState(null, '', '#/journey');
     navigate(true);
     return;
   }

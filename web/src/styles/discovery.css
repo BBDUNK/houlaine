@@ -20,16 +20,9 @@
 }
 .topic-card h3 { margin-block: 5px 7px; font-size: 1.16rem; }
 .topic-card p { color: var(--ink-secondary); font-size: var(--small); margin-bottom: 10px; }
-.topic-routes { display: flex; gap: 5px; flex-wrap: wrap; margin-block: auto 9px; }
-.topic-route { padding: 3px 7px; border-radius: 5px; font-size: var(--caption); line-height: 1.35; overflow-wrap: anywhere; }
 .topic-card--multi { border-left: 3px solid #6d4aff; }
-.topic-card-meta b { color: #533696; font-weight: 700; }
-.topic-route--0 { color: var(--zhihu-hover); background: var(--surface-blue); }
-.topic-route--1 { color: var(--teal-hover); background: var(--surface-teal); }
-.topic-route--2 { color: #8a4b00; background: #fff6e8; }
-.topic-route--3 { color: #533696; background: #f3f0ff; }
 .other-branch-links { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
-.topic-card-action { font-size: var(--small); font-weight: 660; color: var(--zhihu-hover); }
+.topic-card-action { margin-block-start: auto; font-size: var(--small); font-weight: 660; color: var(--zhihu-hover); }
 
 .galaxy-picker { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 11px; }
 .galaxy-picker .galaxy-option {
