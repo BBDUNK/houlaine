@@ -5,7 +5,7 @@ import { authorCards, galaxyRow } from './compactReader.js';
 import { stepControls } from './stepControls.js';
 import { eligibleBranches, galaxyPlanets } from '../galaxy.js';
 
-export function discoveryCard(item, gender = '') {
+export function discoveryCard(item, gender = '', stats) {
   const branches = eligibleBranches(item, gender);
   const story = item.format === 'story';
   const people = branches.reduce((sum, branch) => sum + galaxyPlanets(branch, gender).length, 0);
@@ -15,7 +15,7 @@ export function discoveryCard(item, gender = '') {
     <a class="topic-card-link" href="${esc(href)}">
       <div class="topic-card-meta">
         <span>${categories[item.category]} · ${branches.length} 种选择</span>
-        <span>${story ? people + ' 位答主' : people + ' 篇知乎原答'}</span>
+        <span>${story ? people + ' 位答主' : people + ' 篇知乎原答'}${stats?.knownVotes ? ' · ' + new Intl.NumberFormat('zh-CN').format(stats.totalVotes) + ' 已核实赞同' : ''}</span>
       </div>
       <h3>${esc(item.title)}</h3>
       <p>${esc(item.premise)}</p>

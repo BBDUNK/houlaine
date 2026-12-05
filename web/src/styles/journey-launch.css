@@ -1,0 +1,27 @@
+@media(max-width:700px){.masthead nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.masthead nav a{font-size:clamp(.79rem,3.5vw,.91rem);white-space:nowrap}}
+.plaza-hot{padding:clamp(12px,3vw,22px);margin-bottom:clamp(20px,4vw,34px)}
+.plaza-hot-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:8px}
+.plaza-hot-heading h2,.plaza-featured .page-head h2{margin:0}
+.plaza-hot-time{color:var(--ink-secondary);font-size:.81rem}
+.plaza-hot-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.plaza-hot-list a{display:flex;align-items:flex-start;gap:9px;padding:8px 0;min-height:44px;color:var(--ink);border-bottom:1px solid var(--line)}
+.plaza-hot-list a:hover{color:var(--zhihu-hover)}
+.plaza-hot-list a span{flex:none;min-width:1.2rem;color:var(--zhihu);font-weight:770}
+.plaza-hot-list a strong{font-weight:620;overflow-wrap:anywhere}
+.plaza-featured>.page-head{margin-bottom:.7rem}
+.plaza-featured #plaza-results>.result-count{margin:.65rem 0}
+@media(max-width:610px){.plaza-hot-list{grid-template-columns:minmax(0,1fr)}}
+
+.random-journey{max-width:720px;margin:1rem auto;padding:clamp(24px,5vw,54px) 14px 24px;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 52%,#e4effe,#fff 70%)}
+.random-journey h1{margin:0}
+.random-journey p{color:var(--ink-secondary);margin:.55rem 0}
+.random-runway{min-height:clamp(155px,34vw,236px);display:grid;place-items:center;position:relative}
+.random-orbit{position:absolute;display:block;width:min(65%,300px);aspect-ratio:2.2;border:1px solid #bed5fa;border-radius:50%;transform:rotate(-18deg)}
+.random-orbit::before,.random-orbit::after{content:'';position:absolute;width:9px;aspect-ratio:1;background:#8cb3ee;border-radius:50%;top:45%;left:-4px}
+.random-orbit::after{top:24%;left:auto;right:0}
+.random-voyager{z-index:1;display:grid;place-items:center}
+.random-voyager .voyager{--voyager-size:clamp(115px,26vw,175px);filter:drop-shadow(0 8px 19px #17356730)}
+.random-launch{min-height:48px}
+.random-status{min-height:1.2em}
+@media(prefers-reduced-motion:no-preference){.random-journey.is-launching .random-voyager .voyager{animation:random-lift 380ms ease-in both}}
+@keyframes random-lift{from{transform:none;opacity:1}to{transform:translateY(-92px) scale(.72);opacity:.13}}

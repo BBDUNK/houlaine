@@ -54,3 +54,7 @@ button:focus-visible,a:focus-visible,#dot-question:focus-visible,.dot-next:focus
 .dot-header>.journey-map{flex:0 0 100%;width:100%;min-width:0;margin-top:4px}
 .dot-header>.journey-map ol{margin:0}
 .dot-header .route-stop a{text-decoration:none}
+.dot-global-nav{display:flex;flex-wrap:wrap;gap:4px;font-size:.87rem}
+.dot-global-nav a{color:#395171;text-decoration:none;padding:9px 6px;border-radius:7px;white-space:nowrap}
+.dot-global-nav a[aria-current]{color:#175bd1;background:#e5effe;font-weight:700}
+@media(max-width:410px){.dot-header .dot-global-nav{flex:0 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}}

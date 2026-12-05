@@ -41,3 +41,15 @@ export async function generateWorldline(question, onProgress, signal) {
   if (!result?.worldline?.branches?.length) throw new Error('暂时没有足够的知乎材料，请换一个问法。');
   return result;
 }
+
+export async function loadHotTopics() {
+  const fetchList=async (url,live)=>{
+    const response=await fetch(url,{signal:AbortSignal.timeout(2400),cache:live?'no-store':'default'});
+    if(!response.ok||!response.headers.get('content-type')?.includes('application/json'))return null;
+    const data=await response.json();
+    return data.items?.length?{...data,live}:null;
+  };
+  try { const live=await fetchList(endpoint('hot-forks'),true); if(live)return live; } catch {}
+  try { const snapshot=await fetchList(import.meta.env.BASE_URL+'data/hot-snapshot.json',false); if(snapshot)return snapshot; } catch {}
+  return {items:[]};
+}

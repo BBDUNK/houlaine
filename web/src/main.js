@@ -3,6 +3,7 @@ import { homeFocus, homeLead, productName } from './brand.js';
 import './styles/app.css';
 import './styles/compact-reader.css';
 import './styles/step-controls.css';
+import './styles/journey-launch.css';
 import './styles/discovery.css';
 import './styles/flight.css';
 import './styles/planets.css';
@@ -11,8 +12,8 @@ import './styles/courses.css';
 import { branchLink, comparisonLink, parseHash, plazaLink, questionLink, readingLink } from './router.js';
 import { advance, atChoice, forReading, reading } from './store.js';
 import { copyInvitation, shareQuestion } from './share.js';
-import { generateWorldline, generationAvailable } from './api.js';
-import { plazaResults, plazaView } from './views/plazaView.js';
+import { generateWorldline, generationAvailable, loadHotTopics } from './api.js';
+import { hotTopicsView, plazaResults, plazaView } from './views/plazaView.js';
 import { answersView } from './views/discoveryCards.js';
 import { companionView, journeyEntryView, journeyMapView, journeyTone, journeyView, setupView } from './views/journeyView.js';
 import { orbitView } from './views/orbitView.js';
@@ -30,6 +31,8 @@ import { renderFlightMaps } from './flightLines.js';
 import { networkContext } from './network.js';
 import { networkView } from './views/networkView.js';
 import { registerPath, resetTrail } from './journeyPath.js';
+import { pickRandomGalaxy, randomView } from './views/randomView.js';
+import { plazaSorts } from './plazaRank.js';
 import { followStep, keepStepMarker, rememberStep } from './stepNavigation.js';
 
 const main = document.querySelector('main');
@@ -48,7 +51,8 @@ let comparisonReturn;
 let plazaReturn = '#/plaza';
 let availabilityCheck;
 let mapLocation, mapSignature, explicitTrailChoice = false, pendingAccordion;
-const emptyFilters = { query: '', category: '', threads: '', format: '', gender: '' };
+let hotData={loading:true}, hotPending, hotChecked=0, randomPending=false, navigationSection='journey';
+const emptyFilters = { query: '', category: '', threads: '', format: '', gender: '', sort: '' };
 let filters = { ...emptyFilters };
 const locationKey = () => location.hash + '\n' + JSON.stringify(history.state?.houlaineReading ?? null);
 const custom = { input: '', available: null, error: '', result: null, question: null, request: null, comparing: false, people: null, replayTimers: [], replaying: false };
@@ -153,7 +157,15 @@ function draw(moveFocus = true, fromPortrait) {
     main.innerHTML = setupView(flight);
     title = `搭配刘看山 · 第 ${flight.step + 1} 步`;
   }
-  if (page === 'plaza') main.innerHTML = plazaView(catalog, filters);
+  if (page === 'plaza') {
+    title='知识广场';
+    main.innerHTML = plazaView(catalog, filters, flight.selections, hotData);
+    refreshPlazaHot();
+  }
+  if (page === 'random') {
+    title='随机旅途';
+    main.innerHTML=randomView(flight.selections);
+  }
   if (page === 'answers') {
     main.innerHTML = answersView(collection, branch, personId, answerGender, { after:parseHash(location.hash).after, nav });
     title = collection.title;
@@ -215,15 +227,20 @@ function draw(moveFocus = true, fromPortrait) {
     }
   }
   document.title = page === 'home' ? productName + ' · ' + homeLead + homeFocus : title + ' · ' + productName;
-  const active = stop ? 'nav-journey' : ['question', 'answers', 'orbit', 'compare'].includes(page) ? 'nav-plaza'
-    : ['setup', 'recommendations'].includes(page) ? 'nav-journey' : `nav-${page}`;
+  if (['home','setup','recommendations'].includes(page)) navigationSection='journey';
+  if (page==='plaza') navigationSection='plaza';
+  if (page==='random') navigationSection='random';
+  if (['home','setup','recommendations','plaza','random'].includes(page)) {
+    try { sessionStorage.setItem('zhitu-primary-section',navigationSection); } catch {}
+  }
+  const active = page==='audit' ? 'nav-audit' : 'nav-'+navigationSection;
   for (const item of document.querySelectorAll('.masthead nav a, #nav-audit')) {
     if (item.id === active && page !== 'missing') item.setAttribute('aria-current', 'page');
     else item.removeAttribute('aria-current');
   }
   for (const link of main.querySelectorAll('[data-return-plaza]')) link.setAttribute('href', plazaReturn);
   renderFlightMaps(main);
-  drawJourneyMap(stop, page === 'recommendations' ? fromPortrait : null);
+  drawJourneyMap(stop, fromPortrait);
   if (moveFocus && page !== 'setup' && page !== 'recommendations') main.firstElementChild?.classList.add('course-arrival');
   if (moveFocus) { main.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'instant' }); }
   delete orbitReading.previous;
@@ -249,7 +266,8 @@ function navigate(moveFocus, saved) {
   const route = parseHash(location.hash);
   const entryPortrait = previousPage === 'home' && route.page === 'setup'
     ? main.querySelector('.journey-entry-portrait .voyager')?.getBoundingClientRect() : previousPage === 'setup' && route.page === 'recommendations'
-      ? main.querySelector('.companion-portrait .voyager')?.getBoundingClientRect() : null;
+      ? main.querySelector('.companion-portrait .voyager')?.getBoundingClientRect() : previousPage === 'random' && ['question','answers'].includes(route.page)
+        ? main.querySelector('.random-voyager .voyager')?.getBoundingClientRect() : null;
   if (route.page === 'setup' && previousPage !== 'setup') {
     flight.step = 0;
     flight.done = false;
@@ -272,7 +290,7 @@ function navigate(moveFocus, saved) {
     const params = route.filters;
     const get = (key, options) => Object.hasOwn(options, params.get(key)) ? params.get(key) : '';
     filters = { query: (params.get('query') ?? '').slice(0, 120), category: get('category', categories),
-      threads: get('threads', threadModes), format: get('format', formats), gender: get('gender', genders) };
+      threads: get('threads', threadModes), format: get('format', formats), gender: get('gender', genders), sort:get('sort',plazaSorts) };
     plazaReturn = plazaLink(filters);
   }
   question = route.page === 'custom' ? custom.question : questions.find(item => item.id === route.id);
@@ -298,6 +316,7 @@ function navigate(moveFocus, saved) {
   answerGender = route.gender;
   comparisonPeople = route.people;
   page = route.page;
+  if(page!=='random') randomPending=false;
   if (page === 'network' && !networkContext(route)) page = 'missing';
   if (page === 'compare' && !question) page = 'missing';
   if ((page === 'question' && (!question || branch && !question.routes.some(item => item.id === branch))) ||
@@ -478,6 +497,26 @@ async function onAction(event) {
   if (!button || button.disabled) return;
   const action = button.dataset.action;
 
+  if(action==='launch-random' && page==='random'){
+    if(randomPending)return;
+    let previous;
+    try { previous=sessionStorage.getItem('zhitu-last-random'); } catch {}
+    const target=pickRandomGalaxy(catalog,previous);
+    if(!target)return;
+    randomPending=true;
+    const panel=main.querySelector('.random-journey');
+    panel.classList.add('is-launching');
+    panel.querySelector('.random-status').textContent='刘看山正在出发…';
+    button.disabled=true;
+    window.setTimeout(()=>{
+      if(page!=='random'||location.hash!=='#/random')return;
+      try { sessionStorage.setItem('zhitu-last-random',target.id); } catch {}
+      resetTrail(flight);
+      saveFlight(flight);
+      location.hash=target.href;
+    },matchMedia('(prefers-reduced-motion: reduce)').matches?0:380);
+    return;
+  }
   if (action === 'journey-clear-stops') {
     resetTrail(flight);
     saveFlight(flight);
@@ -491,7 +530,9 @@ async function onAction(event) {
     return;
   }
   if (action === 'journey-goto') {
-    flight.step = Math.min(flightSteps.length - 1, Math.max(0, Number(button.dataset.value) || 0));
+    const target=Math.min(flightSteps.length-1,Math.max(0,Number(button.dataset.value)||0));
+    if(flightSteps.slice(0,target).some(item=>!flight.selections[item.id]))return;
+    flight.step = target;
     drawJourneyStep();
     return;
   }
@@ -754,11 +795,21 @@ function drawJourneyStep() {
   main.querySelector('#journey-question')?.focus({ preventScroll: true });
 }
 
+function refreshPlazaHot() {
+  if(hotPending || Date.now()-hotChecked<60_000)return;
+  hotPending=loadHotTopics().then(data=>{
+    hotData=data;
+    hotChecked=Date.now();
+    const target=page==='plaza' && main.querySelector('#plaza-hot');
+    if(target)target.innerHTML=hotTopicsView(hotData);
+  }).finally(()=>{hotPending=null;});
+}
+
 function updateFilters(form) {
   const previousCategory = filters.category;
   for (const key of Object.keys(filters)) filters[key] = form.elements[key].value;
   savePlazaLocation();
-  main.querySelector('#plaza-results').innerHTML = plazaResults(catalog, filters);
+  main.querySelector('#plaza-results').innerHTML = plazaResults(catalog, filters, flight.selections);
   if (previousCategory !== filters.category) {
     for (const sector of main.querySelectorAll('[data-action="plaza-sector"]')) {
       const active = sector.dataset.value === filters.category;
@@ -854,6 +905,7 @@ async function start() {
     });
     if (!flight.stops.some(stop=>stop.href===flight.trailCursor)) flight.trailCursor=null;
     audit = auditSample;
+    try { navigationSection=sessionStorage.getItem('zhitu-primary-section') || 'journey'; } catch {}
     navigate(false, history.state?.houlaineReading);
     const syncHistory = () => {
       if (locationKey() !== renderedLocation) navigate(true, history.state?.houlaineReading);
@@ -883,6 +935,7 @@ async function start() {
         if (!option) return;
         flight.selections[stage.id] = option.id;
         saveFlight(flight);
+        if(!stage.slot){ main.querySelector('#equipment-status').textContent='已选择'+option.label; return; }
         const preview = main.querySelector('#companion-preview');
         preview.innerHTML = companionView(flight.selections);
         preview.dataset.equipped = stage.id;

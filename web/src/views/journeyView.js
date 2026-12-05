@@ -1,5 +1,5 @@
 import { homeDescription, homeFocus, homeLead } from '../brand.js';
-import { flightSteps, recommendFlights, selectedGear } from '../flight.js';
+import { flightSteps, recommendFlights, selectedGear, optionsForStep, priorityForks } from '../flight.js';
 import { branchLink, questionLink } from '../router.js';
 import { esc } from './common.js';
 import { companionFigure, wearable } from './companionView.js';
@@ -95,7 +95,7 @@ export function setupView(flight) {
   const { step, selections } = flight;
   const stage = flightSteps[step];
   return `<div class="setup-page">
-    <div class="crumb"><a class="back" href="#/journey">← 推荐与续读</a></div>
+    <div class="crumb"><a class="back" href="#/">← 私人旅程</a></div>
     <header class="setup-preview">
       <div id="companion-preview">${companionView(selections)}</div>
       <h1>搭配刘看山</h1>
@@ -104,7 +104,7 @@ export function setupView(flight) {
     <section class="setup-form surface" aria-label="搭配选项">
       <ol class="setup-steps" aria-label="搭配步骤">${flightSteps.map((item, index) =>
         `<li ${index === step ? 'aria-current="step"' : ''} data-done="${Boolean(selections[item.id]) || index < step}">
-          <button type="button" class="setup-step-btn" data-action="journey-goto" data-value="${index}">
+          <button type="button" class="setup-step-btn" data-action="journey-goto" data-value="${index}"${flightSteps.slice(0,index).some(item=>!selections[item.id])?" disabled":""}>
             <span>${selections[item.id] ? '✓' : index + 1}</span>${item.label}
           </button>
         </li>`).join('')}</ol>
@@ -112,10 +112,10 @@ export function setupView(flight) {
         <fieldset>
           <legend id="journey-question" tabindex="-1">${stage.prompt}</legend>
           <p class="setup-hint">${stage.detail}</p>
-          <div class="journey-options" role="group" aria-label="${stage.label}选项">${stage.options.map(option => `<label class="gear-option">
+          <div class="journey-options" role="group" aria-label="${stage.label}选项">${optionsForStep(stage,selections).map(option => `<label class="gear-option">
             <input type="radio" name="experience" value="${option.id}" ${selections[stage.id] === option.id ? 'checked' : ''} required>
-            <span class="option-wearable">${wearable(stage.id, option)}</span>
-            <span><strong>${option.label}</strong><small>${option.gear}</small></span>
+            <span class="option-wearable">${stage.slot?wearable(stage.id, option):'<span class="age-step-symbol" aria-hidden="true"></span>'}</span>
+            <span><strong>${option.label}</strong>${option.gear?`<small>${option.gear}${stage.id==='fork' && priorityForks(selections.age).includes(option.id)?' · 推荐':''}</small>`:''}</span>
           </label>`).join('')}</div>
         </fieldset>
         <div class="setup-actions button-row">

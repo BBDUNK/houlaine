@@ -41,15 +41,15 @@ test('default comparisons support 2, 3, and 4 parallel worldlines and favor auth
   }
 });
 
-test('multi-thread _lanes narrows 4-thread worldline cleanly and 4-step Kanshan setup works', () => {
+test('multi-thread _lanes narrows 4-thread worldline cleanly and 3-step Kanshan setup works', () => {
   const quad = question('grad-four-paths');
   const { lanes, allLanes } = compareJourneys(quad, selections({ _lanes: 'direct-tech,civil-entry' }));
   assert.equal(allLanes.length, 4);
   assert.equal(lanes.length, 2);
   assert.deepEqual(lanes.map(l => l.route.id), ['direct-tech', 'civil-entry']);
-  assert.equal(flightSteps.length, 2);
+  assert.equal(flightSteps.length, 3);
   const rand = randomFlightSelections();
-  assert.deepEqual(Object.keys(rand), ['childhood', 'fork']);
+  assert.deepEqual(Object.keys(rand), ['age', 'childhood', 'fork']);
   const item = question('study-domestic-vs-abroad');
   const { lanes: dualLanes, stages } = compareJourneys(item, selections({ 'study-domestic': 'chem-grad', 'study-abroad': 'malaya-media' }));
   const turning = stages.find(s => s.label === '遇到转折时');

@@ -4,7 +4,7 @@ export const categories = {
   later: '中年与退休',
 };
 
-export const formats = { story: '分幕故事', answers: '原答对照' };
+export const formats = { story: '亲历故事', answers: '原答对照' };
 export const genders = { woman: '女性', man: '男性', undisclosed: '未注明' };
 export const threadModes = { multi: '三线 / 四线多轨', dual: '经典双线' };
 

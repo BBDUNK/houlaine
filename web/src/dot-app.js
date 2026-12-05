@@ -18,7 +18,8 @@ const deep = fromHash(location.hash);
 const snapshot = history.state?.dot;
 const resume = snapshot && toHash(snapshot) === location.hash;
 let state = resume ? normalize(snapshot) : deep ?? starting();
-let scrollTimer, positionRail;
+let scrollTimer, positionRail, activeSection='journey';
+try { activeSection=sessionStorage.getItem('zhitu-primary-section') || 'journey'; } catch {}
 window.addEventListener('resize',()=>positionRail?.());
 function networkTrail(fork = false) {
   if (!state.active) return null;
@@ -35,7 +36,7 @@ function paint(fork = false) {
   const prior = root.querySelector('.map-kanshan .voyager')?.getBoundingClientRect();
   const scroll = root.querySelector('.journey-map-rail')?.scrollLeft ?? 0;
   const stop = networkTrail(fork);
-  root.innerHTML = renderDot(state, votes, Boolean(stop), rememberStep());
+  root.innerHTML = renderDot(state, votes, Boolean(stop), rememberStep(), activeSection);
   if (!stop) { positionRail=undefined; return; }
   const nav = document.createElement('nav');
   nav.className='journey-map';

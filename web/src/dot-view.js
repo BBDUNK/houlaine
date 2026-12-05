@@ -9,7 +9,7 @@ const n = new Intl.NumberFormat('zh-CN');
 const galaxyMark = '<svg aria-hidden="true" viewBox="0 0 32 32" class="dot-glyph dot-glyph-galaxy"><ellipse cx="16" cy="16" rx="14" ry="6.6" transform="rotate(-33 16 16)" fill="none" stroke="currentColor" stroke-width="1.55"/><ellipse cx="16" cy="16" rx="10" ry="4" transform="rotate(-33 16 16)" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7"/><circle cx="16" cy="16" r="2.5" fill="currentColor"/><circle cx="26" cy="6" r="1.5" fill="currentColor"/></svg>';
 const planetMark = '<svg aria-hidden="true" viewBox="0 0 28 28" class="dot-glyph dot-glyph-planet"><circle cx="14" cy="14" r="8.5" fill="currentColor" opacity=".19"/><circle cx="14" cy="14" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 15c4-3 8-1 12-3M9 18c3-1 6-1 9-2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>';
 
-export function renderDot(state, snapshot = {}, showIntegratedRail = false, nav) {
+export function renderDot(state, snapshot = {}, showIntegratedRail = false, nav, activeSection = 'journey') {
   const { stop, context } = current(state);
   const { galaxy, person } = context;
   const trail = showIntegratedRail || state.stops.length < 2 ? '' : '<nav class="dot-trail" aria-label="走过的问题">' + state.stops.map((s, i) => {
@@ -17,7 +17,9 @@ export function renderDot(state, snapshot = {}, showIntegratedRail = false, nav)
     return i < state.stops.length - 1 ? `<button type="button" data-action="back" data-value="${i}">${label}</button><span aria-hidden="true">›</span>`
       : `<span aria-current="step">${label}</span>`;
   }).join('') + '</nav>';
-  const shell = (body) => `<div class="dot-wrap"><header class="dot-header"><a class="dot-brand" href="#/" aria-label="${esc(productName)}，返回首页">${esc(productName)}</a>${trail}</header><main class="dot-main">${body}</main></div>`;
+  const sections=[['journey','#/','私人旅程'],['plaza','#/plaza','知识广场'],['random','#/random','随机旅途']];
+  const navigation=`<nav class="dot-global-nav" aria-label="主导航">${sections.map(([id,href,label])=>`<a href="${href}"${activeSection===id?' aria-current="page"':''}>${label}</a>`).join('')}</nav>`;
+  const shell = (body) => `<div class="dot-wrap"><header class="dot-header"><a class="dot-brand" href="#/" aria-label="${esc(productName)}，返回首页">${esc(productName)}</a>${navigation}${trail}</header><main class="dot-main">${body}</main></div>`;
   if (stop.showNext && person) {
     const options = context.following.filter(g => !state.stops.some(s => s.galaxy === g.id));
     const label = esc(shortNames[galaxy.id] || galaxy.title);

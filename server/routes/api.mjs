@@ -89,13 +89,15 @@ export function api(client, config) {
     const saved = cache.get('hot');
     if (saved) return saved;
     if (!hotRequest) hotRequest = client.hot().then(items => {
-      const result = items.flatMap(item => {
+      const results = items.flatMap((item,index) => {
         try {
           const url = new URL(item.Url);
-          return url.origin === 'https://www.zhihu.com' && !url.username && !url.password && typeof item.Title === 'string'
-            ? [{ title: item.Title, sourceUrl: url.href }] : [];
+          return url.origin === 'https://www.zhihu.com' && !url.username && !url.password &&
+            /^\/question\/\d+\/?$/.test(url.pathname) && typeof item.Title === 'string' && item.Title.trim()
+            ? [{ title: item.Title.trim(), sourceUrl: url.origin+url.pathname, rank:index+1 }] : [];
         } catch { return []; }
       });
+      const result = {items:results,asOf:new Date().toISOString()};
       cache.put('hot', result, 15 * 60 * 1000);
       return result;
     }).finally(() => { hotRequest = null; });
@@ -116,7 +118,7 @@ export function api(client, config) {
         json(res, 200, { ok: true, generationAvailable: Boolean(client) });
       } else if (path === '/api/hot-forks' && req.method === 'GET') {
         if (!client) throw requestError(503, '当前环境未启用知乎接口。');
-        json(res, 200, { items: await hot() });
+        json(res, 200, await hot());
       } else if (path === '/api/worldline/generate' && req.method === 'POST') {
         if (!client) throw requestError(503, '当前环境未启用实时生成。你仍可阅读预设世界线。');
         const ip = clientIp(req, config);

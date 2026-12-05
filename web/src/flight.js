@@ -1,6 +1,17 @@
 export const pilotId = 'study-domestic-vs-abroad';
 
+const ageRoutePriority = {
+  'under-18': ['education','domestic-grad','first-job'],
+  '18-24': ['education','domestic-grad','abroad-grad','first-job'],
+  '25-plus': ['career-change','city','relationships','later'],
+};
+
 export const flightSteps = [
+  { id: 'age', label: '年龄段', prompt: '你现在大概多大？', detail: '只用来推荐适合你现在考虑的路口。', options: [
+    { id:'under-18', label:'18 岁以下', topics:['school','next-school','education','major','school-love'] },
+    { id:'18-24', label:'18–24 岁', topics:['university','education','graduate','first-job','major'] },
+    { id:'25-plus', label:'25 岁及以上', topics:['career','work','career-change','city','relationships','later'] },
+  ] },
   { id: 'childhood', label: '成长经历', prompt: '你大概在哪里长大？', detail: '选最接近自己的一项，给刘看山戴上帽子。', slot: '帽子', options: [
     { id: 'rural', label: '乡村或小城', gear: '草帽', tone: 'green', topics: ['rural', 'small-town'] },
     { id: 'city-childhood', label: '大城市', gear: '棒球帽', tone: 'blue' },
@@ -19,7 +30,22 @@ export const flightSteps = [
 ];
 
 export function selectedGear(selections) {
-  return flightSteps.map(step => ({ step, option: step.options.find(option => option.id === selections?.[step.id]) }));
+  return flightSteps.filter(step=>step.slot).map(step => ({ step, option: step.options.find(option => option.id === selections?.[step.id]) }));
+}
+
+export function priorityForks(age) { return ageRoutePriority[age] ?? []; }
+export function optionsForStep(step, selections) {
+  if (step.id !== 'fork') return step.options;
+  const order = priorityForks(selections?.age);
+  return [...step.options].sort((a,b)=>(order.indexOf(a.id)+1 || 99)-(order.indexOf(b.id)+1 || 99));
+}
+export function contextMatch(item, selections) {
+  const [{ option:origin },{ option:fork }] = selectedGear(selections);
+  const age = flightSteps[0].options.find(option=>option.id===selections?.age);
+  const topics = [...(item.topics??[]),item.category];
+  const hit = option=>Boolean(option && (option.topics??[option.id]).some(t=>topics.includes(t)));
+  return { age:hit(age),origin:hit(origin),fork:hit(fork),
+    score:Number(hit(fork))*8+Number(hit(origin))*4+Number(hit(age))*3 };
 }
 
 export function randomFlightSelections() {
@@ -28,15 +54,11 @@ export function randomFlightSelections() {
 }
 
 export function recommendFlights(catalog, selections, skip = []) {
-  const [{ option: origin }, { option: fork }] = selectedGear(selections);
   const ranked = catalog.map(item => {
-    const originTopics = origin?.topics ?? (origin ? [origin.id] : []);
-    const fromOrigin = Boolean(originTopics.length && originTopics.some(topic => item.topics.includes(topic)));
-    const fromFork = Boolean(fork && fork.topics.some(topic => item.topics.includes(topic)));
+    const score=contextMatch(item,selections).score;
     const multiBonus = item.format === 'story' && item.branches.length >= 3 ? 2 : 0;
-    const score = Number(fromFork) * 8 + Number(fromOrigin) * 4 + (fromFork || fromOrigin ? multiBonus : 0);
-    return { item, score, reason: fromFork ? fork.label : fromOrigin ? origin.label : '' };
-  }).sort((a, b) => b.score - a.score);
+    return { item, score:score + (score ? multiBonus : 0) };
+  }).sort((a,b)=>b.score-a.score);
   const related = ranked.filter(result => result.score > 0);
   const suggestions = ['grad-four-paths', 'city-three-tiers', pilotId, 'post-cubicle-three'].map(id =>
     ranked.find(result => result.item.id === id && !result.score));
