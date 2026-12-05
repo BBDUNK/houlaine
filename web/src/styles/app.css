@@ -79,6 +79,7 @@ main { flex: 1; padding-block: clamp(20px, 4vw, 44px) clamp(30px, 5vw, 64px); }
 .page-head h1 + p { max-width: 47em; margin-top: 7px; color: var(--ink-secondary); }
 .page-head .eyebrow { margin: 0 0 5px; }
 .eyebrow { color: var(--ink-secondary); font-size: var(--caption); font-weight: 650; overflow-wrap: anywhere; }
+.entry-links { margin-top: 12px; gap: 8px 20px; }
 .section-head { display: flex; align-items: center; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap; }
 .section-head > div { min-width: 0; }
 .crumb { display: flex; align-items: center; gap: 4px 18px; margin: -5px 0 10px; flex-wrap: wrap; color: var(--ink-secondary); }

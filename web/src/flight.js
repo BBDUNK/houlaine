@@ -9,17 +9,13 @@ export const flightSteps = [
   ] },
   { id: 'fork', label: '现在', prompt: '你现在站在哪个路口？', detail: '选一件装备，星图也会更新。', slot: '行囊', options: [
     { id: 'education', label: '选专业或规划升学', gear: '蓝边书包', tone: 'blue', topics: ['education', 'graduate', 'major'] },
-    { id: 'domestic-grad', label: '考虑在国内读研', gear: '海蓝书匣', tone: 'blue', topics: ['graduate', 'education'], route: 'study-domestic' },
-    { id: 'abroad-grad', label: '考虑出国读研', gear: '雾紫旅行包', tone: 'purple', topics: ['graduate', 'education'], route: 'study-abroad' },
+    { id: 'domestic-grad', label: '考虑在国内读研', gear: '海蓝书匣', tone: 'blue', topics: ['graduate', 'education'] },
+    { id: 'abroad-grad', label: '考虑出国读研', gear: '雾紫旅行包', tone: 'purple', topics: ['graduate', 'education'] },
     { id: 'first-job', label: '找第一份工作', gear: '松绿公文箱', tone: 'green', topics: ['first-job', 'work'] },
     { id: 'career-change', label: '换行业或换工作方式', gear: '紫色工具箱', tone: 'purple', topics: ['career-change', 'work'] },
     { id: 'city', label: '留在外地，还是回家', gear: '琥珀登机箱', tone: 'amber', topics: ['city', 'relocate', 'return-home'] },
     { id: 'relationships', label: '感情、独居或家庭', gear: '珊瑚邮差包', tone: 'coral', topics: ['relationships', 'family', 'housing'] },
     { id: 'later', label: '中年转折或退休生活', gear: '湖绿望远镜', tone: 'green', topics: ['later', 'retirement'] },
-  ] },
-  { id: 'intent', label: '航向', prompt: '你想先看看什么？', detail: '给这次旅行挑一件导航工具。', slot: '导航', options: [
-    { id: 'similar', label: '选了同一路的人，后来怎样', gear: '湖蓝罗盘围巾', tone: 'blue' },
-    { id: 'alternate', label: '当初换个选法，会遇见什么', gear: '紫色星形领结', tone: 'purple' },
   ] },
 ];
 
@@ -29,17 +25,11 @@ export function selectedGear(selections) {
 
 export function recommendFlights(catalog, selections) {
   const [{ option: origin }, { option: fork }] = selectedGear(selections);
-  const intent = selections.intent;
   const ranked = catalog.map(item => {
     const fromOrigin = Boolean(origin && item.topics.includes(origin.id));
     const fromFork = Boolean(fork && fork.topics.some(topic => item.topics.includes(topic)));
-    const similarBranch = item.branches.find(branch => branch.id === fork?.route) ??
-      item.branches.find(branch => branch.topics?.some(topic => topic === origin?.id || fork?.topics.includes(topic)));
-    const branch = intent === 'alternate' && similarBranch
-      ? item.branches.find(other => other.id !== similarBranch.id)
-      : similarBranch ?? item.branches[0];
-    const score = Number(fromFork) * 8 + Number(fromOrigin) * 4 + Number(Boolean(fork?.route && similarBranch?.id === fork.route));
-    return { item, branch, score, reason: fromFork ? fork.label : fromOrigin ? origin.label : '' };
+    const score = Number(fromFork) * 8 + Number(fromOrigin) * 4;
+    return { item, score, reason: fromFork ? fork.label : fromOrigin ? origin.label : '' };
   }).sort((a, b) => b.score - a.score);
   const related = ranked.filter(result => result.score > 0);
   const suggestions = [pilotId, 'city-choice', 'pivot-vs-stay-deep'].map(id =>

@@ -12,20 +12,10 @@ export function forReading(worldline) {
   return { ...worldline, routes: worldline.branches };
 }
 
-export function alignedReading(question, state, routeId) {
-  const { scene } = reading(question, state);
-  const route = question.routes.find(item => item.id === routeId);
-  if (!scene || !route || route.id === state.routeId || !route.narrators.length) return null;
-  for (const [narratorIndex, narrator] of route.narrators.entries()) {
-    const sceneIndex = narrator.scenes.findIndex(item => item.stage === scene.stage);
-    if (sceneIndex >= 0) return { state: { questionId: question.id, routeId, narratorIndex, sceneIndex }, exact: true };
-  }
-  return { state: { ...atChoice(question.id), routeId }, exact: false };
-}
-
 export function advance(question, state, action, value) {
   if (question.id !== state.questionId || action === 'choose-again') return atChoice(question.id);
-  if (action === 'choose') {
+  if (action === 'choose' || action === 'cross') {
+    if (action === 'cross' && (!state.routeId || value === state.routeId)) return state;
     const route = question.routes.find(item => item.id === value);
     return route?.narrators.length ? { ...atChoice(question.id), routeId: value } : state;
   }
@@ -37,9 +27,6 @@ export function advance(question, state, action, value) {
   if (action === 'jump') {
     const sceneIndex = Number(value);
     if (Number.isInteger(sceneIndex) && narrator.scenes[sceneIndex]) return { ...state, sceneIndex };
-  }
-  if (action === 'cross') {
-    return alignedReading(question, state, value)?.state ?? state;
   }
   if (action === 'select-narrator') {
     const narratorIndex = Number(value);

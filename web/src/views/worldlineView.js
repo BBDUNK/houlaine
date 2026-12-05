@@ -1,6 +1,6 @@
-import { esc, sourceLink } from './common.js';
+import { backToChoice, esc, sourceLink } from './common.js';
 import { comparisonLink, orbitLink } from '../router.js';
-import { alignedReading, reading } from '../store.js';
+import { reading } from '../store.js';
 import { compareJourneys } from '../comparison.js';
 import { planetFor } from '../planets.js';
 import { planetScene } from './planetScene.js';
@@ -17,7 +17,6 @@ export function worldlineView(q, state, nextQuestion, orbit) {
   const nextScene = narrator.scenes[state.sceneIndex + 1];
   const nextNarrator = route.narrators[state.narratorIndex + 1];
   const otherRoute = q.routes.find(item => item.id !== route.id && item.narrators.length);
-  const destination = otherRoute && alignedReading(q, state, otherRoute.id);
   const lastFrame = orbit.previous ? reading(q, orbit.previous) : null;
   const previous = lastFrame?.scene ? planetFor(q, lastFrame.route, lastFrame.scene, orbit.previous.narratorIndex) : undefined;
   const compareUrl = nextQuestion && otherRoute && (orbit.comparisonReturn || currentComparison(q, route, narrator, scene));
@@ -28,7 +27,7 @@ export function worldlineView(q, state, nextQuestion, orbit) {
     : compareUrl ? `<a class="primary" href="${esc(compareUrl)}">回到双线历程 →</a>`
       : nextNarrator ? `<button class="primary" type="button" data-action="next-story">读${esc(nextNarrator.author)}的经历 →</button>` : '';
   return `<div class="reader-page">
-    <div class="crumb reader-crumb">${backControl}<span class="crumb-current">${esc(q.title)}</span></div>
+    <div class="crumb reader-crumb">${nextQuestion ? backToChoice(q.id) : ''}${backControl}<span class="crumb-current">${esc(q.title)}</span></div>
     <div class="reader-layout">
       <aside class="reader-aside">
         ${planetScene(q, route, { scene, person: narrator, memberIndex: state.narratorIndex, previous, travel: orbit.travel, selections: orbit.flight.selections })}
@@ -66,7 +65,7 @@ export function worldlineView(q, state, nextQuestion, orbit) {
             </div>
           </div>
           <div class="reader-tools">
-            ${destination ? `<button type="button" class="text-button" data-action="cross" data-value="${esc(otherRoute.id)}">跃迁到${esc(otherRoute.name)} →</button>` : ''}
+            ${otherRoute ? `<button type="button" class="text-button" data-action="cross" data-value="${esc(otherRoute.id)}">跃迁到「${esc(otherRoute.name)}」的起点 →</button>` : ''}
             ${orbit.back ? '<button type="button" class="text-button" data-action="flight-return">跳回刚才</button>' : ''}
             ${route.narrators.length > 1 ? `<details><summary>换一位答主</summary><div class="button-row">
               ${route.narrators.map((person, index) => index === state.narratorIndex ? '' :
@@ -74,7 +73,6 @@ export function worldlineView(q, state, nextQuestion, orbit) {
             </div></details>` : ''}
             ${nextQuestion ? `<a class="back" href="${esc(orbitLink(q, route.id, '', narrator.id))}">星系图</a>
               <button type="button" class="text-button" data-action="share">分享问题</button>` : ''}
-            ${destination && !destination.exact ? `<p class="filter-note">对面没有「${esc(scene.stage)}」的记录，将从第一幕开始。</p>` : ''}
           </div>
         </article>
         ${!nextScene && (narrator.followUp || q.followUp || nextQuestion) ? `<section class="afterword surface" aria-label="读完之后">

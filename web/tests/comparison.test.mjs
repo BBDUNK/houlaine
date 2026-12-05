@@ -3,11 +3,26 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { compareJourneys } from '../src/comparison.js';
 import { comparisonLink, parseHash, plazaLink } from '../src/router.js';
-import { forReading } from '../src/store.js';
+import { advance, atChoice, forReading, reading } from '../src/store.js';
 
 const questions = JSON.parse(readFileSync(new URL('../public/data/worldlines.json', import.meta.url))).worldlines.map(forReading);
 const question = id => questions.find(item => item.id === id);
 const selections = choices => new URLSearchParams(choices);
+
+test('crossing from any scene starts the other route at its first scene', () => {
+  const item = question('city-choice');
+  for (const [from, to] of [item.routes, [...item.routes].reverse()]) {
+    const start = advance(item, atChoice(item.id), 'choose', from.id);
+    for (const [narratorIndex, narrator] of from.narrators.entries()) {
+      for (const sceneIndex of narrator.scenes.keys()) {
+        const origin = { ...start, narratorIndex, sceneIndex };
+        const destination = advance(item, origin, 'cross', to.id);
+        assert.equal(destination.routeId, to.id);
+        assert.equal(reading(item, destination).scene, to.narrators[0].scenes[0]);
+      }
+    }
+  }
+});
 
 test('default comparisons favor authors who describe the outcome', () => {
   for (const item of questions) {
@@ -49,11 +64,12 @@ test('a shared comparison restores each author and tolerates unknown values', ()
   assert.deepEqual(parseHash('#/compare/%'), { page: 'missing' });
 });
 
-test('plaza filters round-trip as a shareable location and setup has its own route', () => {
+test('plaza filters round-trip and the home route opens setup directly', () => {
   const filters = { query: '带娃 & 工作', format: 'answers', category: 'relationships', gender: 'woman' };
   const route = parseHash(plazaLink(filters));
   assert.equal(route.page, 'plaza');
   assert.deepEqual(Object.fromEntries(route.filters), filters);
   assert.equal(plazaLink({ query: '', category: '' }), '#/plaza');
   assert.deepEqual(parseHash('#/setup'), { page: 'setup' });
+  for (const home of ['', '#', '#/']) assert.deepEqual(parseHash(home), { page: 'setup', entry: true });
 });

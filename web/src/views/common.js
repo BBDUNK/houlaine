@@ -1,3 +1,5 @@
+import { questionLink } from '../router.js';
+
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const esc = value => String(value ?? '').replace(/[&<>"']/g, char => entities[char]);
 
@@ -12,3 +14,4 @@ export function sourceLink(url, label, style = 'source-link') {
 }
 
 export const back = '<a class="back" data-return-plaza href="#/plaza">← 返回世界线广场</a>';
+export const backToChoice = id => `<a class="back" href="${esc(questionLink(id))}">← 返回选路</a>`;

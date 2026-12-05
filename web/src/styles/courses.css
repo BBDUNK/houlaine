@@ -44,14 +44,15 @@
   min-height: 114px; border: 1px solid #91b9f342; border-radius: 12px; padding: 5px 12px;
   background: linear-gradient(90deg, transparent, #132648dd 74%);
 }
-.launch-route:hover, .launch-route:focus-visible { border-color: var(--course-color); background: #172c53b0; }
+.launch-route:focus-within { border-color: var(--course-color); background: #172c53b0; }
 .launch-route:nth-child(2) { margin-left: clamp(12px, 4vw, 42px); }
 .launch-planet { display: grid; place-items: center; min-width: 0; }
 .launch-planet .planet-globe { --planet-size: clamp(83px, 10vw, 125px); width: calc(var(--planet-size) * var(--planet-scale)); filter: drop-shadow(0 5px 12px #0c152bc0); }
 .launch-caption { display: grid; gap: 3px; overflow-wrap: anywhere; }
 .launch-caption strong { color: #fff; font-size: clamp(.93rem, 2vw, 1.14rem); line-height: 1.4; }
 .launch-caption small { color: #d0dff8; font-size: var(--caption); }
-.launch-caption b { color: var(--course-color); font-size: var(--small); }
+.launch-choices { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.launch-choices .back { color: var(--course-color); font-size: var(--small); }
 .home-page > .saved-flight-note { padding: 5px 12px; margin-top: 12px; }
 
 .sector-board { --course-axis: vertical; padding: 11px 12px 13px; border-radius: var(--radius-md); margin-bottom: 11px; text-align: center; }
@@ -159,8 +160,7 @@
 .course-arrival { animation: course-arrival 310ms ease-out both; }
 @keyframes course-arrival { from { transform: translateY(5px); } }
 #companion-preview[data-equipped=childhood] .wearable--childhood,
-#companion-preview[data-equipped=fork] .wearable--fork,
-#companion-preview[data-equipped=intent] .wearable--intent { animation: fit-equipment 400ms cubic-bezier(.16,.72,.23,1.22) both; }
+#companion-preview[data-equipped=fork] .wearable--fork { animation: fit-equipment 400ms cubic-bezier(.16,.72,.23,1.22) both; }
 @keyframes fit-equipment { from { opacity: .1; scale: .78; translate: 0 -8px; } to { opacity: 1; scale: 1; translate: 0; } }
 .setup-form { animation: phase-arrival 260ms ease-out both; }
 .setup-preview .companion-portrait { background: radial-gradient(ellipse at 50% 49%, #fff 14%, #eef5ff 80%); }

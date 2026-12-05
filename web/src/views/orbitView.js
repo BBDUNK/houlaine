@@ -1,7 +1,7 @@
 import { categories, genders } from '../discovery.js';
 import { eligibleBranches, galaxyPlanets } from '../galaxy.js';
 import { branchLink, comparisonLink, orbitLink, readingLink } from '../router.js';
-import { back, esc } from './common.js';
+import { back, backToChoice, esc } from './common.js';
 import { planetFor, planetVisual } from '../planets.js';
 import { companionFigure } from './companionView.js';
 
@@ -18,7 +18,7 @@ export function orbitView(item, { branchId, personId, gender, flight, paused, tr
   if (personId && person) comparison.set(galaxy.id, person.id);
   const entry = selected && (isStory ? readingLink(item, galaxy, person) : branchLink(item, galaxy.id, filter, selected.id));
   return `<div class="map-page">
-    <div class="crumb">${back}</div>
+    <div class="crumb">${isStory ? backToChoice(item.id) : ''}${back}</div>
     <header class="page-head">
       <div><p class="eyebrow">${categories[item.category]} · 答主星系</p><h1>${esc(item.title)}</h1></div>
       ${isStory ? `<a class="secondary" href="${esc(comparisonLink(item, comparison))}">返回双线历程</a>` : ''}

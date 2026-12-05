@@ -1,7 +1,7 @@
 import { compareJourneys } from '../comparison.js';
 import { orbitLink, readingLink } from '../router.js';
 import { planetFor, planetVisual } from '../planets.js';
-import { back, esc } from './common.js';
+import { back, backToChoice, esc } from './common.js';
 
 function readControl(question, route, narrator, scene, label, custom) {
   const name = esc(label + ' · ' + narrator.author + ' · ' + scene.timeLabel);
@@ -16,7 +16,7 @@ export function comparisonView(question, people, { custom = false } = {}) {
   const map = lanes.find(({ route }) => route.id === people.get('_route')) ?? lanes[0];
   const mapUrl = orbitLink(question, map.route.id, '', map.narrator.id);
   return `<div class="comparison-page">
-    ${custom ? '' : `<div class="crumb">${back}</div>`}
+    ${custom ? '' : `<div class="crumb">${backToChoice(question.id)}${back}</div>`}
     <header class="page-head comparison-head">
       <div><p class="eyebrow">航线对照</p><h1>${esc(question.title)}</h1></div>
       ${custom ? '<button type="button" class="secondary" data-action="choose-again">返回生成结果</button>' :

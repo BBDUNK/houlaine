@@ -25,22 +25,11 @@ const featured = {
   'college-major': ['university', 'major', 'next-school', 'education'],
   'roommate-friends': ['city', 'housing', 'relationships', 'city'],
 };
-const featuredBranchTopics = {
-  'back-home': ['return-home'],
-  'stay-shenzhen': ['relocate'],
-  'study-domestic': ['graduate'],
-  'study-abroad': ['graduate'],
-  'direct-work': ['first-job', 'work'],
-  'postgrad-retry': ['graduate', 'education'],
-  'quit-and-pivot': ['career-change'],
-};
-
 export function makeCatalog(questions, collections) {
   return [
     ...questions.map(question => {
       const [category, ...topics] = featured[question.id] ?? ['university'];
-      const branches = question.branches.map(branch => ({ ...branch, topics: featuredBranchTopics[branch.id] ?? [] }));
-      return { ...question, branches, category, topics, format: 'story', genders: ['undisclosed'] };
+      return { ...question, category, topics, format: 'story', genders: ['undisclosed'] };
     }),
     ...collections.map(collection => ({
       ...collection,

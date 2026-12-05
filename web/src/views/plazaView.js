@@ -34,6 +34,7 @@ export function plazaView(catalog, filters) {
   return `<div class="plaza-page">
     <header class="page-head">
       <div><h1>世界线广场</h1><p>选择一片星区，寻找你关心的人生路口。</p></div>
+      <a class="secondary" href="#/custom">自己提一个问题</a>
     </header>
     <nav class="sector-board star-field" aria-label="按星区筛选" data-flight-map="sectors">
       <canvas class="course-canvas" data-course-lines aria-hidden="true"></canvas>

@@ -50,7 +50,7 @@ function draw(moveFocus = true) {
     title = '我的航线';
   }
   if (page === 'setup') {
-    main.innerHTML = setupView(flight);
+    main.innerHTML = setupView(flight, resumableReading());
     title = `装配刘看山 · 第 ${flight.step + 1} 步`;
   }
   if (page === 'plaza') main.innerHTML = plazaView(catalog, filters);
@@ -137,8 +137,12 @@ function navigate(moveFocus, saved) {
   const previousComparison = comparisonReturn;
   let route = parseHash(location.hash);
   if (route.page === 'setup' && flight.step >= flightSteps.length) {
-    history.replaceState(null, '', '#/');
-    route = { page: 'journey' };
+    if (route.entry) {
+      flight.step = 0;
+    } else {
+      history.replaceState(null, '', '#/journey');
+      route = { page: 'journey' };
+    }
   }
   if (route.page === 'journey' && !flight.done) route = { page: 'setup' };
   if (route.legacy) {
@@ -398,7 +402,7 @@ async function onAction(event) {
     const aligned = destination.scene.stage === reading(question, state).scene.stage;
     const landing = `已在${destination.narrator.author}的星球着陆 · ${destination.scene.stage}`;
     orbitReading = { back: state, travel: 'jump', previous: state,
-      message: aligned || action === 'next-story' ? landing : landing + '，这位答主未讲到之前的阶段' };
+      message: aligned || action === 'cross' || action === 'next-story' ? landing : landing + '，这位答主未讲到之前的阶段' };
   } else {
     orbitReading = { back: orbitReading.back, previous: state };
   }
@@ -473,7 +477,7 @@ function drawJourneyStep() {
   if (flight.step >= flightSteps.length) {
     flight.done = true;
     saveFlight(flight);
-    history.replaceState(null, '', '#/');
+    history.replaceState(null, '', '#/journey');
     navigate(true);
     return;
   }

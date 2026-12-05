@@ -11,7 +11,7 @@ const examples = [
 
 export function customView(lead, { available, error, input }, selections) {
   return `<div class="custom-page">
-    <header class="page-head"><div><h1>我的专属世界线</h1><p>写下你正在犹豫的两个选项，从知乎答主的经历里找参考。</p></div></header>
+    <header class="page-head"><div><h1>你当时站在哪个路口？</h1><p>写下当时的两种选择，看看走过这些路的知乎答主后来怎么样。</p></div></header>
     <div class="custom-layout">
       <section class="custom-panel surface">
         <form id="custom-form">

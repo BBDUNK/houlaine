@@ -1,6 +1,6 @@
 import { categories } from '../discovery.js';
 import { flightSteps, recommendFlights, selectedGear } from '../flight.js';
-import { comparisonLink, orbitLink } from '../router.js';
+import { branchLink, orbitLink } from '../router.js';
 import { esc } from './common.js';
 import { planetFor, planetVisual } from '../planets.js';
 import { companionFigure, wearable } from './companionView.js';
@@ -11,30 +11,34 @@ export function companionView(selections) {
     <dl class="companion-gear">${gear.map(({ step, option }) => `<div><dt>${step.slot}</dt><dd>${option?.gear ?? '待选择'}</dd></div>`).join('')}</dl>`;
 }
 
-function recommendation({ item, branch, reason, planet }, index) {
+function recommendation({ item, reason, planet }, index) {
   const story = item.format === 'story';
-  const href = story ? comparisonLink(item, { _route: branch.id }) : orbitLink(item, branch.id);
-  return `<a class="launch-route course-tone-${index}" href="${esc(href)}">
+  return `<article class="launch-route course-tone-${index}">
     <span class="launch-planet" data-course="${esc(item.id)}" data-course-active>${planetVisual(planet)}</span>
     <span class="launch-caption">
       <small>${categories[item.category]}</small><strong>${esc(item.title)}</strong>
       ${reason ? `<small>与你关注的「${esc(reason)}」相关</small>` : ''}
-      <b>${story ? '看两条航线' : '查看答主星球'} <span aria-hidden="true">→</span></b>
+      <span class="launch-choices">
+        ${item.branches.map(branch => {
+          const href = story ? branchLink(item, branch.id) : orbitLink(item, branch.id);
+          return `<a class="back" href="${esc(href)}">${esc(branch.name)} <span aria-hidden="true">→</span></a>`;
+        }).join('')}
+      </span>
     </span>
-  </a>`;
+  </article>`;
 }
 
 export function journeyView(flight, catalog, resume) {
   const shownTiles = new Set();
   const suggestions = recommendFlights(catalog, flight.selections).map((suggestion, index) => {
-    const planet = planetFor(suggestion.item, suggestion.branch, undefined, index);
+    const planet = planetFor(suggestion.item, undefined, undefined, index);
     planet.phase = Math.max(0, planet.tiles.findIndex(tile => !shownTiles.has(tile)));
     shownTiles.add(planet.tiles[planet.phase]);
     return { ...suggestion, planet };
   });
   return `<div class="home-page">
     <header class="page-head">
-      <div><h1>我的航线</h1><p>从刘看山所在的起点，飞向一个想探索的路口。</p></div>
+      <div><h1>我的航线</h1><p>直接点你想看的那条路。</p></div>
       <div class="button-row"><button type="button" class="secondary" data-action="journey-edit">调整装备</button>
         <a class="primary" href="#/plaza">探索世界线广场 →</a></div>
     </header>
@@ -54,13 +58,13 @@ export function journeyView(flight, catalog, resume) {
   </div>`;
 }
 
-export function setupView(flight) {
+export function setupView(flight, resume) {
   const { step, selections } = flight;
   const stage = flightSteps[step];
   return `<div class="setup-page">
-    ${flight.done ? '<div class="crumb"><a class="back" href="#/">← 我的航线</a></div>' : ''}
+    ${flight.done ? '<div class="crumb"><a class="back" href="#/journey">← 我的航线</a></div>' : ''}
     <header class="page-head">
-      <div><h1>装配刘看山</h1><p>每个选择都会添一件装备，完成后就能出发。</p></div>
+      <div><h1>如果当初选了这条路，未来会怎么样</h1><p>装配刘看山，找到你想看的路线。</p></div>
     </header>
     <div class="setup-layout">
       <aside class="setup-preview surface" aria-label="刘看山装备预览">
@@ -89,6 +93,11 @@ export function setupView(flight) {
         </form>
         ${Object.keys(selections).length ? '<button type="button" class="text-button setup-reset" data-action="journey-reset">清空装备</button>' : ''}
       </section>
+    </div>
+    <div class="button-row entry-links">
+      <a class="back" href="#/plaza">浏览所有问题</a>
+      <a class="back" href="#/custom">写下自己的问题</a>
+      ${resume ? `<a class="back" href="${esc(resume.href)}" title="${esc(resume.label)}">继续上次阅读</a>` : ''}
     </div>
   </div>`;
 }
