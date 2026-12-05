@@ -22,6 +22,6 @@ export function sampleAsCollection(row) {
 export const zhihuAskUrl='https://www.zhihu.com/signin?next=%2F';
 export function followUpLink(context) {
  const q=new URLSearchParams();
- if(context?.trim())q.set('about',context.trim().slice(0,130));
+ if(context?.trim())q.set('about',context.trim().slice(0,160));
  return '#/ask'+(q.size?'?'+q:'');
 }

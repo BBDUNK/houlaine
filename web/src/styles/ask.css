@@ -22,3 +22,10 @@
 .compact-bridge-list{list-style:none;padding:0;display:grid;gap:.7rem}
 .compact-bridge-list .compact-galaxies{margin:0}
 @media(max-width:520px){.ask-page button[type="submit"]{justify-self:stretch}.ask-page .ask-results .button-row{align-items:stretch}}
+.ask-context-choice{display:grid;gap:.3rem;margin:.14rem 0 .25rem;min-width:0}
+.ask-context-choice>span{font-size:.8rem;color:var(--ink-secondary)}
+.ask-context-choice .ask-context{min-height:44px;text-align:left;justify-content:flex-start;white-space:normal;overflow-wrap:anywhere;line-height:1.55}
+.plaza-hot-more{margin-top:.55rem}
+.plaza-hot-more>summary{display:flex;min-height:44px;align-items:center;justify-content:center;cursor:pointer;color:var(--zhihu);font-weight:680;list-style:none;border-top:1px solid var(--line)}
+.plaza-hot-more>summary::-webkit-details-marker{display:none}
+.plaza-hot-more:not([open]) .hot-more-close,.plaza-hot-more[open] .hot-more-open{display:none}

@@ -14,12 +14,15 @@ const select = (name, label, options, selected, defaultLabel='全部') => `<labe
 export function hotTopicsView(data, groups = hotGroups(data)) {
   const date=new Date(data?.asOf??Number.NaN);
   const time=Number.isFinite(date.valueOf())?new Intl.DateTimeFormat('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Shanghai'}).format(date):'';
+  const top = [...groups].sort((a,b)=>(a.rank??Infinity)-(b.rank??Infinity)).slice(0,10);
+  const rows = (items, start=0) => items.map((item,i)=>{
+    const count=item.branches[0].answers.length;
+    return `<li><a href="${editionLink(item)}"><span class="hot-rank" aria-hidden="true">${Number.isSafeInteger(item.rank)&&item.rank>0?item.rank:start+i+1}</span><strong>${esc(item.title)}</strong><small>${count?count+' 篇回答':'待收录'}</small></a></li>`;
+  }).join('');
   return `<section class="plaza-hot surface" aria-labelledby="plaza-hot-title">
     <div class="plaza-hot-heading"><h2 id="plaza-hot-title">知乎热点</h2><span class="plaza-hot-time">固定热榜${time?' · '+esc(time):''}</span></div>
-    ${groups.length?`<ol class="plaza-hot-list">${groups.map((item,i)=>{
-      const count=item.branches[0].answers.length;
-      return `<li><a href="${editionLink(item)}"><span class="hot-rank" aria-hidden="true">${Number.isSafeInteger(item.rank)&&item.rank>0?item.rank:i+1}</span><strong>${esc(item.title)}</strong><small>${count?count+' 篇回答':'待收录'}</small></a></li>`;
-    }).join('')}</ol>`:'<p>热榜暂时不可用，仍可浏览下面的精华问题。</p>'}
+    ${top.length?`<ol class="plaza-hot-list">${rows(top.slice(0,5))}</ol>`:'<p>热榜暂时不可用，仍可浏览下面的精华问题。</p>'}
+    ${top.length>5?`<details class="plaza-hot-more"><summary><span class="hot-more-open">展开全部 ${top.length} 个热点</span><span class="hot-more-close">收起热点</span></summary><ol class="plaza-hot-list" start="6">${rows(top.slice(5),5)}</ol></details>`:''}
   </section>`;
 }
 

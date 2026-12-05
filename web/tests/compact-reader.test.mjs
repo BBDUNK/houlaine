@@ -24,7 +24,7 @@ test('four routes are full-width clickable galaxy rows, not a map or card grid',
  assert.doesNotMatch(show,/choice-grid|course-canvas|读这条路的故事|答主星系图/);
  assert.match(show,/#\/w\/grad-four-paths\/direct-tech/);
 });
-test('every former scene shows up as full prose after expanding; details and sources remain',()=>{
+test('the existing guide remains the default; real analysis is opt-in',()=>{
  const html=worldlineView(q,state,{questions});
  assert.equal((html.match(/class="compact-answer"/g)||[]).length,2);
  for(const author of people){
@@ -32,7 +32,10 @@ test('every former scene shows up as full prose after expanding; details and sou
   assert.ok(parts.paragraphs.length>=3);
   for(const p of parts.paragraphs)assert(html.includes(p));
  }
- assert.match(html,/原文依据/);
+ assert.match(html,/阅读知乎原答全文/);
+ assert.match(html,/class="answer-guide"/);
+ assert.match(html,/class="answer-analysis" hidden/);
+ assert.match(html,/class="answer-original" hidden/);
  assert.doesNotMatch(html,/星球航线|下一幕|上一幕|跃迁到|分享问题|答主星系图/);
  const hash=nextReadingLink(q,route,people[0]);
  assert.equal(parseHash(hash).after,true);

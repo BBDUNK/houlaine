@@ -29,11 +29,22 @@ test('new samples survive reload and keep a canonical reader URL, with no raw qu
  assert.equal(saveSample({...sample,answers:[{...sample.answers[0],url:'https://www.zhihu.com/question/333/answer/44'}]},storage),null);
  const page=answersView(item,'discussion','22',null,{catalog:[item]});
  assert.match(page,/继续追问/);
- assert.match(page,/知乎直答整理/);
+ assert.match(page,/阅读知乎原答全文/);
+ assert.match(page,/AI 分析/);
 });
 test('only the confirmed nothing-found state offers asking on Zhihu',()=>{
  assert.match(askView({phase:'not_found'}),/去知乎提问/);
  assert.match(askView({phase:'not_found'}),new RegExp(zhihuAskUrl.replace('?','\\?')));
  assert.doesNotMatch(askView({phase:'error',error:'服务超时'}),/去知乎提问/);
  assert.doesNotMatch(askView({phase:'sources',sources:[]}),/去知乎提问/);
+});
+test('the selected prior question is recoverable under the empty input, not repeated as decoration',()=>{
+ const topic=load('hot-snapshot').items[0].title;
+ const route=parseHash(followUpLink(topic));
+ assert.equal(route.about,topic);
+ const page=askView({phase:'idle',about:route.about,input:''});
+ const textareaEnd=page.indexOf('</textarea>');
+ const preset=page.indexOf('data-value="'+topic+'"');
+ assert.ok(textareaEnd>0 && preset>textareaEnd);
+ assert.doesNotMatch(page,/从这里继续问：/);
 });

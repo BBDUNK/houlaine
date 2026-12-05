@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { createQuestionAgent } from '../services/questionAgent.mjs';
+import { createAnswerReader } from '../services/answerReader.mjs';
 import { memoryCache } from '../services/memoryCache.mjs';
 import { splitQuestion, worldlineBuilder, exampleQuestions } from '../services/worldlineBuilder.mjs';
 
@@ -19,7 +20,7 @@ function clientIp(req, config) {
 
 function requestError(status, message) { return Object.assign(new Error(message), { status }); }
 const cacheKey = pick => createHash('sha256').update(pick.title + '\0' + pick.context).digest('hex');
-async function readQuestion(req) {
+async function readPayload(req) {
   if (!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] ?? '')) {
     throw requestError(415, '请求格式必须是 JSON。');
   }
@@ -32,11 +33,14 @@ async function readQuestion(req) {
     if (length > max) { req.resume(); throw requestError(413, '问题太长了。'); }
     chunks.push(chunk);
   }
-  try { return JSON.parse(Buffer.concat(chunks).toString('utf8')).question; }
+  try { return JSON.parse(Buffer.concat(chunks).toString('utf8')); }
   catch { throw requestError(400, '无法读取问题。'); }
 }
 
+const readQuestion=async req=>(await readPayload(req))?.question;
+
 export function api(client, config) {
+  const readAnswer=createAnswerReader({secret:process.env.ZHIHU_ACCESS_SECRET?.trim()});
   const askAgent=createQuestionAgent({secret:process.env.ZHIHU_ACCESS_SECRET?.trim()});
   const cache = memoryCache(config.cacheSize);
   const rates = memoryCache(256);
@@ -122,6 +126,14 @@ export function api(client, config) {
         const origin=req.headers.origin;
         if(origin && new URL(origin).host!==req.headers.host)throw requestError(403,'请从知途页面提交问题。');
         json(res,200,await askAgent.search(await readQuestion(req)));
+      } else if ((path==='/api/answer/original'||path==='/api/answer/analyze') && req.method==='POST'){
+        const origin=req.headers.origin;
+        if(origin && new URL(origin).host!==req.headers.host)throw requestError(403,'请从知途页面提交。');
+        const analyze=path.endsWith('/analyze'), key=path+':'+clientIp(req,config), now=Date.now();
+        const rate=rates.get(key)??{count:0,reset:now+60000};
+        if(rate.count>=(analyze?5:12))throw requestError(429,'操作过快，请稍后再试。');
+        rate.count++;rates.put(key,rate,rate.reset-now);
+        json(res,200,await readAnswer(await readPayload(req),{analyze}));
       } else if (path === '/api/hot-forks' && req.method === 'GET') {
         if (!client) throw requestError(503, '当前环境未启用知乎接口。');
         json(res, 200, await hot());

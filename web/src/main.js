@@ -1,3 +1,4 @@
+import {bindAnswerReaders,loadOpenedAnswers} from './answerReader.js';
 import './styles/tokens.css';
 import { homeFocus, homeLead, productName } from './brand.js';
 import './styles/app.css';
@@ -256,6 +257,7 @@ function draw(moveFocus = true, fromPortrait) {
   if (moveFocus) { main.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'instant' }); }
   delete orbitReading.previous;
   delete orbitReading.travel;
+  loadOpenedAnswers(main);
   renderedLocation = locationKey();
 }
 
@@ -294,7 +296,7 @@ function navigate(moveFocus, saved) {
     history.replaceState(history.state, '', canonical);
   }
   if(route.page==='ask'){
-    const about=questionText(route.about);
+    const about=typeof route.about==='string'?route.about.trim().replace(/\s+/g,' ').slice(0,160):'';
     if(ask.about!==about){
       stopAskRedirect(); ask.request?.abort();ask.request=null;
       Object.assign(ask,{phase:'idle',about,input:'',error:null});
@@ -771,6 +773,7 @@ function rememberComparisonStage(index) {
   }
   comparisonPeople.set('_stage', index);
   history.replaceState(keepStepMarker(), '', comparisonLink(question, comparisonPeople));
+  loadOpenedAnswers(main);
   renderedLocation = locationKey();
 }
 
@@ -854,6 +857,7 @@ function updateFilters(form) {
 function savePlazaLocation() {
   plazaReturn = plazaLink(filters);
   history.replaceState(keepStepMarker(), '', plazaReturn);
+  loadOpenedAnswers(main);
   renderedLocation = locationKey();
 }
 
@@ -881,7 +885,8 @@ async function runAsk(input,remoteOnly=false) {
     showAskResult();return;
   }
   const searchQuestion=contextualQuestion(ask.input,ask.about);
-  const scope=ask.about?catalog.filter(item=>item.title!==ask.about):catalog;
+  const context=questionText(ask.about);
+  const scope=context && ask.input!==context?catalog.filter(item=>questionText(item.title)!==context):catalog;
   const matches=remoteOnly?[]:localMatches(searchQuestion,scope);
   if(matches.length){Object.assign(ask,{phase:'local',items:matches});showAskResult();return;}
   const request=new AbortController();
@@ -1009,6 +1014,7 @@ async function start() {
     window.addEventListener('popstate', syncHistory);
     window.addEventListener('keydown', onKeydown);
     window.addEventListener('resize', positionMapCompanion);
+    bindAnswerReaders(main);
     main.addEventListener('click', onAction);
     journeyMap.addEventListener('click', resetAtBase);
     main.addEventListener('submit', onSubmit);

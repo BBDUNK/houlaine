@@ -1,3 +1,5 @@
+import {bindAnswerReaders,loadOpenedAnswers} from './answerReader.js';
+import './styles/compact-reader.css';
 import { current, fromHash, getGalaxy, normalize, starting, toHash, transition } from './dot-route.js';
 import { renderDot } from './dot-view.js';
 import { loadFlight, saveFlight } from './flight.js';
@@ -12,6 +14,7 @@ import './dot.css';
 import './styles/step-controls.css';
 
 const root = document.querySelector('#dot-app');
+bindAnswerReaders(root);
 const flight = loadFlight();
 try { localStorage.removeItem('houlaine.dot.reader.v1'); } catch {}
 const deep = fromHash(location.hash);
@@ -37,6 +40,7 @@ function paint(fork = false) {
   const scroll = root.querySelector('.journey-map-rail')?.scrollLeft ?? 0;
   const stop = networkTrail(fork);
   root.innerHTML = renderDot(state, votes, Boolean(stop), rememberStep(), activeSection);
+  loadOpenedAnswers(root);
   if (!stop) { positionRail=undefined; return; }
   const nav = document.createElement('nav');
   nav.className='journey-map';

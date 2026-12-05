@@ -33,10 +33,10 @@ export function askView(state, {nav,samples=[]}={}) {
    <section class="ask-panel surface" aria-labelledby="ask-heading">
     <header class="page-head"><h1 id="ask-heading">我有想问的具体问题</h1>
     <p>先查知途已有的整理，没有合适的，再去知乎找原答。</p></header>
-    ${state.about?`<p class="ask-about">从这里继续问：<strong>${esc(state.about)}</strong></p>`:''}
     <form id="ask-form">
       <label for="ask-question">你想问什么？</label>
       <textarea id="ask-question" name="question" rows="3" maxlength="160" required placeholder="例如：买二手手机，见面验机要检查什么？">${esc(state.input??'')}</textarea>
+      ${state.about?`<div class="ask-context-choice"><span>沿用上一题</span><button class="secondary ask-context" type="button" data-action="ask-example" data-value="${esc(state.about)}">${esc(state.about)}</button></div>`: ''}
       <p class="ask-privacy">需要站外检索时，问题和必要的上一题标题会发给知乎。不要填写手机号、住址等个人信息。</p>
       <button class="primary" type="submit"${state.phase==='loading'?' disabled aria-busy="true"':''}>查找回答</button>
     </form>

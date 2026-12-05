@@ -15,7 +15,7 @@ test('the road hides future questions until the reader reveals them', () => {
   assert.doesNotMatch(renderDot(atHome()), /data-action="advance"/);
   const opened = t(atHome(), 'pick', 'rex');
   assert.match(renderDot(opened), /知乎原答/);
-  assert.match(renderDot(opened), /还有|回来|还没有定下来/);
+  assert.match(renderDot(opened), /AI 分析/);
   assert.doesNotMatch(renderDot(opened), /data-action="advance"/);
   assert.equal(t(opened, 'advance', 'housing'), opened);
   assert.match(renderDot(answer(atHome(), 'rex')), /接下来想看什么/);

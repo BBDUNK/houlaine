@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { hotGroups, editionLink } from '../src/zhihuEditions.js';
 import { answersView } from '../src/views/discoveryCards.js';
 import { makeCatalog } from '../src/discovery.js';
+import { hotTopicsView } from '../src/views/plazaView.js';
 import { branchLink,parseHash } from '../src/router.js';
 import { sourceKey,sortAuthors,votesFor } from '../src/views/compactReader.js';
 
@@ -40,11 +41,21 @@ test('API batches render known votes first, real sources and an optional dedicat
  const next=people.find(p=>p.next?.includes('edition-drawing'));
  const reader=answersView(item,'discussion',first.id,null,{catalog});
  assert.match(reader,new RegExp(`class="compact-answer" open data-author-id="${first.id}"`));
- assert.match(reader,/基于知乎材料的 AI 整理/);
+ assert.match(reader,/class="answer-analysis" hidden/);
+ assert.match(reader,/AI 分析/);
  assert.match(reader,/知乎原答/);
  assert.match(reader,new RegExp(String(votesFor(first))+' 赞同'));
  const after=answersView(item,'discussion',next.id,null,{after:true,catalog});
  assert.match(after,/接下来想看什么/);
  assert.match(after,/#\/answers\/edition-drawing\/discussion/);
  assert.equal(branchLink(item),'#/answers/'+item.id+'/discussion');
+});
+test('fixed plaza displays ranks 1–5 and exposes exactly 6–10 behind the expansion',()=>{
+ const page=hotTopicsView(hot,groups);
+ const [first,hidden]=page.split('<details class="plaza-hot-more">');
+ assert.equal(first.match(/class="hot-rank"/g)?.length,5);
+ assert.equal(hidden.match(/class="hot-rank"/g)?.length,5);
+ assert.match(hidden,/展开全部 10 个热点/);
+ assert.match(hidden,/start="6"/);
+ assert.doesNotMatch(page,new RegExp(groups[10].id));
 });

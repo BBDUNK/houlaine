@@ -1,4 +1,5 @@
-import { esc, sourceLink } from './common.js';
+import { esc } from './common.js';
+import {answerReader,voteLabel} from '../answerReader.js';
 import voteSnapshot from '../dot-votes.js';
 
 const tones = ['blue', 'jade', 'amber', 'violet'];
@@ -39,17 +40,18 @@ export function wholeStory(person) {
   return { paragraphs, evidence: [...evidence].map(([quote,url])=>({quote,url})) };
 }
 const n = new Intl.NumberFormat('zh-CN');
-export function authorCards(people, { open, nextHref, nextAction, galaxyHref, previousGalaxyHref, planetHref, backAction, followupHref, editorial = false, readingMode } = {}) {
+export function authorCards(people, { open, nextHref, nextAction, galaxyHref, previousGalaxyHref, planetHref, backAction, followupHref, editorial = false, readingMode, topicTitle } = {}) {
   const columns = sortAuthors(people).map(person => {
     const count = votesFor(person);
     const { paragraphs, evidence } = (editorial || readingMode)
-      ? { paragraphs: String(person.summary ?? '').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean), evidence:typeof person.evidence==='string' && sourceKey(person.url) ? [{quote:person.evidence,url:person.url}] : [] }
+      ? { paragraphs: String(person.summary??'').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean), evidence:typeof person.evidence==='string' && sourceKey(person.url) ? [{quote:person.evidence,url:person.url}] : [] }
       : wholeStory(person);
     const url = person.sourceUrl ?? person.url;
-    const originalLabel = url?.includes('/answer/') ? '知乎原答' : '知乎原文';
     const badge = (person.author ?? '').trim().slice(0,1) || '知';
-    const preview = paragraphs[0];
-    const modeLabel = readingMode==='zhida' ? '知乎直答整理 · 非全文' : readingMode ? '基于知乎材料的 AI 整理 · 非全文' : editorial ? '编辑导读' : 'AI 整理';
+    const excerpt=evidence.find(row=>sourceKey(row.url)&&sourceKey(row.url)===sourceKey(url))?.quote;
+    const hint=url?.includes('zhuanlan.zhihu.com') ? (person.title || topicTitle) : (topicTitle || person.title);
+    const preview=paragraphs[0];
+    const guideLabel=readingMode==='zhida'?'知乎直答整理 · 非全文':readingMode?'基于知乎材料的 AI 整理 · 非全文':editorial?'编辑导读':'AI 整理';
     const isOpen = open != null && open === person.id;
     const next = nextHref?.(person);
     const single = planetHref?.(person);
@@ -57,13 +59,11 @@ export function authorCards(people, { open, nextHref, nextAction, galaxyHref, pr
     return `<li><details class="compact-answer"${isOpen?' open':''} data-author-id="${esc(person.id)}"${single ? ` data-planet-href="${esc(single)}" data-galaxy-href="${esc(galaxyHref)}"` : ''}>
       <summary><span class="compact-planet" aria-hidden="true">${esc(badge)}</span><span class="compact-author-text"><strong>${esc(person.author)}</strong>
       ${(editorial || readingMode) && person.title ? `<span class="compact-answer-title">${esc(person.title)}</span>` : ''}
-      ${count === null ? '' : `<span class="compact-votes">${n.format(count)} 赞同</span>`}
+      <span class="compact-votes answer-vote-label">${voteLabel(count)}</span>
       ${preview ? `<span class="compact-excerpt">${esc(preview)}</span>` : ''}</span>
       <span class="compact-expand" aria-hidden="true"></span></summary>
       <div class="compact-story">
-        ${paragraphs.map(p=>`<p class="story-text">${esc(p)}</p>`).join('')}
-        ${evidence.length ? `<details class="compact-evidence"><summary>原文依据</summary>${evidence.map(({quote,url:src})=>`<blockquote>${esc(quote)}${sourceKey(src) && sourceKey(src)!==sourceKey(url) ? sourceLink(src,'对应原文') : ''}</blockquote>`).join('')}</details>` : ''}
-        <div class="compact-sources"><span>${modeLabel}</span>${sourceLink(url, originalLabel)}</div>
+        ${answerReader({url,hint,author:person.author,excerpt,count,guide:paragraphs,guideLabel})}
         <div class="compact-story-actions">
           ${previousGalaxyHref ? `<a class="secondary" href="${esc(previousGalaxyHref)}">返回上一个星系</a>`
             : backAction ? `<button class="secondary" type="button" data-action="${esc(backAction)}">返回上一个星系</button>` : ''}

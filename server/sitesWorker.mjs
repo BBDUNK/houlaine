@@ -1,6 +1,8 @@
 import {sampleFromPayload} from '../shared/ask-schema.mjs';
 import {createQuestionAgent} from './services/questionAgent.mjs';
 
+import {createAnswerReader} from './services/answerReader.mjs';
+
 const json=(payload,status=200)=>Response.json(payload,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const responses=['GET','HEAD'];
 function reject(status,message) { return json({error:message},status); }
@@ -25,12 +27,12 @@ async function readBody(req) {
 }
 
 export function makeSitesWorker(assetMap,{fetchImpl=fetch}={}) {
- let service;
+ let service, answerService, answerSecret;
  let lastSecret;
  const rates=new Map();
  return {async fetch(request,env={}) {
   const u=new URL(request.url), path=u.pathname, user=request.headers.get('oai-authenticated-user-id');
-  if(path==='/api/health'&&request.method==='GET')return json({ok:true,askAvailable:Boolean(env.ZHIHU_ACCESS_SECRET),sampleStorage:Boolean(env.DB),generationAvailable:false});
+  if(path==='/api/health'&&request.method==='GET')return json({ok:true,askAvailable:Boolean(env.ZHIHU_ACCESS_SECRET),sampleStorage:Boolean(env.DB),answerReaderAvailable:Boolean(env.ZHIHU_ACCESS_SECRET),generationAvailable:false});
   if(path==='/api/ask/samples' && request.method==='GET'){
    if(!user)return reject(401,'请登录知途验收账号。');
    if(!env.DB)return json({samples:[]});
@@ -70,6 +72,23 @@ export function makeSitesWorker(assetMap,{fetchImpl=fetch}={}) {
     return json({...data,persisted});
    }
    catch(e){return reject(e.status??502,e.status?e.message:'知乎接口暂未响应，本次不会跳转。');}
+  }
+  if(path==='/api/answer/original' || path==='/api/answer/analyze'){
+   if(request.method!=='POST')return reject(405,'请从知途回答页提交。');
+   if(!user)return reject(401,'请使用有权访问知途预览的账号登录。');
+   if(request.headers.get('origin')!==u.origin)return reject(403,'请从知途页面提交。');
+   const analyze=path.endsWith('/analyze');
+   const key=user+':'+(analyze?'analysis':'metadata'), now=Date.now(), old=rates.get(key);
+   const rate=old?.until>now?old:{count:0,until:now+60000};
+   if(rate.count>=(analyze?5:12))return reject(429,'操作过快，请稍后再试。');
+   rate.count++;rates.set(key,rate);
+   if(rates.size>40)rates.delete(rates.keys().next().value);
+   const result=await readBody(request);
+   if(result.response)return result.response;
+   const secret=typeof env.ZHIHU_ACCESS_SECRET==='string'?env.ZHIHU_ACCESS_SECRET.trim():undefined;
+   if(!answerService || secret!==answerSecret){answerSecret=secret;answerService=createAnswerReader({secret,fetchImpl});}
+   try{return json(await answerService(result.body,{analyze}));}
+   catch(e){return reject(e.status??502,e.status?e.message:'暂时无法读取这篇原帖，请稍后再试。');}
   }
   if(path.startsWith('/api/'))return reject(404,'未找到接口。');
   if(!responses.includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});

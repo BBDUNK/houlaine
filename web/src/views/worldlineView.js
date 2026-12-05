@@ -44,7 +44,7 @@ export function worldlineView(q, state, options = {}) {
       ? '<button class="back" type="button" data-action="choose-again">返回路线</button>'
       : `<a class="back" href="${esc(questionLink(q.id))}">返回路线</a>`}</div>
     <header class="page-head"><h1>${esc(route.name)}</h1></header>
-    ${authorCards(route.narrators,{open:options.person,nextHref:options.custom?null:person=>nextReadingLink(q,route,person),
+    ${authorCards(route.narrators,{topicTitle:q.title,open:options.person,nextHref:options.custom?null:person=>nextReadingLink(q,route,person),
       galaxyHref:options.custom?null:root, previousGalaxyHref:options.custom?null:questionLink(q.id), planetHref:options.custom?null:person=>readingLink(q,route,person),
       backAction:options.custom?'choose-again':null, nextAction:options.custom?'reader-next':null})}
   </section>`;
