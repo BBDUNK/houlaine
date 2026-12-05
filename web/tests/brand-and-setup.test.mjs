@@ -1,0 +1,39 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { homeDescription,homeFocus,homeLead,productName } from '../src/brand.js';
+import { flightSteps, loadFlight, selectedGear } from '../src/flight.js';
+import { shareQuestion } from '../src/share.js';
+import { fromHash } from '../src/dot-route.js';
+import { renderDot } from '../src/dot-view.js';
+
+test('the website, pilot reader and shared text use 知途, with the choice-to-question positioning',async()=>{
+ assert.equal(productName,'知途');
+ assert.equal(homeLead+homeFocus,'在做选择之前，先看看后来。');
+ assert.match(homeDescription,/知乎答主的亲历/);
+ assert.match(homeDescription,/下一个问题/);
+ const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(html,/<title>知途/);
+ assert.doesNotMatch(html,/知径/);
+ assert.match(renderDot(fromHash('#/network/shenzhen')),/aria-label="知途，返回首页"/);
+ let share;
+ await shareQuestion({id:'grad-four-paths',title:'大学毕业四岔口'}, {origin:'https://example.com',pathname:'/'},
+   {share(v){share=v;}});
+ assert.equal(share.title,'知途');
+ assert.match(share.text,/《知途》大学毕业四岔口/);
+});
+test('only the hat step is simplified; old small-town selections map to the broad group',()=>{
+ assert.deepEqual(flightSteps[0].options.map(v=>v.label),['乡村或小城','大城市','在多地长大']);
+ assert.equal(flightSteps[1].options.length,8);
+ const backup=globalThis.localStorage;
+ Object.defineProperty(globalThis,'localStorage',{value:{getItem(){return JSON.stringify({selections:{childhood:'small-town',fork:'first-job'}})}},configurable:true});
+ try {
+   const flight=loadFlight();
+   assert.equal(flight.selections.childhood,'rural');
+   assert.equal(flight.selections.fork,'first-job');
+   assert.equal(selectedGear(flight.selections)[0].option.label,'乡村或小城');
+ } finally {
+   if(backup===undefined) delete globalThis.localStorage;
+   else Object.defineProperty(globalThis,'localStorage',{value:backup,configurable:true});
+ }
+});

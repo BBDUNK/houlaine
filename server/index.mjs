@@ -46,5 +46,5 @@ const server = createServer({ requestTimeout: 35000, headersTimeout: 15000 }, as
     res.end();
   }
 });
-server.listen(config.port, config.host, () => console.log('知径已启动，端口 ' + config.port));
+server.listen(config.port, config.host, () => console.log('知途已启动，端口 ' + config.port));
 

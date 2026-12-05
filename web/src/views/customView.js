@@ -1,3 +1,4 @@
+import { productName } from '../brand.js';
 import { comparisonLink } from '../router.js';
 import { esc } from './common.js';
 import { companionFigure } from './companionView.js';
@@ -12,7 +13,7 @@ const examples = [
 export function customView(lead, { available, error, input }, selections) {
   const count = lead.routes.length;
   return `<div class="custom-page">
-    <header class="page-head"><div><h1>问问「知径」：你站在哪个路口？</h1><p>支持自然语言提问（如「A 还是 B」「A 和 B 怎么选」「要不要做某事」），看看走过这些路的知乎答主后来怎样。</p></div></header>
+    <header class="page-head"><div><h1>问问「${productName}」：你站在哪个路口？</h1><p>支持自然语言提问（如「A 还是 B」「A 和 B 怎么选」「要不要做某事」），看看走过这些路的知乎答主后来怎样。</p></div></header>
     <div class="custom-layout">
       <section class="custom-panel surface">
         <form id="custom-form">

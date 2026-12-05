@@ -1,3 +1,4 @@
+import { productName } from '../brand.js';
 import { back, esc, sourceLink } from './common.js';
 
 const categoryStyles = { '亲历': 'experience', '建议': 'advice', '设想': 'hypothesis' };
@@ -71,7 +72,7 @@ export function auditView(sample) {
       </details>
     </section>
     <section class="audit-method surface">
-      <h2>「知径」怎样使用知乎开放平台</h2>
+      <h2>「${productName}」怎样使用知乎开放平台</h2>
       <p>系统并行检索多条选择的知乎真实亲历，通过知乎直答（zhida-fast-1p5）区分「亲历 / 建议 / 设想」并逐字核对引文。离线或仅返回检索候选时，页面如实标明来源与材料状态。</p>
       <a class="back" href="#/custom">试着提出自己的问题 →</a>
     </section>

@@ -1,3 +1,4 @@
+import { homeDescription, homeFocus, homeLead } from '../brand.js';
 import { flightSteps, recommendFlights, selectedGear } from '../flight.js';
 import { branchLink, questionLink } from '../router.js';
 import { esc } from './common.js';
@@ -28,8 +29,8 @@ export function journeyEntryView(selections, questions) {
   }).join('');
   return `<section class="journey-entry surface" aria-labelledby="journey-entry-title">
     <header class="journey-entry-copy">
-      <h1 id="journey-entry-title">如果当初选了另一条路，<span>后来呢？</span></h1>
-      <p>读知乎答主的真实经历，对照同一个人生路口的不同选择。</p>
+      <h1 id="journey-entry-title">${esc(homeLead)}<span>${esc(homeFocus)}</span></h1>
+      <p>${esc(homeDescription)}</p>
     </header>
     <div class="journey-entry-stage">
       <div class="journey-entry-portrait" role="img" aria-label="刘看山">${companionFigure({})}</div>

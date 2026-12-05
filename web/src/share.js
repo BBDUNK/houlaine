@@ -1,3 +1,4 @@
+import { productName } from './brand.js';
 import { questionLink } from './router.js';
 
 export async function copyInvitation(invitation, device) {
@@ -11,10 +12,10 @@ export async function copyInvitation(invitation, device) {
 
 export async function shareQuestion(question, location, device) {
   const url = location.origin + location.pathname + questionLink(question.id);
-  const text = `《知径》${question.title}\n你最想知道哪条路的后来？打开选一颗星球着陆看看。`;
+  const text = `《${productName}》${question.title}\n看看选了这条路以后，生活是什么样。`;
   if (typeof device.share === 'function') {
     try {
-      await device.share({ title: '知径', text, url });
+      await device.share({ title: productName, text, url });
       return { status: 'shared' };
     } catch (error) {
       if (error.name === 'AbortError') return { status: 'cancelled' };

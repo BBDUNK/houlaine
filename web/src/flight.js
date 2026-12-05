@@ -1,13 +1,10 @@
 export const pilotId = 'study-domestic-vs-abroad';
 
 export const flightSteps = [
-  { id: 'childhood', label: '出发地', prompt: '你从哪里出发？', detail: '选一顶帽子，刘看山会立刻戴上。', slot: '帽子', options: [
-    { id: 'rural', label: '乡村或乡镇', gear: '苔绿宽檐草帽', tone: 'green' },
-    { id: 'small-town', label: '县城或小城市', gear: '蜜橙毛球针织帽', tone: 'amber' },
-    { id: 'city-childhood', label: '大城市', gear: '钴蓝反戴棒球帽', tone: 'blue' },
-    { id: 'moving-childhood', label: '在不同地方长大', gear: '雾紫护目飞行帽', tone: 'purple' },
-    { id: 'campus-grad', label: '大学校园出发', gear: '深蓝流苏学士帽', tone: 'blue', topics: ['education', 'graduate'] },
-    { id: 'star-explorer', label: '跨界自由出发', gear: '银蓝宇航探索盔', tone: 'purple', topics: ['career-change', 'later'] },
+  { id: 'childhood', label: '成长经历', prompt: '你大概在哪里长大？', detail: '选最接近自己的一项，给刘看山戴上帽子。', slot: '帽子', options: [
+    { id: 'rural', label: '乡村或小城', gear: '草帽', tone: 'green', topics: ['rural', 'small-town'] },
+    { id: 'city-childhood', label: '大城市', gear: '棒球帽', tone: 'blue' },
+    { id: 'moving-childhood', label: '在多地长大', gear: '飞行帽', tone: 'purple' },
   ] },
   { id: 'fork', label: '现在', prompt: '你现在站在哪个路口？', detail: '选一件随身行囊，推荐星系会同步更新。', slot: '行囊', options: [
     { id: 'education', label: '选专业或规划升学', gear: '蓝边书包', tone: 'blue', topics: ['education', 'graduate', 'major'] },
@@ -55,7 +52,8 @@ export function loadFlight() {
     const saved = JSON.parse(localStorage.getItem(key));
     const old = saved ? null : JSON.parse(sessionStorage.getItem('back-to-future-journey-v1'));
     const selections = Object.fromEntries(flightSteps.flatMap(step => {
-      const value = saved?.selections?.[step.id] ?? (step.id === 'childhood' ? old?.selections?.childhood : undefined);
+      const stored = saved?.selections?.[step.id] ?? (step.id === 'childhood' ? old?.selections?.childhood : undefined);
+      const value = step.id === 'childhood' && stored === 'small-town' ? 'rural' : stored;
       return step.options.some(option => option.id === value) ? [[step.id, value]] : [];
     }));
     const rawStep = Number.isInteger(saved?.step) ? saved.step : 0;

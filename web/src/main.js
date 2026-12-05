@@ -1,4 +1,5 @@
 import './styles/tokens.css';
+import { homeFocus, homeLead, productName } from './brand.js';
 import './styles/app.css';
 import './styles/compact-reader.css';
 import './styles/step-controls.css';
@@ -213,7 +214,7 @@ function draw(moveFocus = true, fromPortrait) {
       main.innerHTML = customView(flagship, custom, flight.selections);
     }
   }
-  document.title = title + ' · 知径';
+  document.title = page === 'home' ? productName + ' · ' + homeLead + homeFocus : title + ' · ' + productName;
   const active = stop ? 'nav-journey' : ['question', 'answers', 'orbit', 'compare'].includes(page) ? 'nav-plaza'
     : ['setup', 'recommendations'].includes(page) ? 'nav-journey' : `nav-${page}`;
   for (const item of document.querySelectorAll('.masthead nav a, #nav-audit')) {
