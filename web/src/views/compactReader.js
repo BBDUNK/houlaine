@@ -1,3 +1,5 @@
+import {stateFor} from '../answerStates.js';
+import {stateSummary} from './explorationView.js';
 import { esc } from './common.js';
 import {answerReader,voteLabel} from '../answerReader.js';
 import voteSnapshot from '../dot-votes.js';
@@ -40,7 +42,7 @@ export function wholeStory(person) {
   return { paragraphs, evidence: [...evidence].map(([quote,url])=>({quote,url})) };
 }
 const n = new Intl.NumberFormat('zh-CN');
-export function authorCards(people, { open, nextHref, nextAction, galaxyHref, previousGalaxyHref, planetHref, backAction, followupHref, editorial = false, readingMode, topicTitle } = {}) {
+export function authorCards(people, { open, nextHref, nextAction, galaxyHref, previousGalaxyHref, planetHref, backAction, followupHref, editorial = false, readingMode, topicTitle, expandedStates=false } = {}) {
   const columns = sortAuthors(people).map(person => {
     const count = votesFor(person);
     const { paragraphs, evidence } = (editorial || readingMode)
@@ -63,6 +65,7 @@ export function authorCards(people, { open, nextHref, nextAction, galaxyHref, pr
       ${preview ? `<span class="compact-excerpt">${esc(preview)}</span>` : ''}</span>
       <span class="compact-expand" aria-hidden="true"></span></summary>
       <div class="compact-story">
+        ${expandedStates?stateSummary(person,stateFor(person)):''}
         ${answerReader({url,hint,author:person.author,excerpt,count,guide:paragraphs,guideLabel})}
         <div class="compact-story-actions">
           ${previousGalaxyHref ? `<a class="secondary" href="${esc(previousGalaxyHref)}">返回上一个问题</a>`

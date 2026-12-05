@@ -1,17 +1,9 @@
-import { homeDescription, homeFocus, homeLead } from '../brand.js';
+import { homeFocus, homeLead } from '../brand.js';
 import { flightSteps, recommendFlights, selectedGear, optionsForStep } from '../flight.js';
-import { branchLink, questionLink } from '../router.js';
+import { branchLink } from '../router.js';
 import { esc } from './common.js';
 import { companionFigure, wearable } from './companionView.js';
-import { networkEntry } from '../network.js';
 import { galaxyIcon } from './networkView.js';
-
-const featuredTopics = [
-  ['study-domestic-vs-abroad', '在国内读研，还是出国读研？'],
-  ['city-choice', '留在深圳，还是回老家？'],
-  ['bigtech-vs-civil-service', '进互联网大厂，还是考公？'],
-  ['high-school-love', '高中喜欢的人，后来怎样了？'],
-];
 
 export function companionView(selections) {
   const gear = selectedGear(selections);
@@ -19,26 +11,23 @@ export function companionView(selections) {
     <dl class="companion-gear">${gear.map(({ step, option }) => `<div><dt>${step.slot}</dt><dd>${option?.gear ?? '待选择'}</dd></div>`).join('')}</dl>`;
 }
 
-export function journeyEntryView(selections, questions) {
-  const topics = featuredTopics.flatMap(([id, title]) => {
-    if (!questions.some(question => question.id === id)) return [];
-    return `<a class="journey-topic" href="${id === 'city-choice' ? networkEntry : esc(questionLink(id))}">
-      <strong>${esc(title)}</strong>
-      <span class="journey-topic-arrow" aria-hidden="true">→</span>
-    </a>`;
-  }).join('');
+export function journeyEntryView() {
   return `<section class="journey-entry surface" aria-labelledby="journey-entry-title">
     <header class="journey-entry-copy">
       <h1 id="journey-entry-title">${esc(homeLead)}<span>${esc(homeFocus)}</span></h1>
-      <p>${esc(homeDescription)}</p>
+      <p>从一篇知乎原答出发，看它的结局会带出什么新问题。</p>
     </header>
+    <form id="start-live-exploration" class="journey-live-start" aria-label="开始实时探索">
+      <label for="start-zhihu-question">你现在想问什么？</label>
+      <div><input id="start-zhihu-question" name="question" type="text" minlength="4" maxlength="160" required placeholder="例如：长距离通勤，搬近一点值得吗？">
+      <button type="submit" class="primary">用知乎开始探索</button></div>
+    </form>
     <div class="journey-entry-stage">
       <div class="journey-entry-portrait" role="img" aria-label="刘看山">${companionFigure({}, 'home')}</div>
-      ${topics ? `<nav class="journey-topics" aria-label="精选问题">${topics}</nav>` : ''}
     </div>
-    <div class="journey-home-actions">
-      <a class="primary journey-entry-action" href="#/ask">我有想问的具体问题</a>
-      <a class="secondary journey-entry-action" href="#/setup">了解自己可能遇到的问题 <span aria-hidden="true">→</span></a>
+    <div class="journey-home-actions journey-live-secondary">
+      <a class="secondary journey-entry-action" href="#/report">我的探索报告</a>
+      <a class="text-button" href="#/setup">按我的情况找起点</a>
     </div>
   </section>`;
 }

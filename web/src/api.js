@@ -54,8 +54,8 @@ export async function loadHotTopics() {
   return {items:[]};
 }
 
-export async function askZhihu(question,signal) {
- const response=await fetch(endpoint('ask'),{method:'POST',signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({question})});
+export async function askZhihu(question,signal,context={}) {
+ const response=await fetch(endpoint('ask'),{method:'POST',signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({question,...context})});
  const data=await response.json().catch(()=>null);
  if(!response.ok || !data)throw new Error(data?.error??'该预览暂时无法实时检索知乎，请稍后再试。');
  return data;

@@ -125,7 +125,7 @@ export function api(client, config) {
       } else if(path==='/api/ask' && req.method==='POST'){
         const origin=req.headers.origin;
         if(origin && new URL(origin).host!==req.headers.host)throw requestError(403,'请从知途页面提交问题。');
-        json(res,200,await askAgent.search(await readQuestion(req)));
+        json(res,200,await askAgent.search(await readPayload(req)));
       } else if ((path==='/api/answer/original'||path==='/api/answer/analyze') && req.method==='POST'){
         const origin=req.headers.origin;
         if(origin && new URL(origin).host!==req.headers.host)throw requestError(403,'请从知途页面提交。');

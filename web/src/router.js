@@ -3,12 +3,13 @@ export function parseHash(hash) {
   if (['#/journey', '#/journey/recommendations'].includes(hash)) return { page: 'recommendations' };
   if (hash === '#/random') return { page: 'random' };
   if (hash === '#/setup') return { page: 'setup' };
+  if (hash === '#/report') return { page:'report' };
   if (hash === '#/audit') return { page: 'audit' };
   if (hash === '#/custom') return { page: 'custom' };
   const delimiter = hash.indexOf('?');
   const path = delimiter === -1 ? hash : hash.slice(0, delimiter);
   const params = new URLSearchParams(delimiter === -1 ? '' : hash.slice(delimiter + 1));
-  if (path === '#/ask') return { page: 'ask', about: params.get('about'), topic:params.get('topic'), fromBranch:params.get('branch') };
+  if (path === '#/ask') return { page: 'ask', about: params.get('about'), topic:params.get('topic'), fromBranch:params.get('branch'), from:params.get('from'), prompt:params.get('prompt'), live:params.get('live')==='1' };
   if (path === '#/plaza') return { page: 'plaza', filters: params };
   const network = /^#\/network\/([a-z-]+)(?:\/([a-z-]+)(\/next)?)?$/.exec(path);
   if (network) return { page: 'network', id: network[1], person: network[2], next: Boolean(network[3]) };
@@ -25,6 +26,7 @@ export function parseHash(hash) {
         gender: ['answers', 'orbit'].includes(kind) ? params.get('gender') : null,
         person: params.get('person'),
         after: params.get('after') === '1',
+        via: params.get('via'), from: params.get('from'),
         stage: params.get('stage'),
         legacy: kind === 'q',
       };

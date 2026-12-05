@@ -1,3 +1,6 @@
+import './styles/exploration.css';
+import {attachCarry,liveRequestContext,reportRows,readPathSnapshot,savePathSnapshot,clearPathSnapshot} from './exploration.js';
+import {explorationReport} from './views/explorationView.js';
 import {bindAnswerReaders,loadOpenedAnswers} from './answerReader.js';
 import './styles/tokens.css';
 import { homeFocus, homeLead, productName } from './brand.js';
@@ -9,7 +12,7 @@ import './styles/ask.css';
 import { contextualQuestion, localMatches, questionText } from '../../shared/question-match.mjs';
 import { askView } from './views/askView.js';
 import { sampleFromPayload } from '../../shared/ask-schema.mjs';
-import { getSamples, saveSample, sampleAsCollection, zhihuAskUrl } from './askFlight.js';
+import { getSamples, saveSample, sampleAsCollection } from './askFlight.js';
 import './styles/discovery.css';
 import './styles/flight.css';
 import './styles/planets.css';
@@ -59,7 +62,8 @@ let plazaReturn = '#/plaza';
 let availabilityCheck;
 let mapLocation, mapSignature, explicitTrailChoice = false, pendingAccordion;
 let hotData={}, fixedHot=[], randomPending=false, navigationSection='journey';
-const ask={phase:'idle',input:'',about:'',request:null,redirect:0,redirecting:false};
+const ask={phase:'idle',input:'',about:'',request:null};
+let pendingLiveSearch=null;
 const savedSamples=()=>catalog?.filter(item=>item.isPrivateImport)??[];
 const emptyFilters = { query: '', category: '', threads: '', format: '', gender: '', sort: '' };
 let filters = { ...emptyFilters };
@@ -155,7 +159,7 @@ function draw(moveFocus = true, fromPortrait) {
     ? { ...question, href: branch ? questionLink(question.id) + '/' + encodeURIComponent(branch) : questionLink(question.id), kind: 'galaxy' }
     : ['question', 'compare'].includes(page) ? question : ['orbit', 'answers'].includes(page) ? collection : null;
   if (page === 'home') {
-    main.innerHTML = journeyEntryView(flight.selections, questions);
+    main.innerHTML = journeyEntryView();
     title = '首页';
   }
   if (page === 'recommendations') {
@@ -172,14 +176,18 @@ function draw(moveFocus = true, fromPortrait) {
   }
   if (page === 'ask') {
     title='我有想问的具体问题';
-    main.innerHTML=askView(ask,{nav,samples:savedSamples(),catalog});
+    main.innerHTML=askView(ask,{nav,samples:savedSamples(),catalog,carry:liveRequestContext(catalog,flight,ask.topic,ask.from)});
+  }
+  if(page==='report'){
+    title='我的探索报告';
+    main.innerHTML=explorationReport(reportRows(flight,catalog),readPathSnapshot(),nav);
   }
   if (page === 'random') {
     title='随机旅途';
     main.innerHTML=randomView(flight.selections);
   }
   if (page === 'answers') {
-    main.innerHTML = answersView(collection, branch, personId, answerGender, { after:parseHash(location.hash).after, nav, catalog, visited:flight.stops.slice(0,Math.max(0,flight.stops.findIndex(stop=>stop.href===flight.trailCursor))).map(stop=>stop.id) });
+    main.innerHTML = answersView(collection, branch, personId, answerGender, { after:parseHash(location.hash).after, nav, catalog, via:parseHash(location.hash).via, from:parseHash(location.hash).from, visited:flight.stops.slice(0,Math.max(0,flight.stops.findIndex(stop=>stop.href===flight.trailCursor))).map(stop=>stop.id) });
     title = collection.title;
   }
   if (page === 'orbit') {
@@ -239,10 +247,10 @@ function draw(moveFocus = true, fromPortrait) {
     }
   }
   document.title = page === 'home' ? productName + ' · ' + homeLead + homeFocus : title + ' · ' + productName;
-  if (['home','setup','recommendations','ask'].includes(page)) navigationSection='journey';
+  if (['home','setup','recommendations','ask','report'].includes(page)) navigationSection='journey';
   if (page==='plaza') navigationSection='plaza';
   if (page==='random') navigationSection='random';
-  if (['home','setup','recommendations','plaza','random','ask'].includes(page)) {
+  if (['home','setup','recommendations','plaza','random','ask','report'].includes(page)) {
     try { sessionStorage.setItem('zhitu-primary-section',navigationSection); } catch {}
   }
   const active = page==='audit' ? 'nav-audit' : 'nav-'+navigationSection;
@@ -297,16 +305,14 @@ function navigate(moveFocus, saved) {
   }
   if(route.page==='ask'){
     const about=typeof route.about==='string'?route.about.trim().replace(/\s+/g,' ').slice(0,160):'';
-    if(ask.about!==about || ask.topic!==route.topic || ask.fromBranch!==route.fromBranch || previousPage!=='ask'){
-      stopAskRedirect(); ask.request?.abort();ask.request=null;
-      Object.assign(ask,{phase:'idle',about,topic:route.topic,fromBranch:route.fromBranch,input:'',error:null});
+    if(ask.about!==about || ask.topic!==route.topic || ask.fromBranch!==route.fromBranch || ask.from!==route.from || ask.prompt!==route.prompt || previousPage!=='ask'){
+      ask.request?.abort();ask.request=null;
+      const carry=liveRequestContext(catalog,flight,route.topic,route.from);
+      const suggested=carry?.state.nextQuestion===route.prompt?route.prompt:'';
+      Object.assign(ask,{phase:'idle',about,topic:route.topic,fromBranch:route.fromBranch,from:route.from,prompt:route.prompt,
+        live:route.live||!about,input:suggested,error:null});
     }
-    if(previousPage!== 'ask' && !ask.input)try{
-      const draft=sessionStorage.getItem('zhitu-ask-draft');
-      if(draft) { ask.input=questionText(draft);sessionStorage.removeItem('zhitu-ask-draft'); }
-    }catch{}
   }else{
-    stopAskRedirect();
     if(ask.request){ask.request.abort();ask.request=null;ask.phase='idle';}
   }
   if (route.page !== 'custom') {
@@ -373,6 +379,16 @@ function navigate(moveFocus, saved) {
   const accordion = pendingAccordion;
   pendingAccordion = null;
   draw(moveFocus && !sameMap && !accordion, entryPortrait);
+  if(page==='ask' && pendingLiveSearch){
+    const pending=pendingLiveSearch;pendingLiveSearch=null;
+    if(pending.href===location.hash){
+      const carry=liveRequestContext(catalog,flight,ask.topic,ask.from);
+      if(pending.start || (carry && carry.state.nextQuestion===ask.prompt)){
+        if(pending.start){resetTrail(flight);saveFlight(flight);}
+        void runAsk(pending.question,true);
+      }
+    }
+  }
   if (accordion) {
     window.scrollTo({top:accordion.y,behavior:'instant'});
     const card = [...main.querySelectorAll('.compact-answer')].find(item=>item.dataset.authorId===accordion.id);
@@ -486,6 +502,12 @@ async function onAction(event) {
     return;
   }
   const plain = !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+  const liveLink=event.target.closest('a[data-live-transition]');
+  if(plain && liveLink){
+    const next=parseHash(liveLink.hash);
+    const carry=liveRequestContext(catalog,flight,next.topic,next.from);
+    if(carry && carry.state.nextQuestion===next.prompt)pendingLiveSearch={href:liveLink.hash,question:next.prompt};
+  }
   const newDestination = event.target.closest('a.compact-galaxy, a[data-journey-stop], .plaza-hot-list a, .topic-card-link');
   if (plain && newDestination) {
     explicitTrailChoice = true;
@@ -562,7 +584,17 @@ async function onAction(event) {
     return;
   }
   if(action==='ask-expand-search'){await runAsk(ask.input,true);return;}
-  if(action==='ask-stop-redirect'){stopAskRedirect();showAskResult();return;}
+  if(action==='report-save'){
+    if(savePathSnapshot(reportRows(flight,catalog)))showNotice('当前路径已保存为对照');
+    draw(false); return;
+  }
+  if(action==='report-clear'){clearPathSnapshot();draw(false);return;}
+  if(action==='report-copy'){
+    const rows=reportRows(flight,catalog);
+    const body=['知途 · 我的探索报告',...rows.map((r,i)=>(i+1)+'. '+r.title+' / '+r.author+'\n'+[r.outcome,r.check?'还想验证：'+r.check:'',r.source].filter(Boolean).join('\n'))].join('\n\n');
+    try{await navigator.clipboard.writeText(body);showNotice('探索报告已复制');}catch{showNotice('当前浏览器无法复制，可在页面长按选取。');}
+    return;
+  }
   if(action==='ask-copy'){
     try{await navigator.clipboard.writeText(ask.input);showNotice('已复制问题');}
     catch{const field=main.querySelector('#ask-question');field?.focus();field?.select();showNotice('已选中问题文字，可以手动复制');}
@@ -861,53 +893,42 @@ function savePlazaLocation() {
   renderedLocation = locationKey();
 }
 
-function stopAskRedirect(){
-  clearTimeout(ask.redirect);ask.redirect=0;ask.redirecting=false;
-}
 function showAskResult(focus=true){
   if(page!=='ask')return;
   draw(false);
   if(focus)main.querySelector(ask.phase==='local'||ask.phase==='created'?'.ask-context-choice a':'#ask-result')?.focus({preventScroll:true});
 }
-function goToZhihu(){
-  if(page!=='ask'||ask.phase!=='not_found'||!ask.redirecting)return;
-  stopAskRedirect();
-  try{sessionStorage.setItem('zhitu-ask-draft',ask.input);}catch{}
-  showAskResult(false);
-  location.assign(zhihuAskUrl);
-}
 async function runAsk(input,remoteOnly=false) {
   if(ask.request)return;
-  stopAskRedirect();
   ask.input=questionText(input);
   if(ask.input.length<4){
     Object.assign(ask,{phase:'error',error:'再写具体一点，例如「买二手手机怎么验机？」'});
     showAskResult();return;
   }
-  const searchQuestion=contextualQuestion(ask.input,ask.about);
+  const carry=liveRequestContext(catalog,flight,ask.topic,ask.from);
+  const searchQuestion=contextualQuestion(ask.input,carry?carry.state.end:ask.about);
   const context=questionText(ask.about);
   const scope=context && ask.input!==context?catalog.filter(item=>questionText(item.title)!==context):catalog;
-  const matches=remoteOnly?[]:localMatches(searchQuestion,scope);
+  const matches=ask.live||remoteOnly?[]:localMatches(searchQuestion,scope);
   if(matches.length){Object.assign(ask,{phase:'local',items:matches});showAskResult();return;}
   const request=new AbortController();
-  const timer=setTimeout(()=>request.abort(),62000);
+  const timer=setTimeout(()=>request.abort(),82000);
   ask.request=request;ask.phase='loading';showAskResult();
   try{
-    const result=await askZhihu(searchQuestion,request.signal);
+    const result=await askZhihu(searchQuestion,request.signal,carry?{excludeUrls:carry.excludeUrls,endState:carry.state.end}:{});
     if(ask.request!==request)return;
     if(result.status==='created'){
       const saved=saveSample(result.sample);
       if(!saved)throw Error('取得了知乎材料，但新样本未通过校验。');
       const same=catalog.find(item=>item.sourceUrl===saved.sourceUrl&&item.id!==saved.id);
-      if(same){Object.assign(ask,{phase:'local',items:[same]});showAskResult();return;}
+      if(same&&!ask.live){Object.assign(ask,{phase:'local',items:[same]});showAskResult();return;}
       const [collection]=makeCatalog([],[sampleAsCollection(saved)]);
       catalog=[...catalog.filter(item=>item.id!==collection.id),collection];
-      Object.assign(ask,{phase:'created',sample:collection,persisted:result.persisted===true});
+      Object.assign(ask,{phase:'created',sample:collection,persisted:result.persisted===true,resultHref:carry?attachCarry(branchLink(collection),carry.origin.item.id,carry.origin.person.id):null});
     } else if(result.status==='sources'){
-      Object.assign(ask,{phase:'sources',sources:result.sources});
+      Object.assign(ask,{phase:'sources',sources:result.sources,reason:result.reason});
     } else if(result.status==='not_found'){
-      Object.assign(ask,{phase:'not_found',redirecting:true});
-      ask.redirect=setTimeout(goToZhihu,5000);
+      Object.assign(ask,{phase:'not_found'});
     } else throw Error('知乎没有返回可以确认的结果，暂不跳转。');
     showAskResult();
   }catch(error){
@@ -917,6 +938,14 @@ async function runAsk(input,remoteOnly=false) {
   }finally{clearTimeout(timer);if(ask.request===request)ask.request=null;}
 }
 async function onSubmit(event) {
+  if(event.target.id==='start-live-exploration'){
+    event.preventDefault();
+    const question=questionText(event.target.elements.question.value);
+    if(question.length<4){showNotice('把问题写具体一点');return;}
+    pendingLiveSearch={href:'#/ask',question,start:true};
+    location.hash='#/ask';
+    return;
+  }
   if(event.target.id==='ask-form'){
     event.preventDefault();
     await runAsk(event.target.elements.question.value);

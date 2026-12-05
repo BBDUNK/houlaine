@@ -79,3 +79,141 @@ test('created samples write curated, source-backed data to the signed-in owner o
  assert.deepEqual(await rows('owner-B'),[]);
  assert.ok(calls.map(x=>x[0]).every(sql=>typeof sql==='string'&&sql.includes('?')));
 });
+
+test('verified per-answer state survives sample roundtrip, but weak or cross-source transitions do not',async()=>{
+ // An exact same-source quote plus terminal nouns, not a copied answer ending.
+ const valid={
+  start:'二手手机买家准备线下见面交易',choice:'当面测试按键、账号和通话',
+  end:'打一通电话后才付款',nextQuestion:'打一通电话后，还应核对什么？',evidence:'打一通电话再付款',
+ };
+ const create=async proposed=>{
+  const mock=adapter({reply:{answers:[{...group.answers[0],journey:proposed}]}});
+  return (await createQuestionAgent({secret:'test',...mock,minGapMs:0}).search(question)).sample;
+ };
+ const sample=await create(valid);
+ assert.deepEqual(sample.answers[0].journey,valid);
+ const {sampleFromPayload}=await import('../../shared/ask-schema.mjs');
+ assert.deepEqual(sampleFromPayload(sample).answers[0].journey,valid);
+ for(const proposed of [
+   {...valid,evidence:'另外一篇原文的实际引用'},
+   {...valid,end:'后来卖掉了二手笔记本'},
+   {...valid,nextQuestion:'机械键盘的轴体怎么选？'},
+   {...valid,nextQuestion:question},
+   {...valid,nextQuestion:'打一通电话，如何植入恶意代码？'},
+   {...valid,nextQuestion:'打一通电话，查看 https://fake.example 吗？'},
+ ])assert.equal((await create(proposed)).answers[0].journey,undefined);
+});
+
+test('confirmed empty and related-source results reuse short cache, but weak results never signal a publish fallback',async()=>{
+ let now=1_700_000_000_000;
+ const empty=adapter({list:[]});
+ const miss=createQuestionAgent({secret:'test',...empty,now:()=>now,minGapMs:0});
+ assert.equal((await miss.search(question)).status,'not_found');
+ let calls=empty.seen.length;
+ await miss.search(question); assert.equal(empty.seen.length,calls);
+ now+=45_001; await miss.search(question); assert.ok(empty.seen.length>calls);
+ const partial=adapter({list:[{...row,Title:'周末有没有推荐徒步路线？'}]});
+ const weak=createQuestionAgent({secret:'test',...partial,now:()=>now,minGapMs:0});
+ assert.deepEqual(await weak.search(question),{status:'sources',reason:'search-inconclusive',sources:[]});
+ calls=partial.seen.length;
+ await weak.search(question); assert.equal(partial.seen.length,calls);
+});
+
+test('overlapping input shares one request; model quota and upstream failure remain retryable',async()=>{
+ const mock=adapter();
+ const engine=createQuestionAgent({secret:'test',...mock,minGapMs:0});
+ const left=engine.search(question),right=engine.search(question);
+ assert.equal(left,right);
+ assert.equal((await left).status,'created');
+ assert.equal(mock.seen.filter(p=>p.endsWith('/completions')).length,1);
+ for(const unstable of [adapter({model:0}),adapter({code:90001})]){
+  const query=createQuestionAgent({secret:'test',...unstable,minGapMs:0});
+  for(let i=0;i<2;i++)await Promise.resolve().then(()=>query.search(question)).catch(()=>{});
+  assert.equal(unstable.seen.filter(p=>p.endsWith('/quota')).length,2);
+ }
+});
+
+test('recursive remote search removes canonical visited questions before ranking, model, and persistence',async()=>{
+ const nextUrl='https://www.zhihu.com/question/333/answer/44';
+ const visited='https://www.zhihu.com/question/111?utm_source=external';
+ const other={...row,Url:nextUrl,VoteUpCount:3,AuthorName:'新的真实答主'};
+ const mock=adapter({list:[row,other],reply:{answers:[group.answers[0],{...group.answers[0],id:'44'}]}});
+ const search=createQuestionAgent({secret:'test',...mock,minGapMs:0}).search;
+ assert.equal((await search(question)).sample.sourceUrl,'https://www.zhihu.com/question/111');
+ const advanced=await search({question,excludeUrls:[visited]});
+ assert.equal(advanced.status,'created');
+ assert.equal(advanced.sample.sourceUrl,'https://www.zhihu.com/question/333');
+ assert.deepEqual(advanced.sample.answers.map(a=>a.url),[nextUrl]);
+ const same=await search({question,excludeUrls:[url]});
+ assert.equal(same,advanced);
+ const exhausted=await search({question,excludeUrls:[visited,nextUrl]});
+ assert.deepEqual(exhausted,{status:'sources',reason:'visited-only',sources:[]});
+ assert.throws(()=>search({question,excludeUrls:['https://example.com/question/111']}),{status:422});
+ assert.throws(()=>search({question,excludeUrls:Array(9).fill(visited)}),{status:422});
+});
+
+test('fallback search shortens the query without appending the public ending and never transmits visited URLs',async()=>{
+ const asked=[];
+ const fetchImpl=async(u)=>{
+  if(u.pathname.endsWith('/quota'))return quota();
+  if(u.pathname.endsWith('/zhihu_search')){asked.push(u.searchParams.get('Query'));return ret({Code:0,Data:{Items:[]}});}
+  throw Error('Unexpected API endpoint');
+ };
+ const engine=createQuestionAgent({secret:'test',fetchImpl,minGapMs:0});
+ await engine.search({question,excludeUrls:[url],endState:'线下验机后，二手手机已经当面付款'});
+ assert.equal(asked[0],question.normalize('NFKC'));
+ assert.match(asked[1],/二手手机.*验机/);
+ assert.doesNotMatch(asked[1],/已经当面付款/);
+ assert.ok(asked.every(x=>!x.includes('zhihu.com')));
+ asked.length=0;
+ await engine.search({question,endState:'另一位作者在学校租了一套房'});
+ assert.ok(asked.every(x=>!x.includes('租了一套房')));
+});
+
+test('model can ground a current stated constraint without claiming a lived final outcome',async()=>{
+ const source='这次比较的是平板和桌面设备，便携是前提。两台设备都用来处理比较常见的相机照片格式，比较不涉及视频剪辑或游戏场景。这是对具体需求的判断，不是说平板一无是处。平板处理大批量照片时依然受文件管理限制，整理外置硬盘与格式转换的效率不如电脑。没有写是否买了平板或者长期用了多久。';
+ const item={...row,ContentText:source};
+ const journey={
+  kind:'constraint',
+  start:'为了便携，对比平板与桌面设备',
+  choice:'在外出便携和批量整理效率之间取舍',
+  end:'平板处理大批量照片时受文件管理限制',
+  nextQuestion:'平板文件管理受限时，外出怎么做照片备份？',
+  evidence:'依然受文件管理限制',
+ };
+ const mock=adapter({list:[item],reply:{answers:[{
+  id:'22',title:'比较实际文件处理条件',paragraphs:[
+   '材料把使用场景限定在便携需求下，不是泛泛讨论所有平板能否替代电脑，也没有介绍购买结果。这里仅适用于材料所描述的工作流程和需求。',
+   '答主具体比较过两类设备处理大量照片时的操作，认为整理外置存储和格式转换是平板现在面临的限制。',
+  ],evidence:'依然受文件管理限制',journey,
+ }]}});
+ const decisions=[];
+ const result=await createQuestionAgent({secret:'test',...mock,minGapMs:0,onJourneyDiagnostic:r=>decisions.push(r)}).search(question);
+ assert.deepEqual(result.sample.answers[0].journey,journey);
+ assert.deepEqual(decisions,['constraint']);
+ const {sampleFromPayload,cleanAnswerJourney}=await import('../../shared/ask-schema.mjs');
+ assert.equal(sampleFromPayload(result.sample).answers[0].journey.kind,'constraint');
+ assert.equal(cleanAnswerJourney({...journey,kind:'guessed'}),null);
+});
+
+test('long model follow-ups are shortened only if the final clause preserves the evidence-linked topic',async()=>{
+ const journey={
+  start:'二手手机买家准备线下见面交易',choice:'当面测试按键、账号和通话',
+  end:'打一通电话后才付款',
+  evidence:'打一通电话再付款',
+ };
+ const valid='假如之前已经反复检查了特别多的项目并且实在拿不准怎么办，打一通电话后还应核对什么？';
+ const unrelated='假如之前已经反复检查了特别多的项目并且实在拿不准怎么办，机械键盘轴体怎么选购？';
+ for(const [nextQuestion,expect] of [[valid,'打一通电话后还应核对什么？'],[unrelated,undefined]]){
+  const mock=adapter({reply:{answers:[{...group.answers[0],journey:{...journey,nextQuestion}}]}});
+  const answer=(await createQuestionAgent({secret:'test',...mock,minGapMs:0}).search(question)).sample.answers[0];
+  assert.equal(answer.journey?.nextQuestion,expect);
+ }
+});
+
+test('title reordering keeps two concrete constraints but a generic overlap is not enough',async()=>{
+ const {directTitleFit}=await import('../services/questionAgent.mjs');
+ assert.ok(directTitleFit('年终奖没发该不该先提离职？','年底想跳槽,年终奖到底要不要等发了再走？离职怎么算')>=5);
+ assert.ok(directTitleFit('网盘里的RAW格式照片怎么预览和管理？','FilesBox，能够预览编辑RAW图像的企业网盘')>=5);
+ assert.equal(directTitleFit('网盘里的RAW格式照片怎么预览和管理？','有哪些比较好的网盘推荐使用？'),0);
+});

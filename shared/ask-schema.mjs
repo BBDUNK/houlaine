@@ -13,6 +13,21 @@ export function sourceRef(value) {
  }catch{}
  return null;
 }
+const short = (value,min,max) => {
+ if(typeof value!=='string')return null;
+ const text=value.trim().replace(/\s+/g,' ');
+ return text.length>=min&&text.length<=max&&/[\p{Script=Han}]/u.test(text)&&!/[<>\u0000-\u001f]|https?:\/\//i.test(text)?text:null;
+};
+// The import service verifies this evidence against the actual upstream excerpt before persistence.
+export function cleanAnswerJourney(value) {
+ const start=short(value?.start,6,84),choice=short(value?.choice,6,84),end=short(value?.end,6,96);
+ const nextQuestion=short(value?.nextQuestion,8,105),evidence=short(value?.evidence,8,20);
+ if(!start||!choice||!end||!nextQuestion||!evidence||!/[？?]$/.test(nextQuestion))return null;
+ if(new Set([start,choice,end]).size!==3)return null;
+ const kind=value?.kind;
+ if(kind!==undefined&&kind!=='outcome'&&kind!=='constraint')return null;
+ return {start,choice,end,nextQuestion,evidence,...(kind?{kind}:{})};
+}
 export function sampleFromPayload(value) {
  const src=sourceRef(value?.sourceUrl);
  const expected=src?.qid&&!src.id?'live-'+src.qid:src?.id&&!src.qid?'live-article-'+src.id:null;
@@ -21,7 +36,8 @@ export function sampleFromPayload(value) {
  const answers=(Array.isArray(value.answers)?value.answers:[]).slice(0,6).flatMap(row=>{
   const ref=sourceRef(row?.url);
   if(!ref?.id || (src.qid ? ref.qid!==src.qid : ref.url!==src.url) || seen.has(ref.id) || typeof row?.summary!=='string' || row.summary.trim().length<20)return [];
-  seen.add(ref.id);return [{id:ref.id,url:ref.url,title:typeof row.title==='string'?row.title.slice(0,75):'',author:typeof row.author==='string'?row.author.slice(0,50):'知乎答主',
+  const journey=cleanAnswerJourney(row.journey);
+  seen.add(ref.id);return [{...(journey?{journey}:{}),id:ref.id,url:ref.url,title:typeof row.title==='string'?row.title.slice(0,75):'',author:typeof row.author==='string'?row.author.slice(0,50):'知乎答主',
    summary:row.summary.trim().slice(0,2200),
    evidence:typeof row.evidence==='string'?row.evidence.slice(0,36):undefined,
    voteUpCount:Number.isSafeInteger(row.voteUpCount)&&row.voteUpCount>=0?row.voteUpCount:undefined}];

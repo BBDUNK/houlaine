@@ -58,7 +58,7 @@ export function makeSitesWorker(assetMap,{fetchImpl=fetch}={}) {
    const secret=typeof env.ZHIHU_ACCESS_SECRET==='string'?env.ZHIHU_ACCESS_SECRET.trim():undefined;
    if(!service||lastSecret!==secret){lastSecret=secret;service=createQuestionAgent({secret,fetchImpl});}
    try{
-    const data=await service.search(result.body?.question);
+    const data=await service.search(result.body);
     const sample=data.status==='created'?sampleFromPayload(data.sample):null;
     let persisted=false;
     if(sample && env.DB)try{
