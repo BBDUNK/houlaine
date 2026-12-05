@@ -29,7 +29,7 @@ test('new samples survive reload and keep a canonical reader URL, with no raw qu
  assert.equal(branchLink(item),'#/answers/live-111/discussion');
  assert.equal(saveSample({...sample,answers:[{...sample.answers[0],url:'https://www.zhihu.com/question/333/answer/44'}]},storage),null);
  const page=answersView(item,'discussion','22',null,{catalog:[item]});
- assert.match(page,/继续追问/);
+ assert.match(page,/前往下一个问题/);
  assert.match(page,/阅读知乎原答全文/);
  assert.match(page,/AI 分析/);
 });

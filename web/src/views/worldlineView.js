@@ -1,3 +1,4 @@
+import {exploreMenu} from './exploreView.js';
 import { esc } from './common.js';
 import { reading } from '../store.js';
 import { branchLink, questionLink, nextReadingLink, readingLink } from '../router.js';
@@ -29,12 +30,13 @@ export function worldlineView(q, state, options = {}) {
     : `<a class="secondary" href="${esc(root)}">${esc(backLabel)}</a>`;
   if (after) {
     const choices = verifiedNextQuestions(q,after,options.questions);
+    const item=options.catalog?.find(x=>x.id===q.id)??q;
     const explanation = choices[0]?.reason ?? wholeStory(after).paragraphs.at(-1);
     return `<section class="compact-topic compact-chooser">
       ${options.custom ? '' : stepControls(options.nav,readingLink(q,route,after))}
       <header class="page-head"><h1>接下来想看什么？</h1></header>
       ${explanation ? `<p class="compact-context">${esc(explanation)}</p>` : ''}
-      ${choices.length ? `<ul class="compact-galaxies" aria-label="新的问题">${choices.map(item=>galaxyRow(item)).join('')}</ul>`
+      ${options.catalog?exploreMenu(item,after,route,{...options,preferred:choices.map(c=>({to:c.id==='shenzhen-network'?'city-choice':c.id,reason:c.reason}))}):choices.length ? `<ul class="compact-galaxies" aria-label="新的问题">${choices.map(item=>galaxyRow(item)).join('')}</ul>`
         : '<p class="compact-no-next">暂时没有能接上的下一站。</p>'}
       <div class="compact-return button-row">${goBack}<a class="secondary" href="${esc(followUpLink(q.title,q.id,route.id))}">我想自己追问</a></div>
     </section>`;

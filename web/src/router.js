@@ -10,6 +10,8 @@ export function parseHash(hash) {
   const params = new URLSearchParams(delimiter === -1 ? '' : hash.slice(delimiter + 1));
   if (path === '#/ask') return { page: 'ask', about: params.get('about'), topic:params.get('topic'), fromBranch:params.get('branch') };
   if (path === '#/plaza') return { page: 'plaza', filters: params };
+  const pilot = /^#\/explore\/pilot\/([a-z-]+)\/([a-z-]+)$/.exec(path);
+  if(pilot)return {page:'pilot-explore',id:pilot[1],person:pilot[2],next:true};
   const network = /^#\/network\/([a-z-]+)(?:\/([a-z-]+)(\/next)?)?$/.exec(path);
   if (network) return { page: 'network', id: network[1], person: network[2], next: Boolean(network[3]) };
   const match = /^#\/(w|q|answers|orbit|compare)\/([^/?#]+)(?:\/([^/?#]+))?$/.exec(path);

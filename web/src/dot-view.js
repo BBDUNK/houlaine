@@ -28,7 +28,8 @@ export function renderDot(state, snapshot = {}, showIntegratedRail = false, nav,
       <h1 class="dot-question" id="dot-question" tabindex="-1">接下来想看什么？</h1>
       <p class="dot-bridge">${esc(options.length ? (bridgeCopy[person.id] ?? person.end.text) : person.end.text)}</p>
       ${options.length ? `<ul class="dot-destinations" aria-label="新的问题">${options.map(g => `<li><button class="dot-next-option" type="button" data-action="advance" data-value="${esc(g.id)}">${galaxyMark}<span>${esc(g.title)}</span></button></li>`).join('')}</ul>`
-        : '<p class="dot-no-path">暂时没有能接上的下一站。</p>'}
+        : ''}
+      <a class="dot-next-option" href="#/explore/pilot/${esc(galaxy.id)}/${esc(person.id)}">${galaxyMark}<span>浏览更多相关问题</span></a>
       <button class="dot-back" type="button" data-action="alternate">回「${label}」换答主</button>
     </section>`);
   }

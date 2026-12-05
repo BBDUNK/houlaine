@@ -34,7 +34,7 @@ test('the same journey advances twice and returns to the original answer', () =>
 
 test('do not fabricate a next galaxy or accept unrelated saved paths', () => {
   const no = answer(atHome(), 'zmpy');
-  assert.match(renderDot(no), /暂时没有能接上的下一站/);
+  assert.match(renderDot(no), /浏览更多相关问题/);
   assert.equal(t(no, 'advance', 'housing'), no);
   assert.deepEqual(normalize({ active: true, stops: [...no.stops, { galaxy: 'commute' }] }), no);
   assert.equal(t(no, 'back', -1), no);

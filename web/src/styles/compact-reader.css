@@ -48,3 +48,9 @@
 .answer-analysis{max-width:100%}
 .answer-reader .answer-comment{margin:.75rem 0 .3rem;padding:.65rem .8rem;background:#edf5ff;border-radius:10px;font-size:.93rem;line-height:1.6}
 .answer-comment strong{display:block;color:#1564b9;font-size:.83rem;margin-bottom:.2rem}
+
+.explore-related .compact-next-context{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-bottom:12px}
+.explore-related .compact-next-context strong{color:var(--zhihu-hover)}
+.explore-related .compact-next-context small{color:var(--ink-secondary)}
+.explore-live [data-explore-status]{margin:4px 0;color:var(--ink-secondary)}
+.explore-source-note{margin:8px 0 12px;color:var(--ink-secondary)}
