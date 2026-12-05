@@ -68,7 +68,7 @@ export function setupView(flight, resume) {
   return `<div class="setup-page">
     ${flight.done ? '<div class="crumb"><a class="back" href="#/journey">← 我的航线</a></div>' : ''}
     <header class="page-head">
-      <div><h1>如果当初选了另一条路，后来呢？</h1><p>选一顶出发帽子和一件行囊，和刘看山一起启程探索七大人生星区与多轨平行世界线。</p></div>
+      <div><h1>给刘看山装配行装</h1><p>选一顶出发帽子和一件行囊，和刘看山一起启程探索七大人生星区与多轨平行世界线。</p></div>
     </header>
     <div class="setup-layout">
       <aside class="setup-preview surface" aria-label="刘看山装备预览">
@@ -106,7 +106,7 @@ export function setupView(flight, resume) {
       </section>
     </div>
     <div class="button-row entry-links">
-      <a class="back" href="#/plaza">直接探索七大星区（46 组平行议题）</a>
+      <a class="back" href="#/plaza">浏览全部问题</a>
       <a class="back" href="#/custom">写下自己的问题</a>
       ${resume ? `<a class="back" href="${esc(resume.href)}" title="${esc(resume.label)}">继续上次阅读</a>` : ''}
     </div>

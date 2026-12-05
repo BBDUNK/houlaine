@@ -4,6 +4,7 @@ import test from 'node:test';
 import { alternativeForGap, compareJourneys } from '../src/comparison.js';
 import { comparisonLink, parseHash, plazaLink } from '../src/router.js';
 import { advance, atChoice, forReading, reading } from '../src/store.js';
+import { makeCatalog, relatedTopics } from '../src/discovery.js';
 import { flightSteps, randomFlightSelections } from '../src/flight.js';
 
 const questions = JSON.parse(readFileSync(new URL('../public/data/worldlines.json', import.meta.url))).worldlines.map(forReading);
@@ -41,11 +42,13 @@ test('default comparisons support 2, 3, and 4 parallel worldlines and favor auth
   }
 });
 
-test('multi-thread _lanes narrows 4-thread worldline cleanly and 4-step Kanshan setup works', () => {
+test('multi-thread _lanes narrows 4-thread worldline cleanly and 2-step Kanshan setup works', () => {
   const quad = question('grad-four-paths');
   const { lanes, allLanes } = compareJourneys(quad, selections({ _lanes: 'direct-tech,civil-entry' }));
   assert.equal(allLanes.length, 4);
   assert.equal(lanes.length, 2);
+  const duplicate = selections({ _lanes: 'direct-tech,direct-tech,missing' });
+  assert.equal(compareJourneys(quad, duplicate).lanes.length, 4);
   assert.deepEqual(lanes.map(l => l.route.id), ['direct-tech', 'civil-entry']);
   assert.equal(flightSteps.length, 2);
   const rand = randomFlightSelections();
@@ -84,12 +87,21 @@ test('a shared comparison restores each author and tolerates unknown values', ()
   assert.deepEqual(parseHash('#/compare/%'), { page: 'missing' });
 });
 
-test('plaza filters round-trip and the home route opens setup directly', () => {
+test('plaza filters round-trip and the home route opens the story collection', () => {
   const filters = { query: '带娃 & 工作', format: 'answers', category: 'relationships', gender: 'woman' };
   const route = parseHash(plazaLink(filters));
   assert.equal(route.page, 'plaza');
   assert.deepEqual(Object.fromEntries(route.filters), filters);
   assert.equal(plazaLink({ query: '', category: '' }), '#/plaza');
   assert.deepEqual(parseHash('#/setup'), { page: 'setup' });
-  for (const home of ['', '#', '#/']) assert.deepEqual(parseHash(home), { page: 'setup', entry: true });
+  for (const home of ['', '#', '#/']) assert.deepEqual(parseHash(home), { page: 'home' });
+});
+
+test('offline questions lead to relevant catalog topics and leave unrelated searches empty', () => {
+  const { collections } = JSON.parse(readFileSync(new URL('../public/data/answer-collections.json', import.meta.url)));
+  const catalog = makeCatalog(questions, collections);
+  assert.equal(relatedTopics(catalog, '30岁了，要不要裸辞转行？')[0].id, 'pivot-vs-stay-deep');
+  assert.equal(relatedTopics(catalog, '留在深圳，还是回老家工作？')[0].id, 'city-choice');
+  assert.deepEqual(relatedTopics(catalog, '火星种菠萝'), []);
+  assert.deepEqual(relatedTopics(catalog, '还是？'), []);
 });

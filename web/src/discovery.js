@@ -45,3 +45,25 @@ export function makeCatalog(questions, collections) {
     })),
   ];
 }
+
+// Rank overlap with the catalog locally; common pairs carry less weight across topics.
+export function relatedTopics(catalog, question, limit = 3) {
+  const input = question.toLowerCase().replace(/还是|或者|要不要|怎么办|怎么选|后来|怎样|如果|是否|应该|可以|一个|如何|选择/g, ' ');
+  const terms = new Set(input.match(/[a-z0-9]+/g) ?? []);
+  for (const word of input.match(/[\p{Script=Han}]+/gu) ?? []) {
+    if (word.length === 1 && input.trim() === word) terms.add(word);
+    for (let i = 1; i < word.length; i++) terms.add(word.slice(i - 1, i + 1));
+  }
+  const rows = catalog.map(item => ({
+    item, score: 0,
+    title: item.title.toLowerCase(),
+    branches: item.branches.map(branch => branch.name).join(' ').toLowerCase(),
+    premise: item.premise.toLowerCase(),
+  }));
+  for (const term of terms) {
+    const hits = rows.filter(row => row.title.includes(term) || row.branches.includes(term) || row.premise.includes(term));
+    const weight = Math.log1p(rows.length / Math.max(1, hits.length));
+    for (const row of hits) row.score += weight * (row.title.includes(term) ? 3 : row.branches.includes(term) ? 2 : 1);
+  }
+  return rows.filter(row => row.score > 0).sort((a, b) => b.score - a.score).slice(0, limit).map(row => row.item);
+}

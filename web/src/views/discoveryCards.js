@@ -17,11 +17,11 @@ export function discoveryCard(item, gender = '') {
   const story = item.format === 'story';
   const people = branches.reduce((sum, branch) => sum + galaxyPlanets(branch, gender).length, 0);
   const href = story ? comparisonLink(item) : orbitLink(item, '', gender);
-  const multi = branches.length >= 3;
+  const multi = item.branches.length >= 3;
   return `<article class="topic-card surface${multi ? ' topic-card--multi' : ''}">
     <a class="topic-card-link" href="${esc(href)}">
       <div class="topic-card-meta">
-        <span>${categories[item.category]}${multi ? ` · <b>${branches.length} 轨并行</b>` : ''}</span>
+        <span>${categories[item.category]}${multi ? ` · <b>${item.branches.length} 条路线</b>` : ''}</span>
         <span>${story ? people + ' 位答主' : people + ' 篇知乎原答'}</span>
       </div>
       <h3>${esc(item.title)}</h3>

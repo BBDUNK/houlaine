@@ -1,4 +1,4 @@
-# 回到未来
+# 后来呢
 
 知乎黑客松 S3 互动阅读 Demo。沿着知乎答主的真实经历，对照一个人生路口上的不同选择。可以为刘看山装配装备并获取推荐，也可以直接在广场读故事或输入新的两难问题。
 
@@ -13,16 +13,16 @@ $env:ZHIHU_USE_LOCAL_CLI = '1'
 npm.cmd start
 ```
 
-打开 `http://127.0.0.1:8787/`，页面以「如果当初选了这条路，未来会怎么样」为标题，直接显示刘看山装配。完成两步后，可以从推荐题目直接选择想看的路线。装配页也可进入广场或提出自己的问题。`#/plaza` 是世界线广场，`#/compare/study-domestic-vs-abroad` 是读研双线历程，`#/orbit/study-domestic-vs-abroad` 是读研星系，`#/custom` 可实时生成，`#/audit` 展示内容溯源。已有分幕和分享链接继续可用。开发时可保留后端运行，再在另一个终端进入 `web` 执行 `npm.cmd run dev`，Vite 会代理本机 API。
+打开 `http://127.0.0.1:8787/` 即可从毕业的四条路进入对照，或选择一条路线跟读。首页也展示其他人生路口与上次阅读位置。主导航「我的航线」可进入两步刘看山装配和推荐；「找问题」可浏览全部主题；「提问」可输入自己的选择。无知乎配置时，提问会在浏览器中匹配已收录主题。读研对照深链为 `#/compare/study-domestic-vs-abroad`，星图为 `#/orbit/study-domestic-vs-abroad`，编辑溯源为 `#/audit`。开发时可保留后端运行，再在另一个终端进入 `web` 执行 `npm.cmd run dev`，Vite 会代理本机 API。
 
 ## 体验和数据
 
 - 用出发地和当前路口两个问题装配刘看山。问题可跳过，装备可修改。前端根据选择推荐题目，每条路线由用户直接点击。装备、读研主章的阅读位置和航行记录保存在当前浏览器。
 - 推荐星系、广场星区、答主星球和历程阶段都用航线连接。双线历程中两边各选一位答主，按阶段阅读，也可以先看结果。未记录的阶段用虚线标出，点击「读完整这一幕」即可着陆并查阅正文与知乎依据。系统减少动态效果时可继续使用全部节点。
 - 同一颗星球翻幕会转动换景，切换答主或路线会跃迁。读研主章支持跳回刚才和航行记录。原答对照星球按收录材料展示编辑概述与出处。
-- 广场支持关键词、主题分类、内容形式和讲述者性别筛选。`web/public/data/answer-collections.json` 有 19 个原答对照主题、39 条分支和 80 个知乎出处，按知乎官方检索可见材料做编辑概述，保留来源跟踪参数。性别以来源里的明确自述为依据。
+- 广场支持关键词、主题分类、内容形式和讲述者性别筛选。`web/public/data/answer-collections.json` 有 33 个原答对照主题、69 条分支和 162 个不重复的知乎出处，按知乎官方检索可见材料做编辑概述，保留来源跟踪参数。性别以来源里的明确自述为依据。
 - 实时生成接受「A 还是 B」，并行搜索两个选择，再调用一次知乎直答。服务端核对作者对应的中文摘录，展示逐字定位的亲历句。找不到两条线的有效分幕时，展示带来源的检索候选。
-- 精选数据存于 `web/public/data/worldlines.json` 和 `web/public/data/audit-sample.json`。沿用 ENG-01 的 8 个主题、16 条路线、29 位讲述者和 91 幕。含原答对照，全站有 27 个主题和 109 个不重复的知乎出处。旧 `stories.json` 保留为 v1.1 内容快照。
+- 精选数据存于 `web/public/data/worldlines.json` 和 `web/public/data/audit-sample.json`。精选共 13 个主题、32 条路线、61 位讲述者和 187 幕。加上原答目录，全站共有 46 个主题。旧 `stories.json` 保留为 v1.1 内容快照。
 - 国内外读研主章和末章精选评论按接口可见的中文材料核对。原有中文专栏《从看别人的故事到自己写故事》按搜索索引可见的正文核对。
 
 ## 部署配置
@@ -30,10 +30,10 @@ npm.cmd start
 服务入口为 `node server/index.mjs`，启动前生成 `web/dist`。托管环境中在服务端设置 `ZHIHU_ACCESS_SECRET`，使用平台分配的 `PORT`，监听地址按平台要求设置 `HOST=0.0.0.0`。本机通过 `ZHIHU_USE_LOCAL_CLI=1` 使用已有的 Windows 凭证库。AI Works 或 CloudBase 的线上启动、密钥配置与微信真机访问需要部署后验证。
 
 - `GET /api/health` 返回生成配置状态，`POST /api/worldline/generate` 接受 `{"question":"A 还是 B"}`。请求头 `Accept: application/x-ndjson` 可增量接收生成阶段。
-- 默认每 IP 每分钟 5 次生成请求、最多 4 个不同问题同时处理。进程内每天最多发起 68 次实时直答，重启会重置进程计数，实际可用额度仍取决于知乎账号。
+- 默认每 IP 每分钟 12 次生成请求、最多 4 个不同问题同时处理。进程内每天最多发起 68 次实时直答，重启会重置进程计数，实际可用额度仍取决于知乎账号。
 - 设置 `WORLDLINE_WARM_EXAMPLES=1` 可在启动后依次预热三个示例，会消耗知乎账号的业务额度。普通结果默认缓存一小时，纯检索降级最多五分钟。
 - `GET /api/hot-forks` 提供热榜线索，缓存 15 分钟。刘看山助手使用 `web/public/kanshan/` 中的官方赛事素材。
-- 把 `web/dist` 内容独立部署到静态站点，仍可阅读精选世界线。专属页会提示实时服务不可用并提供精选体验入口。
+- 把 `web/dist` 内容独立部署到静态站点，仍可阅读精选世界线。专属页按输入在本站目录中匹配相关经历。
 
 
 ## 编辑脚本
@@ -101,7 +101,7 @@ node extract.mjs raw/sample-zmpy.txt --author "Zmpy" --url "https://www.zhihu.co
 npm --prefix web ci
 npm run validate
 node pipeline/validate.mjs web/public/data/stories.json
-node --test web/tests/comparison.test.mjs
+npm test
 npm run build
 npm start
 ```

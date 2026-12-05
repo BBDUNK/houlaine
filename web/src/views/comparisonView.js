@@ -26,7 +26,8 @@ export function comparisonView(question, people, { custom = false } = {}) {
       ${custom ? '<button type="button" class="secondary" data-action="choose-again">返回生成结果</button>' :
         `<a class="secondary" href="${esc(mapUrl)}">查看答主星系 <span aria-hidden="true">→</span></a>`}
     </header>
-    <section class="comparison-atlas star-field" aria-label="多位答主各自的平行航线">
+    <details class="comparison-atlas star-field">
+      <summary>航线图与答主选择 <span>当前对照 ${lanes.length} 条路</span></summary>
       ${isMulti ? `<div class="atlas-lane-bar" role="group" aria-label="自由勾选同屏对照的平行轨道">
         <span class="atlas-lane-label">同屏轨道（已选 ${lanes.length}/${allLanes.length}）：</span>
         <div class="atlas-lane-chips">
@@ -64,7 +65,10 @@ export function comparisonView(question, people, { custom = false } = {}) {
           </ol>`).join('')}
         </div>
       </nav>
-    </section>
+    </details>
+    <nav class="phase-tabs" aria-label="阅读阶段">${stages.map((stage, index) =>
+      `<button type="button" data-action="compare-stage" data-value="${index}" ${index === current ? 'aria-current="step"' : ''}>${esc(stage.label)}</button>`
+    ).join('')}</nav>
     <section id="phase-details" class="phase-section" data-outcome="${active.outcome}" aria-labelledby="journey-stop-${current}">
       <div class="section-head">
         <div><p class="eyebrow">阶段 ${current + 1} / ${stages.length}</p><h2 id="journey-stop-${current}" tabindex="-1">${esc(active.label)}</h2></div>
@@ -80,8 +84,8 @@ export function comparisonView(question, people, { custom = false } = {}) {
             ${scene ? `<h3>${esc(scene.timeLabel)}</h3>
               <p>${esc(scene.text.split(/\n\s*\n/)[0])}</p>
               <div class="phase-card-foot">
-                ${readControl(question, route, narrator, scene, '着陆读完整这一幕', custom)}
-                ${sourceLink(scene.evidenceUrl || narrator.sourceUrl, '知乎原回答')}
+                ${readControl(question, route, narrator, scene, '读完整这一幕', custom)}
+                ${sourceLink(scene.evidenceUrl || narrator.sourceUrl, '知乎出处')}
               </div>`
               : `<p class="phase-gap">${active.outcome ? '这位答主未交代后续。' : '这位答主未单独记录这一段。'}</p>
                 ${alt ? `<button type="button" class="text-button" data-action="compare-swap-gap" data-route="${esc(route.id)}" data-person="${esc(alt.id)}">换看记录此阶段的「${esc(alt.author)}」→</button>`
