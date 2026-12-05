@@ -1,5 +1,5 @@
 import './styles/exploration.css';
-import {attachCarry,liveRequestContext,reportRows,readPathSnapshot,savePathSnapshot,clearPathSnapshot} from './exploration.js';
+import {attachCarry,carryFor,indexExperiences,liveRequestContext,reportRows,readPathSnapshot,savePathSnapshot,clearPathSnapshot} from './exploration.js';
 import {explorationReport} from './views/explorationView.js';
 import {bindAnswerReaders,loadOpenedAnswers} from './answerReader.js';
 import './styles/tokens.css';
@@ -127,13 +127,17 @@ function recordJourneyStop(topic, fork = false) {
 
 function recordReadingTrail(item, route, selectedPerson, fork) {
   const top = {id:item.id,href:branchLink(item),title:item.title,kind:'galaxy'};
+  const current=parseHash(location.hash);
+  const transition=current.via&&current.from&&selectedPerson&&carryFor(catalog,item,current.via,current.from,selectedPerson.id)
+    ? {via:current.via,from:current.from}:undefined;
+
   const steps = [top];
   if (route) {
     const group = {id:item.id,href:branchLink(item, route.id, answerGender),title:route.name,kind:'galaxy'};
     if (group.href !== top.href) steps.push(group);
     if (selectedPerson) steps.push({id:item.id,
       href:item.format === 'answers' ? branchLink(item,route.id,answerGender,selectedPerson.id) : readingLink(item,route,selectedPerson),
-      title:selectedPerson.author,kind:'planet'});
+      title:selectedPerson.author,kind:'planet',...(transition?{transition}:{})});
   }
   const existingTone = flight.stops.find(stop=>stop.id===item.id)?.tone ?? journeyTone(flight.stops);
   return registerPath(flight,steps.map(node=>({...node,tone:existingTone})),fork);
@@ -163,7 +167,7 @@ function draw(moveFocus = true, fromPortrait) {
     title = '首页';
   }
   if (page === 'recommendations') {
-    main.innerHTML = journeyView(flight);
+    main.innerHTML = journeyView(flight,catalog);
     title = '为你推荐的问题';
   }
   if (page === 'setup') {
@@ -187,7 +191,7 @@ function draw(moveFocus = true, fromPortrait) {
     main.innerHTML=randomView(flight.selections);
   }
   if (page === 'answers') {
-    main.innerHTML = answersView(collection, branch, personId, answerGender, { after:parseHash(location.hash).after, nav, catalog, via:parseHash(location.hash).via, from:parseHash(location.hash).from, visited:flight.stops.slice(0,Math.max(0,flight.stops.findIndex(stop=>stop.href===flight.trailCursor))).map(stop=>stop.id) });
+    main.innerHTML = answersView(collection, branch, personId, answerGender, { after:parseHash(location.hash).after, nav, catalog, dynamic:true, via:parseHash(location.hash).via, from:parseHash(location.hash).from, visited:flight.stops.slice(0,Math.max(0,flight.stops.findIndex(stop=>stop.href===flight.trailCursor))).map(stop=>stop.id) });
     title = collection.title;
   }
   if (page === 'orbit') {
@@ -213,7 +217,7 @@ function draw(moveFocus = true, fromPortrait) {
   if (page === 'question') {
     const readerRoute = parseHash(location.hash);
     main.innerHTML = state.routeId
-      ? worldlineView(question, state, { person:readerRoute.person, after:readerRoute.after && readerRoute.person, questions, nav })
+      ? worldlineView(question, state, { person:readerRoute.person, after:readerRoute.after && readerRoute.person, questions, nav, dynamic:true,catalog,via:readerRoute.via,from:readerRoute.from,visited:flight.stops.slice(0,Math.max(0,flight.stops.findIndex(s=>s.href===flight.trailCursor))).map(s=>s.id) })
       : choiceView(question, { featured: true, nav });
     title = question.title;
   }
@@ -313,7 +317,7 @@ function navigate(moveFocus, saved) {
         live:route.live||!about,input:suggested,error:null});
     }
   }else{
-    if(ask.request){ask.request.abort();ask.request=null;ask.phase='idle';}
+    if(ask.request){ask.request.abort();ask.request=null;ask.phase='idle';ask.analyzing=false;}
   }
   if (route.page !== 'custom') {
     if (custom.request) { custom.request.abort(); custom.request = null; }
@@ -386,7 +390,7 @@ function navigate(moveFocus, saved) {
       const carry=liveRequestContext(catalog,flight,ask.topic,ask.from);
       if(pending.start || (carry && carry.state.nextQuestion===ask.prompt)){
         if(pending.start){resetTrail(flight);saveFlight(flight);}
-        void runAsk(pending.question,true);
+        void runAsk(pending.question,!pending.start);
       }
     }
   }
@@ -596,7 +600,7 @@ async function onAction(event) {
   if(action==='report-clear'){clearPathSnapshot();draw(false);return;}
   if(action==='report-copy'){
     const rows=reportRows(flight,catalog);
-    const body=['知途 · 我的探索报告',...rows.map((r,i)=>(i+1)+'. '+r.title+' / '+r.author+'\n'+[r.outcome,r.check?'还想验证：'+r.check:'',r.source].filter(Boolean).join('\n'))].join('\n\n');
+    const body=['知途 · 我的探索报告',...rows.map((r,i)=>(i+1)+'. '+r.title+' / '+r.author+'\n'+[r.outcome,r.transition?.reason,r.transition?'两端引文：'+r.transition.fromQuote+' → '+r.transition.toQuote:'',r.transition?.source,r.check?'还想验证：'+r.check:'',r.source].filter(Boolean).join('\n'))].join('\n\n');
     try{await navigator.clipboard.writeText(body);showNotice('探索报告已复制');}catch{showNotice('当前浏览器无法复制，可在页面长按选取。');}
     return;
   }
@@ -908,7 +912,7 @@ function refreshAskCooldown(){
   if(page!=='ask')return;
   const remaining=Math.max(0,Math.ceil((askCooldownUntil-Date.now())/1000));
   const button=main.querySelector('#ask-submit');
-  if(button&&ask.phase!=='loading'){
+  if(button&&ask.phase!=='loading'&&!ask.analyzing){
     button.disabled=remaining>0;
     button.textContent=remaining>0?`等 ${remaining} 秒再查`:'查找回答';
   }
@@ -928,14 +932,23 @@ async function runAsk(input,remoteOnly=false) {
   const searchQuestion=contextualQuestion(ask.input,carry?carry.state.end:ask.about);
   const context=questionText(ask.about);
   const scope=context && ask.input!==context?catalog.filter(item=>questionText(item.title)!==context):catalog;
-  const matches=ask.live||remoteOnly?[]:localMatches(searchQuestion,scope);
+  const usable=new Set(indexExperiences(catalog).filter(n=>n.start||n.end).map(n=>n.topicId));
+  const matches=carry||remoteOnly?[]:localMatches(searchQuestion,scope.filter(q=>usable.has(q.id)));
   if(matches.length){Object.assign(ask,{phase:'local',items:matches});showAskResult();return;}
   const request=new AbortController();
   const timer=setTimeout(()=>request.abort(),82000);
-  ask.request=request;ask.phase='loading';showAskResult();
+  ask.request=request;ask.phase='loading';ask.sources=[];showAskResult();
   try{
-    const result=await askZhihu(searchQuestion,request.signal,carry?{excludeUrls:carry.excludeUrls,endState:carry.state.end}:{});
+    const queryContext=carry?{excludeUrls:carry.excludeUrls,endState:carry.state.end}:{};
+    let result=await askZhihu(searchQuestion,request.signal,{...queryContext,mode:'sources'});
     if(ask.request!==request)return;
+    if(result.status==='sources'&&result.reason==='analysis-deferred'){
+      Object.assign(ask,{phase:'sources',sources:result.sources,reason:result.reason,analyzing:true});
+      showAskResult(false);
+      result=await askZhihu(searchQuestion,request.signal,queryContext);
+      if(ask.request!==request)return;
+      ask.analyzing=false;
+    }
     if(result.status==='created'){
       const saved=saveSample(result.sample);
       if(!saved)throw Error('取得了知乎材料，但新样本未通过校验。');
@@ -943,7 +956,9 @@ async function runAsk(input,remoteOnly=false) {
       if(same&&!ask.live){Object.assign(ask,{phase:'local',items:[same]});showAskResult();return;}
       const [collection]=makeCatalog([],[sampleAsCollection(saved)]);
       catalog=[...catalog.filter(item=>item.id!==collection.id),collection];
-      Object.assign(ask,{phase:'created',sample:collection,persisted:result.persisted===true,resultHref:carry?attachCarry(branchLink(collection),carry.origin.item.id,carry.origin.person.id):null});
+      const match=carry&&carryFor(catalog,collection,carry.origin.item.id,carry.origin.person.id);
+      const matchedHref=match?attachCarry(branchLink(collection,match.edge.target.branchId,null,match.edge.target.personId),carry.origin.item.id,carry.origin.person.id):null;
+      Object.assign(ask,{phase:'created',sample:collection,persisted:result.persisted===true,resultHref:matchedHref,unverifiedTransition:Boolean(carry&&!match)});
     } else if(result.status==='sources'){
       Object.assign(ask,{phase:'sources',sources:result.sources,reason:result.reason});
     } else if(result.status==='not_found'){
@@ -953,7 +968,7 @@ async function runAsk(input,remoteOnly=false) {
   }catch(error){
     if(ask.request!==request)return;
     const problem=error.name==='AbortError'?'这次等知乎回复超时了。可以重试，问题会保留。':String(error.message).slice(0,180);
-    Object.assign(ask,{phase:'error',error:problem});
+    Object.assign(ask,{phase:'error',error:problem,analyzing:false});
     if(error.status===429 && (error.retryAfter || error.code==='request_busy' || !error.code)){
       askCooldownUntil=Date.now()+1000*(error.retryAfter??4);
       ask.backoffMessage=problem;

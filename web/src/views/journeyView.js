@@ -1,3 +1,5 @@
+import {indexExperiences} from '../exploration.js';
+import {contextMatch} from '../flight.js';
 import {interestStarters} from '../interestStarters.js';
 import { homeFocus, homeLead } from '../brand.js';
 import { flightSteps, recommendFlights, selectedGear, optionsForStep } from '../flight.js';
@@ -81,12 +83,15 @@ export function journeySuggestions(flight, catalog, current) {
   </section>`;
 }
 
-export function journeyView(flight) {
+export function journeyView(flight,catalog=[]) {
  const starts=interestStarters(flight.selections);
+ const indexed=new Set(indexExperiences(catalog).filter(n=>n.start||n.end).map(n=>n.topicId));
+ const ready=starts.length?recommendFlights(catalog.filter(x=>indexed.has(x.id)&&!x.isPrivateImport&&contextMatch(x,flight.selections).fork),flight.selections).slice(0,2):[];
  const phase=optionsForStep(flightSteps[2],flight.selections).find(o=>o.id===flight.selections.fork);
  return `<section class="home-page interest-recommendations">
    <header class="page-head"><h1>为你推荐的问题</h1>
      ${starts.length?`<p>从「${esc(phase.label)}」出发。选一题，实时去知乎找答案。</p>`:'<p>先选年龄段、成长经历和当前路口，找到值得探索的问题。</p>'}</header>
+   ${ready.length?`<ul class="interest-starters" aria-label="已有精选阅读">${ready.map(({item})=>`<li><a class="journey-suggestion surface interest-starter" href="${esc(branchLink(item))}">${galaxyIcon('blue')}<span>${esc(item.title)}<small> · 已有精选</small></span><span aria-hidden="true">›</span></a></li>`).join('')}</ul>`:''}
    <ul class="interest-starters" aria-label="推荐问题">
     ${starts.map((title,i)=>`<li><a class="journey-suggestion surface interest-starter" href="#/ask" data-start-query="${esc(title)}">${galaxyIcon(tones[i%tones.length])}<span>${esc(title)}</span><span aria-hidden="true">›</span></a></li>`).join('')}
    </ul>
