@@ -68,7 +68,7 @@ test('created samples write curated, source-backed data to the signed-in owner o
  };
  const worker=makeSitesWorker({},adapter());
  const origin='https://site.test';
- const env={DB,ZHIHU_ACCESS_SECRET:'test'};
+ const env={DB,ZHIHU_ACCESS_SECRET:'test',ZHIHU_ALLOW_ACCOUNT_PERSISTENCE:'1'};
  const send=new Request(origin+'/api/ask',{method:'POST',headers:{origin,'content-type':'application/json','oai-authenticated-user-id':'owner-A'},
   body:JSON.stringify({question,private:'hidden-local-query-detail'})});
  const posted=await (await worker.fetch(send,env)).json();
@@ -129,7 +129,8 @@ test('overlapping input shares one request; model quota and upstream failure rem
  for(const unstable of [adapter({model:0}),adapter({code:90001})]){
   const query=createQuestionAgent({secret:'test',...unstable,minGapMs:0});
   for(let i=0;i<2;i++)await Promise.resolve().then(()=>query.search(question)).catch(()=>{});
-  assert.equal(unstable.seen.filter(p=>p.endsWith('/quota')).length,2);
+  assert.equal(unstable.seen.filter(p=>p.endsWith('/quota')).length,1);
+  assert.equal(unstable.seen.filter(p=>p.endsWith('/completions')).length,0);
  }
 });
 
@@ -236,7 +237,7 @@ test('worker retries failed provider preflight without consuming caller burst, r
  assert.equal(bad.status,502);
  assert.deepEqual(await bad.json(),{error:'暂时连不上知乎，请稍后重试。',code:'transport_binding',stage:'quota'});
  for(let i=0;i<6;i++)assert.equal((await worker.fetch(ask(),env)).status,502);
- assert.ok(observations.every(x=>x.code==='transport_binding'&&x.stage==='quota'&&Object.keys(x).length===3));
+ assert.ok(observations.every(x=>x.code==='transport_binding'&&x.stage==='quota'&&Object.keys(x).every(k=>['status','code','stage','queueMs'].includes(k))));
  real=true;
  assert.equal((await worker.fetch(ask(),env)).status,200);
  const health=await worker.fetch(new Request(origin+'/api/health?check=zhihu'),env);
@@ -270,4 +271,85 @@ test('Worker fetch rejects redirect without forwarding a credential; provider bu
  assert.equal(busy.headers.get('retry-after'),'19');
  assert.equal((await busy.json()).retryAfter,19);
  assert.equal(events[1].upstreamStatus,429);
+});
+
+test('cold/warm traces separate free quota, raw lookup and per-answer analysis by owner and history',async()=>{
+ const mock=adapter();
+ const engine=createQuestionAgent({secret:'test',...mock,minGapMs:0});
+ const first=await engine.search({question,trace:true},{scope:'alice'});
+ assert.equal(first.status,'created');
+ assert.equal(first.trace.calls.quota,1);
+ assert.equal(first.trace.calls.search,1);
+ assert.equal(first.trace.calls.answers,1);
+ assert.equal(first.trace.calls.analysis,1);
+ assert.ok(Date.parse(first.sample.fetchedAt)>0);
+ const warm=await engine.search({question,trace:true},{scope:'alice'});
+ assert.deepEqual(Object.values(warm.trace.calls),[0,0,0,0]);
+ assert.equal(warm.trace.cacheHits.assembled,1);
+ const alternate=await engine.search({question,trace:true,excludeUrls:['https://www.zhihu.com/question/333']},{scope:'alice'});
+ assert.deepEqual(Object.values(alternate.trace.calls),[0,0,0,0]);
+ assert.equal(alternate.trace.cacheHits.analysis_answer,1);
+ const other=await engine.search({question,trace:true},{scope:'bob'});
+ assert.deepEqual(other.trace.calls,{quota:0,search:0,answers:0,analysis:1});
+ assert.ok(other.trace.cacheHits.search);
+ assert.doesNotMatch(JSON.stringify(other.trace),/alice|bob|买二手手机/);
+});
+
+test('verified source-first is model-free; same request details survive non-JSON analysis output',async()=>{
+ const mock=adapter({reply:'模型没有返回可解析的 Markdown 或 JSON'});
+ const engine=createQuestionAgent({secret:'test',...mock,minGapMs:0});
+ const source=await engine.search({question,trace:true,mode:'sources'});
+ assert.equal(source.reason,'analysis-deferred');
+ assert.equal(source.trace.calls.analysis,0);
+ assert.ok(source.sources.some(x=>x.url===url&&x.excerpt.length<=20&&excerpt.startsWith(x.excerpt)));
+ const full=await engine.search({question,trace:true});
+ assert.equal(full.reason,'model-unverified');
+ assert.equal(full.trace.calls.search,0);
+ assert.equal(full.trace.calls.analysis,1);
+ assert.ok(full.sources.some(x=>x.url===url));
+});
+
+test('distinct asks enter a bounded FIFO in the granted request coroutine; abort releases its wait slot',async()=>{
+ const seen=[];
+ const future=()=>{let permit;const promise=new Promise(resolve=>{permit=resolve;});return {promise,permit};};
+ const gate=future();
+ const runtime={
+  async content(type,params){
+   if(type!=='search')throw Error('unexpected request');
+   seen.push(params.Query);
+   if(seen.length===1)await gate.promise;
+   return [];
+  },
+ };
+ const engine=createQuestionAgent({runtime,queueWaitMs:750});
+ const p=['第一项热搜问题','第二项查询问题','第三项队列问题','第四项排队问题','第五项补充问题','第六项新加问题'];
+ const x0=engine.search(p[0]);
+ const canceled=new AbortController();
+ const x1=engine.search(p[1],{signal:canceled.signal});
+ const rejected=assert.rejects(x1,{code:'caller_cancelled'});
+ const x2=engine.search(p[2]),x3=engine.search(p[3]),x4=engine.search(p[4]);
+ assert.throws(()=>engine.search(p[5]),{code:'queue_full'});
+ canceled.abort();
+ await rejected;
+ const x5=engine.search(p[5]);
+ gate.permit();
+ await Promise.all([x0,x2,x3,x4,x5]);
+ assert.deepEqual(seen,[p[0],p[2],p[3],p[4],p[5]]);
+});
+
+test('provider response failures never become a confirmed search miss',async()=>{
+ for(const [expected,produce] of [
+  ['provider_busy',()=>Response.json({Code:30001,Data:{Items:[]}})],
+  ['provider_quota',()=>Response.json({Code:30002,Data:{Items:[]}})],
+  ['provider_auth',()=>new Response('',{status:401})],
+  ['provider_auth',()=>new Response('',{status:403})],
+  ['provider_auth',()=>Response.json({Code:20001})],
+  ['provider_timeout',()=>{throw new DOMException('fixture','TimeoutError');}],
+  ['provider_json',()=>new Response('not JSON',{status:200})],
+  ['provider_shape',()=>Response.json({Code:0,Data:{unexpected:[]}})],
+ ]){
+  const fetchImpl=(u)=>u.pathname.endsWith('/quota')?quota():produce();
+  const engine=createQuestionAgent({secret:'test',fetchImpl,minGapMs:0});
+  await assert.rejects(engine.search({question,trace:true}),{code:expected,stage:'search'});
+ }
 });

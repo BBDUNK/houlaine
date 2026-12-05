@@ -26,7 +26,8 @@ export function cleanAnswerJourney(value) {
  if(new Set([start,choice,end]).size!==3)return null;
  const kind=value?.kind;
  if(kind!==undefined&&kind!=='outcome'&&kind!=='constraint')return null;
- return {start,choice,end,nextQuestion,evidence,...(kind?{kind}:{})};
+ const startEvidence=short(value?.startEvidence,8,20);
+ return {start,choice,end,nextQuestion,evidence,...(kind?{kind}:{}),...(startEvidence?{startEvidence}:{})};
 }
 export function sampleFromPayload(value) {
  const src=sourceRef(value?.sourceUrl);
@@ -43,5 +44,6 @@ export function sampleFromPayload(value) {
    voteUpCount:Number.isSafeInteger(row.voteUpCount)&&row.voteUpCount>=0?row.voteUpCount:undefined}];
  });
  if(!answers.length)return null;
- return {id:value.id,title:value.title.trim().slice(0,160),sourceUrl:src.url,answers};
+ const fetchedAt=typeof value.fetchedAt==='string'&&Number.isFinite(Date.parse(value.fetchedAt))?new Date(value.fetchedAt).toISOString():undefined;
+ return {id:value.id,title:value.title.trim().slice(0,160),sourceUrl:src.url,answers,...(fetchedAt?{fetchedAt}:{})};
 }

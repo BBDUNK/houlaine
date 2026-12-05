@@ -1,3 +1,6 @@
+import {renderCharacter} from '../kanshanMotion.js';
+import {indexExperiences} from '../exploration.js';
+import {contextMatch} from '../flight.js';
 import {interestStarters} from '../interestStarters.js';
 import { homeFocus, homeLead } from '../brand.js';
 import { flightSteps, recommendFlights, selectedGear, optionsForStep } from '../flight.js';
@@ -15,8 +18,9 @@ export function companionView(selections) {
 export function journeyEntryView() {
   return `<section class="journey-entry surface" aria-labelledby="journey-entry-title">
     <header class="journey-entry-copy">
+      <p class="visual-kicker">知途 · 私人旅途</p>
       <h1 id="journey-entry-title">${esc(homeLead)}<span>${esc(homeFocus)}</span></h1>
-      <p>从一篇知乎原答出发，看它的结局会带出什么新问题。</p>
+      <p>顺着知乎答主的真实经历，看一个答案怎样带出下一个问题。</p>
     </header>
     <form id="start-live-exploration" class="journey-live-start" aria-label="开始实时探索">
       <label for="start-zhihu-question">你现在想问什么？</label>
@@ -28,10 +32,10 @@ export function journeyEntryView() {
       <p>选三个简单选项，先看看有哪些问题适合从现在开始探索。</p>
     </div>
     <div class="journey-entry-stage">
-      <div class="journey-entry-portrait" role="img" aria-label="刘看山">${companionFigure({}, 'home')}</div>
+      <div class="journey-entry-portrait" role="img" aria-label="刘看山">${renderCharacter({})}</div>
     </div>
     <div class="journey-home-actions journey-live-secondary">
-      <a class="secondary journey-entry-action" href="#/report">我的探索报告</a>
+      <a class="secondary journey-entry-action" href="#/report">我的探索报告</a><a class="text-button" href="#/plaza">浏览已有问题</a>
 
     </div>
   </section>`;
@@ -50,10 +54,10 @@ export function journeyMapView(stops, selections, active) {
     ${[{ id:'', title:'主基地', href:'#/journey', kind:'base' },...stops].map((stop,i)=>{
       const here = stop.href === active;
       const future = i > cursor+1;
-      const mark = stop.kind === 'galaxy' ? galaxyIcon(stop.tone) : stop.kind === 'base'
+      const mark = stop.symbol==='route' ? planet(stop.tone) : stop.symbol==='answer' ? '<span class="trail-answer-node" aria-hidden="true"></span>' : stop.kind === 'galaxy' ? galaxyIcon(stop.tone) : stop.kind === 'base'
         ? '<span class="route-rocket" aria-hidden="true">🚀</span>' : planet(stop.tone);
       const title = esc(stop.title);
-      const type = stop.kind === 'galaxy' ? '星系 · ' : stop.kind === 'planet' ? '星球 · ' : '';
+      const type = stop.symbol==='route' ? '星球 · ' : stop.symbol==='answer' ? '答主 · ' : stop.kind === 'galaxy' ? '星系 · ' : stop.kind === 'planet' ? '星球 · ' : '';
       return `<li class="route-stop${future?' route-stop--future':''}" data-stop-kind="${esc(stop.kind ?? 'galaxy')}" data-stop-href="${esc(stop.href)}">
         ${future ? `<span class="route-stop-link" aria-hidden="true">${mark}<span class="route-stop-name">${title}</span></span>`
           : `<a href="${esc(stop.href)}" ${here?'aria-current="location"':''} title="${type+title}">${mark}<span class="route-stop-name">${title}</span></a>`}
@@ -81,14 +85,17 @@ export function journeySuggestions(flight, catalog, current) {
   </section>`;
 }
 
-export function journeyView(flight) {
+export function journeyView(flight,catalog=[]) {
  const starts=interestStarters(flight.selections);
+ const indexed=new Set(indexExperiences(catalog).filter(n=>n.start||n.end).map(n=>n.topicId));
+ const ready=starts.length?recommendFlights(catalog.filter(x=>indexed.has(x.id)&&!x.isPrivateImport&&contextMatch(x,flight.selections).fork),flight.selections).slice(0,2):[];
  const phase=optionsForStep(flightSteps[2],flight.selections).find(o=>o.id===flight.selections.fork);
  return `<section class="home-page interest-recommendations">
    <header class="page-head"><h1>为你推荐的问题</h1>
-     ${starts.length?`<p>从「${esc(phase.label)}」出发。选一题，实时去知乎找答案。</p>`:'<p>先选年龄段、成长经历和当前路口，找到值得探索的问题。</p>'}</header>
+     ${starts.length?`<p>从「${esc(phase.label)}」出发。先看已有精选，也可以选一个新问题查知乎。</p>`:'<p>先选年龄段、成长经历和当前路口，找到值得探索的问题。</p>'}</header>
+   ${ready.length?`<ul class="interest-starters" aria-label="已有精选阅读">${ready.map(({item})=>`<li><a class="journey-suggestion surface interest-starter" href="${esc(branchLink(item))}">${galaxyIcon('blue')}<span>${esc(item.title)}<small> · 已有精选</small></span><span aria-hidden="true">›</span></a></li>`).join('')}</ul>`:''}
    <ul class="interest-starters" aria-label="推荐问题">
-    ${starts.map((title,i)=>`<li><a class="journey-suggestion surface interest-starter" href="#/ask" data-start-query="${esc(title)}">${galaxyIcon(tones[i%tones.length])}<span>${esc(title)}</span><span aria-hidden="true">›</span></a></li>`).join('')}
+    ${starts.map((title,i)=>`<li><a class="journey-suggestion surface interest-starter" href="#/ask" data-start-query="${esc(title)}">${galaxyIcon(tones[i%tones.length])}<span>${esc(title)}<small> · 待检索</small></span><span aria-hidden="true">›</span></a></li>`).join('')}
    </ul>
    <div class="button-row"><a class="secondary" href="#/setup">${starts.length?'重新选择':'了解自己可能遇到的问题'}</a><a class="text-button" href="#/ask">我自己提问</a></div>
  </section>`;

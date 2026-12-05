@@ -5,9 +5,10 @@ import { authorCards, galaxyRow } from './compactReader.js';
 import { stepControls } from './stepControls.js';
 import { followUpLink } from '../askFlight.js';
 import { stateFor } from '../answerStates.js';
-import { attachCarry, carryFor, continuationLink, publicSource } from '../exploration.js';
-import { stateSummary, whyThisFollows } from './explorationView.js';
+import { attachCarry, carryFor, continuationLink } from '../exploration.js';
+import { continuationView, whyThisFollows } from './explorationView.js';
 import { eligibleBranches, galaxyPlanets } from '../galaxy.js';
+import {galaxyChoice,readerHeading,readerTrail} from './galaxyScene.js';
 
 export function discoveryCard(item, gender = '', stats) {
   const branches = eligibleBranches(item, gender);
@@ -47,28 +48,14 @@ export function answersView(item, branchId, personId, gender, options = {}) {
     }).slice(0,3);
   };
   const live=item.isPrivateImport===true;
-  const inheritedContext=carryFor(options.catalog??[],item,options.via,options.from);
+  const indexed=options.dynamic===true;
+  const inheritedContext=carryFor(options.catalog??[],item,options.via,options.from,personId);
   const inherited=whyThisFollows(inheritedContext);
   const preserve=href=>inheritedContext?attachCarry(href,options.via,options.from):href;
   const after = options.after && people.find(person=>person.id===personId);
-  if(live && after){
-    const state=stateFor(after), source=publicSource(after);
-    const further=continuationLink(item,after,galaxy.id,state?.nextQuestion);
-    const other=continuationLink(item,after,galaxy.id);
-    return `<section class="compact-topic compact-chooser">
-      ${stepControls(options.nav,branchLink(item,galaxy.id,selectedGender,after.id))}
-      <header class="page-head"><h1>从这篇回答，继续问</h1></header>
-      ${stateSummary(after,state)}
-      ${state&&source?`<ul class="exploration-choices"><li class="exploration-option">
-         <a class="exploration-option-link" href="${esc(further)}" data-live-transition><span class="route-galaxy route-planet--blue" aria-hidden="true"></span><strong>${esc(state.nextQuestion)}</strong><span aria-hidden="true">›</span></a>
-         <div class="exploration-option-reason"><p>用这篇回答的结局作为检索条件，去知乎找不同的下一批回答。</p>${sourceLink(source,'跃迁依据')}</div>
-      </li></ul>`:`<p>这篇回答没有足够证据支持一个新问题，可以换答主，或自己接着问。</p>`}
-      <div class="compact-return button-row">
-       <a class="secondary" href="${esc(branchLink(item,galaxy.id,selectedGender))}">返回上一个问题</a>
-       <a class="text-button" href="${esc(other)}">自己写下一个问题</a>
-       <a class="text-button" href="#/report">生成探索报告</a>
-      </div>
-    </section>`;
+  if((live||indexed) && after){
+    return continuationView(item,galaxy,after,stateFor(after,item,galaxy),{...options,
+      readerHref:preserve(branchLink(item,galaxy.id,selectedGender,after.id)),backHref:preserve(branchLink(item,galaxy.id,selectedGender))});
   }
 
   if (after) {
@@ -87,23 +74,26 @@ export function answersView(item, branchId, personId, gender, options = {}) {
       </div>
     </section>`;
   }
+  if(!galaxy&&!item.isHot)return galaxyChoice(item,branches,{nav:options.nav,gender:selectedGender,selections:options.selections});
   const nextHref = person => {
-    if(live ? !stateFor(person) : !linksFor(person).length)return undefined;
+    if(indexed||live ? !stateFor(person,item,galaxy)?.end : !linksFor(person).length)return undefined;
     const link = preserve(branchLink(item,galaxy.id,selectedGender,person.id));
     return link + (link.includes('?') ? '&' : '?') + 'after=1';
   };
-  return `<section class="compact-topic compact-reader">
+  return `<section class="compact-topic compact-reader scene-reader">
     <div class="crumb">${item.readingMode ? stepControls(options.nav,'#/plaza') : galaxy ? `<a href="${esc(branchLink(item,undefined,selectedGender))}" class="back">返回路线</a>` : stepControls(options.nav)}</div>
-    <header class="page-head"><h1>${esc(galaxy?.name ?? item.title)}</h1></header>
+    ${readerHeading(item,galaxy,options)}
     ${inherited}
-    ${live?'<p class="exploration-live-tag">来自知乎检索 · 选一位答主，下一问由这篇回答决定。</p>':''}
-    ${galaxy && people.length ? authorCards(people,{expandedStates:live,topicTitle:item.title,open:personId,editorial:true,readingMode:item.readingMode,nextHref,followupHref:person=>live?continuationLink(item,person,galaxy.id):followUpLink(item.title,item.id,galaxy.id), galaxyHref:preserve(branchLink(item,galaxy.id,selectedGender)), previousGalaxyHref:item.readingMode?undefined:previousGalaxyHref,
+    ${indexed||live?`<p class="exploration-live-tag">${live?'来自知乎实时检索':'已有精选 · 来自真实知乎来源'}${live&&item.fetchedAt?' · '+esc(item.fetchedAt.slice(0,10)):''}</p>`:''}
+    <div class="scene-reader-columns"><div class="scene-reader-main">
+    ${galaxy && people.length ? authorCards(people,{expandedStates:live,stateForPerson:indexed?person=>stateFor(person,item,galaxy):null,topicTitle:item.title,open:personId,editorial:true,readingMode:item.readingMode,nextHref,followupHref:person=>indexed||live?continuationLink(item,person,galaxy.id):followUpLink(item.title,item.id,galaxy.id), galaxyHref:preserve(branchLink(item,galaxy.id,selectedGender)), previousGalaxyHref:item.readingMode?undefined:previousGalaxyHref,
         planetHref:person=>preserve(branchLink(item,galaxy.id,selectedGender,person.id))})
       : item.isHot ? `<p>暂未收录可核实的同题回答。</p>${sourceLink(item.sourceUrl,'查看知乎原题')}`
       : galaxy ? '<p>暂无符合筛选的答主。</p>'
         : `<ul class="compact-galaxies" aria-label="选择路线">${branches.map((g,i)=>galaxyRow({
            title:g.name,href:branchLink(item,g.id,selectedGender),tone:tones[i%4]
          })).join('')}</ul>`}
-     ${live?'<a class="secondary exploration-report-link" href="#/report">生成探索报告</a>':''}
+     ${indexed||live?'<a class="secondary exploration-report-link" href="#/report">生成探索报告</a>':''}
+     </div>${readerTrail(options.trail,options.trailCursor,item)}</div>
   </section>`;
 }

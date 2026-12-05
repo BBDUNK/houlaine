@@ -1,0 +1,115 @@
+.kanshan-character { display: inline-grid; line-height: 0; vertical-align: middle; }
+.kanshan-character .voyager { --voyager-size: var(--kanshan-size, 58px); }
+.kanshan-in-transit { outline: 2px solid var(--focus,#005ddd); outline-offset: 3px; }
+
+.kanshan-wormhole {
+  position: fixed;
+  inset-inline: 12px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 50;
+  width: min(calc(100% - 24px), 460px);
+  max-height: calc(100dvh - 20px);
+  overflow: auto;
+  margin-inline: auto;
+  border: 1px solid var(--zhihu-border,#bdd4fa);
+  border-radius: 18px;
+  color: var(--ink,#172b45);
+  background: var(--surface,#fff);
+  box-shadow: 0 14px 58px #17325a38;
+  animation: kanshan-panel-in 165ms ease-out both;
+}
+.kanshan-wormhole-scene {
+  height: clamp(84px, 15vw, 112px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #165ca8;
+  background: radial-gradient(ellipse at 51% 80%, #fff 0%, #edf6ff 62%, #e3effd 100%);
+}
+.kanshan-wormhole-lines { display:block; position:absolute; inset:0; width:100%; height:100%; opacity:.82; }
+.kanshan-wormhole-gate {
+  position: absolute;
+  /* Positions mirror the bezier landmarks drawn in the illustration. */
+  inset-block-start: 50%;
+  align-items:center;
+  justify-items:center;
+  display:grid;
+  width: 70px;
+  height: 54px;
+  margin: -27px 0 0 -35px;
+  opacity: 0;
+  transform: rotate(-17deg);
+}
+.kanshan-wormhole-gate--entry {
+  inset-inline-start:42%;
+  animation:kanshan-gate-enter var(--wormhole-duration,780ms) ease-out both;
+}
+.kanshan-wormhole-gate--exit {
+  inset-inline-start:66%;
+  animation:kanshan-gate-exit var(--wormhole-duration,780ms) ease-out both;
+}
+.kanshan-wormhole-gate i {
+  grid-area: 1 / 1;
+  display:block;
+  width:var(--ring-width,70px);
+  height:var(--ring-height,44px);
+  border-radius:50%;
+  border:1px solid #4c92ed;
+}
+.kanshan-wormhole-gate i:nth-child(2) { --ring-width:54px;--ring-height:34px;border-width:2px; }
+.kanshan-wormhole-gate i:nth-child(3) { --ring-width:36px;--ring-height:23px;background:#a3d2ffb0; }
+.kanshan-wormhole-rider {
+  position:absolute;
+  inset-inline-start: 14%;
+  inset-block-start: 47%;
+  --kanshan-size: clamp(43px, 10vw, 61px);
+  width: 74%;
+  line-height: 0;
+}
+.kanshan-wormhole-rider .kanshan-character { display: grid; width: 100%; transform-origin: left center; }
+.kanshan-wormhole-rider { animation:kanshan-arc var(--wormhole-duration,780ms) cubic-bezier(.25,.04,.28,1) both; }
+.kanshan-wormhole-rider .kanshan-character { animation:kanshan-rider-opacity var(--wormhole-duration,780ms) ease-in-out both; }
+
+.kanshan-wormhole-body { display:flex; align-items:center; justify-content:space-between; gap:8px 16px; flex-wrap:wrap; padding: 10px 13px 12px; }
+.kanshan-wormhole-copy { display:grid; gap:1px; min-width:0; }
+.kanshan-wormhole-copy span { color:var(--ink-secondary,#526175); font-size:.8rem; }
+.kanshan-wormhole-copy strong { font-size:.95rem; overflow-wrap:anywhere; line-height:1.4; }
+.kanshan-wormhole-controls { display:flex; flex-wrap:wrap; gap:5px; }
+.kanshan-wormhole-controls button {
+  min-height:44px;
+  min-width:44px;
+  padding-inline:9px;
+  border-radius:9px;
+  border: 1px solid var(--line-strong,#dae3f0);
+  color:var(--ink,#172b45);
+  background:var(--surface,#fff);
+  font:inherit;
+  font-size:.86rem;
+  cursor:pointer;
+}
+.kanshan-wormhole-controls button[data-wormhole-skip] { color:var(--zhihu-hover,#004bb8);background:var(--surface-blue,#eff5ff); }
+.kanshan-wormhole-controls button:focus-visible { outline:2px solid var(--focus,#005ddd);outline-offset:2px; }
+[data-kanshan-motion="off"] .kanshan-wormhole * { animation:none!important; }
+@media (prefers-reduced-motion: reduce) { .kanshan-wormhole, .kanshan-wormhole * { animation:none!important; } }
+@media (prefers-color-scheme: dark) {
+  .kanshan-wormhole-scene { color:#87bcff;background:radial-gradient(ellipse at 51% 80%,#2b4365,#122239 88%); }
+  .kanshan-wormhole-gate i { border-color:#83bbff; }
+}
+@keyframes kanshan-panel-in { from { opacity:0; transform:translateY(8px); } }
+@keyframes kanshan-gate-enter {
+  0%,12%,63%,100% { opacity:0;transform:rotate(-17deg) scale(.72); }
+  27%,53% { opacity:1;transform:rotate(-17deg) scale(1); }
+}
+@keyframes kanshan-gate-exit {
+  0%,38%,100% { opacity:0;transform:rotate(14deg) scale(.72); }
+  58%,84% { opacity:1;transform:rotate(14deg) scale(1); }
+}
+@keyframes kanshan-arc {
+  0% { transform:translate(0,7px) rotate(0deg); }
+  17% { transform:translate(11%,-13px) rotate(-4deg); }
+  41% { transform:translate(31%,-11px) scale(.7) rotate(3deg); }
+  52% { transform:translate(59%,-11px) scale(.72) rotate(-4deg); }
+  78% { transform:translate(82%,-18px) scale(1.03) rotate(-5deg); }
+  100% { transform:translate(90%,-2px) scale(1) rotate(0deg); }
+}
+@keyframes kanshan-rider-opacity { 0%,29%,67%,100%{opacity:1;} 46%,52%{opacity:0;} }

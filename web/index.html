@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f7fc">
   <meta name="description" content="知途 · 沿着知乎过来人的真实亲历与星球航线，对照同一个人生岔路口的两条乃至多条平行世界线。">
-  <title>知途 · 有答案，就会有新的问题</title>
+  <title>知途 · 每一个答案，都是另一个世界的入口</title>
   <link rel="icon" type="image/svg+xml" href="./kanshan-mark.svg">
 </head>
 <body>
+  <div id="dot-loading-shell" role="status" style="position:fixed;inset:0;display:grid;place-items:center;background:#f6f7f9;color:#526175;font:16px system-ui">正在加载知途…</div>
   <div id="dot-app"></div>
   <div id="dot-legacy" hidden>
   <a href="#main" class="skip" id="skip">跳到正文</a>
@@ -31,7 +32,7 @@
   <main id="main" tabindex="-1" class="wrap"><p class="loading-status" role="status">正在加载平行世界线星图…</p></main>
   <footer class="site-footer wrap">
     <span>知途 <span aria-hidden="true">·</span> 知乎黑客松 S3</span>
-    <a href="#/audit" id="nav-audit">内容如何溯源</a>
+    <div class="footer-tools"><button id="motion-preference" class="text-button" type="button">动效设置</button><a href="#/audit" id="nav-audit">内容如何溯源</a></div>
   </footer>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog id="manual" aria-labelledby="manual-title">

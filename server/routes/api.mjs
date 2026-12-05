@@ -1,4 +1,4 @@
-import {createStartLimiter,safeProviderDetails} from '../services/providerRuntime.mjs';
+import {createStartLimiter,safeProviderDetails,getNodeProviderRuntime} from '../services/providerRuntime.mjs';
 import { createHash } from 'node:crypto';
 import { createQuestionAgent } from '../services/questionAgent.mjs';
 import { createAnswerReader } from '../services/answerReader.mjs';
@@ -42,8 +42,9 @@ const readQuestion=async req=>(await readPayload(req))?.question;
 
 export function api(client, config) {
   const reserveAsk=createStartLimiter();
-  const readAnswer=createAnswerReader({secret:process.env.ZHIHU_ACCESS_SECRET?.trim()});
-  const askAgent=createQuestionAgent({secret:process.env.ZHIHU_ACCESS_SECRET?.trim()});
+  const runtime=getNodeProviderRuntime(process.env.ZHIHU_ACCESS_SECRET?.trim());
+  const readAnswer=createAnswerReader({runtime});
+  const askAgent=createQuestionAgent({runtime});
   const cache = memoryCache(config.cacheSize);
   const rates = memoryCache(256);
   const pending = new Map();
@@ -128,11 +129,11 @@ export function api(client, config) {
         const origin=req.headers.origin;
         if(origin && new URL(origin).host!==req.headers.host)throw requestError(403,'请从知途页面提交问题。');
         try{
-          json(res,200,await askAgent.search(await readPayload(req),{reserve:()=>reserveAsk(clientIp(req,config))}));
+          json(res,200,await askAgent.search(await readPayload(req),{reserve:()=>reserveAsk(clientIp(req,config)),scope:clientIp(req,config)}));
         }catch(error){
           const {status,code,stage,retryAfter}=safeProviderDetails(error);
           if(retryAfter)res.setHeader('Retry-After',String(retryAfter));
-          json(res,status,{error:error?.status?error.message:'知乎接口暂未响应，本次不会跳转。',code,stage,...(retryAfter?{retryAfter}:{})});
+          json(res,status,{error:error?.status?error.message:'知乎接口暂未响应，本次不会跳转。',code,stage,...(retryAfter?{retryAfter}:{}),...(error?.trace?{trace:error.trace}:{})});
         }
       } else if ((path==='/api/answer/original'||path==='/api/answer/analyze') && req.method==='POST'){
         const origin=req.headers.origin;
@@ -141,7 +142,7 @@ export function api(client, config) {
         const rate=rates.get(key)??{count:0,reset:now+60000};
         if(rate.count>=(analyze?5:12))throw requestError(429,'操作过快，请稍后再试。');
         rate.count++;rates.put(key,rate,rate.reset-now);
-        json(res,200,await readAnswer(await readPayload(req),{analyze}));
+        json(res,200,await readAnswer(await readPayload(req),{analyze,scope:clientIp(req,config)}));
       } else if (path === '/api/hot-forks' && req.method === 'GET') {
         if (!client) throw requestError(503, '当前环境未启用知乎接口。');
         json(res, 200, await hot());

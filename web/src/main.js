@@ -1,5 +1,5 @@
 import './styles/exploration.css';
-import {attachCarry,liveRequestContext,reportRows,readPathSnapshot,savePathSnapshot,clearPathSnapshot} from './exploration.js';
+import {attachCarry,carryFor,indexExperiences,liveRequestContext,reportRows,readPathSnapshot,savePathSnapshot,clearPathSnapshot} from './exploration.js';
 import {explorationReport} from './views/explorationView.js';
 import {bindAnswerReaders,loadOpenedAnswers} from './answerReader.js';
 import './styles/tokens.css';
@@ -18,6 +18,11 @@ import './styles/flight.css';
 import './styles/planets.css';
 import './styles/journeys.css';
 import './styles/courses.css';
+import './styles/visual-scenes.css';
+import './styles/kanshan-motion.css';
+import './styles/visual-language.css';
+import {createKanshanMotion} from './kanshanMotion.js';
+import {bindGalaxyScenes} from './views/galaxyScene.js';
 import { branchLink, comparisonLink, parseHash, plazaLink, questionLink, readingLink } from './router.js';
 import { advance, atChoice, forReading, reading } from './store.js';
 import { copyInvitation, shareQuestion } from './share.js';
@@ -46,6 +51,7 @@ import { hotGroups } from './zhihuEditions.js';
 import { followStep, keepStepMarker, rememberStep } from './stepNavigation.js';
 
 const main = document.querySelector('main');
+main.dataset.deferReaderFetch='true';
 const journeyMap = document.querySelector('#journey-map');
 const notice = document.querySelector('#notice');
 const manual = document.querySelector('#manual');
@@ -53,6 +59,33 @@ const copyField = manual.querySelector('textarea');
 const copyHelp = document.querySelector('#copy-help');
 let questions, catalog, audit, page, question, collection, branch, personId, answerGender, state, noticeTimer, renderedLocation;
 const flight = loadFlight();
+const motion = createKanshanMotion();
+const readingScroll = new Map();
+let renderedHash = '', arriving = false;
+history.scrollRestoration = 'manual';
+const rememberScroll = () => {
+  if (!renderedHash) return;
+  readingScroll.set(renderedHash,window.scrollY);
+  if (readingScroll.size>100)readingScroll.delete(readingScroll.keys().next().value);
+};
+function readyDestination(link) {
+  const route = parseHash(link.hash);
+  const item = catalog.find(row => row.id === route.id);
+  if (!item || !['answers','question'].includes(route.page) || !route.person) return null;
+  return carryFor(catalog,item,route.via,route.from,route.person) ? {route,item} : null;
+}
+function enterEvidence(link) {
+  const ready = readyDestination(link);
+  if (!ready) { showNotice('这条连接暂时缺少可核实的原文，留在当前页。'); return; }
+  const forgettable = !flight.stops.some(stop=>stop.id===ready.item.id);
+  if (!forgettable) {
+    explicitTrailChoice = true;
+    location.hash = link.hash;
+    return;
+  }
+  motion.run({ready:true,href:link.hash,title:ready.item.title,selections:flight.selections,anchor:link,
+    commit:href=>{ arriving = true; explicitTrailChoice = true; location.hash = href; }});
+}
 let orbitReading = {};
 let orbitPaused = false;
 let mapComparePeople;
@@ -70,16 +103,9 @@ let filters = { ...emptyFilters };
 const locationKey = () => location.hash + '\n' + JSON.stringify(history.state?.houlaineReading ?? null);
 const custom = { input: '', available: null, error: '', result: null, question: null, request: null, comparing: false, people: null, replayTimers: [], replaying: false };
 
-function moveCompanion(portrait, from, jump = false) {
-  if (!from?.width || !portrait?.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const to = portrait.getBoundingClientRect();
-  const x = from.left - to.left;
-  const y = from.top - to.top;
-  const scale = from.width / to.width;
-  const frames = [{ transform: `translate(${x}px, ${y}px) scale(${scale})` }];
-  if (jump) frames.push({ transform: `translate(${x / 2}px, ${y / 2 - 18}px) scale(1.12)` });
-  frames.push({ transform: 'none' });
-  portrait.animate(frames, { duration: 560, easing: 'cubic-bezier(.22, .72, .2, 1)' });
+function moveCompanion(portrait,from,jump=false) {
+  if(!from?.width||!portrait)return;
+  motion.move(portrait,jump?'hop':'land',{from});
 }
 
 function positionMapCompanion() {
@@ -127,13 +153,17 @@ function recordJourneyStop(topic, fork = false) {
 
 function recordReadingTrail(item, route, selectedPerson, fork) {
   const top = {id:item.id,href:branchLink(item),title:item.title,kind:'galaxy'};
+  const current=parseHash(location.hash);
+  const transition=current.via&&current.from&&selectedPerson&&carryFor(catalog,item,current.via,current.from,selectedPerson.id)
+    ? {via:current.via,from:current.from}:undefined;
+
   const steps = [top];
   if (route) {
-    const group = {id:item.id,href:branchLink(item, route.id, answerGender),title:route.name,kind:'galaxy'};
+    const group = {id:item.id,href:branchLink(item, route.id, answerGender),title:route.name,kind:'galaxy',symbol:'route'};
     if (group.href !== top.href) steps.push(group);
     if (selectedPerson) steps.push({id:item.id,
       href:item.format === 'answers' ? branchLink(item,route.id,answerGender,selectedPerson.id) : readingLink(item,route,selectedPerson),
-      title:selectedPerson.author,kind:'planet'});
+      title:selectedPerson.author,kind:'planet',symbol:'answer',...(transition?{transition}:{})});
   }
   const existingTone = flight.stops.find(stop=>stop.id===item.id)?.tone ?? journeyTone(flight.stops);
   return registerPath(flight,steps.map(node=>({...node,tone:existingTone})),fork);
@@ -150,7 +180,9 @@ function resetAtBase(event) {
 }
 
 function draw(moveFocus = true, fromPortrait) {
+  document.querySelector('#dot-legacy').dataset.page=page;
   const nav=rememberStep();
+  const visual={selections:flight.selections,trail:flight.stops,trailCursor:flight.trailCursor};
   let title = '浏览故事';
   let networkStop;
   const forkTrail = explicitTrailChoice;
@@ -163,7 +195,7 @@ function draw(moveFocus = true, fromPortrait) {
     title = '首页';
   }
   if (page === 'recommendations') {
-    main.innerHTML = journeyView(flight);
+    main.innerHTML = journeyView(flight,catalog);
     title = '为你推荐的问题';
   }
   if (page === 'setup') {
@@ -176,7 +208,7 @@ function draw(moveFocus = true, fromPortrait) {
   }
   if (page === 'ask') {
     title='我有想问的具体问题';
-    main.innerHTML=askView({...ask,retrySeconds:Math.max(0,Math.ceil((askCooldownUntil-Date.now())/1000))},{nav,samples:savedSamples(),catalog,carry:liveRequestContext(catalog,flight,ask.topic,ask.from)});
+    main.innerHTML=askView({...ask,retrySeconds:Math.max(0,Math.ceil((askCooldownUntil-Date.now())/1000))},{nav,samples:savedSamples(),catalog,carry:liveRequestContext(catalog,flight,ask.topic,ask.from),selections:flight.selections,returnHref:flight.trailCursor});
   }
   if(page==='report'){
     title='我的探索报告';
@@ -187,7 +219,7 @@ function draw(moveFocus = true, fromPortrait) {
     main.innerHTML=randomView(flight.selections);
   }
   if (page === 'answers') {
-    main.innerHTML = answersView(collection, branch, personId, answerGender, { after:parseHash(location.hash).after, nav, catalog, via:parseHash(location.hash).via, from:parseHash(location.hash).from, visited:flight.stops.slice(0,Math.max(0,flight.stops.findIndex(stop=>stop.href===flight.trailCursor))).map(stop=>stop.id) });
+    main.innerHTML = answersView(collection, branch, personId, answerGender, { ...visual,after:parseHash(location.hash).after, nav, catalog, dynamic:true, via:parseHash(location.hash).via, from:parseHash(location.hash).from, visited:flight.stops.slice(0,Math.max(0,flight.stops.findIndex(stop=>stop.href===flight.trailCursor))).map(stop=>stop.id) });
     title = collection.title;
   }
   if (page === 'orbit') {
@@ -213,8 +245,8 @@ function draw(moveFocus = true, fromPortrait) {
   if (page === 'question') {
     const readerRoute = parseHash(location.hash);
     main.innerHTML = state.routeId
-      ? worldlineView(question, state, { person:readerRoute.person, after:readerRoute.after && readerRoute.person, questions, nav })
-      : choiceView(question, { featured: true, nav });
+      ? worldlineView(question, state, { ...visual,person:readerRoute.person, after:readerRoute.after && readerRoute.person, questions, nav, dynamic:true,catalog,via:readerRoute.via,from:readerRoute.from,visited:flight.stops.slice(0,Math.max(0,flight.stops.findIndex(s=>s.href===flight.trailCursor))).map(s=>s.id) })
+      : choiceView(question, { featured: true, nav, selections:flight.selections });
     title = question.title;
   }
   let stop = networkStop;
@@ -259,14 +291,20 @@ function draw(moveFocus = true, fromPortrait) {
     else item.removeAttribute('aria-current');
   }
   for (const link of main.querySelectorAll('[data-return-plaza]')) link.setAttribute('href', plazaReturn);
+  bindGalaxyScenes(main);
+  if(page==='report'&&moveFocus)motion.move(main.querySelector('.report-index'),'reveal');
+  if(page==='home'&&moveFocus)motion.move(main.querySelector('.journey-entry-portrait .kanshan-character'),'idle');
+  const mainHeading=main.querySelector('h1');
+  if(mainHeading&&!mainHeading.hasAttribute('tabindex'))mainHeading.tabIndex=-1;
   renderFlightMaps(main);
   drawJourneyMap(stop, fromPortrait);
-  if (moveFocus && page !== 'setup' && page !== 'recommendations') main.firstElementChild?.classList.add('course-arrival');
-  if (moveFocus) { main.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'instant' }); }
+
+  if (moveFocus) { (mainHeading??main).focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'instant' }); }
   delete orbitReading.previous;
   delete orbitReading.travel;
   loadOpenedAnswers(main);
   renderedLocation = locationKey();
+  renderedHash=location.hash;
 }
 
 function setReadingHistory(next, push = false, keepStop = false) {
@@ -278,6 +316,9 @@ function setReadingHistory(next, push = false, keepStop = false) {
 }
 
 function navigate(moveFocus, saved) {
+  const previousHash=renderedHash;
+  const destinationWasVisited=readingScroll.has(location.hash);
+  const afterMotion=arriving; arriving=false;
   const previousPage = page;
   const previousCollection = collection;
   const previousBranch = branch;
@@ -313,7 +354,7 @@ function navigate(moveFocus, saved) {
         live:route.live||!about,input:suggested,error:null});
     }
   }else{
-    if(ask.request){ask.request.abort();ask.request=null;ask.phase='idle';}
+    if(ask.request){ask.request.abort();ask.request=null;ask.phase='idle';ask.analyzing=false;}
   }
   if (route.page !== 'custom') {
     if (custom.request) { custom.request.abort(); custom.request = null; }
@@ -386,16 +427,25 @@ function navigate(moveFocus, saved) {
       const carry=liveRequestContext(catalog,flight,ask.topic,ask.from);
       if(pending.start || (carry && carry.state.nextQuestion===ask.prompt)){
         if(pending.start){resetTrail(flight);saveFlight(flight);}
-        void runAsk(pending.question,true);
+        void runAsk(pending.question,!pending.start);
       }
     }
+  }
+  if (destinationWasVisited && !accordion && !afterMotion && ['question','answers'].includes(page)) window.scrollTo({top:readingScroll.get(location.hash),behavior:'instant'});
+  if (afterMotion) (main.querySelector('h1')??main).focus({preventScroll:true});
+  const visualTraveler=main.querySelector('[data-motion-character]')??journeyMap.querySelector('.map-kanshan .voyager');
+  if(afterMotion&&visualTraveler)motion.move(visualTraveler,'land');
+  if (!afterMotion && moveFocus && visualTraveler) {
+    const before=parseHash(previousHash), next=parseHash(location.hash);
+    const lightweight=destinationWasVisited?'return':before.id&&before.id===next.id?'hop':route.person?'land':'';
+    if(lightweight)motion.move(visualTraveler,lightweight);
   }
   if (accordion) {
     window.scrollTo({top:accordion.y,behavior:'instant'});
     const card = [...main.querySelectorAll('.compact-answer')].find(item=>item.dataset.authorId===accordion.id);
     card?.querySelector('summary')?.focus({preventScroll:true});
   }
-  if (page === 'setup' && entryPortrait?.width && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (page === 'setup' && entryPortrait?.width && !motion.reduced()) {
     moveCompanion(main.querySelector('.companion-portrait .voyager'), entryPortrait);
     main.querySelector('.setup-form').animate?.([{ opacity: 0 }, { opacity: 1 }],
       { duration: 260, delay: 190, fill: 'backwards', easing: 'ease-out' });
@@ -502,7 +552,15 @@ async function onAction(event) {
     followStep(stepButton.dataset.stepDirection,stepButton.dataset.stepFallback);
     return;
   }
-  const plain = !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+  const plain = !event.defaultPrevented && event.button===0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+  const evidence=event.target.closest('a[data-evidence-next],a[data-live-ready]');
+  if(plain&&evidence){
+    event.preventDefault();
+    rememberScroll();
+    enterEvidence(evidence);
+    return;
+  }
+  if(plain&&event.target.closest('a[href^="#/"]'))rememberScroll();
   const profileQuestion=event.target.closest('a[data-start-query]');
   if(plain&&profileQuestion){
     pendingLiveSearch={href:profileQuestion.hash,question:profileQuestion.dataset.startQuery,start:true};
@@ -513,7 +571,7 @@ async function onAction(event) {
     const carry=liveRequestContext(catalog,flight,next.topic,next.from);
     if(carry && carry.state.nextQuestion===next.prompt)pendingLiveSearch={href:liveLink.hash,question:next.prompt};
   }
-  const newDestination = event.target.closest('a.compact-galaxy, a[data-journey-stop], .plaza-hot-list a, .topic-card-link');
+  const newDestination = event.target.closest('a.compact-galaxy, a[data-scene-enter], a[data-journey-stop], .plaza-hot-list a, .topic-card-link');
   if (plain && newDestination) {
     explicitTrailChoice = true;
     if (newDestination.hash.startsWith('#/network/')) {
@@ -568,7 +626,7 @@ async function onAction(event) {
       resetTrail(flight);
       saveFlight(flight);
       location.hash=target.href;
-    },matchMedia('(prefers-reduced-motion: reduce)').matches?0:380);
+    },motion.reduced()?0:380);
     return;
   }
   if (action === 'journey-clear-stops') {
@@ -583,12 +641,38 @@ async function onAction(event) {
     location.hash = '#/setup';
     return;
   }
+  if(action==='ask-cancel'){
+    ask.request?.abort(); ask.request=null;
+    Object.assign(ask,{phase:'cancelled',analyzing:false});
+    showAskResult(); return;
+  }
   if(action==='ask-example'){
     ask.input=button.dataset.value;
     const field=main.querySelector('#ask-question');field.value=ask.input;field.focus();
     return;
   }
   if(action==='ask-expand-search'){await runAsk(ask.input,true);return;}
+  if(action==='report-node'){
+    const target=document.getElementById(button.dataset.value);
+    if(!target)return;
+    for(const node of main.querySelectorAll('[data-action="report-node"]'))node.removeAttribute('aria-current');
+    button.setAttribute('aria-current','true');
+    target.scrollIntoView({block:'center',behavior:'instant'});
+    target.focus({preventScroll:true});
+    return;
+  }
+  if(action==='report-where'){
+    const nodes=[...main.querySelectorAll('[data-action="report-node"]')];
+    const node=nodes.find(a=>a.dataset.value===button.dataset.value);
+    if(!node)return;
+    const map=node.closest('details');
+    if(map)map.open=true;
+    nodes.forEach(other=>other.removeAttribute('aria-current'));
+    node.setAttribute('aria-current','true');
+    node.scrollIntoView({block:'nearest',behavior:'instant'});
+    node.focus({preventScroll:true});
+    return;
+  }
   if(action==='report-save'){
     if(savePathSnapshot(reportRows(flight,catalog)))showNotice('当前路径已保存为对照');
     draw(false); return;
@@ -596,7 +680,7 @@ async function onAction(event) {
   if(action==='report-clear'){clearPathSnapshot();draw(false);return;}
   if(action==='report-copy'){
     const rows=reportRows(flight,catalog);
-    const body=['知途 · 我的探索报告',...rows.map((r,i)=>(i+1)+'. '+r.title+' / '+r.author+'\n'+[r.outcome,r.check?'还想验证：'+r.check:'',r.source].filter(Boolean).join('\n'))].join('\n\n');
+    const body=['知途 · 我的探索报告',...rows.map((r,i)=>(i+1)+'. '+r.title+' / '+r.author+'\n'+[r.outcome,r.transition?.reason,r.transition?'两端引文：'+r.transition.fromQuote+' → '+r.transition.toQuote:'',r.transition?.source,r.check?'还想验证：'+r.check:'',r.source].filter(Boolean).join('\n'))].join('\n\n');
     try{await navigator.clipboard.writeText(body);showNotice('探索报告已复制');}catch{showNotice('当前浏览器无法复制，可在页面长按选取。');}
     return;
   }
@@ -908,7 +992,7 @@ function refreshAskCooldown(){
   if(page!=='ask')return;
   const remaining=Math.max(0,Math.ceil((askCooldownUntil-Date.now())/1000));
   const button=main.querySelector('#ask-submit');
-  if(button&&ask.phase!=='loading'){
+  if(button&&ask.phase!=='loading'&&!ask.analyzing){
     button.disabled=remaining>0;
     button.textContent=remaining>0?`等 ${remaining} 秒再查`:'查找回答';
   }
@@ -928,14 +1012,23 @@ async function runAsk(input,remoteOnly=false) {
   const searchQuestion=contextualQuestion(ask.input,carry?carry.state.end:ask.about);
   const context=questionText(ask.about);
   const scope=context && ask.input!==context?catalog.filter(item=>questionText(item.title)!==context):catalog;
-  const matches=ask.live||remoteOnly?[]:localMatches(searchQuestion,scope);
+  const usable=new Set(indexExperiences(catalog).filter(n=>n.start||n.end).map(n=>n.topicId));
+  const matches=carry||remoteOnly?[]:localMatches(searchQuestion,scope.filter(q=>usable.has(q.id)));
   if(matches.length){Object.assign(ask,{phase:'local',items:matches});showAskResult();return;}
   const request=new AbortController();
   const timer=setTimeout(()=>request.abort(),82000);
-  ask.request=request;ask.phase='loading';showAskResult();
+  ask.request=request;ask.phase='loading';ask.sources=[];showAskResult();
   try{
-    const result=await askZhihu(searchQuestion,request.signal,carry?{excludeUrls:carry.excludeUrls,endState:carry.state.end}:{});
+    const queryContext=carry?{excludeUrls:carry.excludeUrls,endState:carry.state.end}:{};
+    let result=await askZhihu(searchQuestion,request.signal,{...queryContext,mode:'sources'});
     if(ask.request!==request)return;
+    if(result.status==='sources'&&result.reason==='analysis-deferred'){
+      Object.assign(ask,{phase:'sources',sources:result.sources,reason:result.reason,analyzing:true});
+      showAskResult(false);
+      result=await askZhihu(searchQuestion,request.signal,queryContext);
+      if(ask.request!==request)return;
+      ask.analyzing=false;
+    }
     if(result.status==='created'){
       const saved=saveSample(result.sample);
       if(!saved)throw Error('取得了知乎材料，但新样本未通过校验。');
@@ -943,7 +1036,9 @@ async function runAsk(input,remoteOnly=false) {
       if(same&&!ask.live){Object.assign(ask,{phase:'local',items:[same]});showAskResult();return;}
       const [collection]=makeCatalog([],[sampleAsCollection(saved)]);
       catalog=[...catalog.filter(item=>item.id!==collection.id),collection];
-      Object.assign(ask,{phase:'created',sample:collection,persisted:result.persisted===true,resultHref:carry?attachCarry(branchLink(collection),carry.origin.item.id,carry.origin.person.id):null});
+      const match=carry&&carryFor(catalog,collection,carry.origin.item.id,carry.origin.person.id);
+      const matchedHref=match?attachCarry(branchLink(collection,match.edge.target.branchId,null,match.edge.target.personId),carry.origin.item.id,carry.origin.person.id):null;
+      Object.assign(ask,{phase:'created',sample:collection,persisted:result.persisted===true,resultHref:matchedHref,unverifiedTransition:Boolean(carry&&!match)});
     } else if(result.status==='sources'){
       Object.assign(ask,{phase:'sources',sources:result.sources,reason:result.reason});
     } else if(result.status==='not_found'){
@@ -953,7 +1048,7 @@ async function runAsk(input,remoteOnly=false) {
   }catch(error){
     if(ask.request!==request)return;
     const problem=error.name==='AbortError'?'这次等知乎回复超时了。可以重试，问题会保留。':String(error.message).slice(0,180);
-    Object.assign(ask,{phase:'error',error:problem});
+    Object.assign(ask,{phase:'error',error:problem,analyzing:false});
     if(error.status===429 && (error.retryAfter || error.code==='request_busy' || !error.code)){
       askCooldownUntil=Date.now()+1000*(error.retryAfter??4);
       ask.backoffMessage=problem;
@@ -1038,6 +1133,10 @@ async function load(name) {
   return response.json();
 }
 
+function revealShell(){
+  document.querySelector('#dot-loading-shell')?.remove();
+  document.querySelector('#dot-legacy').hidden=false;
+}
 async function start() {
   try {
     const [stories, auditSample, answerCollections, snapshot, edition, samples, privateSamples] = await Promise.all([
@@ -1059,13 +1158,19 @@ async function start() {
     if (!flight.stops.some(stop=>stop.href===flight.trailCursor)) flight.trailCursor=null;
     audit = auditSample;
     try { navigationSection=sessionStorage.getItem('zhitu-primary-section') || 'journey'; } catch {}
+    revealShell();
     navigate(false, history.state?.houlaineReading);
     const syncHistory = () => {
-      if (locationKey() !== renderedLocation) navigate(true, history.state?.houlaineReading);
+      if (locationKey() !== renderedLocation) { rememberScroll(); motion.cancel(); navigate(true, history.state?.houlaineReading); }
     };
     window.addEventListener('hashchange', syncHistory);
     window.addEventListener('popstate', syncHistory);
     window.addEventListener('keydown', onKeydown);
+    main.addEventListener('galaxy-hop',event=>motion.move(event.target.closest('[data-galaxy-scene]')?.querySelector('[data-motion-character]'),'hop'));
+    const motionPref=document.querySelector('#motion-preference');
+    if(motionPref)motion.bindPreference(motionPref);
+    window.addEventListener('scroll',rememberScroll,{passive:true});
+    journeyMap.addEventListener('click',rememberScroll);
     window.addEventListener('resize', positionMapCompanion);
     bindAnswerReaders(main);
     main.addEventListener('click', onAction);
@@ -1110,6 +1215,7 @@ async function start() {
       if (event.target.form?.id === 'custom-form' && event.target.name === 'question') custom.input = event.target.value;
     });
   } catch {
+    revealShell();
     main.innerHTML = '<section class="empty surface problem-page"><h1>世界线暂时加载失败</h1><p>请检查网络连接，再重新加载。</p><button class="primary">重新加载</button></section>';
     main.querySelector('button').onclick = () => location.reload();
   }
