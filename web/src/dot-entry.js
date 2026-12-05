@@ -1,4 +1,5 @@
 import { fromHash } from './dot-route.js';
+import { carryStepOnReload } from './stepNavigation.js';
 
 export const usesDotReader = hash => hash === '#/dot' || Boolean(fromHash(hash));
 const readHere = usesDotReader(location.hash);
@@ -11,5 +12,8 @@ if (readHere) {
   void import('./main.js');
 }
 window.addEventListener('hashchange', () => {
-  if (usesDotReader(location.hash) !== readHere) location.reload();
+  if (usesDotReader(location.hash) !== readHere) {
+    carryStepOnReload(location.hash);
+    location.reload();
+  }
 });

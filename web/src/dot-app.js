@@ -2,12 +2,14 @@ import { current, fromHash, getGalaxy, normalize, starting, toHash, transition }
 import { renderDot } from './dot-view.js';
 import { loadFlight, saveFlight } from './flight.js';
 import { registerPath } from './journeyPath.js';
+import { followStep, rememberStep, stepStateWithoutMarker } from './stepNavigation.js';
 import { journeyMapView } from './views/journeyView.js';
 import votes from './dot-votes.js';
 import './styles/tokens.css';
 import './styles/flight.css';
 import './styles/planets.css';
 import './dot.css';
+import './styles/step-controls.css';
 
 const root = document.querySelector('#dot-app');
 const flight = loadFlight();
@@ -33,7 +35,7 @@ function paint(fork = false) {
   const prior = root.querySelector('.map-kanshan .voyager')?.getBoundingClientRect();
   const scroll = root.querySelector('.journey-map-rail')?.scrollLeft ?? 0;
   const stop = networkTrail(fork);
-  root.innerHTML = renderDot(state, votes, Boolean(stop));
+  root.innerHTML = renderDot(state, votes, Boolean(stop), rememberStep());
   if (!stop) { positionRail=undefined; return; }
   const nav = document.createElement('nav');
   nav.className='journey-map';
@@ -72,7 +74,7 @@ function focus(selector, top = false) {
 function markHistory(replace, y = 0) {
   const next = { ...history.state, dot: state, dotY: y };
   if (replace) history.replaceState(next, '', toHash(state));
-  else history.pushState(next, '', toHash(state));
+  else history.pushState(stepStateWithoutMarker(next), '', toHash(state));
 }
 history.scrollRestoration = 'manual';
 let initialFork = false;
@@ -86,6 +88,11 @@ markHistory(true, Number.isFinite(y) ? y : 0);
 if (Number.isFinite(y)) requestAnimationFrame(() => window.scrollTo(0, y));
 
 root.addEventListener('click', event => {
+  const stepButton=event.target.closest('button[data-step-direction]');
+  if(stepButton && !stepButton.disabled){
+    followStep(stepButton.dataset.stepDirection,stepButton.dataset.stepFallback);
+    return;
+  }
   const anchor = event.target.closest('.journey-map a');
   if (anchor && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
     const target = fromHash(anchor.hash);
@@ -110,9 +117,9 @@ root.addEventListener('click', event => {
   if (next === state) return;
   markHistory(true, window.scrollY);
   state = next;
-  markHistory(!['reveal','advance','back','alternate'].includes(action));
+  markHistory(!['reveal','advance','back','alternate','previous-galaxy'].includes(action));
   paint(action === 'advance' || action === 'pick' && previousPerson !== value);
-  if (['reveal','advance','back','alternate'].includes(action)) focus('#dot-question', true);
+  if (['reveal','advance','back','alternate','previous-galaxy'].includes(action)) focus('#dot-question', true);
   else if (action === 'pick') focus('#dot-answer-' + CSS.escape(value));
   else focus('.dot-card-button');
 });

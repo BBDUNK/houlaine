@@ -1,6 +1,7 @@
 import './styles/tokens.css';
 import './styles/app.css';
 import './styles/compact-reader.css';
+import './styles/step-controls.css';
 import './styles/discovery.css';
 import './styles/flight.css';
 import './styles/planets.css';
@@ -15,7 +16,7 @@ import { answersView } from './views/discoveryCards.js';
 import { companionView, journeyEntryView, journeyMapView, journeyTone, journeyView, setupView } from './views/journeyView.js';
 import { orbitView } from './views/orbitView.js';
 import { categories, formats, genders, makeCatalog, threadModes } from './discovery.js';
-import { flightSteps, loadFlight, randomFlightSelections, saveFlight } from './flight.js';
+import { flightSteps, loadFlight, saveFlight } from './flight.js';
 import { resolveActiveRouteIds } from './comparison.js';
 import { choiceView } from './views/choiceView.js';
 import { worldlineView } from './views/worldlineView.js';
@@ -28,6 +29,7 @@ import { renderFlightMaps } from './flightLines.js';
 import { networkContext } from './network.js';
 import { networkView } from './views/networkView.js';
 import { registerPath, resetTrail } from './journeyPath.js';
+import { followStep, keepStepMarker, rememberStep } from './stepNavigation.js';
 
 const main = document.querySelector('main');
 const journeyMap = document.querySelector('#journey-map');
@@ -130,6 +132,7 @@ function resetAtBase(event) {
 }
 
 function draw(moveFocus = true, fromPortrait) {
+  const nav=rememberStep();
   let title = '浏览故事';
   let networkStop;
   const forkTrail = explicitTrailChoice;
@@ -151,7 +154,7 @@ function draw(moveFocus = true, fromPortrait) {
   }
   if (page === 'plaza') main.innerHTML = plazaView(catalog, filters);
   if (page === 'answers') {
-    main.innerHTML = answersView(collection, branch, personId, answerGender, { after:parseHash(location.hash).after });
+    main.innerHTML = answersView(collection, branch, personId, answerGender, { after:parseHash(location.hash).after, nav });
     title = collection.title;
   }
   if (page === 'orbit') {
@@ -177,8 +180,8 @@ function draw(moveFocus = true, fromPortrait) {
   if (page === 'question') {
     const readerRoute = parseHash(location.hash);
     main.innerHTML = state.routeId
-      ? worldlineView(question, state, { person:readerRoute.person, after:readerRoute.after && readerRoute.person, questions })
-      : choiceView(question, { featured: true });
+      ? worldlineView(question, state, { person:readerRoute.person, after:readerRoute.after && readerRoute.person, questions, nav })
+      : choiceView(question, { featured: true, nav });
     title = question.title;
   }
   let stop = networkStop;
@@ -232,7 +235,7 @@ function setReadingHistory(next, push = false, keepStop = false) {
   const url = page === 'question' && scene ? readingLink(question, route, narrator, scene) : '';
   const saved = { houlaineReading: next };
   if (keepStop && page === 'question') saved.journeyStopHref = history.state?.journeyStopHref ?? location.hash;
-  history[push ? 'pushState' : 'replaceState'](saved, '', url);
+  history[push ? 'pushState' : 'replaceState'](push ? saved : keepStepMarker(saved), '', url);
 }
 
 function navigate(moveFocus, saved) {
@@ -430,6 +433,11 @@ function runCustomReplay() {
 }
 
 async function onAction(event) {
+  const stepButton=event.target.closest('button[data-step-direction]');
+  if(stepButton && !stepButton.disabled){
+    followStep(stepButton.dataset.stepDirection,stepButton.dataset.stepFallback);
+    return;
+  }
   const plain = !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
   const newDestination = event.target.closest('a.compact-galaxy, a[data-journey-stop]');
   if (plain && newDestination) {
@@ -452,7 +460,7 @@ async function onAction(event) {
     return;
   }
   if (page === 'plaza' && event.target.closest('.topic-card-link')) {
-    history.replaceState({ plazaScroll: window.scrollY }, '');
+    history.replaceState(keepStepMarker({ plazaScroll: window.scrollY }), '');
   }
   const auditCard = event.target.closest('.audit-event-card');
   if (auditCard) {
@@ -481,32 +489,13 @@ async function onAction(event) {
     location.hash = '#/setup';
     return;
   }
-  if (action === 'journey-reset') {
-    flight.step = 0;
-    flight.selections = {};
-    drawJourneyStep();
-    return;
-  }
   if (action === 'journey-goto') {
     flight.step = Math.min(flightSteps.length - 1, Math.max(0, Number(button.dataset.value) || 0));
     drawJourneyStep();
     return;
   }
-  if (action === 'journey-random') {
-    flight.selections = randomFlightSelections();
-    saveFlight(flight);
-    draw(false);
-    showNotice('已为你随机搭配一套刘看山装备');
-    return;
-  }
   if (action === 'journey-previous') {
     flight.step = Math.max(0, flight.step - 1);
-    drawJourneyStep();
-    return;
-  }
-  if (action === 'journey-skip' && flight.step < flightSteps.length) {
-    delete flight.selections[flightSteps[flight.step].id];
-    flight.step += 1;
     drawJourneyStep();
     return;
   }
@@ -553,7 +542,7 @@ async function onAction(event) {
     custom.comparing = false;
     custom.people = null;
     state = atChoice(null);
-    history.replaceState(null, '');
+    history.replaceState(keepStepMarker(), '');
     draw();
     main.querySelector('#custom-form textarea')?.focus();
     return;
@@ -573,21 +562,21 @@ async function onAction(event) {
     }
     if (next.length === allIds.length) people.delete('_lanes');
     else people.set('_lanes', next.join(','));
-    if (page === 'compare') history.replaceState(null, '', comparisonLink(question, people));
+    if (page === 'compare') history.replaceState(keepStepMarker(), '', comparisonLink(question, people));
     draw(false);
     return;
   }
   if (action === 'compare-all-lanes') {
     const people = page === 'custom' ? custom.people : comparisonPeople;
     people.delete('_lanes');
-    if (page === 'compare') history.replaceState(null, '', comparisonLink(question, people));
+    if (page === 'compare') history.replaceState(keepStepMarker(), '', comparisonLink(question, people));
     draw(false);
     return;
   }
   if (action === 'compare-swap-gap') {
     const people = page === 'custom' ? custom.people : comparisonPeople;
     people.set(button.dataset.route, button.dataset.person);
-    if (page === 'compare') history.replaceState(null, '', comparisonLink(question, people));
+    if (page === 'compare') history.replaceState(keepStepMarker(), '', comparisonLink(question, people));
     draw(false);
     showNotice('已为你切换记录该阶段的同路答主');
     return;
@@ -647,13 +636,13 @@ async function onAction(event) {
   }
   if (action === 'choose-again') {
     if (page === 'question') {
-      history.replaceState(null, '', questionLink(question.id));
+      history.replaceState(keepStepMarker(), '', questionLink(question.id));
       navigate(true);
       return;
     }
     state = atChoice(question.id);
     custom.comparing = false;
-    history.replaceState(null, '');
+    history.replaceState(keepStepMarker(), '');
     draw(true);
     return;
   }
@@ -698,7 +687,7 @@ function rememberComparisonStage(index) {
     return;
   }
   comparisonPeople.set('_stage', index);
-  history.replaceState(null, '', comparisonLink(question, comparisonPeople));
+  history.replaceState(keepStepMarker(), '', comparisonLink(question, comparisonPeople));
   renderedLocation = locationKey();
 }
 
@@ -756,8 +745,7 @@ function drawJourneyStep() {
   if (flight.step >= flightSteps.length) {
     flight.done = true;
     saveFlight(flight);
-    history.replaceState(null, '', '#/journey');
-    navigate(true);
+    location.hash = '#/journey';
     return;
   }
   saveFlight(flight);
@@ -782,7 +770,7 @@ function updateFilters(form) {
 
 function savePlazaLocation() {
   plazaReturn = plazaLink(filters);
-  history.replaceState(null, '', plazaReturn);
+  history.replaceState(keepStepMarker(), '', plazaReturn);
   renderedLocation = locationKey();
 }
 
@@ -881,7 +869,7 @@ async function start() {
       if (select.dataset.compareRoute) {
         const people = page === 'custom' ? custom.people : comparisonPeople;
         people.set(select.dataset.compareRoute, select.value);
-        if (page === 'compare') history.replaceState(null, '', comparisonLink(question, people));
+        if (page === 'compare') history.replaceState(keepStepMarker(), '', comparisonLink(question, people));
         draw(false);
         document.getElementById(select.id)?.focus({ preventScroll: true });
         return;

@@ -1,0 +1,6 @@
+.step-controls{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.step-controls button{display:grid;place-items:center;color:#185cae;background:#fff;border:1px solid #d9e5f3;border-radius:9px;width:44px;height:44px;padding:9px;cursor:pointer}
+.step-controls button:hover:not(:disabled){background:#ebf4ff;border-color:#afcef4}
+.step-controls button:disabled{opacity:.35;cursor:default}
+.step-controls button:focus-visible{outline:2px solid #1769d0;outline-offset:2px}
+.step-controls svg{width:22px;height:22px}

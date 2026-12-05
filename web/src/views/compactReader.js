@@ -39,7 +39,7 @@ export function wholeStory(person) {
   return { paragraphs, evidence: [...evidence].map(([quote,url])=>({quote,url})) };
 }
 const n = new Intl.NumberFormat('zh-CN');
-export function authorCards(people, { open, nextHref, nextAction, galaxyHref, planetHref, backAction, editorial = false } = {}) {
+export function authorCards(people, { open, nextHref, nextAction, galaxyHref, previousGalaxyHref, planetHref, backAction, editorial = false } = {}) {
   const columns = sortAuthors(people).map(person => {
     const count = votesFor(person);
     const { paragraphs, evidence } = editorial
@@ -63,7 +63,7 @@ export function authorCards(people, { open, nextHref, nextAction, galaxyHref, pl
         ${evidence.length ? `<details class="compact-evidence"><summary>原文依据</summary>${evidence.map(({quote,url:src})=>`<blockquote>${esc(quote)}${sourceKey(src) && sourceKey(src)!==sourceKey(url) ? sourceLink(src,'对应原文') : ''}</blockquote>`).join('')}</details>` : ''}
         <div class="compact-sources">${editorial ? '<span>编辑导读</span>' : '<span>AI 整理</span>'}${sourceLink(url, originalLabel)}</div>
         <div class="compact-story-actions">
-          ${galaxyHref ? `<a class="secondary" href="${esc(galaxyHref)}">返回上一个星系</a>`
+          ${previousGalaxyHref ? `<a class="secondary" href="${esc(previousGalaxyHref)}">返回上一个星系</a>`
             : backAction ? `<button class="secondary" type="button" data-action="${esc(backAction)}">返回上一个星系</button>` : ''}
         ${next ? `<a class="primary compact-next" href="${esc(next)}">前往下一个星系</a>`
           : nextAction ? `<button class="primary compact-next" type="button" data-action="${esc(nextAction)}" data-author="${esc(person.id)}">前往下一个星系</button>` : ''}

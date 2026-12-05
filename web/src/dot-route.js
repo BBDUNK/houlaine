@@ -71,6 +71,10 @@ export function transition(state, action, target) {
       return set({ ...stop, person: stop.person === target ? null : target, showNext: false });
     case 'reveal':
       return context.person ? set({ ...stop, showNext: true }) : state;
+    case 'previous-galaxy': {
+      const trail = state.stops.length > 1 ? state.stops.slice(0,-1) : state.stops;
+      return { active:true,stops:[...trail.slice(0,-1),{...trail.at(-1),person:null,showNext:false}] };
+    }
     case 'alternate':
       return set({ ...stop, person: null, showNext: false });
     case 'advance':

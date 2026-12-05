@@ -334,3 +334,7 @@
 .network-end strong { display: block; margin-bottom: 4px; }
 .route-stop--future {opacity:.26;pointer-events:none}
 .route-stop--future::before {opacity:.65}
+.setup-form .journey-options{display:grid;grid-auto-flow:row;grid-template-columns:minmax(0,1fr);gap:9px;overflow:visible;padding:2px 0 8px;max-width:none}
+.setup-form .gear-option{position:relative;min-width:0;width:100%;min-height:62px;display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto;justify-items:start;align-items:center;text-align:left;gap:12px;padding:10px 46px 10px 14px;scroll-snap-align:none}
+.setup-form .gear-option input{inset:50% 16px auto auto;transform:translateY(-50%);width:17px;height:17px}
+.setup-form .gear-option small{font-size:.81rem}

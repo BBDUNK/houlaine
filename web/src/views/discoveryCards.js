@@ -1,7 +1,8 @@
 import { categories, genders } from '../discovery.js';
 import { branchLink } from '../router.js';
-import { back, esc } from './common.js';
+import { esc } from './common.js';
 import { authorCards, galaxyRow } from './compactReader.js';
+import { stepControls } from './stepControls.js';
 import { eligibleBranches, galaxyPlanets } from '../galaxy.js';
 
 export function discoveryCard(item, gender = '') {
@@ -32,6 +33,7 @@ export function answersView(item, branchId, personId, gender, options = {}) {
   const after = options.after && people.find(person=>person.id===personId);
   if (after) {
     return `<section class="compact-topic compact-chooser">
+      ${stepControls(options.nav,branchLink(item,galaxy.id,selectedGender,after.id))}
       <header class="page-head"><h1>接下来想看什么？</h1></header>
       <p class="compact-no-next">暂时没有能接上的下一站。</p>
       <div class="compact-return"><a class="secondary" href="${esc(branchLink(item,galaxy.id,selectedGender))}">回「${esc(galaxy.name)}」换答主</a></div>
@@ -42,9 +44,9 @@ export function answersView(item, branchId, personId, gender, options = {}) {
     return link + (link.includes('?') ? '&' : '?') + 'after=1';
   };
   return `<section class="compact-topic compact-reader">
-    <div class="crumb">${galaxy ? `<a href="${esc(branchLink(item,undefined,selectedGender))}" class="back">返回路线</a>` : back}</div>
+    <div class="crumb">${galaxy ? `<a href="${esc(branchLink(item,undefined,selectedGender))}" class="back">返回路线</a>` : stepControls(options.nav)}</div>
     <header class="page-head"><h1>${esc(galaxy?.name ?? item.title)}</h1></header>
-    ${galaxy && people.length ? authorCards(people,{open:personId,editorial:true,nextHref, galaxyHref:branchLink(item,galaxy.id,selectedGender),
+    ${galaxy && people.length ? authorCards(people,{open:personId,editorial:true,nextHref, galaxyHref:branchLink(item,galaxy.id,selectedGender), previousGalaxyHref:branchLink(item,undefined,selectedGender),
         planetHref:person=>branchLink(item,galaxy.id,selectedGender,person.id)})
       : galaxy ? '<p>暂无符合筛选的答主。</p>'
         : `<ul class="compact-galaxies" aria-label="选择路线">${branches.map((g,i)=>galaxyRow({

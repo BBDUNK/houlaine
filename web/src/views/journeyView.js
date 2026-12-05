@@ -116,22 +116,15 @@ export function setupView(flight) {
             <span class="option-wearable">${wearable(stage.id, option)}</span>
             <span><strong>${option.label}</strong><small>${option.gear}</small></span>
           </label>`).join('')}</div>
-          <p class="setup-scroll-hint">左右滑动查看更多选项</p>
         </fieldset>
         <div class="setup-actions button-row">
           ${step ? '<button type="button" class="secondary" data-action="journey-previous">上一步</button>' : ''}
-          <button type="button" class="text-button" data-action="journey-skip">跳过这一步</button>
           <button class="primary" type="submit">${step === flightSteps.length - 1 ? '查看推荐故事' : '下一步'} <span aria-hidden="true">→</span></button>
         </div>
       </form>
-      <div class="button-row setup-tools">
-        <button type="button" class="text-button" data-action="journey-random">随机搭配</button>
-        ${Object.keys(selections).length ? '<button type="button" class="text-button" data-action="journey-reset">清空装备</button>' : ''}
-      </div>
     </section>
     <div class="button-row entry-links">
       <a class="back" href="#/plaza">直接探索七大星区（46 组平行议题）</a>
-      <a class="back" href="#/custom">写下自己的问题</a>
     </div>
   </div>`;
 }

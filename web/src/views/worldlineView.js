@@ -2,6 +2,7 @@ import { esc } from './common.js';
 import { reading } from '../store.js';
 import { branchLink, questionLink, nextReadingLink, readingLink } from '../router.js';
 import { authorCards, galaxyRow, wholeStory } from './compactReader.js';
+import { stepControls } from './stepControls.js';
 
 // Hand-reviewed links from an available answer's recorded outcome to another question.
 // Unreviewed answers intentionally don't produce a recommendation.
@@ -29,6 +30,7 @@ export function worldlineView(q, state, options = {}) {
     const choices = verifiedNextQuestions(q,after,options.questions);
     const explanation = choices[0]?.reason ?? wholeStory(after).paragraphs.at(-1);
     return `<section class="compact-topic compact-chooser">
+      ${options.custom ? '' : stepControls(options.nav,readingLink(q,route,after))}
       <header class="page-head"><h1>接下来想看什么？</h1></header>
       ${explanation ? `<p class="compact-context">${esc(explanation)}</p>` : ''}
       ${choices.length ? `<ul class="compact-galaxies" aria-label="新的问题">${choices.map(item=>galaxyRow(item)).join('')}</ul>`
@@ -42,7 +44,7 @@ export function worldlineView(q, state, options = {}) {
       : `<a class="back" href="${esc(questionLink(q.id))}">返回路线</a>`}</div>
     <header class="page-head"><h1>${esc(route.name)}</h1></header>
     ${authorCards(route.narrators,{open:options.person,nextHref:options.custom?null:person=>nextReadingLink(q,route,person),
-      galaxyHref:options.custom?null:root, planetHref:options.custom?null:person=>readingLink(q,route,person),
+      galaxyHref:options.custom?null:root, previousGalaxyHref:options.custom?null:questionLink(q.id), planetHref:options.custom?null:person=>readingLink(q,route,person),
       backAction:options.custom?'choose-again':null, nextAction:options.custom?'reader-next':null})}
   </section>`;
 }
