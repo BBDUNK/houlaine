@@ -1,3 +1,6 @@
+import {renderCharacter} from '../kanshanMotion.js';
+import {indexExperiences} from '../exploration.js';
+import {contextMatch} from '../flight.js';
 import {interestStarters} from '../interestStarters.js';
 import { homeFocus, homeLead } from '../brand.js';
 import { flightSteps, recommendFlights, selectedGear, optionsForStep } from '../flight.js';
@@ -12,28 +15,22 @@ export function companionView(selections) {
     <dl class="companion-gear">${gear.map(({ step, option }) => `<div><dt>${step.slot}</dt><dd>${option?.gear ?? '待选择'}</dd></div>`).join('')}</dl>`;
 }
 
-export function journeyEntryView() {
+export function journeyEntryView(flight={}, catalog=[]) {
+  const highlights=['grad-four-paths','study-domestic-vs-abroad','shenzhen-housing','work-vs-postgrad-retry'];
+  const bubbles=highlights.map(id=>catalog.find(item=>item.id===id)).filter(Boolean);
+  if(bubbles.length<4)bubbles.push(...catalog.filter(item=>item.title&&!item.isHot&&!item.isPrivateImport&&!bubbles.includes(item)).slice(0,4-bubbles.length));
   return `<section class="journey-entry surface" aria-labelledby="journey-entry-title">
-    <header class="journey-entry-copy">
-      <h1 id="journey-entry-title">${esc(homeLead)}<span>${esc(homeFocus)}</span></h1>
-      <p>从一篇知乎原答出发，看它的结局会带出什么新问题。</p>
-    </header>
-    <form id="start-live-exploration" class="journey-live-start" aria-label="开始实时探索">
-      <label for="start-zhihu-question">你现在想问什么？</label>
-      <div><input id="start-zhihu-question" name="question" type="text" minlength="4" maxlength="160" required placeholder="例如：长距离通勤，搬近一点值得吗？">
-      <button type="submit" class="primary">用知乎开始探索</button></div>
-    </form>
-    <div class="journey-personal-entry">
-      <a class="secondary journey-personal-link" href="#/setup">了解自己可能遇到的问题</a>
-      <p>选三个简单选项，先看看有哪些问题适合从现在开始探索。</p>
-    </div>
+    <header class="journey-entry-copy"><h1 id="journey-entry-title">${esc(homeLead)}<span>${esc(homeFocus)}</span></h1></header>
     <div class="journey-entry-stage">
-      <div class="journey-entry-portrait" role="img" aria-label="刘看山">${companionFigure({}, 'home')}</div>
+      <div class="journey-entry-portrait" role="img" aria-label="刘看山">${companionFigure(flight.selections, 'home')}</div>
+      ${bubbles.map((topic,i)=>`<a class="home-question-bubble home-question-bubble--${i}" href="${esc(branchLink(topic))}"><span>${esc(topic.title)}</span></a>`).join('')}
     </div>
-    <div class="journey-home-actions journey-live-secondary">
-      <a class="secondary journey-entry-action" href="#/report">我的探索报告</a>
-
-    </div>
+    <form id="start-live-exploration" class="journey-live-start" aria-label="开始实时探索">
+      <label class="sr-only" for="start-zhihu-question">你现在想问什么？</label>
+      <div><input id="start-zhihu-question" name="question" type="text" minlength="4" maxlength="160" required placeholder="你现在想问什么？">
+      <button type="submit" class="primary">去知乎找答案</button></div>
+    </form>
+    <a class="secondary journey-personal-link" href="${flight.done?'#/journey':'#/setup'}">了解自己可能遇到的问题</a>
   </section>`;
 }
 
@@ -50,10 +47,10 @@ export function journeyMapView(stops, selections, active) {
     ${[{ id:'', title:'主基地', href:'#/journey', kind:'base' },...stops].map((stop,i)=>{
       const here = stop.href === active;
       const future = i > cursor+1;
-      const mark = stop.kind === 'galaxy' ? galaxyIcon(stop.tone) : stop.kind === 'base'
+      const mark = stop.symbol==='route' ? planet(stop.tone) : stop.symbol==='answer' ? '<span class="trail-answer-node" aria-hidden="true"></span>' : stop.kind === 'galaxy' ? galaxyIcon(stop.tone) : stop.kind === 'base'
         ? '<span class="route-rocket" aria-hidden="true">🚀</span>' : planet(stop.tone);
       const title = esc(stop.title);
-      const type = stop.kind === 'galaxy' ? '星系 · ' : stop.kind === 'planet' ? '星球 · ' : '';
+      const type = stop.symbol==='route' ? '星球 · ' : stop.symbol==='answer' ? '答主 · ' : stop.kind === 'galaxy' ? '星系 · ' : stop.kind === 'planet' ? '星球 · ' : '';
       return `<li class="route-stop${future?' route-stop--future':''}" data-stop-kind="${esc(stop.kind ?? 'galaxy')}" data-stop-href="${esc(stop.href)}">
         ${future ? `<span class="route-stop-link" aria-hidden="true">${mark}<span class="route-stop-name">${title}</span></span>`
           : `<a href="${esc(stop.href)}" ${here?'aria-current="location"':''} title="${type+title}">${mark}<span class="route-stop-name">${title}</span></a>`}
@@ -81,16 +78,19 @@ export function journeySuggestions(flight, catalog, current) {
   </section>`;
 }
 
-export function journeyView(flight) {
+export function journeyView(flight,catalog=[]) {
  const starts=interestStarters(flight.selections);
+ const indexed=new Set(indexExperiences(catalog).filter(n=>n.start||n.end).map(n=>n.topicId));
+ const ready=starts.length?recommendFlights(catalog.filter(x=>indexed.has(x.id)&&!x.isPrivateImport&&contextMatch(x,flight.selections).fork),flight.selections).slice(0,2):[];
  const phase=optionsForStep(flightSteps[2],flight.selections).find(o=>o.id===flight.selections.fork);
  return `<section class="home-page interest-recommendations">
    <header class="page-head"><h1>为你推荐的问题</h1>
-     ${starts.length?`<p>从「${esc(phase.label)}」出发。选一题，实时去知乎找答案。</p>`:'<p>先选年龄段、成长经历和当前路口，找到值得探索的问题。</p>'}</header>
+     ${starts.length?`<p>从「${esc(phase.label)}」出发。先看已有精选，也可以选一个新问题查知乎。</p>`:'<p>先选年龄段、成长经历和当前路口，找到值得探索的问题。</p>'}</header>
+   ${ready.length?`<ul class="interest-starters" aria-label="已有精选阅读">${ready.map(({item})=>`<li><a class="journey-suggestion surface interest-starter" href="${esc(branchLink(item))}">${galaxyIcon('blue')}<span>${esc(item.title)}<small> · 已有精选</small></span><span aria-hidden="true">›</span></a></li>`).join('')}</ul>`:''}
    <ul class="interest-starters" aria-label="推荐问题">
-    ${starts.map((title,i)=>`<li><a class="journey-suggestion surface interest-starter" href="#/ask" data-start-query="${esc(title)}">${galaxyIcon(tones[i%tones.length])}<span>${esc(title)}</span><span aria-hidden="true">›</span></a></li>`).join('')}
+    ${starts.map((title,i)=>`<li><a class="journey-suggestion surface interest-starter" href="#/ask" data-start-query="${esc(title)}">${galaxyIcon(tones[i%tones.length])}<span>${esc(title)}<small> · 待检索</small></span><span aria-hidden="true">›</span></a></li>`).join('')}
    </ul>
-   <div class="button-row"><a class="secondary" href="#/setup">${starts.length?'重新选择':'了解自己可能遇到的问题'}</a><a class="text-button" href="#/ask">我自己提问</a></div>
+   <div class="button-row"><a class="secondary" href="${flight.done?'#/setup?edit=1':'#/setup'}">${flight.done?'重新配置':'了解自己可能遇到的问题'}</a><a class="text-button" href="#/ask">我自己提问</a></div>
  </section>`;
 }
 
@@ -121,15 +121,13 @@ export function setupView(flight) {
         <fieldset>
           <legend id="journey-question" tabindex="-1">${stage.prompt}</legend>
           <p class="setup-hint">${stage.detail}</p>
-          <div class="journey-options" role="group" aria-label="${stage.label}选项">${optionsForStep(stage,selections).map(option => `<label class="gear-option">
-            <input type="radio" name="experience" value="${option.id}" ${selections[stage.id] === option.id ? 'checked' : ''} required>
+          <div class="journey-options" role="group" aria-label="${stage.label}选项">${optionsForStep(stage,selections).map(option => `<button type="button" class="gear-option" data-action="journey-select" data-value="${esc(option.id)}"${selections[stage.id]===option.id?' data-selected':''}>
             <span class="option-wearable">${stage.slot?wearable(stage.id, option):'<span class="age-step-symbol" aria-hidden="true"></span>'}</span>
             <span><strong>${option.label}</strong>${option.gear?`<small>${option.gear}</small>`:''}</span>
-          </label>`).join('')}</div>
+          </button>`).join('')}</div>
         </fieldset>
         <div class="setup-actions button-row">
           ${step ? '<button type="button" class="secondary" data-action="journey-previous">上一步</button>' : ''}
-          <button class="primary" type="submit">${step === flightSteps.length - 1 ? '看看我可能感兴趣的问题' : '下一步'} <span aria-hidden="true">→</span></button>
         </div>
       </form>
     </section>

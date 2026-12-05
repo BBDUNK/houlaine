@@ -5,10 +5,10 @@ export const usesDotReader = hash => hash === '#/dot' || Boolean(fromHash(hash))
 const readHere = usesDotReader(location.hash);
 if (readHere) {
   document.querySelector('#dot-legacy').remove();
+  document.querySelector('#dot-loading-shell')?.remove();
   void import('./dot-app.js');
 } else {
   document.querySelector('#dot-app').remove();
-  document.querySelector('#dot-legacy').hidden = false;
   void import('./main.js');
 }
 window.addEventListener('hashchange', () => {

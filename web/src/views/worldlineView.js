@@ -1,9 +1,13 @@
+import {stateFor} from '../answerStates.js';
+import {attachCarry,carryFor,continuationLink} from '../exploration.js';
+import {continuationView,readerEnd} from './explorationView.js';
 import { esc } from './common.js';
 import { reading } from '../store.js';
 import { branchLink, questionLink, nextReadingLink, readingLink } from '../router.js';
 import { authorCards, galaxyRow, wholeStory } from './compactReader.js';
 import { followUpLink } from '../askFlight.js';
 import { stepControls } from './stepControls.js';
+import {readerHeading,readerTrail} from './galaxyScene.js';
 
 // Hand-reviewed links from an available answer's recorded outcome to another question.
 // Unreviewed answers intentionally don't produce a recommendation.
@@ -27,6 +31,12 @@ export function worldlineView(q, state, options = {}) {
   const root = branchLink(q, route.id);
   const goBack = options.custom ? '<button class="secondary" type="button" data-action="reader-return">回这一组换答主</button>'
     : `<a class="secondary" href="${esc(root)}">${esc(backLabel)}</a>`;
+  const carry=options.dynamic?carryFor(options.catalog,q,options.via,options.from,options.person):null;
+  const preserve=href=>carry?attachCarry(href,options.via,options.from):href;
+  if(after&&options.dynamic){
+    return continuationView(q,route,after,stateFor(after,q,route),{...options,
+     readerHref:preserve(readingLink(q,route,after)),backHref:preserve(root)});
+  }
   if (after) {
     const choices = verifiedNextQuestions(q,after,options.questions);
     const explanation = choices[0]?.reason ?? wholeStory(after).paragraphs.at(-1);
@@ -39,13 +49,19 @@ export function worldlineView(q, state, options = {}) {
       <div class="compact-return button-row">${goBack}<a class="secondary" href="${esc(followUpLink(q.title,q.id,route.id))}">我想自己追问</a></div>
     </section>`;
   }
-  return `<section class="compact-topic compact-reader">
+  return `<section class="compact-topic compact-reader scene-reader">
     <div class="crumb">${options.custom
       ? '<button class="back" type="button" data-action="choose-again">返回路线</button>'
       : `<a class="back" href="${esc(questionLink(q.id))}">返回路线</a>`}</div>
-    <header class="page-head"><h1>${esc(route.name)}</h1></header>
-    ${authorCards(route.narrators,{topicTitle:q.title,open:options.person,nextHref:options.custom?null:person=>nextReadingLink(q,route,person),
-      galaxyHref:options.custom?null:root, previousGalaxyHref:options.custom?null:questionLink(q.id), planetHref:options.custom?null:person=>readingLink(q,route,person),
+    ${readerHeading(q,route,options)}
+    ${options.dynamic?'<p class="exploration-live-tag">已有精选 · 来自真实知乎来源</p>':''}
+    <div class="scene-reader-columns"><div class="scene-reader-main">
+    ${authorCards(route.narrators,{quiet:options.dynamic,topicTitle:q.title,open:options.person,
+      nextHref:options.custom?null:person=>options.dynamic&&!stateFor(person,q,route)?.end?undefined:preserve(nextReadingLink(q,route,person)),
+      followupHref:options.dynamic?person=>continuationLink(q,person,route.id):null,
+      galaxyHref:options.custom?null:preserve(root), previousGalaxyHref:options.custom?null:questionLink(q.id), planetHref:options.custom?null:person=>preserve(readingLink(q,route,person)),
       backAction:options.custom?'choose-again':null, nextAction:options.custom?'reader-next':null})}
+    ${options.dynamic&&route.narrators.some(p=>p.id===options.person)?readerEnd():''}
+    </div>${readerTrail(options.trail,options.trailCursor,q)}</div>
   </section>`;
 }

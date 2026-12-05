@@ -1,23 +1,25 @@
 import {questionText} from '../../shared/question-match.mjs';
 import {branchLink} from './router.js';
 import {sampleFromPayload} from '../../shared/ask-schema.mjs';
-const key='zhitu-private-samples-v1';
+const key='zhitu-private-samples-session-v2';
+const ttl=15*60*1000;
 const limit=20;
-export function getSamples(storage=globalThis.localStorage) {
+export function getSamples(storage=globalThis.sessionStorage) {
  try{
   const values=JSON.parse(storage?.getItem(key)??'[]');
-  return (Array.isArray(values)?values:[]).map(sampleFromPayload).filter(Boolean).slice(0,limit);
+  return (Array.isArray(values)?values:[]).flatMap(row=>{const x=Date.now()<row.expiresAt?sampleFromPayload(row.sample):null;return x?[x]:[];}).slice(0,limit);
  }catch{return [];}
 }
-export function saveSample(data, storage=globalThis.localStorage) {
+export function saveSample(data, storage=globalThis.sessionStorage) {
  const sample=sampleFromPayload(data);
  if(!sample)return null;
- try{storage?.setItem(key,JSON.stringify([sample,...getSamples(storage).filter(s=>s.id!==sample.id)].slice(0,limit)));}catch{/* Current session is still readable. */}
+ try{const old=JSON.parse(storage?.getItem(key)??'[]');
+  storage?.setItem(key,JSON.stringify([{sample,expiresAt:Date.now()+ttl},...(Array.isArray(old)?old:[]).filter(s=>s.sample?.id!==sample.id&&s.expiresAt>Date.now())].slice(0,limit)));}catch{/* Current session is still readable. */}
  return sample;
 }
 export function sampleAsCollection(row) {
  return {id:row.id,title:row.title,category:'research',topics:[],premise:'基于原文整理，仅在自己的「具体问题」中可见。',
-  isPrivateImport:true,readingMode:'zhida',sourceUrl:row.sourceUrl,
+  isPrivateImport:true,readingMode:'zhida',sourceUrl:row.sourceUrl,fetchedAt:row.fetchedAt,
   branches:[{id:'discussion',name:row.title,answers:row.answers}]};
 }
 // Zhihu documents web creation as 首页 → 提问; no stable public form URL is documented.
