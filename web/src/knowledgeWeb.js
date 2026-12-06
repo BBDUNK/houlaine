@@ -1,18 +1,14 @@
-import {angleDelta,fitQuestionTrack,fullTurn,orbitEdge,orbitLanes,orbitPositions,spiralPath} from './orbitLayout.js';
+import {angleDelta,fitQuestionTrack,fullTurn,orbitEdge,orbitPositions} from './orbitLayout.js';
 
 export function mountKnowledgeWeb(root) {
  const panel=root.querySelector('[data-question-web]');
  if(!panel)return;
  const viewport=panel.querySelector('.question-web-window');
  const svg=panel.querySelector('svg');
- const lanes=[...panel.querySelectorAll('.question-lanes path')];
  const links=[...panel.querySelectorAll('[data-node]')];
  const edges=[...panel.querySelectorAll('.question-edge')].map(el=>({
   el,from:el.dataset.from,to:el.dataset.to,mode:el.classList.contains('question-edge--related')?'related':el.classList.contains('question-edge--follow')?'follow':'start',
  }));
- const backdrop=panel.querySelector('.question-spiral-frame');
- const spiral=backdrop.querySelector('.question-spirals');
- [...spiral.children].forEach((path,i)=>path.setAttribute('d',spiralPath(i*fullTurn/3)));
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  let visible=false,hovering=false,drag=null,suppressClick=false,angle=0,clock=0,request=0,dirty=false,track=null,signature='';
  const run=()=>visible&&!document.hidden&&!reduce.matches&&!hovering&&!drag&&!viewport.contains(document.activeElement);
@@ -39,7 +35,6 @@ export function mountKnowledgeWeb(root) {
    centers.set(node.id,{x,y});
   }
   for(const {el,from,to,mode} of edges)el.setAttribute('d',orbitEdge(centers.get(from),centers.get(to),mode));
-  spiral.setAttribute('transform',`rotate(${(angle*180/Math.PI).toFixed(2)})`);
   viewport.dataset.orbitAngle=angle.toFixed(4);
  }
 
@@ -54,8 +49,6 @@ export function mountKnowledgeWeb(root) {
   signature=key;track=fitQuestionTrack(width,min,cards);
   viewport.style.height=track.height+'px';
   svg.setAttribute('viewBox',`0 0 ${width} ${track.height}`);
-  orbitLanes(track).forEach((path,i)=>lanes[i].setAttribute('d',path));
-  backdrop.setAttribute('transform',`translate(${width/2} ${track.height/2}) scale(${width*.00478} ${track.height*.00472})`);
   draw();viewport.dataset.ready='true';
  }
 

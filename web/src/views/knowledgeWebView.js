@@ -50,8 +50,6 @@ export function knowledgeWebView(catalog,portrait) {
      <div class="question-web-world">
        <svg class="question-web-lines" aria-hidden="true" focusable="false">
         <defs><marker id="question-arrow" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M1 1 L5 4 L1 7" fill="none" stroke="context-stroke" stroke-width="1.2"/></marker></defs>
-        <g class="question-lanes"><path/><path/></g>
-        <g class="question-spiral-frame"><g class="question-spirals"><path/><path/><path/></g></g>
         ${edges.map(edge=>`<path class="question-edge question-edge--${edge.kind} question-tone--${edge.tone}" data-from="${edge.from}" data-to="${edge.to}"${edge.kind==='follow'?' marker-mid="url(#question-arrow)"':''}>${edge.label?`<title>${esc(edge.label)}</title>`:''}</path>`).join('')}
        </svg>
        <div class="question-web-kanshan" role="img" aria-label="刘看山">${portrait}</div>

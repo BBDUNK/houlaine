@@ -92,12 +92,6 @@ export function orbitPositions(track,angle){
  });
 }
 
-export function orbitLanes(track){
- const {width,height,table,inset}=track;
- return [inset,[1,1]].map(([sx,sy])=>'M'+table.filter((_,i)=>i%8===0).map(p=>
-  `${(width/2+p.x*sx).toFixed(1)} ${(height/2+p.y*sy).toFixed(1)}`).join(' L')+'Z');
-}
-
 export function orbitEdge(a,b,mode){
  const dx=b.x-a.x,dy=b.y-a.y;
  const curve=mode==='related'?.24:mode==='follow'?.11:.14;
@@ -108,13 +102,4 @@ export function orbitEdge(a,b,mode){
  const mix=(x,y,t)=>({x:x.x+(y.x-x.x)*t,y:x.y+(y.y-x.y)*t});
  const left=mix(a,control,.55),right=mix(control,b,.55),mid=mix(left,right,.55);
  return `M${xy(a)} Q${xy(left)} ${xy(mid)} Q${xy(right)} ${xy(b)}`;
-}
-
-// A quiet spiral backdrop. Compute its geometry once; only its transform
-// changes as the question links move.
-export function spiralPath(phase){
- return 'M'+Array.from({length:54},(_,i)=>{
-  const t=i/53,r=20+t*80,angle=phase+t*4.75;
-  return `${(Math.cos(angle)*r).toFixed(2)} ${(Math.sin(angle)*r).toFixed(2)}`;
- }).join(' L');
 }

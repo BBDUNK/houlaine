@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {angleDelta,fullTurn,fitQuestionTrack,orbitEdge,orbitPositions,spiralPath} from '../src/orbitLayout.js';
+import {angleDelta,fullTurn,fitQuestionTrack,orbitEdge,orbitPositions} from '../src/orbitLayout.js';
 
 test('stable tracks are separated across a full revolution at every representative width',()=>{
  const widths=[[256,535,85,89,54],[326,535,85,89,49],[474,522,97,101,54],[650,445,132,136,57],[1010,445,154,152,55]];
@@ -23,6 +23,5 @@ test('stable tracks are separated across a full revolution at every representati
   const rotation=orbitPositions(track,fullTurn/4);
   assert.notEqual(orbitEdge(first[0],first[1],'follow'),orbitEdge(rotation[0],rotation[1],'follow'));
  }
- assert.notEqual(spiralPath(0),spiralPath(Math.PI/2));
  assert.ok(Math.abs(angleDelta(3,-3)-.2831853)<1e-6);
 });
