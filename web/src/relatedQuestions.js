@@ -22,7 +22,8 @@ const signals = [
   /留学|海外|出国/u,
   /第一份工作|求职|找工作|找开发|就业|拿到录用/u,
   /转行|跳槽|换行业|转岗/u,
-  /裁员|被裁|失业|空窗/u,
+  /被裁|失业|空窗|被优化/u,
+  /创业|做生意|开店|摆摊|副业|独立开发|市场价值/u,
   /外企|德企|德资/u,
   /大厂|互联网企业/u,
   /公务员|考公|考编|体制内/u,
@@ -37,7 +38,7 @@ const signals = [
   /异地恋|异地感情|异地伴侣/u,
   /不婚|独身|单身|成家|结婚/u,
   /数据迁移|备份|硬盘|网盘/u,
-  /旧手机|二手手机|手机电池|换手机/u,
+  /旧手机|二手手机|手机电池|换手机|换新机/u,
 ];
 
 const titleKey = title => coreText(title).replace(/职校|职高|中专/g, '中职').replace(/还是|或者|与|和|选|读/g, '');
@@ -51,11 +52,12 @@ export function recommendedQuestions(item, person, branch, catalog = [], visited
   const prior = new Set([item.id, ...visited]);
   const currentSource = sourceFamily(person?.sourceUrl ?? person?.url);
   const currentTitle = titleKey(item.title);
-  const candidates = new Map(catalog.filter(row => !prior.has(row.id) && !row.isPrivateImport && titleKey(row.title) !== currentTitle).map(row => [row.id, row]));
+  const unavailable = new Set(catalog.filter(row => row.isHot || row.isPrivateImport).map(row => row.id));
+  const candidates = new Map(catalog.filter(row => !prior.has(row.id) && !unavailable.has(row.id) && titleKey(row.title) !== currentTitle).map(row => [row.id, row]));
   const choices = [];
   const used = new Set();
   const add = (id, { branch: routeId, href, title, reason } = {}) => {
-    if (used.has(id) || prior.has(id) || choices.length >= 4) return;
+    if (used.has(id) || prior.has(id) || unavailable.has(id) || choices.length >= 4) return;
     const destination = candidates.get(id);
     const routes = destination?.branches ?? destination?.routes ?? [];
     const selected = routeId ? routes.find(route => route.id === routeId) : undefined;
@@ -66,22 +68,23 @@ export function recommendedQuestions(item, person, branch, catalog = [], visited
     choices.push({ title: title ?? destination.title, href: href ?? branchLink(destination, selected?.id), reason });
   };
 
-  for (const candidate of branchTopics[item.id + '/' + branch?.id] ?? []) add(candidate.id, candidate);
   for (const candidate of verified) add(candidate.id, candidate);
+  if (verified.length) return choices;
+  for (const candidate of branchTopics[item.id + '/' + branch?.id] ?? []) add(candidate.id, candidate);
   for (const id of person?.next ?? []) add(id);
 
   const paragraphs = (person?.summary ?? '').split(/\n\s*\n/);
-  const last = person?.scenes?.at(-1)?.text ?? paragraphs.at(-1) ?? '';
-  const account = [person?.title, person?.summary, person?.scenes?.map(s => s.text).join(' '), branch?.name].join(' ');
-  const matched = signals.filter(signal => signal.test(account));
+  const last = person?.scenes?.at(-1)?.text || paragraphs.at(-1)?.trim() || person?.title || '';
+  const matched = signals.filter(signal => signal.test(last));
   const scored = [...candidates.values()].map(row => {
     const routes = row.branches ?? row.routes ?? [];
     const title = [row.title, ...routes.map(route => route.name)].join(' ');
-    const details = [row.premise, ...routes.flatMap(peopleFor).map(reader => reader.title)].join(' ');
-    const score = matched.reduce((sum, signal) => sum + (signal.test(title) ? (signal.test(last) ? 6 : 3) : signal.test(details) ? 1 : 0), 0);
+    const score = matched.filter(signal => signal.test(title)).length;
     return { row, score };
-  }).filter(({ score }) => score >= 3).sort((a, b) => b.score - a.score);
-  for (const link of item.links ?? []) add(link.to, link);
+  }).filter(({ score }) => score > 0).sort((a, b) => b.score - a.score);
+  for (const link of item.links ?? []) {
+    if (matched.some(signal => signal.test(link.reason ?? ''))) add(link.to, link);
+  }
   for (const { row } of scored) add(row.id);
   return choices;
 }

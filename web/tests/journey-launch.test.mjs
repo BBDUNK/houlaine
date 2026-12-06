@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { makeCatalog } from '../src/discovery.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { flightSteps, optionsForStep, contextMatch, selectedGear, chooseFlightOption, recommendFlights } from '../src/flight.js';
@@ -57,4 +59,15 @@ test('random launch picks a different reachable galaxy if another exists',()=>{
  assert.equal(next.href,'#/w/x');
  assert.equal(pickRandomGalaxy(catalog,next.id,()=>.99).href,'#/answers/y');
  assert.equal(parseHash('#/random').page,'random');
+});
+test('personal recommendations keep the selected postgraduate direction and diversify the remaining choices',()=>{
+ const data=name=>JSON.parse(readFileSync(new URL('../public/data/'+name+'.json',import.meta.url),'utf8'));
+ const catalog=makeCatalog(data('worldlines').worldlines,data('answer-collections').collections);
+ const results=recommendFlights(catalog,{age:'18-24',fork:'domestic-grad'});
+ const ids=results.map(row=>row.item.id);
+ assert.equal(ids.length,4);
+ assert.equal(ids[0],'study-domestic-vs-abroad');
+ assert.ok(!ids.includes('work-vs-postgrad-retry')&&!ids.includes('grad-four-paths'));
+ assert.ok(results.filter(({item})=>item.category==='university').length<=2);
+ assert.ok(results.some(({item})=>item.category==='career'));
 });

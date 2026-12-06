@@ -1,3 +1,4 @@
+import {recommendedQuestions} from '../src/relatedQuestions.js';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -44,4 +45,13 @@ test('next-step view shows a specific reason and skips visited places',()=>{
  assert.doesNotMatch(after,/我想自己追问/);
  assert.equal(contextualQuestion('那要花多少钱？','换电池还是换手机？'),'要花多少钱?(关于换电池还是换手机)');
  assert.equal(contextualQuestion('电脑怎么看电池健康？','换电池还是换手机？'),'电脑怎么看电池健康?');
+});
+
+test('matching uses the ending, excludes hot topics and cannot reuse an early setback',()=>{
+ const item={id:'example',title:'毕业后的选择'};
+ const person={scenes:[{text:'刚毕业遇到空窗失业。'},{text:'后来开始摸索做生意。'}]};
+ const candidate=(id,title,isHot)=>({id,title,isHot,format:'answers',branches:[{name:'真实答主',answers:[{id:'a'}]}]});
+ const list=[candidate('work-gap','失业后怎么过空窗期？'),candidate('hot-business','想创业怎么开店？',true),candidate('real-business','从小生意开始学创业？')];
+ assert.deepEqual(recommendedQuestions(item,person,{},list).map(row=>row.href),['#/answers/real-business']);
+ assert.deepEqual(recommendedQuestions(item,person,{},list,['real-business']),[]);
 });

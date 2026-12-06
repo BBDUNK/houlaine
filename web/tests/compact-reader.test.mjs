@@ -52,3 +52,21 @@ test('exact canonical source vote number ranks first, missing values stay at end
  assert.equal(sourceKey(a.sourceUrl),'https://www.zhihu.com/question/1/answer/2');
  assert.deepEqual(sortAuthors([c,a,b],{'https://www.zhihu.com/question/1/answer/2':0,'https://zhuanlan.zhihu.com/p/3':9}),[b,a,c]);
 });
+
+test('Eden branches to business while Fang continues with frontline work, without hot topics',()=>{
+ const data=JSON.parse(fs.readFileSync(new URL('../public/data/answer-collections.json',import.meta.url),'utf8'));
+ const group=q.routes.find(entry=>entry.id==='civil-entry');
+ const chosen=advance(q,atChoice(q.id),'choose',group.id);
+ const catalog=[...questions,...data.collections.map(item=>({...item,format:'answers'})),{
+   id:'hot-distraction',isHot:true,title:'空窗失业又考虑做生意？',format:'answers',branches:[{
+     id:'discussion',name:'讨论',answers:[{id:'dummy'}],
+   }],
+ }];
+ const eden=worldlineView(q,chosen,{after:'eden-county',questions,catalog});
+ const fang=worldlineView(q,chosen,{after:'fangcunjian-20y',questions,catalog});
+ assert.ok(eden.includes('#/answers/career-freelance-entrepreneur/small-business'));
+ assert.ok(eden.includes('#/answers/public-or-company/leave'));
+ assert.ok(fang.includes('#/answers/public-or-company/public'));
+ assert.doesNotMatch(fang,/hot-distraction|career-freelance-entrepreneur|空窗/);
+ assert.doesNotMatch(eden,/hot-distraction|空窗/);
+});

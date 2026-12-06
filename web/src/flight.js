@@ -103,17 +103,41 @@ export function randomFlightSelections() {
   return selections;
 }
 
+const graduationChoices = new Set([
+  'grad-four-paths', 'study-domestic-vs-abroad', 'work-vs-postgrad-retry', 'graduate-or-work',
+]);
+
+function recommendationGroup(item) {
+  if (graduationChoices.has(item.id)) return 'undergraduate-next';
+  return (item.topics ?? []).find(topic => [
+    'major', 'first-job', 'career-change', 'housing', 'relocate', 'return-home',
+    'boarding', 'school-love', 'vocational', 'family', 'retirement',
+  ].includes(topic)) ?? item.category ?? item.id;
+}
+
 export function recommendFlights(catalog, selections, skip = []) {
   const ranked = catalog.filter(item=>!item.isHot && isAgeAppropriate(item,selections?.age)).map(item => {
     const score=contextMatch(item,selections).score;
     const multiBonus = item.format === 'story' && item.branches.length >= 3 ? 2 : 0;
-    return { item, score:score + (score ? multiBonus : 0) };
+    const selectedGraduate = ['domestic-grad', 'abroad-grad'].includes(selections?.fork) && item.id === pilotId;
+    return { item, score:score + (score ? multiBonus : 0) + (selectedGraduate ? 3 : 0) };
   }).sort((a,b)=>b.score-a.score);
   const related = ranked.filter(result => result.score > 0);
-  const suggestions = ['grad-four-paths', 'city-three-tiers', pilotId, 'post-cubicle-three'].map(id =>
+  const suggestions = ['grad-four-paths', 'city-three-tiers', 'post-cubicle-three', 'high-school-love'].map(id =>
     ranked.find(result => result.item.id === id && !result.score));
-  return [...new Set([...related, ...suggestions.filter(Boolean), ...ranked])]
-    .filter(({ item }) => !skip.includes(item.id)).slice(0, 4);
+  const skipped = new Set(skip);
+  const groups = new Set();
+  const rankedChoices = [...related, ...suggestions.filter(Boolean), ...ranked].filter(({ item }) => {
+    const group = recommendationGroup(item);
+    if (skipped.has(item.id) || groups.has(group)) return false;
+    groups.add(group);
+    return true;
+  });
+  if (selections?.age !== '18-24') return rankedChoices.slice(0, 4);
+  const study = rankedChoices.filter(({ item }) => item.category === 'university').slice(0, 2);
+  const outsideSchool = rankedChoices.filter(({ item }) => !['university', 'school'].includes(item.category));
+  const next = new Set([...study, ...outsideSchool].sort((a,b) => b.score - a.score));
+  return [...new Set([...next, ...rankedChoices])].slice(0, 4);
 }
 
 const key = 'back-to-future-flight-v1';
