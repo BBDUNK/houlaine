@@ -1,14 +1,15 @@
 .question-web{width:min(100%,1010px);min-width:0}
 .question-web-window{
- position:relative;height:500px;overflow:hidden;touch-action:none;
+ position:relative;--orbit-min-height:445px;height:var(--orbit-min-height);overflow:hidden;touch-action:none;
  cursor:grab;isolation:isolate;user-select:none;border-radius:20px;
  background:radial-gradient(ellipse at center,#ecf4ffc0,transparent 74%);
 }
-.question-web-window:focus-visible,.question-web-center:focus-visible{outline:2px solid var(--zhihu);outline-offset:2px}
+.question-web-window:focus-visible{outline:2px solid var(--zhihu);outline-offset:2px}
 .question-web-window.is-panning,.question-web-window.is-panning *{cursor:grabbing}
 .question-web-world{width:100%;height:100%;position:relative;overflow:hidden;text-align:left}
 .question-web-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
- .question-spirals{fill:none;stroke:#82aee6;stroke-width:1.1;opacity:.21;stroke-linecap:round}
+ .question-spirals{fill:none;stroke:#82aee6;stroke-width:.9;vector-effect:non-scaling-stroke;opacity:.21;stroke-linecap:round}
+.question-spirals path{vector-effect:non-scaling-stroke}
  .question-spirals path:nth-child(2){stroke:#7ab5bb}
  .question-spirals path:nth-child(3){stroke:#a4a2d2}
 .question-edge{fill:none;stroke:var(--edge,#79a3df);stroke-width:1.7;opacity:.73}
@@ -31,19 +32,24 @@
 .question-node--root{width:152px;background:#fff;font-size:.97rem;font-weight:750;border-width:1.3px}
 .question-node span:nth-child(2){color:var(--node-arrow);font-size:1.2em;flex:none}
 .question-node:hover,.question-node:focus-visible{border-color:var(--edge);outline:0;box-shadow:0 0 0 2px var(--edge),0 6px 18px #28528f22}
-.question-web-tools{display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:42px;padding-inline:3px;color:#546785;font-size:.76rem}
-.question-key{white-space:nowrap}
-.question-key::before{content:'';display:inline-block;vertical-align:middle;width:12px;margin:0 4px;border-top:1.5px solid #7297c8}
-.question-key--dashed::before{border-top-style:dashed}
-.question-web-center{min-height:38px;border:0;border-radius:7px;padding:4px 8px;background:transparent;color:#285e9d;font:inherit;font-weight:650;cursor:pointer;white-space:nowrap}
-.question-web-center:hover,.question-web-center[aria-pressed=true]{background:#e7f1ff}
-.question-web-controls{display:flex;gap:3px}
-@media(max-width:370px){.question-web-tools{font-size:.69rem}.question-web-center{padding-inline:4px}.question-key::before{width:8px;margin-inline:3px}}
-@media(max-width:700px){
- .question-web-window{height:520px;border-radius:12px}
- .question-node{width:104px;font-size:.75rem;padding:5px 6px;min-height:45px;border-radius:11px}
- .question-node--root{width:112px;font-size:.82rem}
- .question-web-kanshan .voyager{--voyager-size:clamp(142px,40vw,180px)}
+/* Size the labels for the usable track, including foldable cover displays. */
+.question-web-window:not([data-ready]) .question-web-world{visibility:hidden}
+@media(max-width:1030px){
+ .question-node{width:132px;font-size:.83rem;padding:7px 9px}
+ .question-node--root{width:136px;font-size:.89rem}
+}
+@media(max-width:750px){
+ .question-web-window{--orbit-min-height:522px;border-radius:12px}
+ .question-node{width:97px;font-size:.77rem;padding:5px 6px;min-height:45px;border-radius:11px;line-height:1.32}
+ .question-node--root{width:101px;font-size:.82rem}
+ .question-node span:nth-child(2){display:none}
+ .question-web-kanshan .voyager{--voyager-size:clamp(112px,34vw,208px)}
+}
+@media(max-width:435px){
+ .question-web-window{--orbit-min-height:535px}
+ .question-node{width:85px;font-size:.72rem}
+ .question-node--root{width:89px;font-size:.76rem}
+ .question-web-kanshan .voyager{--voyager-size:clamp(104px,30vw,134px)}
 }
 @media(prefers-reduced-motion:no-preference){
  .question-edge--start{animation:map-edge-appear .72s ease-out backwards}
@@ -51,12 +57,6 @@
  .question-edge--related{animation:map-edge-appear .65s ease-out .83s backwards}
 }
 @keyframes map-edge-appear{from{opacity:0}}
-@media(max-width:380px){
- .question-node{width:89px;gap:3px;line-height:1.35;padding:5px 6px}
- .question-node--root{width:97px;font-size:.79rem}
- .question-node span:nth-child(2){display:none}
-}
-@media(max-width:350px){
- .question-node{width:81px;font-size:.72rem}
- .question-node--root{width:89px;font-size:.76rem}
-}
+/* On touch screens, horizontal swipes turn the orbit; vertical swipes still
+   scroll the surrounding page, and pinch zoom remains available. */
+@media(pointer:coarse){.question-web-window{touch-action:pan-y pinch-zoom}}

@@ -5,7 +5,7 @@ import voteSnapshot from '../dot-votes.js';
 const tones = ['blue', 'jade', 'amber', 'violet'];
 const safeTone = tone => tones.includes(tone) ? tone : 'blue';
 export function galaxyRow({ title, href, tone, action, value, reason, pilot = false }) {
-  const body = `<span class="route-galaxy route-planet--${safeTone(tone)}" aria-hidden="true"></span><span class="compact-galaxy-copy"><span>${esc(title)}</span>${reason ? `<span class="compact-why"><b>为什么是这题</b> ${esc(reason)}</span>` : ''}</span><span class="compact-chevron" aria-hidden="true">›</span>`;
+  const body = `<span class="route-galaxy route-planet--${safeTone(tone)}" aria-hidden="true"></span><span class="compact-galaxy-copy"><span>${esc(title)}</span>${reason ? `<span class="compact-why"><b>推荐理由</b> ${esc(reason)}</span>` : ''}</span><span class="compact-chevron" aria-hidden="true">›</span>`;
   return `<li>${action
     ? `<button type="button" class="journey-suggestion surface compact-galaxy${pilot?' dot-next-option':''}" data-action="${esc(action)}" ${pilot?'data-value':'data-route'}="${esc(value)}">${body}</button>`
     : `<a class="journey-suggestion surface compact-galaxy" href="${esc(href)}">${body}</a>`}</li>`;

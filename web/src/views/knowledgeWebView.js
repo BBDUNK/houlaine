@@ -46,10 +46,10 @@ export function knowledgeMapModel(catalog) {
 export function knowledgeWebView(catalog,portrait) {
  const {nodes,edges}=knowledgeMapModel(catalog);
  return `<div class="question-web" data-question-web>
-   <div class="question-web-window" tabindex="0" role="region" aria-label="可旋转的知识网" aria-describedby="question-web-hint">
+   <div class="question-web-window" tabindex="0" role="region" aria-label="可旋转的知识网" >
      <div class="question-web-world">
        <svg class="question-web-lines" aria-hidden="true" focusable="false">
-        <g class="question-spirals"><path/><path/><path/></g>
+        <g class="question-spiral-frame"><g class="question-spirals"><path/><path/><path/></g></g>
         ${edges.map(edge=>`<path class="question-edge question-edge--${edge.kind} question-tone--${edge.tone}" data-from="${edge.from}" data-to="${edge.to}">${edge.label?`<title>${esc(edge.label)}</title>`:''}</path>`).join('')}
        </svg>
        <div class="question-web-kanshan" role="img" aria-label="刘看山">${portrait}</div>
@@ -58,10 +58,5 @@ export function knowledgeWebView(catalog,portrait) {
        </nav>
      </div>
    </div>
-   <div class="question-web-tools"><span id="question-web-hint">拖动旋转 <span aria-hidden="true">·</span> <span class="question-key question-key--solid">追问</span> <span class="question-key question-key--dashed">关联</span></span>
-   <span class="question-web-controls">
-    <button type="button" class="question-web-center" data-web-spin aria-pressed="true">自动转动</button>
-    <button type="button" class="question-web-center" data-web-center>复位</button>
-   </span></div>
  </div>`;
 }

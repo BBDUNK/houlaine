@@ -29,10 +29,6 @@
     <nav id="journey-map" class="wrap journey-map" aria-label="我的航线图" hidden></nav>
   </header>
   <main id="main" tabindex="-1" class="wrap"><p class="loading-status" role="status">正在加载平行世界线星图…</p></main>
-  <footer class="site-footer wrap">
-    <span>问乎 <span aria-hidden="true">·</span> 知乎黑客松 S3</span>
-    <a href="#/audit" id="nav-audit">内容如何溯源</a>
-  </footer>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog id="manual" aria-labelledby="manual-title">
     <h2 id="manual-title">发给朋友选</h2>
@@ -45,7 +41,13 @@
     </form>
   </dialog>
   </div>
-  <aside id="site-wisdom" class="site-wisdom" aria-label="知识名言"></aside>
+  <footer class="site-footer wrap">
+    <aside id="site-wisdom" class="site-wisdom" aria-label="知识名言"></aside>
+    <div class="site-footer-meta">
+      <span>问乎 <span aria-hidden="true">·</span> 知乎黑客松 S3</span>
+      <a href="#/audit" id="nav-audit">内容如何溯源</a>
+    </div>
+  </footer>
   <script type="module" src="./src/dot-entry.js"></script>
 </body>
 </html>

@@ -4,11 +4,11 @@ import {readFileSync} from 'node:fs';
 import {knowledgeWebView} from '../src/views/knowledgeWebView.js';
 import {wisdom,pickWisdom} from '../src/siteWisdom.js';
 
-test('the map uses a real scroll region, decorative SVGs and a centering control',()=>{
+test('the orbit keeps its keyboard region and removes all visible controls',()=>{
  const view=knowledgeWebView([],'<img alt="">');
  assert.match(view,/tabindex="0" role="region" aria-label="可旋转的知识网"/);
  assert.match(view,/<svg[^>]+aria-hidden="true" focusable="false"/);
- assert.match(view,/data-web-center>复位/);
+ assert.doesNotMatch(view,/data-web-center|data-web-spin|拖动旋转|<button/);
  assert.doesNotMatch(view,/人生选择|消费与生活/);
  const css=readFileSync(new URL('../src/styles/knowledge-web.css',import.meta.url),'utf8');
  assert.match(css,/question-edge--related\{[^}]+stroke-dasharray/);

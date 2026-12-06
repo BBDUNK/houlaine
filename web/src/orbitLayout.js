@@ -1,56 +1,101 @@
 export const fullTurn=Math.PI*2;
-const bound=(n,min,max)=>Math.min(Math.max(n,min),max);
 export const angleDelta=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
+const turn=value=>((value%1)+1)%1;
+const sampleCount=720;
 
-export function orbitLayout(width,height,nodes,angle){
- const cx=width/2,cy=height/2;
- const mobile=width<550;
- const hub={x:cx,y:cy,halfW:Math.min(width*.22,mobile?72:112),halfH:mobile?89:114};
- const placed=nodes.map(n=>{
-  const phase=n.angle+angle,leaf=n.kind==='leaf';
-  const halfW=n.w/2+4,halfH=n.h/2+4;
-  const radiusX=leaf?cx-halfW-5:Math.min(cx-halfW-5,width*(mobile?.25:.25));
-  const radiusY=leaf?cy-halfH-9:height*(mobile?.24:.26);
-  return {...n,x:cx+Math.cos(phase)*radiusX,y:cy+Math.sin(phase)*radiusY,halfW,halfH,phase};
+// Arc-length parameterization in card-sized units. The corners and straight
+// sections share tangents, so the cards never swap lanes or run into each other.
+function roundedTrack(width,height,maxW,maxH){
+ const ux=maxW+6,uy=maxH+6;
+ const rx=(width-maxW-14)/2/ux,ry=(height-maxH-14)/2/uy;
+ const r=Math.min(rx*.88,ry*.88,1.16);
+ const points=[];
+ let length=0;
+ const add=(x,y)=>{
+  const p=points.at(-1);
+  if(p)length+=Math.hypot(x-p.x,y-p.y);
+  points.push({x,y,length});
+ };
+ for(let quadrant=0;quadrant<4;quadrant++){
+  const sx=quadrant===0||quadrant===3?1:-1,sy=quadrant<2?1:-1;
+  for(let k=0;k<=56;k++){
+   const theta=(quadrant+k/56)*Math.PI/2;
+   add(sx*(rx-r)+Math.cos(theta)*r,sy*(ry-r)+Math.sin(theta)*r);
+  }
+ }
+ add(points[0].x,points[0].y);
+ let i=0;
+ return Array.from({length:sampleCount+1},(_,n)=>{
+  const s=length*n/sampleCount;
+  while(i<points.length-2&&points[i+1].length<s)i++;
+  const a=points[i],b=points[i+1],p=(s-a.length)/(b.length-a.length||1);
+  return {x:(a.x+(b.x-a.x)*p)*ux,y:(a.y+(b.y-a.y)*p)*uy};
  });
- function keepWithin(n){
-  n.x=bound(n.x,n.halfW,width-n.halfW);
-  n.y=bound(n.y,n.halfH,height-n.halfH);
+}
+
+function at(table,phase){
+ const value=turn(phase)*sampleCount,index=Math.floor(value),rest=value-index;
+ const a=table[index],b=table[index+1];
+ return {x:a.x+(b.x-a.x)*rest,y:a.y+(b.y-a.y)*rest};
+}
+
+function initialOrder(nodes){
+ return [...nodes].sort((a,b)=>turn(a.angle/fullTurn)-turn(b.angle/fullTurn));
+}
+
+function pointFor(table,slot,phase,count,inset) {
+ const point=at(table,phase+slot/count-.11);
+ return {x:point.x*inset,y:point.y*inset};
+}
+
+function fits(table,nodes,inset){
+ const count=nodes.length;
+ for(let frame=0;frame<sampleCount;frame++){
+  const phase=frame/sampleCount;
+  const coords=nodes.map((node,i)=>pointFor(table,i,phase,count,node.kind==='root'?inset:1));
+  for(let i=0;i<count;i++)for(let j=i+1;j<count;j++){
+   // The six pixel margin absorbs the distance between the proof samples.
+   if(Math.abs(coords[i].x-coords[j].x)<(nodes[i].w+nodes[j].w)/2+6&&Math.abs(coords[i].y-coords[j].y)<(nodes[i].h+nodes[j].h)/2+6)return false;
+  }
  }
- // Preserve the orbit's order while keeping small-screen hit targets separated.
- // The fixed mascot is treated like a stationary obstacle, not another orbiting card.
- function separate(a,b,fixed=false){
-  const dx=a.x-b.x,dy=a.y-b.y;
-  const moveX=a.halfW+b.halfW-Math.abs(dx),moveY=a.halfH+b.halfH-Math.abs(dy);
-  if(moveX<=0||moveY<=0)return;
-  const axis=moveY<moveX*(mobile?1.35:1.03)?'y':'x';
-  const d=(axis==='x'?dx:dy)||1;
-  const shift=Math.sign(d)*(axis==='x'?moveX:moveY)*(fixed?1:.51);
-  a[axis]+=shift;
-  if(!fixed)b[axis]-=shift;
-  keepWithin(a);
-  if(!fixed)keepWithin(b);
+ return true;
+}
+
+export function fitQuestionTrack(width,minHeight,nodes){
+ const order=initialOrder(nodes);
+ const maxW=Math.max(44,...order.map(n=>n.w)),maxH=Math.max(34,...order.map(n=>n.h));
+ const inset=width<400?.988:width<650?.965:.91;
+ let height=minHeight,table;
+ // Refit only on resize or when card dimensions change. No collision detection
+ // or ad hoc position nudges happen while dragging or animating.
+ for(let step=0;step<21;step++){
+  table=roundedTrack(width,height,maxW,maxH);
+  if(fits(table,order,inset)||step===20)break;
+  height+=26;
  }
- for(let iteration=0;iteration<11;iteration++){
-  for(let i=0;i<placed.length;i++)for(let j=i+1;j<placed.length;j++)separate(placed[i],placed[j]);
-  for(const node of placed)separate(node,hub,true);
- }
- return placed;
+ return {width,height,order,table,inset};
+}
+
+export function orbitPositions(track,angle){
+ const {width,height,order,table,inset}=track;
+ const phase=angle/fullTurn, cx=width/2,cy=height/2;
+ return order.map((node,i)=>{
+  const p=pointFor(table,i,phase,order.length,node.kind==='root'?inset:1);
+  return {node,x:cx+p.x,y:cy+p.y};
+ });
 }
 
 export function orbitEdge(a,b,mode){
  const dx=b.x-a.x,dy=b.y-a.y;
- const curve=mode==='related'?.29:mode==='follow'?.12:.16;
+ const curve=mode==='related'?.24:mode==='follow'?.13:.14;
  return `M${a.x.toFixed(1)} ${a.y.toFixed(1)} Q${((a.x+b.x)/2-dy*curve).toFixed(1)} ${((a.y+b.y)/2+dx*curve).toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
 }
 
-export function spiralPath(width,height,phase){
- const dots=Array.from({length:43},(_,i)=>{
-  const t=i/42;
-  const r=.16+t*.84,angle=phase+t*4.85;
-  const x=width/2+Math.cos(angle)*width*.47*r;
-  const y=height/2+Math.sin(angle)*height*.49*r;
-  return `${x.toFixed(1)} ${y.toFixed(1)}`;
- });
- return 'M'+dots.join(' L');
+// A quiet spiral backdrop. Compute its geometry once; only its transform
+// changes as the question links move.
+export function spiralPath(phase){
+ return 'M'+Array.from({length:54},(_,i)=>{
+  const t=i/53,r=20+t*80,angle=phase+t*4.75;
+  return `${(Math.cos(angle)*r).toFixed(2)} ${(Math.sin(angle)*r).toFixed(2)}`;
+ }).join(' L');
 }

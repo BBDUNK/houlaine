@@ -50,18 +50,6 @@ main { flex: 1; padding-block: clamp(20px, 4vw, 44px) clamp(30px, 5vw, 64px); }
 }
 .masthead nav a:hover { color: var(--zhihu-hover); background: var(--surface-subtle); }
 .masthead nav a[aria-current="page"] { background: var(--zhihu-soft); color: var(--zhihu-hover); font-weight: 680; }
-.site-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 20px;
-  flex-wrap: wrap;
-  padding-block: 12px max(14px, env(safe-area-inset-bottom));
-  border-top: 1px solid var(--line-strong);
-  color: var(--ink-secondary);
-  font-size: var(--small);
-}
-.site-footer a { display: inline-flex; min-height: 44px; align-items: center; color: var(--zhihu-hover); }
 .skip { position: fixed; z-index: 40; transform: translateY(-130%); left: 12px; top: 12px; background: var(--surface); padding: 9px 14px; border-radius: var(--radius-sm); }
 .skip:focus { transform: none; }
 
