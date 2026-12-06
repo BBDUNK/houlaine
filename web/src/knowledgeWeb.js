@@ -1,4 +1,5 @@
-import {angleDelta,ellipsePositions,fitEllipticalOrbit,fullTurn,orbitEdge} from './orbitLayout.js';
+import {angleDelta,fitQuestionTrack,fullTurn,orbitEdge,orbitPositions} from './orbitLayout.js';
+import {compactQuestionMap,mobileOrbitPositions} from './compactQuestionMap.js';
 
 export function mountKnowledgeWeb(root) {
  const panel=root.querySelector('[data-question-web]');
@@ -6,10 +7,9 @@ export function mountKnowledgeWeb(root) {
  const viewport=panel.querySelector('.question-web-window');
  const world=viewport.querySelector('.question-web-world');
  const svg=panel.querySelector('svg');
- const contour=svg.querySelector('.question-orbit-line');
  const links=[...panel.querySelectorAll('[data-node]')];
  const edges=[...panel.querySelectorAll('.question-edge')].map(el=>({
-  el,from:el.dataset.from,to:el.dataset.to,
+  el,from:el.dataset.from,to:el.dataset.to,mode:el.classList.contains('question-edge--related')?'related':el.classList.contains('question-edge--follow')?'follow':'start',
  }));
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  let visible=false,hovering=false,drag=null,suppressClick=false,angle=0,clock=0,request=0,dirty=false,track=null,signature='';
@@ -32,12 +32,12 @@ export function mountKnowledgeWeb(root) {
 
  function draw(){
   if(!track)return;
-  const centers=new Map();
-  for(const {node,x,y} of ellipsePositions(track,angle)){
+  const centers=new Map([['center',{x:track.width/2,y:track.height/2}]]);
+  for(const {node,x,y} of (track.slots?mobileOrbitPositions(track,angle):orbitPositions(track,angle))){
    node.link.style.transform=`translate3d(${(x-node.w/2).toFixed(2)}px,${(y-node.h/2).toFixed(2)}px,0)`;
    centers.set(node.id,{x,y});
   }
-  for(const {el,from,to} of edges)el.setAttribute('d',orbitEdge(centers.get(from),centers.get(to),'related'));
+  for(const {el,from,to,mode} of edges)el.setAttribute('d',orbitEdge(centers.get(from),centers.get(to),mode));
   viewport.dataset.orbitAngle=angle.toFixed(4);
  }
 
@@ -50,10 +50,11 @@ export function mountKnowledgeWeb(root) {
   const compact=parseFloat(getComputedStyle(viewport).getPropertyValue("--map-compact"))===1;
   viewport.toggleAttribute('data-compact',compact);
   const cards=links.map(link=>({id:link.dataset.node,parent:link.dataset.parent,link,angle:Number(link.dataset.angle),kind:link.classList.contains('question-node--root')?'root':'leaf',w:link.offsetWidth,h:link.offsetHeight}));
-  const key=[width,viewportWidth,min,...cards.flatMap(n=>[n.w,n.h])].join('/');
+  const screenHeight=Math.round(window.innerHeight/24)*24;
+  const key=[width,viewportWidth,min,compact?screenHeight:0,...cards.flatMap(n=>[n.w,n.h])].join('/');
   if(key===signature)return;
   const bias=panning&&track?viewport.scrollLeft+priorViewportWidth/2-track.width/2:0;
-  signature=key;track=fitEllipticalOrbit(width,min,cards);priorViewportWidth=viewportWidth;
+  signature=key;track=compact?compactQuestionMap(width,viewportWidth,cards,screenHeight):fitQuestionTrack(width,min,cards);priorViewportWidth=viewportWidth;
   panning=width>viewportWidth+1;
   viewport.dataset.mapMode=panning?'pan':'orbit';
   viewport.setAttribute('aria-label',panning?'可左右滑览的知识网':'可旋转的知识网');
@@ -61,9 +62,6 @@ export function mountKnowledgeWeb(root) {
   viewport.style.height=track.height+(panning?7:0)+'px';
   if(panning)viewport.scrollLeft=(width-viewportWidth)/2+bias;
   svg.setAttribute('viewBox',`0 0 ${width} ${track.height}`);
-  for(const [name,value] of Object.entries({cx:width/2,cy:track.height/2,rx:track.rx,ry:track.ry})){
-   contour.setAttribute(name,value);
-  }
   draw();viewport.dataset.ready='true';
  }
 
@@ -72,6 +70,7 @@ export function mountKnowledgeWeb(root) {
   clearTimeout(scrollTimer);
   scrollTimer=setTimeout(()=>{scrollTimer=0;schedule();},360);
  });
+ viewport.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'){hovering=true;schedule();}});
  viewport.addEventListener('pointerleave',()=>{hovering=false;if(!drag?.active)drag=null;schedule();});
  viewport.addEventListener('pointerdown',event=>{
   if(event.button!==0||!event.isPrimary||(panning&&event.pointerType==='touch'))return;
@@ -119,8 +118,6 @@ export function mountKnowledgeWeb(root) {
   for(const edge of edges)edge.el.classList.toggle('is-connected',Boolean(id&&(edge.from===id||edge.to===id)));
  };
  for(const link of links){
-  link.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'){hovering=true;schedule();}});
-  link.addEventListener('pointerleave',()=>{hovering=false;schedule();});
   for(const event of ['pointerenter','focus'])link.addEventListener(event,()=>mark(link.dataset.node));
   for(const event of ['pointerleave','blur'])link.addEventListener(event,()=>mark(''));
  }

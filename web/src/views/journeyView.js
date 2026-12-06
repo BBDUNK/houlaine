@@ -24,7 +24,7 @@ export function journeyEntryView(catalog) {
       <p class="journey-entry-tagline">${esc(homeTagline)}</p>
       <div class="journey-home-actions">
         <a class="primary journey-entry-action" href="#/ask">浏览已收录的问题</a>
-        <a class="secondary journey-entry-action" href="#/setup">按我的经历找故事 <span aria-hidden="true">→</span></a>
+        <a class="secondary journey-entry-action" href="#/setup">了解自己可能感兴趣的问题 <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="journey-wisdom-slot" data-home-wisdom></div>
@@ -94,7 +94,7 @@ export function setupView(flight) {
       <button type="button" class="setup-mascot-help" data-action="mascot-help" aria-haspopup="dialog"><span class="setup-mascot-icon" aria-hidden="true">!</span>什么是刘看山？</button>
       <dialog class="setup-mascot-dialog" id="setup-mascot-dialog" aria-labelledby="setup-mascot-title">
         <h2 id="setup-mascot-title">什么是刘看山？</h2>
-        <p>刘看山是一只来自北极的白色小狐狸，也是知乎的吉祥物。在问乎里，它就是你的旅伴：戴上你选的帽子，背上行囊，陪你去看不同答主走过的路。</p>
+        <p>刘看山是一只来自北极的白色小狐狸，也是知乎的吉祥物。在知途里，它就是你的旅伴：戴上你选的帽子，背上行囊，陪你去看不同答主走过的路。</p>
         <form method="dialog"><button class="secondary" autofocus>知道了</button></form>
       </dialog>
     </header>

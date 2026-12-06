@@ -24,7 +24,7 @@ export function askView(state, {nav,catalog=[],supportedQuestions}={}) {
  const context=followUpTopic(catalog,state.about,state.topic);
  const topic=state.phase==='local'?state.items?.[0]:state.phase==='idle'?context:null;
  const destination=(isDemoSupported(topic)||topic?.isHot)?followUpReaderLink(topic,context?.id===topic.id?state.fromBranch:null):null;
- const caption=state.phase==='local'?'问乎已有回答':'可直接追问';
+ const caption=state.phase==='local'?'知途已有回答':'可直接追问';
  const available=(supportedQuestions??catalog).filter(isDemoSupported);
  const prioritized=supportedQuestions?available:[...starterIds.flatMap(id=>available.find(row=>row.id===id)??[]),...available];
  const starters=[...new Map(prioritized.filter(row=>row.id!==topic?.id).map(row=>[row.id,row])).values()].slice(0,6);

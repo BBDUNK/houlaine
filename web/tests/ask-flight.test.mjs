@@ -53,7 +53,7 @@ test('the Bitcoin follow-up shows just one galaxy that goes straight to answer a
  assert.doesNotMatch(page,/<textarea|查找站内回答/);
  assert.equal((page.match(/class="journey-suggestion surface compact-galaxy"/g)??[]).length,1);
  assert.match(page,/#\/answers\/hot-2112653176428152060\/discussion/);
- assert.doesNotMatch(page,/沿用上一题|data-action="ask-example"|问乎里已经有相近的问题/);
+ assert.doesNotMatch(page,/沿用上一题|data-action="ask-example"|知途里已经有相近的问题/);
  assert.match(answersView(item,'discussion',null,null,{catalog:groups}),/aria-label="答主回答"/);
  const matched=askView({...state,phase:'local',items:[item,groups[1]]},{catalog:groups});
  assert.equal((matched.match(/class="journey-suggestion surface compact-galaxy"/g)??[]).length,1);

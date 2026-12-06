@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {angleDelta,fullTurn,ellipsePositions,fitEllipticalOrbit,fitQuestionTrack,orbitEdge,orbitPositions} from '../src/orbitLayout.js';
+import {angleDelta,fullTurn,fitQuestionTrack,orbitEdge,orbitPositions} from '../src/orbitLayout.js';
 
 test('stable tracks are separated across a full revolution at every representative width',()=>{
  const widths=[[256,535,85,89,54],[326,535,85,89,49],[474,522,97,101,54],[650,445,132,136,57],[1010,445,154,152,55]];
@@ -24,18 +24,4 @@ test('stable tracks are separated across a full revolution at every representati
   assert.notEqual(orbitEdge(first[0],first[1],'follow'),orbitEdge(rotation[0],rotation[1],'follow'));
  }
  assert.ok(Math.abs(angleDelta(3,-3)-.2831853)<1e-6);
-});
-
-test('six homepage cards stay on one elliptical contour without overlapping',()=>{
- const nodes=Array.from({length:6},(_,index)=>({angle:index*.6,w:154,h:54}));
- for(const [width,height] of [[580,244],[890,360],[1010,410]]){
-  const track=fitEllipticalOrbit(width,height,nodes);
-  for(let frame=0;frame<360;frame++){
-   const positions=ellipsePositions(track,fullTurn*frame/360);
-   for(const [i,a] of positions.entries()){
-    assert.ok(Math.abs(((a.x-width/2)/track.rx)**2+((a.y-track.height/2)/track.ry)**2-1)<1e-9);
-    for(const b of positions.slice(i+1))assert.ok(Math.abs(a.x-b.x)>=154||Math.abs(a.y-b.y)>=54);
-   }
-  }
- }
 });

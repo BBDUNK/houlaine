@@ -92,33 +92,6 @@ export function orbitPositions(track,angle){
  });
 }
 
-export function fitEllipticalOrbit(width,minHeight,nodes){
- const order=initialOrder(nodes);
- const maxWidth=Math.max(44,...nodes.map(node=>node.w));
- const maxHeight=Math.max(34,...nodes.map(node=>node.h));
- const rx=Math.min(270,(width-maxWidth-18)*.41);
- const maxHeightLimit=minHeight+240;
- for(let height=minHeight;height<=maxHeightLimit;height+=12){
-  const ry=(height-maxHeight-24)*.42;
-  const track={width,height,order,rx,ry};
-  const fits=Array.from({length:180},(_,frame)=>frame*fullTurn/180).every(angle=>{
-   const positions=ellipsePositions(track,angle);
-   return positions.every((a,i)=>positions.slice(i+1).every(b=>
-    Math.abs(a.x-b.x)>=(a.node.w+b.node.w)/2+6 ||
-    Math.abs(a.y-b.y)>=(a.node.h+b.node.h)/2+6
-   ));
-  });
-  if(fits||height===maxHeightLimit)return track;
- }
-}
-
-export function ellipsePositions({width,height,order,rx,ry},angle){
- return order.map((node,index)=>{
-  const phase=angle+(index/order.length-.11)*fullTurn;
-  return {node,x:width/2+rx*Math.cos(phase),y:height/2+ry*Math.sin(phase)};
- });
-}
-
 export function orbitEdge(a,b,mode){
  const dx=b.x-a.x,dy=b.y-a.y;
  const curve=mode==='related'?.24:mode==='follow'?.11:.14;

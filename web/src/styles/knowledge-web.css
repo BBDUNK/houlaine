@@ -1,6 +1,6 @@
 .question-web{width:min(100%,1010px);min-width:0}
 .question-web-window{
- position:relative;--orbit-min-height:410px;height:var(--orbit-min-height);overflow:hidden;touch-action:pan-y pinch-zoom;
+ position:relative;--orbit-min-height:445px;height:var(--orbit-min-height);overflow:hidden;touch-action:pan-y pinch-zoom;
  cursor:grab;isolation:isolate;user-select:none;border-radius:20px;
  background:radial-gradient(ellipse at center,#ecf4ffc0,transparent 74%);
 }
@@ -9,8 +9,8 @@
 .question-web-window.is-panning,.question-web-window.is-panning *{cursor:grabbing}
 .question-web-world{width:max(100%,890px);height:100%;position:relative;overflow:hidden;text-align:left}
 .question-web-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.question-orbit-line{fill:none;stroke:#a9c3e5;stroke-width:1.35}
-.question-edge{fill:none;stroke:var(--edge,#79a3df);stroke-width:1.5;stroke-dasharray:4 5;opacity:.63}
+.question-edge{fill:none;stroke:var(--edge,#79a3df);stroke-width:1.7;opacity:.73}
+.question-edge--start{opacity:.46;stroke-width:1.45}
 .question-edge--related{stroke:#809bbf;stroke-width:1.2;stroke-dasharray:4 6;opacity:.5}
 .question-edge.is-connected{stroke-width:2.6;opacity:1}
 .question-tone--blue{--edge:#75a2e3;--node-ring:#d3e4fb;--node-fill:#f8fbff;--node-arrow:#246dcd}
@@ -36,7 +36,7 @@
  .question-node--root{width:134px;font-size:.89rem}
 }
 @media(max-width:960px){
- .question-web-window{--orbit-min-height:360px;border-radius:12px}
+ .question-web-window{--orbit-min-height:393px;border-radius:12px}
  .question-node{width:123px;font-size:.81rem;padding:6px 8px;min-height:45px;border-radius:11px;line-height:1.37}
  .question-node--root{width:130px;font-size:.86rem}
 }
@@ -57,7 +57,7 @@
 /* A true compact two-shoulder map for the phone's centered viewport. */
 @media(max-width:640px){
  .question-web-window{--map-compact:1;--orbit-min-height:244px;margin-block:1px 2px}
- .question-web-world{width:max(100%,580px)}
+ .question-web-world{width:max(100%,650px)}
  .question-web-window[data-compact] .question-node{width:111px;min-height:45px;font-size:.76rem;line-height:1.35;padding:6px 8px}
  .question-web-window[data-compact] .question-node span:nth-child(2){display:none}
  .question-web-window[data-compact] .question-node--root{width:104px;min-height:43px;font-size:.78rem}

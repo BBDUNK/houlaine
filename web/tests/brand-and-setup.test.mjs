@@ -7,21 +7,21 @@ import { shareQuestion } from '../src/share.js';
 import { fromHash } from '../src/dot-route.js';
 import { renderDot } from '../src/dot-view.js';
 
-test('the website, pilot reader and shared text use 问乎, with the choice-to-question positioning',async()=>{
- assert.equal(productName,'问乎');
- assert.equal(homeLead+homeFocus,'当初没走的路，后来怎样？');
- assert.match(homeDescription,/知乎答主.*回到岔路口.*继续追问/);
- assert.equal(homeTagline,'点星轨上的题目，直接开始。');
- assert.equal(homeFocus,'后来怎样？');
+test('the website, pilot reader and shared text use 知途, with the choice-to-question positioning',async()=>{
+ assert.equal(productName,'知途');
+ assert.equal(homeLead+homeFocus,'答案之外，还有整个世界。');
+ assert.match(homeDescription,/知乎的真实回答.*继续追问/);
+ assert.equal(homeTagline,'不断探索，在知识的宇宙中遨游');
+ assert.equal(homeFocus,'还有整个世界。');
  const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
- assert.match(html,/<title>问乎/);
+ assert.match(html,/<title>知途/);
  assert.doesNotMatch(html,/知径/);
- assert.match(renderDot(fromHash('#/network/shenzhen')),/aria-label="问乎，返回首页"/);
+ assert.match(renderDot(fromHash('#/network/shenzhen')),/aria-label="知途，返回首页"/);
  let share;
  await shareQuestion({id:'grad-four-paths',title:'大学毕业四岔口'}, {origin:'https://example.com',pathname:'/'},
    {share(v){share=v;}});
- assert.equal(share.title,'问乎');
- assert.match(share.text,/《问乎》大学毕业四岔口/);
+ assert.equal(share.title,'知途');
+ assert.match(share.text,/《知途》大学毕业四岔口/);
 });
 test('only the hat step is simplified; old small-town selections map to the broad group',()=>{
  assert.deepEqual(flightSteps[1].options.map(v=>v.label),['乡村或小城','大城市','在多地长大']);

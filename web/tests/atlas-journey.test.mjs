@@ -31,7 +31,7 @@ test('only the compact red poster action remains; download precedes restart and 
  assert.match(view,/你的探索海报/);
  assert.match(view,/本次探索走过了 <b>20<\/b> 光年/);
  assert.match(view,/已探索本期星域的 0\.5%/);
- assert.match(view,/问乎-探索海报\.png/);
+ assert.match(view,/知途-探索海报\.png/);
  assert.ok(view.indexOf('下载 PNG 海报')<view.indexOf('开始新的探索！'));
  assert.match(view,/&lt;甲&gt;/);
  assert.doesNotMatch(view,/<甲>/);

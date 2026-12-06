@@ -8,7 +8,6 @@ test('the orbit keeps its keyboard region and removes all visible controls',()=>
  const view=knowledgeWebView([],'<img alt="">');
  assert.match(view,/tabindex="0" role="region" aria-label="可旋转的知识网"/);
  assert.match(view,/<svg[^>]+aria-hidden="true" focusable="false"/);
- assert.match(view,/<ellipse class="question-orbit-line"/);
  assert.doesNotMatch(view,/data-web-center|data-web-spin|拖动旋转|<button/);
  assert.doesNotMatch(view,/人生选择|消费与生活|question-lanes|question-spiral/);
  const css=readFileSync(new URL('../src/styles/knowledge-web.css',import.meta.url),'utf8');
