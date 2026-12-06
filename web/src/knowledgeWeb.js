@@ -4,6 +4,7 @@ export function mountKnowledgeWeb(root) {
  const panel=root.querySelector('[data-question-web]');
  if(!panel)return;
  const viewport=panel.querySelector('.question-web-window');
+ const world=viewport.querySelector('.question-web-world');
  const svg=panel.querySelector('svg');
  const links=[...panel.querySelectorAll('[data-node]')];
  const edges=[...panel.querySelectorAll('.question-edge')].map(el=>({
@@ -11,7 +12,8 @@ export function mountKnowledgeWeb(root) {
  }));
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  let visible=false,hovering=false,drag=null,suppressClick=false,angle=0,clock=0,request=0,dirty=false,track=null,signature='';
- const run=()=>visible&&!document.hidden&&!reduce.matches&&!hovering&&!drag&&!viewport.contains(document.activeElement);
+ let panning=false,scrollTimer=0,priorViewportWidth=0;
+ const run=()=>visible&&!document.hidden&&!reduce.matches&&!hovering&&!drag&&!scrollTimer&&!viewport.contains(document.activeElement);
  const schedule=()=>{if(!request)request=requestAnimationFrame(frame)};
  const invalidate=()=>{dirty=true;schedule();};
 
@@ -40,25 +42,37 @@ export function mountKnowledgeWeb(root) {
 
  function measure(){
   if(!panel.isConnected){stop();return;}
-  const width=viewport.clientWidth;
+  const width=world.clientWidth;
+  const viewportWidth=viewport.clientWidth;
   const min=parseFloat(getComputedStyle(viewport).getPropertyValue('--orbit-min-height'));
   if(!width||!min)return;
   const cards=links.map(link=>({id:link.dataset.node,link,angle:Number(link.dataset.angle),kind:link.classList.contains('question-node--root')?'root':'leaf',w:link.offsetWidth,h:link.offsetHeight}));
-  const key=[width,min,...cards.flatMap(n=>[n.w,n.h])].join('/');
+  const key=[width,viewportWidth,min,...cards.flatMap(n=>[n.w,n.h])].join('/');
   if(key===signature)return;
-  signature=key;track=fitQuestionTrack(width,min,cards);
-  viewport.style.height=track.height+'px';
+  const bias=panning&&track?viewport.scrollLeft+priorViewportWidth/2-track.width/2:0;
+  signature=key;track=fitQuestionTrack(width,min,cards);priorViewportWidth=viewportWidth;
+  panning=width>viewportWidth+1;
+  viewport.dataset.mapMode=panning?'pan':'orbit';
+  viewport.setAttribute('aria-label',panning?'可左右滑览的知识网':'可旋转的知识网');
+  world.style.height=track.height+'px';
+  viewport.style.height=track.height+(panning?7:0)+'px';
+  if(panning)viewport.scrollLeft=(width-viewportWidth)/2+bias;
   svg.setAttribute('viewBox',`0 0 ${width} ${track.height}`);
   draw();viewport.dataset.ready='true';
  }
 
+ viewport.addEventListener('scroll',()=>{
+  if(!panning)return;
+  clearTimeout(scrollTimer);
+  scrollTimer=setTimeout(()=>{scrollTimer=0;schedule();},360);
+ });
  viewport.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'){hovering=true;schedule();}});
  viewport.addEventListener('pointerleave',()=>{hovering=false;if(!drag?.active)drag=null;schedule();});
  viewport.addEventListener('pointerdown',event=>{
-  if(event.button!==0||!event.isPrimary)return;
+  if(event.button!==0||!event.isPrimary||(panning&&event.pointerType==='touch'))return;
   suppressClick=false;
   const box=viewport.getBoundingClientRect();
-  drag={id:event.pointerId,startX:event.clientX,startY:event.clientY,x:event.clientX,y:event.clientY,cx:box.left+box.width/2,cy:box.top+box.height/2,active:false};
+  drag={id:event.pointerId,startX:event.clientX,startY:event.clientY,x:event.clientX,y:event.clientY,cx:box.left+box.width/2,cy:box.top+box.height/2,left:viewport.scrollLeft,active:false};
   schedule();
  });
  viewport.addEventListener('pointermove',event=>{
@@ -68,6 +82,7 @@ export function mountKnowledgeWeb(root) {
    drag.active=true;suppressClick=true;
    viewport.setPointerCapture(event.pointerId);viewport.classList.add('is-panning');
   }
+  if(panning){viewport.scrollLeft=drag.left-(event.clientX-drag.startX);return;}
   const x=event.clientX-drag.cx,y=(event.clientY-drag.cy)*.8;
   const px=drag.x-drag.cx,py=(drag.y-drag.cy)*.8;
   const delta=angleDelta(Math.atan2(py,px),Math.atan2(y,x));
@@ -86,6 +101,11 @@ export function mountKnowledgeWeb(root) {
  viewport.addEventListener('keydown',event=>{
   if(event.target!==viewport)return;
   const step={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[event.key];
+  if(panning){
+   if(event.key==='Home'){event.preventDefault();viewport.scrollLeft=(track.width-viewport.clientWidth)/2;}
+   else if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();viewport.scrollLeft+=step*Math.max(90,viewport.clientWidth*.28);}
+   return;
+  }
   if(event.key==='Home'){event.preventDefault();angle=0;invalidate();}
   else if(step){event.preventDefault();angle=(angle+step*Math.PI/15)%fullTurn;invalidate();}
  });
@@ -104,6 +124,7 @@ export function mountKnowledgeWeb(root) {
   size.disconnect();view.disconnect();life.disconnect();
   reduce.removeEventListener('change',schedule);
   document.removeEventListener('visibilitychange',schedule);
+  clearTimeout(scrollTimer);
   if(request)cancelAnimationFrame(request);
  }
  reduce.addEventListener('change',schedule);

@@ -3,19 +3,19 @@
  font-size:var(--small,.875rem);
 }
 .site-wisdom{
- box-sizing:border-box;margin:0 auto;padding:0 10px 16px;
+ box-sizing:border-box;margin:0 auto;padding:0 8px 8px;
  max-width:70ch;text-align:center;color:#687487;font-size:.78rem;line-height:1.65;overflow-wrap:anywhere;
 }
 .site-wisdom a{color:inherit;text-decoration:none}
 .site-wisdom a:hover,.site-wisdom a:focus-visible{text-decoration:underline}
 .site-footer-meta{
  border-top:1px solid var(--line-strong,#dce5f1);display:flex;align-items:center;justify-content:space-between;
- gap:4px 16px;flex-wrap:wrap;padding-block:6px max(12px,env(safe-area-inset-bottom));
+ gap:4px 16px;flex-wrap:wrap;padding-block:2px max(8px,env(safe-area-inset-bottom));
 }
 .site-footer-meta a{display:inline-flex;min-height:44px;align-items:center;color:var(--zhihu-hover,#1c62b1);text-decoration:none}
 
 /* On the home route the quote is part of the same card, not a separate panel. */
 .journey-wisdom-slot{width:min(100%,34rem);min-width:0;margin-top:5px}
 .journey-wisdom-slot .site-wisdom{padding:5px 4px 2px}
-body:has(.site-footer--home) #main{padding-bottom:16px}
-.site-footer--home .site-footer-meta{padding-block-start:6px}
+body:has(.site-footer--home) #main{padding-bottom:10px}
+

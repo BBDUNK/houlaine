@@ -24,7 +24,7 @@ a, button, summary { touch-action: manipulation; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 main:focus, [tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 .wrap { width: min(calc(100% - 2 * var(--gutter)), var(--wrap)); margin-inline: auto; }
-main { flex: 1; padding-block: clamp(20px, 4vw, 44px) clamp(30px, 5vw, 64px); }
+main { flex: 1; padding-block: clamp(14px, 2.3vw, 25px) clamp(16px, 2.5vw, 28px); }
 .loading-status { padding: 14vh 0; text-align: center; color: var(--ink-secondary); }
 
 .topbar {
@@ -34,7 +34,7 @@ main { flex: 1; padding-block: clamp(20px, 4vw, 44px) clamp(30px, 5vw, 64px); }
   background: var(--surface);
   border-bottom: 1px solid var(--line-strong);
 }
-.masthead { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 64px; }
+.masthead { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 55px; }
 .brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 750; font-size: 1.11rem; white-space: nowrap; }
 .brand img { display: block; width: 27px; height: 27px; }
 .masthead nav { display: flex; align-items: center; gap: 4px; }
@@ -157,8 +157,9 @@ dialog p, dialog textarea { margin-top: 9px; }
 dialog form { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-top: 12px; }
 @media (max-width: 550px) {
   :root { --scroll-offset: 108px; }
-  .masthead { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 0 5px; }
-  .masthead nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .masthead nav a { min-height: 42px; padding-inline: 4px; font-size: var(--small); }
+  .masthead { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; min-height: 49px; padding-block: 1px; }
+  .masthead nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .masthead nav a { min-height: 42px; padding-inline: 3px; font-size: var(--small); }
   .page-head > div { flex-basis: 100%; }
 }
+@media(max-width:296px){.masthead{grid-template-columns:minmax(0,1fr);gap:0}}

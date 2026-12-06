@@ -2,7 +2,7 @@
   display: grid;
   justify-items: center;
   gap: 12px;
-  padding: clamp(24px, 4vw, 46px) clamp(12px, 4vw, 48px) clamp(26px, 4vw, 40px);
+  padding: clamp(16px, 3.4vw, 36px) clamp(11px, 3.1vw, 40px) clamp(16px, 2.8vw, 30px);
   border-radius: var(--radius-lg);
   background: linear-gradient(var(--surface) 36%, var(--surface-blue));
   text-align: center;
@@ -21,8 +21,8 @@
   font-size: clamp(.9rem, 1.8vw, 1.07rem);
   text-wrap: balance;
 }
-.journey-entry-copy .journey-entry-tagline {
-  margin-top: 5px;
+.journey-entry .journey-entry-tagline {
+  margin-top: 2px;
   color: #466282;
   font-size: clamp(.82rem, 1.55vw, .94rem);
 }
@@ -383,3 +383,4 @@
 .journey-entry .journey-home-actions{width:min(100%,21rem);max-width:none;grid-template-columns:minmax(0,1fr);gap:.52rem}
 .journey-entry .journey-entry-action{padding-inline:8px;text-align:center}
 @media(max-width:380px){.journey-entry .journey-entry-action{font-size:.82rem}}
+@media(max-width:520px){.journey-entry{gap:8px}.journey-entry-copy p{margin-top:5px}}

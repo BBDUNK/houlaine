@@ -1,12 +1,13 @@
 .question-web{width:min(100%,1010px);min-width:0}
 .question-web-window{
- position:relative;--orbit-min-height:445px;height:var(--orbit-min-height);overflow:hidden;touch-action:none;
+ position:relative;--orbit-min-height:445px;height:var(--orbit-min-height);overflow:hidden;touch-action:pan-y pinch-zoom;
  cursor:grab;isolation:isolate;user-select:none;border-radius:20px;
  background:radial-gradient(ellipse at center,#ecf4ffc0,transparent 74%);
 }
+.question-web-window[data-map-mode="pan"]{overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y pinch-zoom;scrollbar-width:thin;scrollbar-color:#a9c2e6 transparent;overscroll-behavior-x:contain}
 .question-web-window:focus-visible{outline:2px solid var(--zhihu);outline-offset:2px}
 .question-web-window.is-panning,.question-web-window.is-panning *{cursor:grabbing}
-.question-web-world{width:100%;height:100%;position:relative;overflow:hidden;text-align:left}
+.question-web-world{width:max(100%,890px);height:100%;position:relative;overflow:hidden;text-align:left}
 .question-web-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .question-edge{fill:none;stroke:var(--edge,#79a3df);stroke-width:1.7;opacity:.73}
 .question-edge--start{opacity:.46;stroke-width:1.45}
@@ -28,24 +29,19 @@
 .question-node--root{width:152px;background:#fff;font-size:.97rem;font-weight:750;border-width:1.3px}
 .question-node span:nth-child(2){color:var(--node-arrow);font-size:1.2em;flex:none}
 .question-node:hover,.question-node:focus-visible{border-color:var(--edge);outline:0;box-shadow:0 0 0 2px var(--edge),0 6px 18px #28528f22}
-/* Size the labels for the usable track, including foldable cover displays. */
+/* Narrow windows scroll across a wider canvas instead of distorting the map. */
 .question-web-window:not([data-ready]) .question-web-world{visibility:hidden}
 @media(max-width:1030px){
- .question-node{width:132px;font-size:.83rem;padding:7px 9px}
- .question-node--root{width:136px;font-size:.89rem}
+ .question-node{width:131px;font-size:.83rem;padding:7px 9px}
+ .question-node--root{width:134px;font-size:.89rem}
 }
-@media(max-width:750px){
- .question-web-window{--orbit-min-height:522px;border-radius:12px}
- .question-node{width:97px;font-size:.77rem;padding:5px 6px;min-height:45px;border-radius:11px;line-height:1.32}
- .question-node--root{width:101px;font-size:.82rem}
- .question-node span:nth-child(2){display:none}
- .question-web-kanshan .voyager{--voyager-size:clamp(112px,34vw,208px)}
+@media(max-width:960px){
+ .question-web-window{--orbit-min-height:393px;border-radius:12px}
+ .question-node{width:123px;font-size:.81rem;padding:6px 8px;min-height:45px;border-radius:11px;line-height:1.37}
+ .question-node--root{width:130px;font-size:.86rem}
 }
-@media(max-width:435px){
- .question-web-window{--orbit-min-height:535px}
- .question-node{width:85px;font-size:.72rem}
- .question-node--root{width:89px;font-size:.76rem}
- .question-web-kanshan .voyager{--voyager-size:clamp(104px,30vw,134px)}
+@media(max-width:520px){
+ .question-web-window{--orbit-min-height:371px}
 }
 @media(prefers-reduced-motion:no-preference){
  .question-edge--start{animation:map-edge-appear .72s ease-out backwards}
@@ -53,15 +49,7 @@
  .question-edge--related{animation:map-edge-appear .65s ease-out .83s backwards}
 }
 @keyframes map-edge-appear{from{opacity:0}}
-/* On touch screens, horizontal swipes turn the orbit; vertical swipes still
-   scroll the surrounding page, and pinch zoom remains available. */
-@media(pointer:coarse){.question-web-window{touch-action:pan-y pinch-zoom}}
-
 .question-node--root{font-weight:800}
 .question-web-kanshan .voyager{--voyager-size:clamp(170px,19vw,222px)}
-@media(max-width:920px) and (min-width:751px){
- .question-node{width:114px}
- .question-node--root{width:120px}
-}
-@media(max-width:750px){.question-web-kanshan .voyager{--voyager-size:clamp(108px,26vw,172px)}}
-@media(max-width:435px){.question-web-kanshan .voyager{--voyager-size:clamp(104px,29vw,126px)}}
+.question-web-window[data-map-mode="pan"] .voyager{--voyager-size:154px}
+@media(max-width:520px){.question-web-window[data-map-mode="pan"] .voyager{--voyager-size:138px}}

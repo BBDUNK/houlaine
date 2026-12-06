@@ -18,9 +18,9 @@ export function journeyEntryView(catalog) {
     <header class="journey-entry-copy">
       <h1 id="journey-entry-title">${esc(homeLead)}<span>${esc(homeFocus)}</span></h1>
       <p>${esc(homeDescription)}</p>
-      <p class="journey-entry-tagline">${esc(homeTagline)}</p>
     </header>
     ${knowledgeWebView(catalog,companionFigure({},'home'))}
+    <p class="journey-entry-tagline">${esc(homeTagline)}</p>
     <div class="journey-home-actions">
       <a class="primary journey-entry-action" href="#/ask">我有想问的具体问题</a>
       <a class="secondary journey-entry-action" href="#/setup">了解自己可能感兴趣的问题 <span aria-hidden="true">→</span></a>

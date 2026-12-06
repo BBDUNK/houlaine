@@ -28,7 +28,7 @@ test('expanded answers and legacy short guidance keep the verified source',()=>{
  const short={...original,summary:'旧素材只有一句导读。'};
  const legacy={...item,branches:[{...branch,answers:[short]}]};
  assert.match(answersView(legacy,branch.id,short.url.split('/').at(-1)),/编辑阅读提示/);
- assert.equal(demoVersionLabel,'测试版 1.6.4');
+ assert.equal(demoVersionLabel,'测试版 1.6.5');
 });
 test('source-backed archive adds distinct families and labeled readable guide content',()=>{
  assert.equal(archive.length,76);
