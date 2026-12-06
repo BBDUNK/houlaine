@@ -68,6 +68,7 @@ function validateCollections(data, questions) {
   const coverage = new Set(makeCatalog(questions.map(q => ({ ...q, branches: q.routes })), [])
     .flatMap(question => question.topics));
   const urls = new Set();
+  const originalUrls = new Set();
   let branchCount = 0;
   ids(collections, 'answer-collections');
   if (data?.version !== 1) errors.push('answer-collections 版本不受支持');
@@ -90,9 +91,14 @@ function validateCollections(data, questions) {
       if (branch?.topics !== undefined && (!Array.isArray(branch.topics) || branch.topics.some(topic => !topics.includes(topic)))) {
         errors.push(path + ' 分支标签须来自主题问卷标签');
       }
+      const answerIds = new Set();
       for (const answer of list(branch?.answers, path + '/answers')) {
         required(answer, ['title', 'author', 'summary', 'url'], path);
         if (answer?.gender && !Object.hasOwn(genders, answer.gender)) errors.push(path + ' 性别标注无效');
+        if (answer?.sourceKind !== undefined && answer.sourceKind !== 'comment') errors.push(path + ' 回答来源类型无效');
+        if ((answer?.id !== undefined || answer?.sourceKind === 'comment') && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(answer?.id ?? '')) {
+          errors.push(path + ' 回答需要有效的独立 ID');
+        }
         try {
           const source = new URL(answer?.url);
           const pattern = source.host === 'www.zhihu.com' ? /^\/question\/\d+\/answer\/\d+\/?$/ :
@@ -101,7 +107,13 @@ function validateCollections(data, questions) {
             throw new Error('不是知乎原答或专栏链接');
           }
           const canonical = source.origin + source.pathname.replace(/\/$/, '');
-          if (urls.has(canonical)) errors.push(path + ' 出处重复：' + canonical);
+          const id = answer.id ?? canonical.split('/').at(-1);
+          if (answerIds.has(id)) errors.push(path + ' 回答 ID 重复：' + id);
+          answerIds.add(id);
+          if (answer.sourceKind !== 'comment') {
+            if (originalUrls.has(canonical)) errors.push(path + ' 出处重复：' + canonical);
+            originalUrls.add(canonical);
+          }
           urls.add(canonical);
         } catch { errors.push(path + ' 需要可定位的知乎原答或专栏链接'); }
       }

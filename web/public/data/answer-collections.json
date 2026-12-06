@@ -506,6 +506,14 @@
               "author": "Burning",
               "summary": "作者写下待业数月再拿到录用通知的过程，以及对原岗位压力的反思。",
               "url": "https://www.zhihu.com/question/64272299/answer/2043913561555175326?utm_medium=openapi_platform&utm_source=b38f6831b176"
+            },
+            {
+              "id": "comment-it-training",
+              "title": "从程序员转去做 IT 培训，市场变了以后",
+              "author": "评论区亲历",
+              "summary": "这位读者在 35 岁前从开发转去做 IT 培训，原本以为可以避开程序员的年龄压力。后来培训行情转差，在家待了大半年，发评论时说刚找到新的方向。新方向和是否重新就业都未披露。",
+              "url": "https://zhuanlan.zhihu.com/p/1974879389054435460",
+              "sourceKind": "comment"
             }
           ],
           "topics": [
@@ -629,6 +637,21 @@
               "author": "奔跑的花儿",
               "summary": "作者回顾边工作边照顾孩子、备考多年后转向家乡岗位，以及回乡后对孩子教育的顾虑。",
               "url": "https://zhuanlan.zhihu.com/p/605568297?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "gender": "woman"
+            },
+            {
+              "title": "离开北京后，基层事业编的第三年",
+              "author": "佩里朴",
+              "summary": "佩里朴离开北京后到市里的基层事业单位工作。起初频繁加班，副业也停了，一度动过辞职的念头。三年后的更新里，她说情况有所好转，也在当地买了小房子。收入仍有限，但她感到了以往没有的安定。",
+              "url": "https://zhuanlan.zhihu.com/p/87476878"
+            },
+            {
+              "id": "comment-planning-return",
+              "title": "从深圳到杭州，后来做了回四线老家的决定",
+              "author": "评论区亲历",
+              "summary": "这位读者从实习起在深圳工作约四年，觉得离家太远，又去了杭州。大城市给了她工作机会和独处的自由，但房租和生活成本压缩了储蓄，下班后也缺少陪伴。和家人朋友商量后，她决定离职回乡。评论写于最后一个工作日前，回乡后的生活未披露。",
+              "url": "https://zhuanlan.zhihu.com/p/87476878",
+              "sourceKind": "comment",
               "gender": "woman"
             }
           ],
@@ -774,6 +797,15 @@
               "summary": "作者自述做过广告和销售，辞职后负责三餐和接送，同时面对熟人眼光。",
               "url": "https://zhuanlan.zhihu.com/p/2026977951846081914?utm_medium=openapi_platform&utm_source=b38f6831b176",
               "gender": "man"
+            },
+            {
+              "id": "comment-back-to-work",
+              "title": "从上班到全职带两个孩子，再准备回职场",
+              "author": "评论区亲历",
+              "summary": "这位读者离开职场后全职照顾两个孩子，由自己的母亲帮忙，丈夫承担家庭收入。孩子满三岁、快上幼儿园时，她开始准备回到职场，并考虑如何兼顾照护。发评论时仍在准备，是否重新入职未披露。",
+              "url": "https://www.zhihu.com/question/1924575764847784122/answer/2021907110359778949",
+              "sourceKind": "comment",
+              "gender": "woman"
             }
           ]
         },
@@ -908,6 +940,29 @@
               "summary": "作者回看项目交付和裁员后的面试，记录年长后继续在软件行业求职面临的变化。",
               "url": "https://zhuanlan.zhihu.com/p/2074259778646365812?utm_medium=openapi_platform&utm_source=b38f6831b176"
             }
+          ]
+        },
+        {
+          "id": "job-search-after-layoff",
+          "name": "被裁后重新找机会",
+          "answers": [
+            {
+              "title": "快 40 岁时被裁，五个半月后拿到外企录用通知",
+              "author": "Sean Ye",
+              "summary": "Sean Ye 在 39 岁零 11 个月时被裁，一边照顾孩子一边重新找工作，面临猎头对年龄的直接质疑。五个半月后，他拿到一家外企的录用通知。",
+              "url": "https://www.zhihu.com/question/616762792/answer/3171686572"
+            },
+            {
+              "id": "comment-friends-job-leads",
+              "title": "告诉朋友自己失业后，得到了新的求职线索",
+              "author": "评论区亲历",
+              "summary": "这位读者以前习惯把不顺心的事藏起来。后来一次失业，这位读者向朋友说自己想试点新东西，朋友推荐了多个渠道。已知的结果是得到了线索，是否拿到录用通知未披露。",
+              "url": "https://www.zhihu.com/question/616762792/answer/3171686572",
+              "sourceKind": "comment"
+            }
+          ],
+          "topics": [
+            "work"
           ]
         }
       ]

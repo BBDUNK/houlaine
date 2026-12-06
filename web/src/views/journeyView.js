@@ -4,6 +4,7 @@ import { esc } from './common.js';
 import { companionFigure, wearable } from './companionView.js';
 import { networkEntry } from '../network.js';
 import { galaxyIcon } from './networkView.js';
+import { storyContinuation } from '../continuations.js';
 
 const featuredTopics = [
   ['study-domestic-vs-abroad', '在国内读研，还是出国读研？'],
@@ -88,11 +89,29 @@ export function journeyView(flight, catalog, resume) {
         <button type="button" class="secondary" data-action="journey-edit">${Object.keys(flight.selections).length ? '调整刘看山搭配' : '搭配刘看山'}</button>
       </div>
     </header>
-    <a class="journey-suggestion surface network-feature" href="${networkEntry}">${galaxyIcon('blue')}<span>在深圳工作多年，留下还是回老家？</span></a>
     ${resume ? `<a class="resume-card surface" href="${esc(resume.href)}"><span><b>继续上次阅读</b><small>${esc(resume.label)}</small></span><span aria-hidden="true">→</span></a>` : ''}
     ${journeySuggestions(flight, catalog)}
     ${flight.note ? `<details class="saved-flight-note surface"><summary>上次留下的笔记</summary><p>${esc(flight.note)}</p></details>` : ''}
   </div>`;
+}
+
+export function continuationView(flight, catalog, id, person) {
+  const analysis = storyContinuation(catalog, id, person, flight.stops);
+  return `<section class="journey-suggestions story-continuation" aria-labelledby="story-continuation-title">
+    <h2 id="story-continuation-title">沿这段经历，接着看</h2>
+    ${analysis ? `<div class="continuation-context surface">
+      <p class="eyebrow">AI 整理 · 答主写到的最后处境</p>
+      <p>${esc(analysis.outcome)}</p>
+      <ul aria-label="经历关键词">${analysis.keywords.map(keyword => `<li>${esc(keyword)}</li>`).join('')}</ul>
+    </div>` : ''}
+    ${analysis?.next.length ? `<p class="continuation-note">接下来读到的是其他知乎作者在类似处境中的经历。</p>
+      <ul>${analysis.next.map(({item, href, label, question, reason}, index) => {
+        const tone = tones[index % tones.length];
+        return `<li><a class="journey-suggestion surface continuation-option" href="${esc(href)}" data-journey-stop="${esc(item.id)}" data-tone="${tone}">${galaxyIcon(tone)}
+          <span><small>${esc(label)}</small><strong>${esc(question)}</strong><span>${esc(reason)}</span></span>
+        </a></li>`;
+      }).join('')}</ul>` : `<p class="continuation-note">${analysis?.next ? '这段经历已有的后续都在你的航线上。' : '这篇经历暂时没有核对过的下一站。'} <a class="back" href="#/plaza">浏览其他问题 →</a></p>`}
+  </section>`;
 }
 
 export function setupView(flight, resume) {

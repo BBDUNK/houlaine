@@ -17,18 +17,14 @@ export function choiceView(q, { featured = false, verified = false } = {}) {
         </div>` : ''}
       </div>
     </header>
-    <div class="choice-board star-field" data-flight-map="choice-${esc(q.id)}">
-      <canvas class="course-canvas" data-course-lines aria-hidden="true"></canvas>
-      <div class="atlas-fork course-layer"><span class="course-origin" data-course-origin aria-hidden="true"></span><span>路口</span></div>
-      <div class="choice-grid course-layer" data-count="${Math.min(count, 4)}">${q.routes.map((route, i) => {
-      const people = route.narrators.map(person => esc(person.author)).join('、');
-      return `<article class="choice-card surface lane-${i % 4}">
-        <span class="choice-planet course-tone-${i % 4}" data-course="${esc(route.id)}" data-course-active>${planetVisual(planetFor(q, route), { size: 'card' })}</span>
-        <h2>${esc(route.name)}</h2>
-        <p>${route.narrators.length} 位答主 · ${people}</p>
-        <button type="button" class="secondary" data-action="choose" data-route="${esc(route.id)}" aria-label="读「${esc(route.name)}」的故事">读这条路的故事 <span aria-hidden="true">→</span></button>
-      </article>`;
-    }).join('')}</div></div>
+    <section class="journey-suggestions choice-options" aria-labelledby="choice-options-title">
+      <h2 id="choice-options-title">选择一条路</h2>
+      <ul>${q.routes.map(route => `<li>
+        <button type="button" class="journey-suggestion surface" data-action="choose" data-route="${esc(route.id)}">
+          ${planetVisual(planetFor(q, route), { size: 'chip' })}<span>${esc(route.name)}</span>
+        </button>
+      </li>`).join('')}</ul>
+    </section>
     ${verified ? `<div class="button-row entry-links"><button type="button" class="primary" data-action="custom-compare">${label} →</button></div>` : ''}
   </div>`;
 }

@@ -144,7 +144,7 @@
 
 .custom-page, .choice-page, .audit-page, .custom-result-bar { max-width: 940px; margin-inline: auto; }
 .custom-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr); gap: 12px; align-items: start; }
-.custom-panel, .custom-sample, .choice-card, .audit-sheet, .audit-method { padding: clamp(15px, 3vw, 27px); }
+.custom-panel, .custom-sample, .audit-sheet, .audit-method { padding: clamp(15px, 3vw, 27px); }
 .custom-panel .filter-note { margin-block: 6px 12px; }
 .custom-panel textarea { min-height: 122px; }
 .example-pills { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 17px; }
@@ -158,12 +158,6 @@
 .custom-companion .voyager { --voyager-size: 111px; }
 .custom-sample p { color: var(--ink-secondary); }
 .custom-result-bar { display: flex; align-items: center; justify-content: space-between; gap: 2px 10px; flex-wrap: wrap; margin-bottom: 8px; color: var(--ink-secondary); }
-.choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.choice-grid[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.choice-grid[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.choice-card { border-top: 3px solid var(--lane-line); background: linear-gradient(var(--lane-bg), var(--surface) 76%); }
-.choice-card h2 { margin: 4px 0; color: #000; }
-.choice-card p { margin-bottom: 9px; color: var(--ink-secondary); overflow-wrap: anywhere; }
 .audit-identity { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .audit-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding-top: 14px; }
 .audit-source p { margin-top: 5px; color: var(--ink-secondary); }
@@ -196,7 +190,6 @@
   .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
-  .choice-grid[data-count="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 660px) {
   .plaza-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -224,7 +217,7 @@
   .galaxy-planet-meta { text-align: left; background: transparent; padding: 0; }
 }
 @media (max-width: 490px) {
-  .topic-grid, .choice-grid, .choice-grid[data-count="3"], .choice-grid[data-count="4"] { grid-template-columns: minmax(0, 1fr); }
+  .topic-grid { grid-template-columns: minmax(0, 1fr); }
   .plaza-filters { gap: 7px; }
   .plaza-filters select { padding-inline: 4px; font-size: var(--small); }
   .topic-card h3 { font-size: var(--subhead); }

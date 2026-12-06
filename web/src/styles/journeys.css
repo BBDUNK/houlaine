@@ -29,19 +29,8 @@
 .reader-layout { display: grid; grid-template-columns: minmax(210px, .85fr) minmax(0, 2.05fr); gap: 14px; align-items: start; }
 .reader-aside { display: grid; gap: 11px; }
 .reader-aside .planet-scene { border-radius: var(--radius-md); }
-.reader-path { padding: 13px; }
-.reader-path h2 { font-size: var(--small); color: var(--ink-secondary); }
-.reader-path ol { list-style: none; position: relative; padding: 4px 0 0; }
-.reader-path button {
-  position: relative; width: 100%; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 7px;
-  border: 0; background: transparent; text-align: start; color: var(--ink-secondary); border-radius: 8px;
-}
-.reader-path button:disabled { color: var(--muted); }
-.reader-path button[aria-current], .reader-path button:hover:not(:disabled) { background: var(--surface-blue); color: var(--zhihu-hover); }
-.reader-path button[aria-current] { font-weight: 760; }
 .reading-inner { padding: clamp(17px, 4vw, 37px); }
 .reader-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; color: var(--ink-secondary); font-size: var(--small); }
-.reader-meta span { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .scene-stage h1 { margin: 6px 0 15px; font-size: clamp(1.62rem, 4vw, 2.35rem); }
 .story-text { max-width: 38em; color: var(--ink-body); font-size: var(--reading); line-height: 1.87; overflow-wrap: anywhere; }
 .story-text + .story-text { margin-top: 1em; }
@@ -50,7 +39,6 @@
 .reader-evidence details[open] { flex-basis: 100%; }
 .reader-evidence summary { font-size: var(--small); }
 .reader-evidence blockquote, .afterword blockquote { padding: 9px 12px; border-inline-start: 2px solid var(--zhihu-border); background: var(--surface-subtle); overflow-wrap: anywhere; }
-.reader-controls { justify-content: flex-end; border-top: 1px solid var(--line); margin-top: 8px; padding-top: 12px; }
 .reader-tools { display: flex; align-items: start; flex-wrap: wrap; gap: 0 13px; padding: 4px clamp(17px, 4vw, 37px); background: var(--surface-subtle); border-radius: 0 0 var(--radius-md) var(--radius-md); font-size: var(--small); }
 .reader-tools details[open], .reader-tools > p { flex-basis: 100%; }
 .reader-tools details .secondary { padding: 6px 9px; }
@@ -66,11 +54,6 @@
 @media (max-width: 720px) {
   .reader-layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .reader-aside { gap: 5px; }
-  .reader-path { padding: 0 6px; }
-  .reader-path h2 { display: none; }
-  .reader-path ol { display: flex; padding: 0; gap: 3px; }
-  .reader-path li { flex: 1 1 0; min-width: 0; }
-  .reader-path button { text-align: center; justify-content: center; font-size: var(--caption); padding-inline: 2px; }
   .reader-aside .planet-scene { min-height: 112px; padding-block: 0; }
   .reader-aside .planet-scene-art { height: 110px; }
   .reader-aside .planet-globe--scene { --planet-size: 110px; }

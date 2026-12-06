@@ -40,7 +40,7 @@ export function advance(question, state, action, value) {
     const match = route.narrators[narratorIndex].scenes.findIndex(item => item.stage === scene.stage);
     return { ...state, narratorIndex, sceneIndex: Math.max(0, match) };
   }
-  if (action === 'next-story' && atEnd && state.narratorIndex + 1 < route.narrators.length) {
+  if (action === 'next-story' && state.narratorIndex + 1 < route.narrators.length) {
     return { ...state, narratorIndex: state.narratorIndex + 1, sceneIndex: 0 };
   }
   if (action === 'previous-narrator' && state.narratorIndex > 0) {

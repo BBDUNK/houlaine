@@ -11,7 +11,7 @@ import { copyInvitation, shareQuestion } from './share.js';
 import { generateWorldline, generationAvailable } from './api.js';
 import { plazaResults, plazaView } from './views/plazaView.js';
 import { answersView } from './views/discoveryCards.js';
-import { companionView, journeyEntryView, journeyMapView, journeySuggestions, journeyTone, journeyView, setupView } from './views/journeyView.js';
+import { companionView, continuationView, journeyEntryView, journeyMapView, journeySuggestions, journeyTone, journeyView, setupView } from './views/journeyView.js';
 import { orbitView } from './views/orbitView.js';
 import { categories, formats, genders, makeCatalog, threadModes } from './discovery.js';
 import { flightSteps, loadFlight, pilotId, randomFlightSelections, saveFlight } from './flight.js';
@@ -43,6 +43,7 @@ let comparisonReturn;
 let plazaReturn = '#/plaza';
 let availabilityCheck;
 let mapLocation;
+let readerEndObserver;
 const emptyFilters = { query: '', category: '', threads: '', format: '', gender: '' };
 let filters = { ...emptyFilters };
 const locationKey = () => location.hash + '\n' + JSON.stringify(history.state?.houlaineReading ?? null);
@@ -103,15 +104,15 @@ function recordJourneyStop(topic) {
   const existing = flight.stops.find(visit => visit.href === href);
   let title = topic.title;
   if (page === 'question' && state.routeId) {
-    const { route, scene } = reading(question, state);
-    title = `${route.name} · ${scene.timeLabel}`;
+    const { route, narrator } = reading(question, state);
+    title = `${route.name} · ${narrator.author}`;
   }
   if (page === 'compare') title = `对照 · ${main.querySelector('.phase-section h2')?.textContent.trim() ?? topic.title}`;
   if (page === 'orbit') {
     const selected = personId ? main.querySelector('#landing-panel h2') : main.querySelector('.galaxy-option[aria-current]');
     title = selected ? `${personId ? '星球' : '星系'} · ${selected.textContent.trim()}` : '答主星系图';
   }
-  if (page === 'answers') title = `知乎原答 · ${main.querySelector('.answer-body h2')?.textContent.trim() ?? topic.title}`;
+  if (page === 'answers') title = `知乎经历 · ${main.querySelector('.answer-body h2')?.textContent.trim() ?? topic.title}`;
   if (existing?.title === title) return existing;
   if (existing) {
     existing.title = title;
@@ -152,7 +153,7 @@ function draw(moveFocus = true, fromPortrait) {
   }
   if (page === 'plaza') main.innerHTML = plazaView(catalog, filters);
   if (page === 'answers') {
-    main.innerHTML = answersView(collection, branch, personId, answerGender, { ...orbitReading, flight });
+    main.innerHTML = answersView(collection, branch, personId, answerGender, { ...orbitReading, flight, catalog });
     title = collection.title;
   }
   if (page === 'orbit') {
@@ -177,16 +178,19 @@ function draw(moveFocus = true, fromPortrait) {
   }
   if (page === 'question') {
     const isPilot = question.id === pilotId;
-    if (state.routeId) rememberReading(isPilot);
-    main.innerHTML = state.routeId ? worldlineView(question, state, undefined, { ...orbitReading, flight, journal: isPilot, comparisonReturn, journey: true })
+    if (state.routeId) rememberReading();
+    main.innerHTML = state.routeId ? worldlineView(question, state, { ...orbitReading, flight, journal: isPilot, comparisonReturn, journey: true })
       : choiceView(question, { featured: true });
     title = question.title;
   }
   const stop = networkStop ?? (topic && recordJourneyStop(topic));
   if (topic) {
-    const lastScene = page === 'question' && state.routeId && state.sceneIndex === reading(question, state).narrator.scenes.length - 1;
+    const readingStory = page === 'question' && state.routeId;
     const later = page === 'compare' && main.querySelector('.phase-section[data-outcome="true"]');
-    if (lastScene || later || (page === 'answers' && personId)) {
+    if (readingStory) {
+      const { narrator } = reading(question, state);
+      main.insertAdjacentHTML('beforeend', continuationView(flight, catalog, question.id, narrator.id));
+    } else if (later) {
       main.insertAdjacentHTML('beforeend', journeySuggestions(flight, catalog, stop.id));
     }
   }
@@ -198,7 +202,7 @@ function draw(moveFocus = true, fromPortrait) {
       const partial = custom.result.incomplete ? ' · 另一条线暂缺合适来源' : '';
       const verified = custom.result.replay || (custom.result.mode === 'zhida' && !custom.result.incomplete);
       const view = custom.comparing ? comparisonView(question, custom.people, { custom: true })
-        : state.routeId ? worldlineView(question, state, undefined, { ...orbitReading, flight, customCompare: verified })
+        : state.routeId ? worldlineView(question, state, { ...orbitReading, flight, customCompare: verified })
           : choiceView(question, { verified });
       main.innerHTML = `<div class="custom-result-bar"><p>${esc(mode + partial)}</p>
         <button class="text-button" data-action="new-question">再问一个问题</button></div>` +
@@ -218,6 +222,7 @@ function draw(moveFocus = true, fromPortrait) {
   for (const link of main.querySelectorAll('[data-return-plaza]')) link.setAttribute('href', plazaReturn);
   renderFlightMaps(main);
   drawJourneyMap(stop, page === 'recommendations' ? fromPortrait : null);
+  observeStoryEnd();
   if (moveFocus && page !== 'setup' && page !== 'recommendations') main.firstElementChild?.classList.add('course-arrival');
   if (moveFocus) { main.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'instant' }); }
   delete orbitReading.previous;
@@ -230,23 +235,37 @@ function resumableReading() {
   const savedQuestion = questions.find(item => item.id === saved?.questionId);
   if (!savedQuestion) return null;
   const { route, narrator, scene } = reading(savedQuestion, saved);
-  return scene ? { href: readingLink(savedQuestion, route, narrator, scene), label: narrator.author + '的星球 · ' + scene.stage } : null;
+  return scene ? { href: readingLink(savedQuestion, route, narrator, scene), label: narrator.author + '的星球 · ' + route.name } : null;
 }
 
-function rememberReading(isPilot) {
+function rememberReading() {
   if (flight.lastReading === state) return;
   flight.lastReading = state;
-  const { route, narrator } = reading(question, state);
-  if (isPilot && state.sceneIndex === narrator.scenes.length - 1 && !flight.completed.includes(route.id)) flight.completed.push(route.id);
   saveFlight(flight);
 }
 
-function setReadingHistory(next, push = false, keepStop = false) {
+function observeStoryEnd() {
+  readerEndObserver?.disconnect();
+  const form = main.querySelector('#flight-note-form');
+  const end = main.querySelector('.reader-evidence');
+  const route = state?.routeId;
+  if (!form || !end || flight.completed.includes(route)) return;
+  readerEndObserver = new IntersectionObserver(entries => {
+    if (!end.isConnected || !entries.some(entry => entry.isIntersecting)) return;
+    readerEndObserver.disconnect();
+    flight.completed.push(route);
+    saveFlight(flight);
+    if (flight.completed.length === 2) {
+      form.closest('.afterword').hidden = false;
+    }
+  });
+  readerEndObserver.observe(end);
+}
+
+function setReadingHistory(next, push = false) {
   const { route, narrator, scene } = reading(question, next);
   const url = page === 'question' && scene ? readingLink(question, route, narrator, scene) : '';
-  const saved = { houlaineReading: next };
-  if (keepStop && page === 'question') saved.journeyStopHref = history.state?.journeyStopHref ?? location.hash;
-  history[push ? 'pushState' : 'replaceState'](saved, '', url);
+  history[push ? 'pushState' : 'replaceState']({ houlaineReading: next }, '', url);
 }
 
 function navigate(moveFocus, saved) {
@@ -643,10 +662,8 @@ async function onAction(event) {
   const leap = state.routeId && (updated.routeId !== state.routeId || updated.narratorIndex !== state.narratorIndex);
   if (leap) {
     const destination = reading(question, updated);
-    const aligned = destination.scene.stage === reading(question, state).scene.stage;
-    const landing = `已在${destination.narrator.author}的星球着陆 · ${destination.scene.stage}`;
     orbitReading = { back: state, travel: 'jump', previous: state,
-      message: aligned || action === 'cross' || action === 'next-story' ? landing : landing + '，这位答主未讲到之前的阶段' };
+      message: `已在${destination.narrator.author}的星球着陆` };
   } else {
     orbitReading = { back: orbitReading.back, previous: state };
   }
@@ -655,10 +672,10 @@ async function onAction(event) {
     orbitReading.travel = 'landing';
     setReadingHistory(updated, true);
   } else if (updated.routeId) {
-    setReadingHistory(updated, false, action === 'next' || action === 'previous');
+    setReadingHistory(updated);
   }
   state = updated;
-  if (leap || ['jump', 'next', 'previous'].includes(action)) {
+  if (leap) {
     drawReadingArrival();
     return;
   }
@@ -669,7 +686,7 @@ function drawReadingArrival() {
   draw(false);
   const heading = main.querySelector('.scene-stage h1');
   heading?.focus({ preventScroll: true });
-  main.querySelector('.planet-scene')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  heading?.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
 
 function rememberComparisonStage(index) {
@@ -709,26 +726,6 @@ function onKeydown(event) {
       draw(false);
     }
     return;
-  }
-  if (!state?.routeId || (custom.comparing && page === 'custom')) return;
-  if (event.key === 'ArrowRight') {
-    const updated = advance(question, state, 'next');
-    if (updated !== state) {
-      event.preventDefault();
-      orbitReading = { back: orbitReading.back, previous: state };
-      setReadingHistory(updated, false, true);
-      state = updated;
-      drawReadingArrival();
-    }
-  } else if (event.key === 'ArrowLeft') {
-    const updated = advance(question, state, 'previous');
-    if (updated !== state) {
-      event.preventDefault();
-      orbitReading = { back: orbitReading.back, previous: state };
-      setReadingHistory(updated, false, true);
-      state = updated;
-      drawReadingArrival();
-    }
   }
 }
 

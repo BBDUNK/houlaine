@@ -36,6 +36,7 @@ export function orbitView(item, { branchId, personId, gender, flight, paused, tr
   const planets = galaxy ? galaxyPlanets(galaxy, filter) : [];
   const selected = planets.find(member => member.id === personId) ?? planets[0];
   const person = selected?.person;
+  const comment = person?.sourceKind === 'comment';
   const comparison = new URLSearchParams(comparePeople);
   if (galaxy) comparison.set('_route', galaxy.id);
   if (personId && person) comparison.set(galaxy.id, person.id);
@@ -106,12 +107,12 @@ export function orbitView(item, { branchId, personId, gender, flight, paused, tr
       </section>
       <section id="landing-panel" class="landing-panel surface" aria-label="当前选中的星球">
         <div aria-live="polite" aria-atomic="true">
-          <p class="eyebrow">${esc(galaxy.name)} · ${isStory ? `${person.scenes.length} 幕真实亲历` : esc(person.author) + ' · 知乎原答'}</p>
+          <p class="eyebrow">${esc(galaxy.name)} · ${isStory ? `${person.scenes.length} 幕真实亲历` : esc(person.author)}</p>
           <h2>${esc(selected.title)}</h2>
           ${isStory && person.badge ? `<p class="landing-badge">${esc(person.badge)}</p>` : ''}
           <p class="landing-preview">${esc(isStory ? person.scenes[0].text.split(/\n\s*\n/)[0] : person.summary)}</p>
         </div>
-        <a class="primary landing-primary" href="${esc(entry)}">${isStory ? '着陆星球，开始阅读' : '着陆星球，查看原答'} <span aria-hidden="true">→</span></a>
+        <a class="primary landing-primary" href="${esc(entry)}">${comment ? '着陆星球，读评论亲历' : '着陆星球，开始阅读'} <span aria-hidden="true">→</span></a>
       </section>
     </div>` : `<div class="empty surface"><h2>这个筛选暂无符合的答主</h2><a class="secondary" href="${esc(orbitLink(item))}">查看全部星球</a></div>`}
   </div>`;
