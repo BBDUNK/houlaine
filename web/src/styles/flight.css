@@ -21,6 +21,11 @@
   font-size: clamp(.9rem, 1.8vw, 1.07rem);
   text-wrap: balance;
 }
+.journey-entry-copy .journey-entry-tagline {
+  margin-top: 5px;
+  color: #466282;
+  font-size: clamp(.82rem, 1.55vw, .94rem);
+}
 .journey-entry-stage {
   --portrait-size: clamp(245px, 29vw, 370px);
   width: min(100%, 940px);

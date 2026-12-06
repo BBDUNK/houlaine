@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { homeDescription,homeFocus,homeLead,productName } from '../src/brand.js';
+import { homeDescription, homeFocus, homeLead, homeTagline, productName } from '../src/brand.js';
 import { flightSteps, loadFlight, selectedGear } from '../src/flight.js';
 import { shareQuestion } from '../src/share.js';
 import { fromHash } from '../src/dot-route.js';
@@ -11,6 +11,7 @@ test('the website, pilot reader and shared text use 问乎, with the choice-to-q
  assert.equal(productName,'问乎');
  assert.equal(homeLead+homeFocus,'有答案，就会有新的问题');
  assert.match(homeDescription,/知乎的真实回答.*下一个值得追问的问题/);
+ assert.equal(homeTagline,'不断探索，在知识的宇宙中遨游');
  assert.equal(homeFocus,'新的问题');
  const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.match(html,/<title>问乎/);

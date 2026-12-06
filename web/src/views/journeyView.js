@@ -1,4 +1,4 @@
-import { homeDescription, homeFocus, homeLead } from '../brand.js';
+import { homeDescription, homeFocus, homeLead, homeTagline } from '../brand.js';
 import { demoVersionLabel } from '../demoVersion.js';
 import { flightSteps, recommendFlights, selectedGear, optionsForStep } from '../flight.js';
 import { branchLink, questionLink } from '../router.js';
@@ -33,6 +33,7 @@ export function journeyEntryView(selections, questions) {
     <header class="journey-entry-copy">
       <h1 id="journey-entry-title">${esc(homeLead)}<span>${esc(homeFocus)}</span></h1>
       <p>${esc(homeDescription)}</p>
+      <p class="journey-entry-tagline">${esc(homeTagline)}</p>
     </header>
     <div class="journey-entry-stage">
       ${knowledgeWebView()}
