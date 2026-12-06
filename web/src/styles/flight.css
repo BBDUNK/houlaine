@@ -384,3 +384,8 @@
 .journey-entry .journey-entry-action{padding-inline:8px;text-align:center}
 @media(max-width:380px){.journey-entry .journey-entry-action{font-size:.82rem}}
 @media(max-width:520px){.journey-entry{gap:8px}.journey-entry-copy p{margin-top:5px}}
+@media(max-width:520px){
+ .journey-entry{padding-block:13px 15px}
+ .journey-entry .journey-entry-tagline{margin:0}
+ .journey-entry .journey-home-actions{gap:.38rem}
+}

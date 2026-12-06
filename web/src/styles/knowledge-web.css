@@ -53,3 +53,14 @@
 .question-web-kanshan .voyager{--voyager-size:clamp(170px,19vw,222px)}
 .question-web-window[data-map-mode="pan"] .voyager{--voyager-size:154px}
 @media(max-width:520px){.question-web-window[data-map-mode="pan"] .voyager{--voyager-size:138px}}
+
+/* A true compact two-shoulder map for the phone's centered viewport. */
+@media(max-width:640px){
+ .question-web-window{--map-compact:1;--orbit-min-height:244px;margin-block:1px 2px}
+ .question-web-world{width:max(100%,650px)}
+ .question-web-window[data-compact] .question-node{width:111px;min-height:45px;font-size:.76rem;line-height:1.35;padding:6px 8px}
+ .question-web-window[data-compact] .question-node span:nth-child(2){display:none}
+ .question-web-window[data-compact] .question-node--root{width:104px;min-height:43px;font-size:.78rem}
+ .question-web-window[data-compact] .voyager{--voyager-size:108px}
+ .question-web-window[data-compact] .question-edge--related{opacity:.29}
+}

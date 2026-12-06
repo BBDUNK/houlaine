@@ -54,7 +54,7 @@ export function knowledgeWebView(catalog,portrait) {
        </svg>
        <div class="question-web-kanshan" role="img" aria-label="刘看山">${portrait}</div>
        <nav class="question-web-links" aria-label="从这里继续追问">
-         ${nodes.map(n=>`<a class="question-node question-node--${n.kind} question-tone--${n.tone}" data-node="${n.id}" data-angle="${n.angle}" href="${esc(n.href)}"><span>${esc(n.title)}</span><span aria-hidden="true">›</span></a>`).join('')}
+         ${nodes.map(n=>`<a class="question-node question-node--${n.kind} question-tone--${n.tone}" data-node="${n.id}"${n.parent?` data-parent="${n.parent}"`:''} data-angle="${n.angle}" href="${esc(n.href)}"><span>${esc(n.title)}</span><span aria-hidden="true">›</span></a>`).join('')}
        </nav>
      </div>
    </div>
