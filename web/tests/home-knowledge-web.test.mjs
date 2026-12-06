@@ -6,9 +6,9 @@ import {wisdom,pickWisdom} from '../src/siteWisdom.js';
 
 test('the map uses a real scroll region, decorative SVGs and a centering control',()=>{
  const view=knowledgeWebView([],'<img alt="">');
- assert.match(view,/tabindex="0" role="region" aria-label="可拖动的知识网"/);
+ assert.match(view,/tabindex="0" role="region" aria-label="可旋转的知识网"/);
  assert.match(view,/<svg[^>]+aria-hidden="true" focusable="false"/);
- assert.match(view,/data-web-center>回到刘看山/);
+ assert.match(view,/data-web-center>复位/);
  assert.doesNotMatch(view,/人生选择|消费与生活/);
  const css=readFileSync(new URL('../src/styles/knowledge-web.css',import.meta.url),'utf8');
  assert.match(css,/question-edge--related\{[^}]+stroke-dasharray/);

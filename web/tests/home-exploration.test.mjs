@@ -19,7 +19,7 @@ test('four question nodes and eight follow-ups all link to source-backed answers
  assert.equal(graph.nodes.filter(n=>n.kind==='leaf').length,8);
  assert.equal(graph.edges.filter(n=>n.kind==='start').length,4);
  assert.equal(graph.edges.filter(n=>n.kind==='follow').length,8);
- assert.equal(graph.edges.filter(n=>n.kind==='related').length,2);
+ assert.equal(graph.edges.filter(n=>n.kind==='related').length,8);
  for(const node of graph.nodes){
   const route=parseHash(node.href),topic=catalog.find(x=>x.id===route.id);
   assert.ok(topic);
