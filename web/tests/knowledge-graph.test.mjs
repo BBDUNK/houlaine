@@ -35,13 +35,13 @@ test('released graph contains distinct source-backed reading across multiple sec
  const sequence=['used-phone','battery','phone-transfer','photo-backup','storage','creative-storage'].map(s=>'sample-'+s);
  for(let i=0;i<sequence.length-1;i++)assert.ok(links.has(sequence[i]+'->'+sequence[i+1]));
 });
-test('next-step view shows a specific reason and skips visited places; user can still ask',()=>{
+test('next-step view shows a specific reason and skips visited places',()=>{
  const item=catalog.find(g=>g.id==='sample-battery'),author=item.branches[0].answers[0];
  const after=answersView(item,'discussion',author.id,null,{catalog,after:true,visited:['sample-electronics-reuse']});
  assert.match(after,/#\/answers\/sample-phone-transfer\/discussion/);
  assert.doesNotMatch(after,/#\/answers\/sample-electronics-reuse\/discussion/);
  assert.match(after,/如果换新机，先看迁移怎么避坑/);
- assert.match(after,/我想自己追问/);
+ assert.doesNotMatch(after,/我想自己追问/);
  assert.equal(contextualQuestion('那要花多少钱？','换电池还是换手机？'),'要花多少钱?(关于换电池还是换手机)');
  assert.equal(contextualQuestion('电脑怎么看电池健康？','换电池还是换手机？'),'电脑怎么看电池健康?');
 });

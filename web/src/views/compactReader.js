@@ -4,11 +4,11 @@ import voteSnapshot from '../dot-votes.js';
 
 const tones = ['blue', 'jade', 'amber', 'violet'];
 const safeTone = tone => tones.includes(tone) ? tone : 'blue';
-export function galaxyRow({ title, href, tone, action, value }) {
+export function galaxyRow({ title, href, tone, action, value, reason }) {
   const body = `<span class="route-galaxy route-planet--${safeTone(tone)}" aria-hidden="true"></span><span>${esc(title)}</span><span class="compact-chevron" aria-hidden="true">›</span>`;
   return `<li>${action
     ? `<button type="button" class="journey-suggestion surface compact-galaxy" data-action="${esc(action)}" data-route="${esc(value)}">${body}</button>`
-    : `<a class="journey-suggestion surface compact-galaxy" href="${esc(href)}">${body}</a>`}</li>`;
+    : `<a class="journey-suggestion surface compact-galaxy" href="${esc(href)}">${body}</a>`}${reason ? `<p class="compact-next-context">${esc(reason)}</p>` : ''}</li>`;
 }
 export function sourceKey(url) {
   try {
@@ -40,7 +40,7 @@ export function wholeStory(person) {
   return { paragraphs, evidence: [...evidence].map(([quote,url])=>({quote,url})) };
 }
 const n = new Intl.NumberFormat('zh-CN');
-export function authorCards(people, { open, nextHref, nextAction, galaxyHref, previousGalaxyHref, planetHref, backAction, followupHref, editorial = false, readingMode, topicTitle } = {}) {
+export function authorCards(people, { open, nextHref, nextAction, galaxyHref, previousGalaxyHref, planetHref, backAction, editorial = false, readingMode, topicTitle } = {}) {
   const columns = sortAuthors(people).map(person => {
     const count = votesFor(person);
     const { paragraphs, evidence } = (editorial || readingMode)
@@ -50,12 +50,13 @@ export function authorCards(people, { open, nextHref, nextAction, galaxyHref, pr
     const badge = (person.author ?? '').trim().slice(0,1) || '知';
     const excerpt=evidence.find(row=>sourceKey(row.url)&&sourceKey(row.url)===sourceKey(url))?.quote;
     const hint=url?.includes('zhuanlan.zhihu.com') ? (person.title || topicTitle) : (topicTitle || person.title);
-    const preview=paragraphs[0];
-    const guideLabel=readingMode==='zhida'?'知乎直答整理 · 非全文':readingMode?'基于知乎材料的 AI 整理 · 非全文':editorial?'编辑导读':'AI 整理';
+    const hasBriefOnly=(editorial || readingMode) && paragraphs.length === 1 && paragraphs[0].length < 100;
+    const guide=hasBriefOnly ? [] : paragraphs;
+    const preview=guide[0];
+    const guideLabel=readingMode==='zhida'?'知乎直答整理 · 非全文':readingMode?'基于知乎材料的 AI 整理 · 非全文':editorial?'亲历整理':'AI 整理';
     const isOpen = open != null && open === person.id;
     const next = nextHref?.(person);
     const single = planetHref?.(person);
-    const followup=followupHref?.(person);
     return `<li><details class="compact-answer"${isOpen?' open':''} data-author-id="${esc(person.id)}"${single ? ` data-planet-href="${esc(single)}" data-galaxy-href="${esc(galaxyHref)}"` : ''}>
       <summary><span class="compact-planet" aria-hidden="true">${esc(badge)}</span><span class="compact-author-text"><strong>${esc(person.author)}</strong>
       ${(editorial || readingMode) && person.title ? `<span class="compact-answer-title">${esc(person.title)}</span>` : ''}
@@ -63,15 +64,23 @@ export function authorCards(people, { open, nextHref, nextAction, galaxyHref, pr
       ${preview ? `<span class="compact-excerpt">${esc(preview)}</span>` : ''}</span>
       <span class="compact-expand" aria-hidden="true"></span></summary>
       <div class="compact-story">
-        ${answerReader({url,hint,author:person.author,excerpt,count,guide:paragraphs,guideLabel})}
+        ${answerReader({url,hint,author:person.author,excerpt,count,guide,guideLabel})}
         <div class="compact-story-actions">
           ${previousGalaxyHref ? `<a class="secondary" href="${esc(previousGalaxyHref)}">返回上一个问题</a>`
             : backAction ? `<button class="secondary" type="button" data-action="${esc(backAction)}">返回上一个问题</button>` : ''}
         ${next ? `<a class="primary compact-next" href="${esc(next)}">前往下一个问题</a>`
-          : nextAction ? `<button class="primary compact-next" type="button" data-action="${esc(nextAction)}" data-author="${esc(person.id)}">前往下一个问题</button>` : followup ? `<a class="primary" href="${esc(followup)}">继续追问</a>` : ''}
+          : nextAction ? `<button class="primary compact-next" type="button" data-action="${esc(nextAction)}" data-author="${esc(person.id)}">前往下一个问题</button>` : ''}
         </div>
       </div>
     </details></li>`;
   });
   return `<ul class="compact-author-list surface" aria-label="答主回答">${columns.join('')}</ul>`;
+}
+export function nextQuestionRows(choices) {
+  return choices.length
+    ? `<section aria-label="选择下一站"><ul class="compact-galaxies">${choices.map((choice,index) => {
+      return galaxyRow({ ...choice, tone: tones[index] }).replace('</li>',
+        choice.reason ? `<p class="compact-next-context">${esc(choice.reason)}</p></li>` : '</li>');
+    }).join('')}</ul></section>`
+    : '<p class="compact-no-next">暂时没有与这段经历相关的下一题。</p>';
 }

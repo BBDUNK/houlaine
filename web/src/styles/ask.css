@@ -18,9 +18,7 @@
 .ask-sources{display:grid;gap:.3rem}
 .compact-related{margin:.5rem 0 1rem}
 .compact-related .compact-galaxies{margin-bottom:1rem}
-.compact-next-context{margin:-5px .3rem 9px .8rem;font-size:.89rem}
-.compact-bridge-list{list-style:none;padding:0;display:grid;gap:.7rem}
-.compact-bridge-list .compact-galaxies{margin:0}
+.compact-next-context{margin:.4rem .3rem .1rem .8rem;font-size:.89rem}
 @media(max-width:520px){.ask-page button[type="submit"]{justify-self:stretch}.ask-page .ask-results .button-row{align-items:stretch}}
 .ask-context-choice{display:grid;gap:.3rem;margin:.14rem 0 .25rem;min-width:0}
 .ask-context-choice>span{font-size:.8rem;color:var(--ink-secondary)}

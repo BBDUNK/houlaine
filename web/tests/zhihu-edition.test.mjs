@@ -41,8 +41,8 @@ test('API batches render known votes first, real sources and an optional dedicat
  const next=people.find(p=>p.next?.includes('edition-drawing'));
  const reader=answersView(item,'discussion',first.id,null,{catalog});
  assert.match(reader,new RegExp(`class="compact-answer" open data-author-id="${first.id}"`));
- assert.match(reader,/class="answer-analysis" hidden/);
- assert.match(reader,/AI 分析/);
+ assert.doesNotMatch(reader,/answer-analysis/);
+ assert.doesNotMatch(reader,/AI 分析/);
  assert.match(reader,/知乎原答/);
  assert.match(reader,new RegExp(String(votesFor(first))+' 赞同'));
  const after=answersView(item,'discussion',next.id,null,{after:true,catalog});
@@ -57,4 +57,20 @@ test('fixed plaza displays ranks 1–5 and exposes exactly 6–10 behind the exp
  assert.deepEqual([...list.matchAll(/<li data-extra-hot hidden>.*?<span class="hot-rank" aria-hidden="true">([0-9]+)</g)].map(match=>Number(match[1])),[6,7,8,9,10]);
  assert.match(control,/aria-controls="plaza-hot-list" aria-expanded="false">展开全部 10 个热点/);
  assert.doesNotMatch(page,new RegExp(groups[10].id));
+});
+
+test('vocational and academic answers open different next questions in full-row links',()=>{
+ const all=makeCatalog(load('worldlines').worldlines,[...load('answer-collections').collections,...load('knowledge-samples').collections,...edition.collections]);
+ const item=all.find(row=>row.id==='vocational-school');
+ const vocational=answersView(item,'vocational','2543502626',null,{catalog:all,after:true});
+ assert.match(vocational,/读完大专后，想专升本会经历什么/);
+ assert.ok(vocational.includes('#/answers/associate-next/upgrade'));
+ assert.ok(vocational.includes('#/answers/work-before-college/skills'));
+ assert.doesNotMatch(vocational,/我想自己追问|普高与中职怎么选/);
+ const academic=answersView(item,'academic','1827773776',null,{catalog:all,after:true,visited:['school-arts-vs-science']});
+ assert.doesNotMatch(academic,/school-arts-vs-science|associate-next\/upgrade/);
+ assert.match(academic,/读完高中，怎么选一个愿意学下去的专业/);
+ const reader=answersView(item,'academic','1827773776',null,{catalog:all});
+ assert.match(reader,/阅读知乎原答全文/);
+ assert.doesNotMatch(reader,/AI 分析|在知乎查看完整原帖|继续追问/);
 });

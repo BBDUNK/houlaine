@@ -147,6 +147,7 @@ function resetAtBase(event) {
 
 function draw(moveFocus = true, fromPortrait) {
   const nav=rememberStep();
+  const visited=flight.stops.slice(0,Math.max(0,flight.stops.findIndex(stop=>stop.href===flight.trailCursor))).map(stop=>stop.id);
   let title = '浏览故事';
   let networkStop;
   const forkTrail = explicitTrailChoice;
@@ -179,7 +180,7 @@ function draw(moveFocus = true, fromPortrait) {
     main.innerHTML=randomView(flight.selections);
   }
   if (page === 'answers') {
-    main.innerHTML = answersView(collection, branch, personId, answerGender, { after:parseHash(location.hash).after, nav, catalog, visited:flight.stops.slice(0,Math.max(0,flight.stops.findIndex(stop=>stop.href===flight.trailCursor))).map(stop=>stop.id) });
+    main.innerHTML = answersView(collection, branch, personId, answerGender, { after:parseHash(location.hash).after, nav, catalog, visited });
     title = collection.title;
   }
   if (page === 'orbit') {
@@ -205,7 +206,7 @@ function draw(moveFocus = true, fromPortrait) {
   if (page === 'question') {
     const readerRoute = parseHash(location.hash);
     main.innerHTML = state.routeId
-      ? worldlineView(question, state, { person:readerRoute.person, after:readerRoute.after && readerRoute.person, questions, nav })
+      ? worldlineView(question, state, { person:readerRoute.person, after:readerRoute.after && readerRoute.person, questions, nav, catalog, visited })
       : choiceView(question, { featured: true, nav });
     title = question.title;
   }
@@ -229,7 +230,7 @@ function draw(moveFocus = true, fromPortrait) {
         : custom.result.mode === 'zhida' ? '知乎直答 · 引文已核验' : '知乎检索候选';
       const partial = custom.result.incomplete ? ' · 另一条线暂缺合适来源' : '';
       const view = custom.comparing ? comparisonView(question, custom.people, { custom: true })
-        : state.routeId ? worldlineView(question, state, { custom:true, after:custom.readerAfter, questions })
+        : state.routeId ? worldlineView(question, state, { custom:true, after:custom.readerAfter, questions, catalog, visited })
           : choiceView(question);
       main.innerHTML = (state.routeId ? '' : `<div class="custom-result-bar"><p>${esc(mode + partial)}</p>
         <button class="text-button" data-action="new-question">再问一个问题</button></div>`) + view;

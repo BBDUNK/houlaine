@@ -24,13 +24,13 @@ test('rewind preserves a temporary tail; picking again discards it, even when re
  resetTrail(path);
  assert.deepEqual(path,fresh());
 });
-test('original link precedes opt-in analysis and back precedes onward, for the ordinary and Shenzhen readers',()=>{
+test('original link and back both precede onward, for the ordinary and Shenzhen readers',()=>{
  const q=catalog.find(x=>x.id==='grad-four-paths');
  const route=q.routes[0];
  const s=advance(q,atChoice(q.id),'choose',route.id);
  const rendered=worldlineView(q,s,{person:route.narrators[0].id,questions:catalog});
  assert.ok(rendered.indexOf('阅读知乎原答全文')>=0);
- assert.ok(rendered.indexOf('阅读知乎原答全文')<rendered.indexOf('AI 分析'));
+ assert.ok(rendered.indexOf('阅读知乎原答全文')<rendered.indexOf('前往下一个问题'));
  assert.ok(rendered.indexOf('返回上一个问题')<rendered.indexOf('前往下一个问题'));
  const pilot=renderDot(fromHash('#/network/shenzhen/rex'));
  assert.ok(pilot.indexOf('返回上一个问题')>=0);

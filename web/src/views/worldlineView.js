@@ -1,8 +1,8 @@
 import { esc } from './common.js';
 import { reading } from '../store.js';
 import { branchLink, questionLink, nextReadingLink, readingLink } from '../router.js';
-import { authorCards, galaxyRow, wholeStory } from './compactReader.js';
-import { followUpLink } from '../askFlight.js';
+import { authorCards, nextQuestionRows } from './compactReader.js';
+import { recommendedQuestions } from '../relatedQuestions.js';
 import { stepControls } from './stepControls.js';
 
 // Hand-reviewed links from an available answer's recorded outcome to another question.
@@ -28,15 +28,12 @@ export function worldlineView(q, state, options = {}) {
   const goBack = options.custom ? '<button class="secondary" type="button" data-action="reader-return">回这一组换答主</button>'
     : `<a class="secondary" href="${esc(root)}">${esc(backLabel)}</a>`;
   if (after) {
-    const choices = verifiedNextQuestions(q,after,options.questions);
-    const explanation = choices[0]?.reason ?? wholeStory(after).paragraphs.at(-1);
+    const choices = recommendedQuestions(q, after, route, options.catalog ?? options.questions, options.visited, verifiedNextQuestions(q, after, options.questions));
     return `<section class="compact-topic compact-chooser">
       ${options.custom ? '' : stepControls(options.nav,readingLink(q,route,after))}
       <header class="page-head"><h1>接下来想看什么？</h1></header>
-      ${explanation ? `<p class="compact-context">${esc(explanation)}</p>` : ''}
-      ${choices.length ? `<ul class="compact-galaxies" aria-label="新的问题">${choices.map(item=>galaxyRow(item)).join('')}</ul>`
-        : '<p class="compact-no-next">暂时没有能接上的下一站。</p>'}
-      <div class="compact-return button-row">${goBack}<a class="secondary" href="${esc(followUpLink(q.title,q.id,route.id))}">我想自己追问</a></div>
+      ${nextQuestionRows(choices)}
+      <div class="compact-return button-row">${goBack}</div>
     </section>`;
   }
   return `<section class="compact-topic compact-reader">
