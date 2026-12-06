@@ -1,3 +1,4 @@
+import {stepControls} from './stepControls.js';
 import {atlasActions} from './atlasView.js';
 import { answerLead } from '../answerReader.js';
 import { esc, sourceLink } from './common.js';
@@ -19,10 +20,11 @@ export function networkView({ galaxy, person, root, href, next, choices=[] }) {
   </section>`;
 
   if (next) return `<section class="network-page">
+    ${stepControls({},href)}
     <header class="page-head"><h1>读完这一站，接下来呢？</h1></header>
     <p class="network-end surface"><strong>${esc(person.author)}写到的最后处境</strong>${esc(person.end.text)}</p>
     ${nextQuestionRows(choices)}
-    ${atlasActions({href,extra:`<a class="text-button" href="${root}" data-journey-back>回这个星系，看另一位答主</a>`})}
+    ${atlasActions()}
   </section>`;
 
   return `<div class="network-page">

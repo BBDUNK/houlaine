@@ -63,6 +63,8 @@ galaxies.push({
   people: galaxies.find(item => item.id === 'housing').people.filter(person => person.id === 'sanrenxing'),
 });
 
+export const networkGalaxyIds=Object.freeze(galaxies.map(galaxy=>galaxy.id));
+
 export function networkContext(route) {
   const galaxy = galaxies.find(item => item.id === route.id);
   if (!galaxy) return null;

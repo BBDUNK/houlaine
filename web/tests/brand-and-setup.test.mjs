@@ -7,20 +7,20 @@ import { shareQuestion } from '../src/share.js';
 import { fromHash } from '../src/dot-route.js';
 import { renderDot } from '../src/dot-view.js';
 
-test('the website, pilot reader and shared text use 知途, with the choice-to-question positioning',async()=>{
- assert.equal(productName,'知途');
+test('the website, pilot reader and shared text use 问乎, with the choice-to-question positioning',async()=>{
+ assert.equal(productName,'问乎');
  assert.equal(homeLead+homeFocus,'有答案，就会有新的问题');
  assert.match(homeDescription,/知乎答主的亲历/);
  assert.equal(homeFocus,'新的问题');
  const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
- assert.match(html,/<title>知途/);
+ assert.match(html,/<title>问乎/);
  assert.doesNotMatch(html,/知径/);
- assert.match(renderDot(fromHash('#/network/shenzhen')),/aria-label="知途，返回首页"/);
+ assert.match(renderDot(fromHash('#/network/shenzhen')),/aria-label="问乎，返回首页"/);
  let share;
  await shareQuestion({id:'grad-four-paths',title:'大学毕业四岔口'}, {origin:'https://example.com',pathname:'/'},
    {share(v){share=v;}});
- assert.equal(share.title,'知途');
- assert.match(share.text,/《知途》大学毕业四岔口/);
+ assert.equal(share.title,'问乎');
+ assert.match(share.text,/《问乎》大学毕业四岔口/);
 });
 test('only the hat step is simplified; old small-town selections map to the broad group',()=>{
  assert.deepEqual(flightSteps[1].options.map(v=>v.label),['乡村或小城','大城市','在多地长大']);

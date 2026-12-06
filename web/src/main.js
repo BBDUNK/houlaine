@@ -1,3 +1,4 @@
+import {atlasUniverse} from './atlasJourney.js';
 import {showAtlas} from './atlasDialog.js';
 import './styles/atlas.css';
 import {bindAnswerReaders,loadOpenedAnswers} from './answerReader.js';
@@ -537,10 +538,10 @@ async function onAction(event) {
       if(reader){
         const stops=[{id:question.id,href:'#/custom?topic',title:question.title,kind:'galaxy'},
           {id:question.id,href:'#/custom?person',title:reader.author,kind:'planet'}];
-        void showAtlas({stops,trailCursor:stops[1].href});return;
+        void showAtlas({stops,trailCursor:stops[1].href,selections:flight.selections},undefined,atlasUniverse(catalog));return;
       }
     }
-    void showAtlas(flight);return;
+    void showAtlas(flight,undefined,atlasUniverse(catalog));return;
   }
 
   if (action === 'toggle-hot-topics' && page === 'plaza') {

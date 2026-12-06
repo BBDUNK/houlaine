@@ -65,11 +65,13 @@ test('choice screen is separate and offers either new question or return to the 
  assert.doesNotMatch(renderDot(chooser), /dot-story|知乎原答/);
  assert.match(renderDot(chooser), /data-value="housing"/);
  assert.match(renderDot(chooser), /data-value="schooling"/);
- assert.match(renderDot(chooser), /回「深圳去留」换答主/);
+ assert.match(renderDot(chooser), /data-step-fallback="#\/network\/shenzhen\/rex"/);
+ assert.match(renderDot(chooser), /生成探索海报/);
+ assert.doesNotMatch(renderDot(chooser), /回「深圳去留」换答主/);
  const school = t(chooser, 'advance', 'schooling');
  assert.equal(toHash(school), '#/network/schooling');
  assert.equal(current(t(chooser, 'alternate')).stop.person, null);
  const homeChoice = answer(toHousing(), 'xiafeng');
- assert.match(renderDot(homeChoice), /回「住房」换答主/);
+ assert.match(renderDot(homeChoice), /data-step-fallback="#\/network\/housing\/xiafeng"/);
  assert.equal(current(t(homeChoice, 'alternate')).stop.galaxy, 'housing');
 });

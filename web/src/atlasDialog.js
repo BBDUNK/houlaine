@@ -1,10 +1,11 @@
 import {atlasOf} from './atlasJourney.js';
 import {atlasDialog} from './views/atlasView.js';
 
-export async function showAtlas(flight, fallback) {
+export async function showAtlas(flight, fallback, universe) {
  const existing=document.getElementById('knowledge-atlas-dialog');
  if(existing?.open)return;
- const model=atlasOf(flight,fallback);
+ const model=atlasOf(flight,fallback,universe);
+ const selections={...flight?.selections};
  const dialog=document.createElement('dialog');
  dialog.id='knowledge-atlas-dialog';
  dialog.className='atlas-dialog';
@@ -27,11 +28,13 @@ export async function showAtlas(flight, fallback) {
  const status=dialog.querySelector('.atlas-status');
  try{
   const {renderAtlasPoster}=await import('./atlasPoster.js');
-  const blob=await renderAtlasPoster(model,{mascotUrl:import.meta.env.BASE_URL+'flight/kanshan-portrait.webp'});
+  const blob=await renderAtlasPoster(model,{mascotUrl:import.meta.env.BASE_URL+'flight/kanshan-portrait.webp',selections});
   if(!dialog.open)return;
   url=URL.createObjectURL(blob);
   dialog.querySelector('img').src=url;
-  dialog.querySelector('.atlas-download').href=url;
+  const download=dialog.querySelector('.atlas-download');
+  download.href=url;
+  download.hidden=false;
   dialog.querySelector('.atlas-art').hidden=false;
   status.textContent='';
  }catch{

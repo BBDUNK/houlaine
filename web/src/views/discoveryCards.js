@@ -41,7 +41,7 @@ export function answersView(item, branchId, personId, gender, options = {}) {
       ${stepControls(options.nav,branchLink(item,galaxy.id,selectedGender,after.id))}
       <header class="page-head"><h1>接下来想看什么？</h1></header>
       ${nextQuestionRows(choices)}
-      ${atlasActions({href:branchLink(item,galaxy.id,selectedGender,after.id)})}
+      ${atlasActions()}
     </section>`;
   }
   const nextHref = person => {

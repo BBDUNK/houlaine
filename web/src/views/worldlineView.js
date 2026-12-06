@@ -38,17 +38,14 @@ export function verifiedNextQuestions(q, narrator, available) {
 export function worldlineView(q, state, options = {}) {
   const { route } = reading(q,state);
   const after = options.after && route.narrators.find(p=>p.id===options.after);
-  const backLabel = '回「' + route.name + '」换答主';
   const root = branchLink(q, route.id);
-  const goBack = options.custom ? '<button class="secondary" type="button" data-action="reader-return">回这一组换答主</button>'
-    : `<a class="secondary" href="${esc(root)}">${esc(backLabel)}</a>`;
   if (after) {
     const choices = recommendedQuestions(q, after, route, options.catalog ?? options.questions, options.visited, verifiedNextQuestions(q, after, options.catalog ?? options.questions));
     return `<section class="compact-topic compact-chooser">
-      ${options.custom ? '' : stepControls(options.nav,readingLink(q,route,after))}
+      ${options.custom ? stepControls({},'#/',{backAction:'reader-return'}) : stepControls(options.nav,readingLink(q,route,after))}
       <header class="page-head"><h1>接下来想看什么？</h1></header>
       ${nextQuestionRows(choices)}
-      ${atlasActions(options.custom?{action:'reader-return'}:{href:readingLink(q,route,after),extra:goBack})}
+      ${atlasActions()}
     </section>`;
   }
   return `<section class="compact-topic compact-reader">

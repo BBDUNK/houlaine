@@ -1,3 +1,5 @@
+import {atlasUniverse} from './atlasJourney.js';
+import {hotGroups} from './zhihuEditions.js';
 import {showAtlas} from './atlasDialog.js';
 import './styles/atlas.css';
 import {bindAnswerReaders,loadOpenedAnswers} from './answerReader.js';
@@ -28,14 +30,15 @@ const snapshot = history.state?.dot;
 const resume = snapshot && toHash(snapshot) === location.hash;
 let state = resume ? normalize(snapshot) : deep ?? starting();
 let scrollTimer, positionRail, activeSection='journey';
-let demoCatalog=null;
+let demoCatalog=null, universe=null;
 const load = name => fetch(import.meta.env.BASE_URL + 'data/' + name + '.json').then(response=>{
  if(!response.ok)throw Error(name);
  return response.json();
 });
-Promise.all(['worldlines','answer-collections','zhihu-edition','knowledge-samples','explore-archive','archive-reading-guides','relationship-exploration'].map(name=>load(name).catch(()=>({}))))
- .then(([world,answers,edition,samples,archive,archiveGuides,relationships])=>{
+const catalogReady=Promise.all(['worldlines','answer-collections','zhihu-edition','knowledge-samples','explore-archive','archive-reading-guides','relationship-exploration','hot-snapshot'].map(name=>load(name).catch(()=>({}))))
+ .then(([world,answers,edition,samples,archive,archiveGuides,relationships,hot])=>{
   demoCatalog=makeCatalog((world.worldlines??[]).map(forReading),[...(answers.collections??[]),...(edition.collections??[]),...(samples.collections??[]),...asExploreCollections(archive.groups,{guides:archiveGuides}),...(relationships.collections??[])]);
+  universe=atlasUniverse([...demoCatalog,...hotGroups(hot,edition.hotAnswers)]);
   if(current(state).stop.showNext)paint();
  }).catch(()=>{
   demoCatalog=[];
@@ -145,15 +148,20 @@ root.addEventListener('click', event => {
   const btn = event.target.closest('button[data-action]');
   if (!btn || !root.contains(btn)) return;
   const { action, value } = btn.dataset;
-  if(action==='generate-atlas'){void showAtlas(flight);return;}
+  if(action==='generate-atlas'){
+    const saved={...flight,stops:[...flight.stops],selections:{...flight.selections}};
+    const from=location.hash;
+    void catalogReady.then(()=>{if(location.hash===from)void showAtlas(saved,undefined,universe);});
+    return;
+  }
   const previousPerson = current(state).stop.person;
   const next = transition(state, action, value);
   if (next === state) return;
   markHistory(true, window.scrollY);
   state = next;
-  markHistory(!['reveal','advance','back','alternate','previous-galaxy','resume-answer'].includes(action));
+  markHistory(!['reveal','advance','back','alternate','previous-galaxy'].includes(action));
   paint(action === 'advance' || action === 'pick' && previousPerson !== value);
-  if (['reveal','advance','back','alternate','previous-galaxy','resume-answer'].includes(action)) focus('#dot-question', true);
+  if (['reveal','advance','back','alternate','previous-galaxy'].includes(action)) focus('#dot-question', true);
   else if (action === 'pick') focus('#dot-answer-' + CSS.escape(value));
   else focus('.dot-card-button');
 });

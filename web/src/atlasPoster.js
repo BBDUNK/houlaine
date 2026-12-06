@@ -1,4 +1,8 @@
+import {atlasCoverageLabel} from './atlasJourney.js';
 // Export a standalone image of the visited path; no routes or article contents are fetched.
+import {productName} from './brand.js';
+import {drawPosterCompanion} from './posterGear.js';
+
 const brand='#075dd1';
 const ink='#13294a';
 const secondary='#466282';
@@ -77,7 +81,7 @@ function drawStars(ctx){
   ctx.strokeStyle='#81a9de';ctx.lineWidth=1.35;ctx.lineCap='round';ctx.stroke();
  }
 }
-function hero(ctx,atlas,mascot){
+function hero(ctx,atlas,mascot,selections){
  shape(ctx,38,36,1004,365,32,gradient(ctx,68,50,1010,368,'#ffffff','#dfecff'),'#c7def9');
  const orbitX=865,orbitY=218;
  circle(ctx,orbitX,orbitY,112,'#d5e8ff');
@@ -89,29 +93,17 @@ function hero(ctx,atlas,mascot){
  if(mascot){
   const max=213,scale=Math.min(max/mascot.naturalWidth,max/mascot.naturalHeight);
   const w=mascot.naturalWidth*scale,h=mascot.naturalHeight*scale;
-  ctx.save();ctx.shadowColor='#1937552f';ctx.shadowBlur=13;ctx.shadowOffsetY=10;
-  ctx.drawImage(mascot,orbitX-w/2,orbitY-h/2-3,w,h);
-  ctx.restore();
+  drawPosterCompanion(ctx,mascot,{x:orbitX-w/2,y:orbitY-h/2-3,w,h,selections});
   shape(ctx,800,330,130,35,18,'#ffffffdb','#d3e4fa');
   setFont(ctx,17,600);ctx.textAlign='center';txt(ctx,'刘看山同行',865,353,secondary);ctx.textAlign='left';
  }else glyph(ctx,'galaxy','blue',865,218,2.2);
  shape(ctx,78,71,113,40,20,'#e4f0ff');
- setFont(ctx,20,700);txt(ctx,'知途',101,98,brand);
+ setFont(ctx,20,700);txt(ctx,productName,101,98,brand);
  glyph(ctx,'galaxy','blue',161,91,.38);
- setFont(ctx,72,800);txt(ctx,'知识星图',75,180);
- setFont(ctx,22,550);txt(ctx,'起始问题',79,219,secondary);
- setFont(ctx,28,700);
- const topic=wrap(ctx,atlas.topic||'从已访问的经历出发',596,2);
- topic.forEach((line,i)=>txt(ctx,line,78,255+i*34));
- const stats=[
-  ['探索度',countOf(atlas.jumps)+' 跳'],['星系',String(countOf(atlas.galaxies))],['星球',String(countOf(atlas.planets))],
- ];
- stats.forEach(([label,val],i)=>{
-  const x=78+i*158;
-  shape(ctx,x,325,146,49,12,'#fff','#d5e6f9');
-  setFont(ctx,17,600);txt(ctx,label,x+12,356,secondary);
-  setFont(ctx,22,750);ctx.textAlign='right';txt(ctx,val,x+134,357,brand);ctx.textAlign='left';
- });
+ setFont(ctx,78,800);txt(ctx,'探索海报',75,205);
+ setFont(ctx,24,550);txt(ctx,'本次探索走过了',79,253,secondary);
+ setFont(ctx,54,800);txt(ctx,countOf(atlas.lightYears)+' 光年',76,312,brand);
+ setFont(ctx,25,650);txt(ctx,atlasCoverageLabel(atlas),79,355,secondary);
 }
 function layout(ctx,nodes){
  const cols=nodes.length<=1?1:nodes.length<=16?2:nodes.length<=42?3:4;
@@ -189,9 +181,9 @@ function renderNodes(ctx,layoutData){
  const foot=layoutData.height-58;
  ctx.beginPath();ctx.moveTo(origin,foot-26);ctx.lineTo(chartWidth-origin,foot-26);ctx.strokeStyle='#cadaee';ctx.lineWidth=1;ctx.stroke();
  glyph(ctx,'galaxy','blue',origin+16,foot+1,.52);
- setFont(ctx,18,650);txt(ctx,'知途  ·  记录实际访问的问题与回答',origin+40,foot+8,secondary);
+ setFont(ctx,18,650);txt(ctx,productName+'  ·  记录实际访问的问题与回答',origin+40,foot+8,secondary);
 }
-export async function renderAtlasPoster(atlas,{mascotUrl=(import.meta.env?.BASE_URL??'/')+'flight/kanshan-portrait.webp'}={}){
+export async function renderAtlasPoster(atlas,{mascotUrl=(import.meta.env?.BASE_URL??'/')+'flight/kanshan-portrait.webp',selections={}}={}){
  const canvas=document.createElement('canvas');
  const ctx=canvas.getContext('2d');
  if(!ctx)throw new Error('当前浏览器无法绘制星图海报。');
@@ -206,6 +198,6 @@ export async function renderAtlasPoster(atlas,{mascotUrl=(import.meta.env?.BASE_
  ctx.scale(scale,scale);ctx.textBaseline='alphabetic';
  ctx.fillStyle=gradient(ctx,0,0,chartWidth,metrics.height,'#eff6ff','#f7faff');
  ctx.fillRect(0,0,chartWidth,metrics.height);
- hero(ctx,atlas??{},mascot);renderNodes(ctx,metrics);
+ hero(ctx,atlas??{},mascot,selections);renderNodes(ctx,metrics);
  return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('没有生成可下载的星图图片。')),'image/png'));
 }

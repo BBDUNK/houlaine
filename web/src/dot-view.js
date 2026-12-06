@@ -24,7 +24,6 @@ export function renderDot(state, snapshot = {}, showIntegratedRail = false, nav,
   const shell = (body) => `<div class="dot-wrap"><header class="dot-header"><a class="dot-brand" href="#/" aria-label="${esc(productName)}，返回首页"><img src="${import.meta.env?.BASE_URL ?? './'}kanshan-mark.svg" alt="" width="30" height="30">${esc(productName)}</a>${navigation}${trail}</header><main class="dot-main">${body}</main></div>`;
   if (stop.showNext && person) {
     const options = context.following.filter(g => !state.stops.some(s => s.galaxy === g.id));
-    const label = esc(shortNames[galaxy.id] || galaxy.title);
     return shell(`<section class="dot-choice" aria-labelledby="dot-question">
       ${stepControls(nav, context.href)}
       <h1 class="dot-question" id="dot-question" tabindex="-1">接下来想看什么？</h1>
@@ -32,7 +31,7 @@ export function renderDot(state, snapshot = {}, showIntegratedRail = false, nav,
       ${options.length ? `<ul class="dot-destinations" aria-label="新的问题">${options.map(g => `<li><button class="dot-next-option" type="button" data-action="advance" data-value="${esc(g.id)}">${galaxyMark}<span>${esc(g.title)}</span></button></li>`).join('')}</ul>`
         : ''}
       ${additional?.length ? nextQuestionRows(additional) : additional===null ? '<p class="dot-no-path" role="status">正在打开演示样本…</p>' : !options.length ? '<p class="dot-no-path">暂时没有能接上的下一站。</p>' : ''}
-      ${atlasActions({action:'resume-answer',extra:`<button class="dot-back" type="button" data-action="alternate">回「${label}」换答主</button>`})}
+      ${atlasActions()}
     </section>`);
   }
   const title = state.active
