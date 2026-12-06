@@ -1,5 +1,5 @@
 import { esc } from './common.js';
-import { branchLink } from '../router.js';
+import { branchLink, plazaLink } from '../router.js';
 import { stepControls } from './stepControls.js';
 import { galaxyRow } from './compactReader.js';
 import { sourceRef } from '../../../shared/ask-schema.mjs';
@@ -27,15 +27,15 @@ export function askView(state, {nav,catalog=[],supportedQuestions}={}) {
  const caption=state.phase==='local'?'知途已有回答':'可直接追问';
  const available=(supportedQuestions??catalog).filter(isDemoSupported);
  const prioritized=supportedQuestions?available:[...starterIds.flatMap(id=>available.find(row=>row.id===id)??[]),...available];
- const starters=[...new Map(prioritized.filter(row=>row.id!==topic?.id).map(row=>[row.id,row])).values()].slice(0,6);
- const remaining=prioritized.filter((row,i,arr)=>arr.findIndex(x=>x.id===row.id)===i&&!starters.some(s=>s.id===row.id)&&row.id!==topic?.id);
+ const questions=[...new Map(prioritized.filter(row=>row.id!==topic?.id).map(row=>[row.id,row])).values()];
+ const starters=questions.slice(0,6);
  const recommendations=starters.length&&(!state.about||!destination)?`<section class="ask-supported" aria-labelledby="ask-supported-heading">
    <h2 id="ask-supported-heading">可以直接探索的问题</h2>
    <p>这些问题已收录真实知乎回答，点开即可开始阅读。</p>
    <ul class="compact-galaxies" aria-labelledby="ask-supported-heading">${starters.map((item,i)=>galaxyRow({
     title:item.title,href:branchLink(item),tone:tones[i%tones.length]
    })).join('')}</ul>
-   ${remaining.length?`<details class="ask-all-questions"><summary>查看全部 ${starters.length+remaining.length} 个支持的问题</summary><ul class="compact-galaxies">${remaining.map((item,i)=>galaxyRow({title:item.title,href:branchLink(item),tone:tones[i%tones.length]})).join('')}</ul></details>`:''}
+   ${questions.length>starters.length?`<a class="ask-plaza-link" href="${plazaLink()}">查看全部 ${questions.length} 个支持的问题</a>`:''}
   </section>`:'';
 
  return `<section class="ask-page">

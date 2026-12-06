@@ -39,6 +39,4 @@
 .ask-page .ask-context-choice{margin:6px 0 0}
 .journey-demo-version{justify-self:end;align-self:end;color:var(--ink-secondary);font-size:.78rem;font-variant-numeric:tabular-nums;line-height:1.35}
 
-.ask-all-questions { margin-top: 1rem; }
-.ask-all-questions summary { color: var(--blue, #056de8); cursor: pointer; font-weight: 600; }
-.ask-all-questions ul { margin-top: .75rem; }
+.ask-plaza-link { display: inline-block; margin-top: 1rem; color: var(--blue, #056de8); font-weight: 600; }

@@ -83,5 +83,7 @@ test('the demo search area is replaced by an informational placeholder',()=>{
  assert.match(page,/测试版暂不开放搜索/);
  assert.doesNotMatch(page,/<form|<textarea|查找站内回答|输入感兴趣的问题/);
  assert.match(page,/可以直接探索的问题/);
- assert.match(page,/查看全部/);
+ assert.match(page,/<a class="ask-plaza-link" href="#\/plaza">查看全部 \d+ 个支持的问题<\/a>/);
+ assert.doesNotMatch(page,/<details|<summary/);
+ assert.equal((page.match(/class="journey-suggestion surface compact-galaxy"/g)??[]).length,6);
 });
