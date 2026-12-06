@@ -10,7 +10,7 @@ import { renderDot } from '../src/dot-view.js';
 test('the website, pilot reader and shared text use 问乎, with the choice-to-question positioning',async()=>{
  assert.equal(productName,'问乎');
  assert.equal(homeLead+homeFocus,'有答案，就会有新的问题');
- assert.match(homeDescription,/知乎答主的亲历/);
+ assert.match(homeDescription,/知乎的真实回答.*下一个值得追问的问题/);
  assert.equal(homeFocus,'新的问题');
  const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.match(html,/<title>问乎/);

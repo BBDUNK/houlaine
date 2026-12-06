@@ -6,12 +6,13 @@ import { esc } from './common.js';
 import { companionFigure, wearable } from './companionView.js';
 import { networkEntry } from '../network.js';
 import { galaxyIcon } from './networkView.js';
+import { knowledgeWebView } from './knowledgeWebView.js';
 
 const featuredTopics = [
-  ['study-domestic-vs-abroad', '在国内读研，还是出国读研？'],
-  ['city-choice', '留在深圳，还是回老家？'],
-  ['bigtech-vs-civil-service', '进互联网大厂，还是考公？'],
-  ['high-school-love', '高中喜欢的人，后来怎样了？'],
+  ['study-domestic-vs-abroad', '如果考研，读下去会遇到什么？'],
+  ['city-choice', '如果离开深圳，后来还会想回来吗？'],
+  ['bigtech-vs-civil-service', '如果进了大厂，后来还想考公吗？'],
+  ['high-school-love', '如果和高中喜欢的人在一起，后来会怎样？'],
 ];
 
 export function companionView(selections) {
@@ -34,8 +35,9 @@ export function journeyEntryView(selections, questions) {
       <p>${esc(homeDescription)}</p>
     </header>
     <div class="journey-entry-stage">
+      ${knowledgeWebView()}
       <div class="journey-entry-portrait" role="img" aria-label="刘看山">${companionFigure({}, 'home')}</div>
-      ${topics ? `<nav class="journey-topics" aria-label="精选问题">${topics}</nav>` : ''}
+      ${topics ? `<nav class="journey-topics" aria-label="从这里继续追问">${topics}</nav>` : ''}
     </div>
     <div class="journey-home-actions">
       <a class="primary journey-entry-action" href="#/ask">我有想问的具体问题</a>
