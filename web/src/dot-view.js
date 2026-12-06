@@ -1,3 +1,4 @@
+import {atlasActions} from './views/atlasView.js';
 import {answerLead,answerReader,voteLabel} from './answerReader.js';
 import { productName } from './brand.js';
 import { bridgeCopy, current, getGalaxy, sortPeople, sourceUrl, vote } from './dot-route.js';
@@ -31,7 +32,7 @@ export function renderDot(state, snapshot = {}, showIntegratedRail = false, nav,
       ${options.length ? `<ul class="dot-destinations" aria-label="新的问题">${options.map(g => `<li><button class="dot-next-option" type="button" data-action="advance" data-value="${esc(g.id)}">${galaxyMark}<span>${esc(g.title)}</span></button></li>`).join('')}</ul>`
         : ''}
       ${additional?.length ? nextQuestionRows(additional) : additional===null ? '<p class="dot-no-path" role="status">正在打开演示样本…</p>' : !options.length ? '<p class="dot-no-path">暂时没有能接上的下一站。</p>' : ''}
-      <button class="dot-back" type="button" data-action="alternate">回「${label}」换答主</button>
+      ${atlasActions({action:'resume-answer',extra:`<button class="dot-back" type="button" data-action="alternate">回「${label}」换答主</button>`})}
     </section>`);
   }
   const title = state.active
