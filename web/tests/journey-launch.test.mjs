@@ -9,9 +9,9 @@ import { pickRandomGalaxy } from '../src/views/randomView.js';
 import { parseHash } from '../src/router.js';
 import { homeLead, homeFocus } from '../src/brand.js';
 
-test('only the last four headline characters are assigned highlight text',()=>{
- assert.equal(homeLead,'有答案，就会有');
- assert.equal(homeFocus,'新的问题');
+test('the homepage uses the new two-part headline',()=>{
+ assert.equal(homeLead,'答案之外，');
+ assert.equal(homeFocus,'还有整个世界。');
 });
 test('age and childhood filter real options; old choices that become incompatible are cleared',()=>{
  assert.deepEqual(flightSteps.map(x=>x.id),['age','childhood','fork']);

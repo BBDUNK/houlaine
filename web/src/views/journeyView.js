@@ -1,19 +1,12 @@
 import { homeDescription, homeFocus, homeLead, homeTagline } from '../brand.js';
 import { demoVersionLabel } from '../demoVersion.js';
 import { flightSteps, recommendFlights, selectedGear, optionsForStep } from '../flight.js';
-import { branchLink, questionLink } from '../router.js';
+import { branchLink } from '../router.js';
 import { esc } from './common.js';
 import { companionFigure, wearable } from './companionView.js';
-import { networkEntry } from '../network.js';
+import {homeDestinations,homeExploration} from '../homeExploration.js';
 import { galaxyIcon } from './networkView.js';
 import { knowledgeWebView } from './knowledgeWebView.js';
-
-const featuredTopics = [
-  ['study-domestic-vs-abroad', '如果考研，读下去会遇到什么？'],
-  ['city-choice', '如果离开深圳，后来还会想回来吗？'],
-  ['bigtech-vs-civil-service', '如果进了大厂，后来还想考公吗？'],
-  ['high-school-love', '如果和高中喜欢的人在一起，后来会怎样？'],
-];
 
 export function companionView(selections) {
   const gear = selectedGear(selections);
@@ -21,31 +14,41 @@ export function companionView(selections) {
     <dl class="companion-gear">${gear.map(({ step, option }) => `<div><dt>${step.slot}</dt><dd>${option?.gear ?? '待选择'}</dd></div>`).join('')}</dl>`;
 }
 
-export function journeyEntryView(selections, questions) {
-  const topics = featuredTopics.flatMap(([id, title]) => {
-    if (!questions.some(question => question.id === id)) return [];
-    return `<a class="journey-topic" href="${id === 'city-choice' ? networkEntry : esc(questionLink(id))}">
-      <strong>${esc(title)}</strong>
+export function journeyEntryView(catalog) {
+  const sample = homeExploration(catalog);
+  const topics = homeDestinations(catalog).map(({title,href,label})=>
+    `<a class="journey-topic" href="${esc(href)}">
+      <span class="journey-topic-copy"><small>${esc(label)}</small><strong>${esc(title)}</strong></span>
       <span class="journey-topic-arrow" aria-hidden="true">→</span>
-    </a>`;
-  }).join('');
+    </a>`).join('');
+  const trail = sample?.trail.length > 1 ? `<ol class="journey-example-trail" aria-label="示例：一条可走通的路线">
+    ${sample.trail.map(({name,reason})=>`<li${reason?` title="${esc(reason)}"`:''}>${esc(name)}</li>`).join('')}
+  </ol>` : '';
   return `<section class="journey-entry surface" aria-labelledby="journey-entry-title">
     <header class="journey-entry-copy">
       <h1 id="journey-entry-title">${esc(homeLead)}<span>${esc(homeFocus)}</span></h1>
       <p>${esc(homeDescription)}</p>
       <p class="journey-entry-tagline">${esc(homeTagline)}</p>
     </header>
+    <div class="journey-home-actions">
+      <a class="primary journey-entry-action" href="${esc(sample?.entry ?? '#/ask')}">${sample?'开启第一次探索':'从已收录问题开始'}</a>
+      <a class="secondary journey-entry-action" href="#/setup">定制我的探索旅程 <span aria-hidden="true">→</span></a>
+    </div>
     <div class="journey-entry-stage">
       ${knowledgeWebView()}
       <div class="journey-entry-portrait" role="img" aria-label="刘看山">${companionFigure({}, 'home')}</div>
       ${topics ? `<nav class="journey-topics" aria-label="从这里继续追问">${topics}</nav>` : ''}
     </div>
-    <div class="journey-home-actions">
-      <a class="primary journey-entry-action" href="#/ask">我有想问的具体问题</a>
-      <a class="secondary journey-entry-action" href="#/setup">了解自己可能遇到的问题 <span aria-hidden="true">→</span></a>
-    </div>
+    ${trail}
+    <a class="journey-catalog-link" href="#/ask">浏览已收录问题 <span aria-hidden="true">→</span></a>
     <small class="journey-demo-version" aria-label="当前版本：${esc(demoVersionLabel)}">${esc(demoVersionLabel)}</small>
-  </section>`;
+  </section>
+  ${sample?.trail.length > 1 ? `<section class="journey-poster-teaser surface" aria-labelledby="journey-poster-teaser">
+    <div><h2 id="journey-poster-teaser">每一次好奇，都有迹可循</h2><p>结束探索后，把亲自走过的路线带走。</p></div>
+    <figure class="journey-poster-example"><figcaption>探索海报示意</figcaption>
+      <strong>${sample.atlas.lightYears} <span>光年</span></strong><p>${sample.atlas.galaxies} 个星系 · ${sample.atlas.planets} 颗星球</p>
+    </figure>
+  </section>` : ''}`;
 }
 
 const tones = ['blue', 'jade', 'amber', 'violet', 'rose', 'cyan'];

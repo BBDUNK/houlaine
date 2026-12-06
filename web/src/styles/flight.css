@@ -433,3 +433,30 @@
   .journey-knowledge-web { inset: 0; height: 100%; }
   .journey-topic { height: 100%; }
 }
+
+/* First visit: start reading before customising, even on narrow screens. */
+.journey-entry .journey-home-actions{width:min(100%,34rem);max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.journey-entry .journey-entry-action{padding-inline:8px;text-align:center}
+.journey-topic-copy{display:grid;gap:3px;min-width:0}
+.journey-topic-copy small{color:#496387;font-size:.72rem;font-weight:650}
+.journey-entry-stage:has(.journey-topic:nth-child(1):is(:hover,:focus-visible)) .knowledge-web-branch:nth-of-type(1) .knowledge-web-trace,
+.journey-entry-stage:has(.journey-topic:nth-child(2):is(:hover,:focus-visible)) .knowledge-web-branch:nth-of-type(2) .knowledge-web-trace,
+.journey-entry-stage:has(.journey-topic:nth-child(3):is(:hover,:focus-visible)) .knowledge-web-branch:nth-of-type(3) .knowledge-web-trace,
+.journey-entry-stage:has(.journey-topic:nth-child(4):is(:hover,:focus-visible)) .knowledge-web-branch:nth-of-type(4) .knowledge-web-trace{stroke:#2877db;stroke-width:2;opacity:1}
+.journey-example-trail{list-style:none;margin:0;padding:0;display:flex;justify-content:center;align-items:center;gap:5px;max-width:100%;min-width:0}
+.journey-example-trail li{display:flex;align-items:center;gap:5px;padding:.32em .4em;border-radius:7px;background:#e8f2ff;color:#234a83;font-size:clamp(.66rem,2.1vw,.8rem);font-weight:650}
+.journey-example-trail li+li::before{content:'→';color:#2974ce}
+.journey-catalog-link{display:inline-flex;align-items:center;gap:.4rem;min-height:38px;font-size:.86rem;font-weight:650;color:var(--zhihu)}
+.journey-poster-teaser{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;margin-top:1rem;padding:clamp(14px,3vw,28px);border-radius:var(--radius-lg)}
+.journey-poster-teaser h2{font-size:clamp(1rem,2.6vw,1.38rem)}
+.journey-poster-teaser p{color:var(--ink-secondary);margin:.2em 0 0;font-size:clamp(.76rem,2.25vw,.92rem)}
+.journey-poster-example{display:grid;gap:2px;min-width:7.15rem;margin:0;padding:10px 12px;border:1px solid #d7e5fa;border-radius:10px;background:linear-gradient(145deg,#fff,#edf5ff);color:#164e9d}
+.journey-poster-example figcaption{font-size:.7rem;color:#496387}
+.journey-poster-example strong{font-size:clamp(1.15rem,3vw,1.75rem);line-height:1.2}
+.journey-poster-example strong span{font-size:.66em}
+@media(max-width:380px){.journey-entry .journey-entry-action{font-size:.82rem}}
+@media(prefers-reduced-motion:no-preference){
+ .journey-example-trail li:nth-child(2){animation:journey-reveal-next .65s ease-out 1.1s backwards}
+ .journey-example-trail li:nth-child(3){animation:journey-reveal-next .65s ease-out 2.1s backwards}
+}
+@keyframes journey-reveal-next{from{opacity:0;transform:translateX(-5px)}to{opacity:1;transform:none}}

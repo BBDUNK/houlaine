@@ -26,19 +26,20 @@ export function storedExcerpt(url, excerpt) {
  if(!ref?.id || withheldIds.has(ref.qid) || typeof excerpt!=='string')return '';
  return Array.from(excerpt.trim()).slice(0,24).join('');
 }
-export function answerReader({url,hint,author,excerpt,count,guide,guideLabel='AI 整理'}) {
+export function answerReader({url,hint,author,excerpt,count,guide,guideLabel='AI 整理 · 非答主全文'}) {
  const ref=sourceRef(url);
  const exact=ref?.id;
  const label=ref?.qid?'阅读知乎原答全文':'阅读知乎原文全文';
  const quote=storedExcerpt(url,excerpt);
  return `<section class="answer-reader" data-source="${esc(exact?ref.url:'')}" data-hint="${esc(hint)}" data-author="${esc(author)}" data-known-votes="${countOf(count)!==null}">
-   ${guide?.length ? `<div class="answer-guide">
-     ${guide.map(p=>`<p class="story-text">${esc(p)}</p>`).join('')}
-     
-   </div>` : exact ? `<blockquote class="answer-original-quote"${quote?'':' hidden'}>${esc(quote)}${quote?'…':''}</blockquote>
-     <p class="answer-original-note"${quote?'':' hidden'}>原帖摘录</p>` : ''}
-   ${exact ? `<div class="compact-sources">${guide?.length ? `<span>${esc(guideLabel)}</span>` : ''}${sourceLink(ref.url,label)}</div>`
-     : '<p class="answer-original-note">暂未取得可核实的原帖。</p>'}
+   ${exact || guide?.length ? `<div class="compact-sources">
+     ${guide?.length ? `<span class="answer-source-kind">${esc(guideLabel)}</span>` : ''}
+     ${exact ? sourceLink(ref.url,label) : ''}
+   </div>` : ''}
+   ${guide?.length ? `<div class="answer-guide">${guide.map(p=>`<p class="story-text">${esc(p)}</p>`).join('')}</div>`
+     : exact ? `<p class="answer-original-note"${quote?'':' hidden'}>原帖摘录 · 非全文</p>
+       <blockquote class="answer-original-quote"${quote?'':' hidden'}>${esc(quote)}${quote?'…':''}</blockquote>` : ''}
+   ${!exact ? '<p class="answer-original-note">暂未取得可核实的原帖。</p>' : ''}
  </section>`;
 }
 async function requestOriginal(panel){

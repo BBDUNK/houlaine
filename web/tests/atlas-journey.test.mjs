@@ -30,7 +30,7 @@ test('only the compact red poster action remains; download precedes restart and 
  const view=atlasDialog({nodes:[{kind:'planet',title:'<甲>'}],lightYears:20,explored:1,total:200,coverage:.5,planets:1,galaxies:0});
  assert.match(view,/你的探索海报/);
  assert.match(view,/本次探索走过了 <b>20<\/b> 光年/);
- assert.match(view,/约占总星系的 0\.5%/);
+ assert.match(view,/已探索本期星域的 0\.5%/);
  assert.match(view,/问乎-探索海报\.png/);
  assert.ok(view.indexOf('下载 PNG 海报')<view.indexOf('开始新的探索！'));
  assert.match(view,/&lt;甲&gt;/);
@@ -43,7 +43,7 @@ test('the poster rewards travel while counting a question only once toward real 
  const full=atlasOf({stops,trailCursor:two.href},[],universe);
  const rewind=atlasOf({stops,trailCursor:one.href},[],universe);
  assert.deepEqual([full.lightYears,full.explored,full.total,full.coverage],[64,2,8,25]);
- assert.equal(atlasCoverageLabel(full),'约占总星系的 25%');
+ assert.equal(atlasCoverageLabel(full),'已探索本期星域的 25%');
  assert.deepEqual([rewind.lightYears,rewind.explored,rewind.coverage],[20,1,12.5]);
  const copies=[one,{...one}];
  assert.equal(atlasOf({stops:copies,trailCursor:one.href},[],universe).lightYears,20);
@@ -54,5 +54,5 @@ test('universe counts only unique readable questions and known Shenzhen question
  assert.equal(universe.size,5);
  assert.ok(universe.has('network:shenzhen'));
  assert.ok(!universe.has('hot-no-read')&&!universe.has('private'));
- assert.equal(atlasCoverageLabel({coverage:.025}),'占总星系不足 0.1%');
+ assert.equal(atlasCoverageLabel({coverage:.025}),'已探索本期星域不足 0.1%');
 });

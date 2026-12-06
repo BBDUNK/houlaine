@@ -17,9 +17,9 @@ export function atlasUniverse(catalog = []) {
 }
 const progressNumber=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:1});
 export function atlasCoverageLabel(atlas) {
- if(!Number.isFinite(atlas.coverage))return '星系总数暂不可用';
+ if(!Number.isFinite(atlas.coverage))return '本期可读星系总数暂不可用';
  const value=atlas.coverage;
- return value>0&&value<.05 ? '占总星系不足 0.1%' : '约占总星系的 '+progressNumber.format(value)+'%';
+ return value>0&&value<.05 ? '已探索本期星域不足 0.1%' : '已探索本期星域的 '+progressNumber.format(value)+'%';
 }
 export function atlasOf(flight, fallback = [], universe = null) {
  const stopList=Array.isArray(flight?.stops)?flight.stops:[];

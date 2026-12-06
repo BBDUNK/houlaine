@@ -57,6 +57,12 @@ const branchTopics = {
 // Editorial links from a concrete situation to a distinct next decision.
 // Reciprocal links that have already been read are hidden by the trail.
 const extensions = {
+  'sample-used-phone': [
+    ['sample-battery','验机时如果发现电池老化，先比较换电池与换机的成本。'],
+    ['sample-consumer-warranty','如果验出实物和描述不符，先了解怎样留证、退换。'],
+    ['sample-electronics-reuse','验机通过并决定留用后，可以看看换下来的旧机怎样处理。'],
+    ['sample-phone-transfer','验机通过、准备正式使用时，下一步是把旧机资料安全迁过来。'],
+  ],
   'sample-phone-transfer': [['source-p-2091891801598777325','迁完不等于迁全，可以继续核对相册原图是否完整。']],
   'source-p-2091891801598777325': [['source-p-2081335824705234846','原图已迁到新机，下一步是分清同步和独立备份。']],
   'source-p-2081335824705234846': [['source-2015748056121890401','确认同步不是备份后，可以比较个人长期方案。']],

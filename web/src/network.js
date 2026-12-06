@@ -75,3 +75,13 @@ export function networkContext(route) {
   return { galaxy, person, root, href, next: route.next,
     following: person ? galaxies.filter(item => (person.end.keys ?? [person.end.key]).some(key => key && item.startKey === key)) : [] };
 }
+
+
+export function networkJumpReason(person, destination) {
+ const reasons = {
+  'rex/housing':'两个孩子已在深圳上学，住房还没有定。接着对照继续租房和去周边买的取舍。',
+  'rex/schooling':'准备让孩子留在深圳读书，可以接着看其他家庭怎样处理入学和照看。',
+  'xiafeng/commute':'答主买房后要在惠阳和深圳之间往返，可以接着比较跨城通勤与两地居住。',
+ };
+ return reasons[person?.id+'/'+destination?.id] ?? '';
+}

@@ -31,12 +31,12 @@ export function networkView({ galaxy, person, root, href, next, choices=[] }) {
     <a class="back" href="${root}" data-journey-back>← 返回星系</a>
     <article class="network-story surface">
       <header>
-        <p class="network-meta">${esc(person.author)} · AI 根据知乎原答整理</p>
+        <p class="network-meta">${esc(person.author)} · AI 根据知乎原答整理 · 非全文</p>
         <h1>${esc(person.title)}</h1>
         <p class="network-meta">${esc(person.start)}</p>
+        ${sourceLink(person.source, '查看知乎原答')}
       </header>
       ${person.story.map(paragraph => `<p class="story-text">${esc(paragraph)}</p>`).join('')}
-      ${sourceLink(person.source, '查看知乎原答')}
       <div class="button-row network-actions"><a class="primary" href="${href}/next">读完了，看看接下来 <span aria-hidden="true">→</span></a></div>
     </article>
   </div>`;

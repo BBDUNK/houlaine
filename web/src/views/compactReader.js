@@ -4,11 +4,11 @@ import voteSnapshot from '../dot-votes.js';
 
 const tones = ['blue', 'jade', 'amber', 'violet'];
 const safeTone = tone => tones.includes(tone) ? tone : 'blue';
-export function galaxyRow({ title, href, tone, action, value, reason }) {
-  const body = `<span class="route-galaxy route-planet--${safeTone(tone)}" aria-hidden="true"></span><span>${esc(title)}</span><span class="compact-chevron" aria-hidden="true">›</span>`;
+export function galaxyRow({ title, href, tone, action, value, reason, pilot = false }) {
+  const body = `<span class="route-galaxy route-planet--${safeTone(tone)}" aria-hidden="true"></span><span class="compact-galaxy-copy"><span>${esc(title)}</span>${reason ? `<span class="compact-why"><b>为什么是这题</b> ${esc(reason)}</span>` : ''}</span><span class="compact-chevron" aria-hidden="true">›</span>`;
   return `<li>${action
-    ? `<button type="button" class="journey-suggestion surface compact-galaxy" data-action="${esc(action)}" data-route="${esc(value)}">${body}</button>`
-    : `<a class="journey-suggestion surface compact-galaxy" href="${esc(href)}">${body}</a>`}${reason ? `<p class="compact-next-context">${esc(reason)}</p>` : ''}</li>`;
+    ? `<button type="button" class="journey-suggestion surface compact-galaxy${pilot?' dot-next-option':''}" data-action="${esc(action)}" ${pilot?'data-value':'data-route'}="${esc(value)}">${body}</button>`
+    : `<a class="journey-suggestion surface compact-galaxy" href="${esc(href)}">${body}</a>`}</li>`;
 }
 export function sourceKey(url) {
   try {
@@ -53,7 +53,7 @@ export function authorCards(people, { open, nextHref, nextAction, galaxyHref, pr
     const noText = url ? '此条仅收录原文链接，正文请在知乎查看。' : '此条暂无可显示的正文。';
     const guide = paragraphs.length ? paragraphs : editorialGuide.length || excerpt ? [] : [noText];
     const preview = answerLead(paragraphs.length ? paragraphs : editorialGuide, excerpt ? '原帖摘录：'+excerpt+'…' : noText);
-    const guideLabel=person.format || (readingMode==='archive'?'编辑导读 · 非答主全文':readingMode==='zhida'?'知乎直答整理 · 非全文':readingMode?'基于知乎材料的 AI 整理 · 非全文':editorial?'亲历整理':'AI 整理');
+    const guideLabel=person.format || (readingMode==='archive'?'编辑导读 · 非答主全文':readingMode==='zhida'?'知乎直答整理 · 非全文':readingMode?'基于知乎材料的 AI 整理 · 非全文':editorial?'亲历整理 · 非答主全文':'AI 整理 · 非答主全文');
     const isOpen = open != null && open === person.id;
     const next = nextHref?.(person);
     const single = planetHref?.(person);

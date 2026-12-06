@@ -60,3 +60,5 @@
 - DEMO-29（测试版 1.4 首页文案）：在首页介绍下新增「不断探索，在知识的宇宙中遨游」。分支 `fix/DEMO-29-home-tagline`，目标 `demo`。
 
 - DEMO-30（测试版 1.4 提问页）：用额度说明占用搜索位置，保留可点击的追问和已收录题库。分支 `fix/DEMO-30-demo-search-placeholder`，目标 `demo`。
+
+- DEMO-31（测试版 1.5）：首次探索直接到真源答卡，四领域入口、真实两跳示例、逐卡跃迁理由、来源标签与海报覆盖口径。分支 `feat/DEMO-31-first-exploration-v15`，目标 `demo`。

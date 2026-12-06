@@ -39,7 +39,7 @@ import { esc } from './views/common.js';
 import { auditView } from './views/auditView.js';
 import { notFoundView } from './views/notFoundView.js';
 import { renderFlightMaps } from './flightLines.js';
-import { networkContext } from './network.js';
+import { networkContext, networkJumpReason } from './network.js';
 import { networkView } from './views/networkView.js';
 import { registerPath, resetTrail } from './journeyPath.js';
 import { pickRandomGalaxy, randomView } from './views/randomView.js';
@@ -161,7 +161,7 @@ function draw(moveFocus = true, fromPortrait) {
     ? { ...question, href: branch ? questionLink(question.id) + '/' + encodeURIComponent(branch) : questionLink(question.id), kind: 'galaxy' }
     : ['question', 'compare'].includes(page) ? question : ['orbit', 'answers'].includes(page) ? collection : null;
   if (page === 'home') {
-    main.innerHTML = journeyEntryView(flight.selections, questions);
+    main.innerHTML = journeyEntryView(catalog);
     title = '首页';
   }
   if (page === 'recommendations') {
@@ -207,7 +207,7 @@ function draw(moveFocus = true, fromPortrait) {
     networkStop = person ? recordJourneyStop({ ...base, href, title: `${person.author}的星球`, kind: 'planet' }) : galaxyStop;
     const verified=context.following.map(node=>({
       id:'network:'+node.id,title:node.title,href:'#/network/'+node.id,knownSources:node.people.map(p=>sourceFamily(p.source)),
-      reason:'沿着这位答主最后的处境，看看另一位答主怎样面对接下来的选择。',
+      reason:networkJumpReason(person,node),
     }));
     const choices=context.next ? recommendedQuestions(base,person,null,catalog,visited,verified) : [];
     main.innerHTML = networkView({...context,choices});

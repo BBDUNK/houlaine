@@ -43,3 +43,10 @@
 .answer-reader .answer-original-note{color:#4e617c;font-size:.86rem;margin:.15rem 0 .35rem}
 .answer-original-quote{margin:.1rem 0 .45rem;padding:.3rem .75rem;border-left:3px solid #d8e8fc;line-height:1.65;color:#304c70}
 .answer-reader .source-link{display:inline-flex;align-items:center;gap:.25rem;min-height:44px}
+
+.compact-galaxy-copy{display:grid;gap:.38rem}
+.compact-why{display:block;color:#3b5578;font-size:.83rem;font-weight:475;line-height:1.55}
+.compact-why b{color:#215b9d;font-weight:700;margin-inline-end:.18em;white-space:nowrap}
+.compact-sources{width:100%;justify-content:space-between;gap:.1rem .5rem}
+.answer-source-kind{display:inline-block;background:#edf4fe;color:#365981;padding:.24rem .46rem;border-radius:6px;font-weight:650;line-height:1.4}
+.dot-destinations .compact-galaxy{min-height:4.25rem;width:100%;text-align:start;color:#152c4e}

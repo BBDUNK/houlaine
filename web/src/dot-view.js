@@ -2,8 +2,9 @@ import {atlasActions} from './views/atlasView.js';
 import {answerLead,answerReader,voteLabel} from './answerReader.js';
 import { productName } from './brand.js';
 import { bridgeCopy, current, getGalaxy, sortPeople, sourceUrl, vote } from './dot-route.js';
-import { nextQuestionRows } from './views/compactReader.js';
+import { galaxyRow, nextQuestionRows } from './views/compactReader.js';
 import { stepControls } from './views/stepControls.js';
+import {networkJumpReason} from './network.js';
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -28,7 +29,7 @@ export function renderDot(state, snapshot = {}, showIntegratedRail = false, nav,
       ${stepControls(nav, context.href)}
       <h1 class="dot-question" id="dot-question" tabindex="-1">接下来想看什么？</h1>
       <p class="dot-bridge">${esc(options.length ? (bridgeCopy[person.id] ?? person.end.text) : person.end.text)}</p>
-      ${options.length ? `<ul class="dot-destinations" aria-label="新的问题">${options.map(g => `<li><button class="dot-next-option" type="button" data-action="advance" data-value="${esc(g.id)}">${galaxyMark}<span>${esc(g.title)}</span></button></li>`).join('')}</ul>`
+      ${options.length ? `<ul class="dot-destinations" aria-label="新的问题">${options.map(g => galaxyRow({title:g.title,tone:g.tone,action:'advance',value:g.id,pilot:true,reason:networkJumpReason(person,g)})).join('')}</ul>`
         : ''}
       ${additional?.length ? nextQuestionRows(additional) : additional===null ? '<p class="dot-no-path" role="status">正在打开演示样本…</p>' : !options.length ? '<p class="dot-no-path">暂时没有能接上的下一站。</p>' : ''}
       ${atlasActions()}
@@ -45,7 +46,7 @@ export function renderDot(state, snapshot = {}, showIntegratedRail = false, nav,
     const storyId = 'dot-story-' + esc(item.id);
     const buttonId = 'dot-answer-' + esc(item.id);
     const detail = open ? `<div id="${storyId}" class="dot-story" role="region" aria-labelledby="${buttonId}">
-      ${answerReader({url,hint:galaxy.title,author:item.author,count,guide:item.story})}
+      ${answerReader({url,hint:galaxy.title,author:item.author,count,guide:item.story,guideLabel:'AI 根据知乎原答整理 · 非全文'})}
       <div class="dot-story-actions"><button class="dot-back" type="button" data-action="previous-galaxy">返回上一个问题</button><button class="dot-primary" type="button" data-action="reveal">前往下一个问题</button></div>
     </div>` : `<div id="${storyId}" hidden></div>`;
     return `<li class="dot-answer${open ? ' is-open' : ''}"><button id="${buttonId}" class="dot-card-button" type="button" data-action="pick" data-value="${esc(item.id)}" aria-expanded="${open}" aria-controls="${storyId}">
