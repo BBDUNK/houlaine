@@ -400,8 +400,16 @@ function navigate(moveFocus, saved) {
     main.querySelector('.setup-form').animate?.([{ opacity: 0 }, { opacity: 1 }],
       { duration: 260, delay: 190, fill: 'backwards', easing: 'ease-out' });
   }
-  if (page === 'plaza' && Number.isFinite(history.state?.plazaScroll)) {
-    window.scrollTo({ top: history.state.plazaScroll, behavior: 'instant' });
+  if (page === 'plaza') {
+    if (Number.isFinite(history.state?.plazaScroll)) {
+      window.scrollTo({ top: history.state.plazaScroll, behavior: 'instant' });
+    } else if (route.filters.get('section') === 'featured') {
+      const heading = main.querySelector('#plaza-featured-title');
+      const topbarBottom = document.querySelector('.topbar').getBoundingClientRect().bottom;
+      const top = window.scrollY + heading.getBoundingClientRect().top - topbarBottom - 12;
+      heading.focus({ preventScroll: true });
+      window.scrollTo({ top, behavior: 'instant' });
+    }
   }
   if (page === 'compare' && comparisonPeople.has('_stage')) {
     showComparisonStage(comparisonPeople.get('_stage'), moveFocus);

@@ -56,7 +56,7 @@ export function plazaView(catalog, filters, selections={}, hot={}, fixedHot=[]) 
     <header class="page-head"><h1>知识广场</h1></header>
     <div id="plaza-hot">${hotTopicsView(hot, fixedHot)}</div>
     <section class="plaza-featured" aria-labelledby="plaza-featured-title">
-      <header class="page-head"><h2 id="plaza-featured-title">精华问题</h2></header>
+      <header class="page-head"><h2 id="plaza-featured-title" tabindex="-1">精华问题</h2></header>
       <form id="plaza-filters" class="plaza-filters surface" role="search" aria-label="筛选精华问题">
         <label class="field plaza-query">搜索<input type="search" name="query" maxlength="120" value="${esc(filters.query)}" placeholder="搜话题或答主"></label>
         ${select('sort','排序',plazaSorts,filters.sort,'为你推荐')}

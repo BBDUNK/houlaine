@@ -35,7 +35,7 @@ export function askView(state, {nav,catalog=[],supportedQuestions}={}) {
    <ul class="compact-galaxies" aria-labelledby="ask-supported-heading">${starters.map((item,i)=>galaxyRow({
     title:item.title,href:branchLink(item),tone:tones[i%tones.length]
    })).join('')}</ul>
-   ${questions.length>starters.length?`<a class="ask-plaza-link" href="${plazaLink()}">查看全部 ${questions.length} 个支持的问题</a>`:''}
+   ${questions.length>starters.length?`<a class="ask-plaza-link" href="${plazaLink({ section: 'featured' })}">查看全部 ${questions.length} 个支持的问题</a>`:''}
   </section>`:'';
 
  return `<section class="ask-page">
