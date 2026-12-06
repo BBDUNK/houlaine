@@ -54,3 +54,5 @@
 - DEMO-26（测试版 1.4 文案修订）：答后主按钮改为「结束探索，生成海报」，大小、颜色和 PNG 功能不变。分支 `fix/DEMO-26-finish-poster-copy`，目标 `demo`。
 
 - DEMO-27（测试版 1.4 首页修订）：刘看山身后的连线从起点逐层点亮，四条首页气泡改为情境追问。分支 `feat/DEMO-27-home-knowledge-web`，目标 `demo`。
+
+- DEMO-28（测试版 1.4 海报修订）：去掉导出图左上大标题，突出光年和刘看山；按路线长度排版并收紧短路线画布。分支 `fix/DEMO-28-compact-poster`，目标 `demo`。

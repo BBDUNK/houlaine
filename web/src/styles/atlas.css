@@ -42,3 +42,5 @@
 .atlas-route li{padding:.25rem 0;overflow-wrap:anywhere}
 .atlas-kind{display:inline-block;margin-inline-end:.45rem;color:#185cb5;background:#e8f1ff;border-radius:5px;padding:0 .35rem;font-size:.83rem}
 .atlas-kind--planet{color:#14625f;background:#e8f7f5}
+.atlas-art{max-height:46dvh;overflow:auto;border-radius:10px;border:1px solid #dce7f5;overscroll-behavior:contain}
+.atlas-art img{width:100%;max-height:none;border-radius:0;background:#fff}

@@ -31,9 +31,6 @@ const shape=(ctx,x,y,w,h,r,fill,border)=>{
  if(border){ctx.strokeStyle=border;ctx.lineWidth=1.5;ctx.stroke();}
 };
 const txt=(ctx,value,x,y,color=ink)=>{ctx.fillStyle=color;ctx.fillText(value,x,y);};
-const gradient=(ctx,x1,y1,x2,y2,a,b)=>{
- const g=ctx.createLinearGradient(x1,y1,x2,y2);g.addColorStop(0,a);g.addColorStop(1,b);return g;
-};
 const circle=(ctx,x,y,r,color)=>{
  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
 };
@@ -61,66 +58,83 @@ function wrap(ctx,value,width,limit=Infinity){
  const lines=[];let line='';
  for(let i=0;i<chars.length;i++){
   const ch=chars[i];
-  if(line&&ctx.measureText(line+ch).width>width){
-   lines.push(line);
+  const closing=/[，。！？；：、）》」』】〕,.!?;:%)]/.test(ch);
+  const nextWidth=ctx.measureText(line+ch).width;
+  if(line&&nextWidth>width&&!(closing&&nextWidth<=width+11)){
+   const prior=Array.from(line);
+   const disallowedEnd=/[（《「『【〔(]/.test(prior.at(-1));
+   const carry=(closing||disallowedEnd)&&prior.length>1?prior.pop():'';
+   line=prior.join('');
+   lines.push(line.trimEnd());
    if(lines.length===limit){
     let t=line;
     while(t&&ctx.measureText(t+'…').width>width)t=Array.from(t).slice(0,-1).join('');
     lines[limit-1]=t.trimEnd()+'…';return lines;
    }
-   line=ch===' '?'':ch;
+   line=(carry+ch).trimStart();
   }else line+=ch;
  }
  if(line)lines.push(line.trimEnd());
  return lines;
 }
-function drawStars(ctx){
- const points=[[650,77,3],[993,71,4],[759,269,3],[700,201,2],[976,251,2],[641,298,2],[867,60,3],[961,325,4]];
- for(const [x,y,d] of points){
-  ctx.beginPath();ctx.moveTo(x-d,y);ctx.lineTo(x+d,y);ctx.moveTo(x,y-d);ctx.lineTo(x,y+d);
-  ctx.strokeStyle='#81a9de';ctx.lineWidth=1.35;ctx.lineCap='round';ctx.stroke();
- }
+const origin=56;
+const contentY=309;
+function drawStars(ctx,orbitX,orbitY){
+ const points=[[-172,38,2],[-149,-50,2],[-69,-88,2],[105,-69,3],[142,31,2],[68,82,2]];
+ for(const [x,y,r] of points)circle(ctx,orbitX+x,orbitY+y,r,'#aac3e7');
+}
+function rule(ctx,y){
+ ctx.beginPath();ctx.moveTo(origin,y);ctx.lineTo(chartWidth-origin,y);
+ ctx.strokeStyle='#dce7f5';ctx.lineWidth=1.5;ctx.stroke();
 }
 function hero(ctx,atlas,mascot,selections){
- shape(ctx,38,36,1004,365,32,gradient(ctx,68,50,1010,368,'#ffffff','#dfecff'),'#c7def9');
- const orbitX=865,orbitY=218;
- circle(ctx,orbitX,orbitY,112,'#d5e8ff');
- circle(ctx,orbitX,orbitY,93,'#eaf4ff');
- halo(ctx,orbitX,orbitY,163,60,-.33,'#a5cafa',1.6);
- halo(ctx,orbitX,orbitY,147,58,-.33,'#bbd7f5',1.6);
- halo(ctx,orbitX,orbitY,112,110,0,'#c4dcfa',1.15);
- drawStars(ctx);
+ const orbitX=838,orbitY=139;
+ const atmosphere=ctx.createRadialGradient(orbitX,orbitY,20,orbitX,orbitY,212);
+ atmosphere.addColorStop(0,'#d7e8ff');atmosphere.addColorStop(.52,'#e7f1ff');atmosphere.addColorStop(1,'#ffffff00');
+ circle(ctx,orbitX,orbitY,212,atmosphere);
+ halo(ctx,orbitX,orbitY,146,48,-.27,'#abc9ee',1.5);
+ halo(ctx,orbitX,orbitY,113,40,-.27,'#cbdef6',1.2);
+ drawStars(ctx,orbitX,orbitY);
  if(mascot){
-  const max=213,scale=Math.min(max/mascot.naturalWidth,max/mascot.naturalHeight);
+  const max=182,scale=Math.min(max/mascot.naturalWidth,max/mascot.naturalHeight);
   const w=mascot.naturalWidth*scale,h=mascot.naturalHeight*scale;
-  drawPosterCompanion(ctx,mascot,{x:orbitX-w/2,y:orbitY-h/2-3,w,h,selections});
-  shape(ctx,800,330,130,35,18,'#ffffffdb','#d3e4fa');
-  setFont(ctx,17,600);ctx.textAlign='center';txt(ctx,'刘看山同行',865,353,secondary);ctx.textAlign='left';
- }else glyph(ctx,'galaxy','blue',865,218,2.2);
- shape(ctx,78,71,113,40,20,'#e4f0ff');
- setFont(ctx,20,700);txt(ctx,productName,101,98,brand);
- glyph(ctx,'galaxy','blue',161,91,.38);
- setFont(ctx,78,800);txt(ctx,'探索海报',75,205);
- setFont(ctx,24,550);txt(ctx,'本次探索走过了',79,253,secondary);
- setFont(ctx,54,800);txt(ctx,countOf(atlas.lightYears)+' 光年',76,312,brand);
- setFont(ctx,25,650);txt(ctx,atlasCoverageLabel(atlas),79,355,secondary);
+  drawPosterCompanion(ctx,mascot,{x:orbitX-w/2,y:orbitY-h/2,w,h,selections});
+ }else glyph(ctx,'galaxy','blue',orbitX,orbitY,2.4);
+ glyph(ctx,'galaxy','blue',origin+12,50,.47);
+ setFont(ctx,22,750);txt(ctx,productName,origin+33,58,brand);
+ setFont(ctx,24,550);txt(ctx,'本次探索走过了',origin,105,secondary);
+ const metric=countOf(atlas.lightYears)+' 光年';
+ setFont(ctx,85,800);
+ if(ctx.measureText(metric).width>510)setFont(ctx,66,800);
+ txt(ctx,metric,origin-3,190,brand);
+ setFont(ctx,25,600);txt(ctx,atlasCoverageLabel(atlas),origin,228,secondary);
+ rule(ctx,254);
 }
 function layout(ctx,nodes){
  const cols=nodes.length<=1?1:nodes.length<=16?2:nodes.length<=42?3:4;
- const gap=18,origin=56,usable=chartWidth-origin*2;
- const w=(usable-gap*(cols-1))/cols;
- const font=cols===4?20:cols===3?22:24,leading=font+8;
- const left=cols===4?54:64;
- setFont(ctx,font,650);
- const blocks=nodes.map((node,i)=>({node,i,lines:wrap(ctx,node.title||'未命名',w-left-14,cols===4?6:8)}));
+ const gap=16,usable=chartWidth-origin*2;
+ const font=cols===4?21:cols===3?23:26,leading=font+9;
+ const left=cols===4?49:58;
  const rows=[];
- for(let i=0;i<blocks.length;i+=cols){
-  const group=blocks.slice(i,i+cols);
-  const lines=Math.max(...group.map(b=>b.lines.length));
-  rows.push({group,h:Math.max(cols===4?104:108,lines*leading+57)});
+ for(let i=0;i<nodes.length;i+=cols){
+  const group=nodes.slice(i,i+cols);
+  const w=(usable-gap*(group.length-1))/group.length;
+  const blocks=group.map((node,j)=>{
+   const title=node.title||'未命名',available=w-left-14,limit=cols===4?6:8;
+   setFont(ctx,font,650);
+   const lines=wrap(ctx,title,available,limit);
+   if(font>21&&lines.length>1&&Array.from(lines.at(-1)).length<=2){
+    setFont(ctx,font-2,650);
+    const tighter=wrap(ctx,title,available,limit);
+    if(tighter.length<lines.length)return {node,i:i+j,lines:tighter,textSize:font-2};
+   }
+   return {node,i:i+j,lines,textSize:font};
+  });
+  const lines=Math.max(...blocks.map(b=>b.lines.length));
+  rows.push({group:blocks,w,h:Math.max(82,lines*leading+52)});
  }
- const contentY=497;
- return {cols,gap,origin,w,font,leading,left,rows,contentY,height:contentY+Math.max(106,rows.reduce((sum,row)=>sum+row.h+gap,0))+112};
+ const used=rows.length ? rows.reduce((sum,row)=>sum+row.h,0)+gap*(rows.length-1) : 84;
+ return {gap,leading,left,rows,height:contentY+used+34};
 }
 async function getMascot(value){
  if(typeof Image==='undefined')return null;
@@ -137,51 +151,50 @@ async function getMascot(value){
   });
  }catch{return null;}
 }
-function renderNodes(ctx,layoutData){
- const {gap,origin,w,font,leading,left,rows,contentY}=layoutData;
- setFont(ctx,31,750);txt(ctx,'走过的路径',origin,462);
- setFont(ctx,19,600);ctx.textAlign='right';txt(ctx,'按访问顺序排列',chartWidth-origin,463,secondary);ctx.textAlign='left';
+function renderNodes(ctx,model,atlas){
+ const {gap,leading,left,rows}=model;
+ setFont(ctx,29,750);txt(ctx,'走过的路径',origin,291);
+ setFont(ctx,19,600);ctx.textAlign='right';
+ txt(ctx,countOf(atlas.galaxies)+' 个星系  ·  '+countOf(atlas.planets)+' 颗星球',chartWidth-origin,290,secondary);
+ ctx.textAlign='left';
  let y=contentY;
  const positions=[];
  if(!rows.length){
-  shape(ctx,origin,y,chartWidth-origin*2,104,16,'#ffffff','#d4e4f9');
-  setFont(ctx,24);txt(ctx,'还没有访问记录。',origin+26,y+61,secondary);
+  shape(ctx,origin,y,chartWidth-origin*2,84,12,'#f6faff','#dce7f5');
+  setFont(ctx,24);txt(ctx,'还没有访问记录。',origin+23,y+51,secondary);
  }
- rows.forEach((row,rowIndex)=>{
-  row.group.forEach((block,j)=>{
-   const column=rowIndex%2===0?j:layoutData.cols-1-j;
-   positions.push({...block,x:origin+column*(w+gap),y,h:row.h,row:rowIndex});
+ rows.forEach(({group,w,h},row)=>{
+  group.forEach((block,j)=>{
+   const column=row%2===0?j:group.length-1-j;
+   positions.push({...block,x:origin+column*(w+gap),y,h,w,row});
   });
-  y+=row.h+gap;
+  y+=h+gap;
  });
  for(let i=0;i+1<positions.length;i++){
   const a=positions[i],b=positions[i+1],down=a.row!==b.row;
   const toRight=a.x<b.x;
-  const x=down?a.x+w/2:a.x+(toRight?w:0);
+  const x=down?(a.row%2===0?chartWidth-origin-27:origin+27):a.x+(toRight?a.w:0);
   const startY=down?a.y+a.h:a.y+a.h/2;
-  const endX=down?x:b.x+(toRight?0:w);
+  const endX=down?x:b.x+(toRight?0:b.w);
   const endY=down?b.y:startY;
   const mx=(x+endX)/2,my=(startY+endY)/2;
   ctx.beginPath();ctx.moveTo(x,startY);ctx.lineTo(endX,endY);
-  ctx.strokeStyle='#75a8ee';ctx.lineWidth=2;ctx.stroke();
+  ctx.strokeStyle='#a0bceb';ctx.lineWidth=1.7;ctx.stroke();
   ctx.beginPath();
   if(down){ctx.moveTo(mx-3,my-2);ctx.lineTo(mx,my+2);ctx.lineTo(mx+3,my-2);}
   else {const d=toRight?1:-1;ctx.moveTo(mx-2*d,my-3);ctx.lineTo(mx+2*d,my);ctx.lineTo(mx-2*d,my+3);}
-  ctx.strokeStyle=brand;ctx.lineWidth=1.6;ctx.stroke();
+  ctx.strokeStyle=brand;ctx.lineWidth=1.5;ctx.stroke();
  }
- for(const {node,i,lines,x,y:top,h} of positions){
+ for(const {node,i,lines,textSize,x,y:top,h,w} of positions){
   const tone=palette[node.tone]??palette.blue;
-  shape(ctx,x,top,w,h,18,'#fff','#d5e6f8');
-  shape(ctx,x+13,top+16,left-23,37,10,tone[0]);
-  glyph(ctx,node.kind,node.tone,x+left/2+1,top+34,layoutData.cols===4?.55:.61);
-  setFont(ctx,16,700);txt(ctx,(node.kind==='galaxy'?'星系':'星球')+'  /  '+String(i+1).padStart(2,'0'),x+left,top+34,tone[2]);
-  setFont(ctx,font,650);
-  lines.forEach((line,k)=>txt(ctx,line,x+left,top+64+k*leading));
+  shape(ctx,x,top,w,h,13,'#f7faff','#dce7f5');
+  circle(ctx,x+left/2,top+29,left===49?15:17,tone[0]);
+  glyph(ctx,node.kind,node.tone,x+left/2,top+29,left===49?.49:.56);
+  setFont(ctx,16,700);
+  txt(ctx,String(i+1).padStart(2,'0')+'  /  '+(node.kind==='galaxy'?'星系':'星球'),x+left,top+27,tone[2]);
+  setFont(ctx,textSize,650);
+  lines.forEach((line,k)=>txt(ctx,line,x+left,top+57+k*leading));
  }
- const foot=layoutData.height-58;
- ctx.beginPath();ctx.moveTo(origin,foot-26);ctx.lineTo(chartWidth-origin,foot-26);ctx.strokeStyle='#cadaee';ctx.lineWidth=1;ctx.stroke();
- glyph(ctx,'galaxy','blue',origin+16,foot+1,.52);
- setFont(ctx,18,650);txt(ctx,productName+'  ·  记录实际访问的问题与回答',origin+40,foot+8,secondary);
 }
 export async function renderAtlasPoster(atlas,{mascotUrl=(import.meta.env?.BASE_URL??'/')+'flight/kanshan-portrait.webp',selections={}}={}){
  const canvas=document.createElement('canvas');
@@ -196,8 +209,8 @@ export async function renderAtlasPoster(atlas,{mascotUrl=(import.meta.env?.BASE_
  const scale=Math.min(1,8192/metrics.height,Math.sqrt(8400000/(chartWidth*metrics.height)));
  canvas.width=Math.round(chartWidth*scale);canvas.height=Math.round(metrics.height*scale);
  ctx.scale(scale,scale);ctx.textBaseline='alphabetic';
- ctx.fillStyle=gradient(ctx,0,0,chartWidth,metrics.height,'#eff6ff','#f7faff');
+ ctx.fillStyle='#fff';
  ctx.fillRect(0,0,chartWidth,metrics.height);
- hero(ctx,atlas??{},mascot,selections);renderNodes(ctx,metrics);
+ hero(ctx,atlas??{},mascot,selections);renderNodes(ctx,metrics,atlas??{});
  return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('没有生成可下载的星图图片。')),'image/png'));
 }
