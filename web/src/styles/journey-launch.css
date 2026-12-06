@@ -11,6 +11,11 @@
 .plaza-featured>.page-head{margin-bottom:.7rem}
 .plaza-featured #plaza-results>.result-count{margin:.65rem 0}
 @media(max-width:610px){.plaza-hot-list{grid-template-columns:minmax(0,1fr)}}
+@media(width > 610px){
+  .plaza-hot-list{grid-auto-rows:1fr}
+  .plaza-hot-list > li{display:grid}
+  .plaza-hot-list a{min-height:calc(3lh + 17px)}
+}
 
 .random-journey{max-width:720px;margin:1rem auto;padding:clamp(24px,5vw,54px) 14px 24px;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 52%,#e4effe,#fff 70%)}
 .random-journey h1{margin:0}
@@ -26,3 +31,4 @@
 @media(prefers-reduced-motion:no-preference){.random-journey.is-launching .random-voyager .voyager{animation:random-lift 380ms ease-in both}}
 @keyframes random-lift{from{transform:none;opacity:1}to{transform:translateY(-92px) scale(.72);opacity:.13}}
 .plaza-hot-list a small{margin-inline-start:auto;align-self:center;flex:none;color:var(--ink-secondary);font-size:.74rem}
+.plaza-hot-more{display:block;width:100%;min-height:44px;margin-top:.55rem;color:var(--zhihu);font-weight:680;border-top:1px solid var(--line)}

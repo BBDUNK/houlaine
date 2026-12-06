@@ -52,10 +52,9 @@ test('API batches render known votes first, real sources and an optional dedicat
 });
 test('fixed plaza displays ranks 1–5 and exposes exactly 6–10 behind the expansion',()=>{
  const page=hotTopicsView(hot,groups);
- const [first,hidden]=page.split('<details class="plaza-hot-more">');
- assert.equal(first.match(/class="hot-rank"/g)?.length,5);
- assert.equal(hidden.match(/class="hot-rank"/g)?.length,5);
- assert.match(hidden,/展开全部 10 个热点/);
- assert.match(hidden,/start="6"/);
+ const [list,control]=page.split('</ol>');
+ assert.equal(list.match(/class="hot-rank"/g)?.length,10);
+ assert.deepEqual([...list.matchAll(/<li data-extra-hot hidden>.*?<span class="hot-rank" aria-hidden="true">([0-9]+)</g)].map(match=>Number(match[1])),[6,7,8,9,10]);
+ assert.match(control,/aria-controls="plaza-hot-list" aria-expanded="false">展开全部 10 个热点/);
  assert.doesNotMatch(page,new RegExp(groups[10].id));
 });

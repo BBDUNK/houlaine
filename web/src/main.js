@@ -524,6 +524,16 @@ async function onAction(event) {
   if (!button || button.disabled) return;
   const action = button.dataset.action;
 
+  if (action === 'toggle-hot-topics' && page === 'plaza') {
+    const expanded = button.getAttribute('aria-expanded') === 'false';
+    const list = main.querySelector('#plaza-hot-list');
+    for (const item of list.querySelectorAll('[data-extra-hot]')) item.hidden = !expanded;
+    button.setAttribute('aria-expanded', String(expanded));
+    button.textContent = expanded ? '收起热点' : button.dataset.openLabel;
+    if (!expanded) button.scrollIntoView({ block: 'nearest' });
+    return;
+  }
+
   if(action==='launch-random' && page==='random'){
     if(randomPending)return;
     let previous;
