@@ -5,7 +5,7 @@ const sampleCount=720;
 
 // Arc-length parameterization in card-sized units. The corners and straight
 // sections share tangents, so the cards never swap lanes or run into each other.
-function roundedTrack(width,height,maxW,maxH){
+export function roundedTrack(width,height,maxW,maxH){
  const ux=maxW+6,uy=maxH+6;
  const rx=(width-maxW-14)/2/ux,ry=(height-maxH-14)/2/uy;
  const r=Math.min(rx*.88,ry*.88,1.16);
@@ -33,7 +33,7 @@ function roundedTrack(width,height,maxW,maxH){
  });
 }
 
-function at(table,phase){
+export function at(table,phase){
  const value=turn(phase)*sampleCount,index=Math.floor(value),rest=value-index;
  const a=table[index],b=table[index+1];
  return {x:a.x+(b.x-a.x)*rest,y:a.y+(b.y-a.y)*rest};

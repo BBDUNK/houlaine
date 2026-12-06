@@ -19,3 +19,13 @@
 .journey-wisdom-slot .site-wisdom{padding:5px 4px 2px}
 body:has(.site-footer--home) #main{padding-bottom:10px}
 
+
+/* End of the document on long pages, bottom of the viewport on short ones. */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+#dot-legacy,#dot-app{flex:1 0 auto;min-width:0}
+#dot-legacy:not([hidden]){display:flex;flex-direction:column}
+.site-footer{flex:0 0 auto}
+@media(max-width:640px){
+ body:has(.site-footer--home) #main{display:flex;flex-direction:column}
+ body:has(.site-footer--home) .journey-entry{flex:1 0 auto;align-content:space-between}
+}

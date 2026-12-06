@@ -64,3 +64,10 @@
  .question-web-window[data-compact] .voyager{--voyager-size:108px}
  .question-web-window[data-compact] .question-edge--related{opacity:.29}
 }
+@media(max-width:640px){
+ .question-web-window[data-compact] .voyager{--voyager-size:clamp(78px,23vw,106px)}
+ .question-web-window[data-compact] .question-node--root{min-height:44px}
+}
+@media(max-width:365px){
+ .question-web-window[data-compact] .question-node--root{width:96px;font-size:.75rem;padding-inline:6px}
+}

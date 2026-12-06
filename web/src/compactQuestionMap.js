@@ -1,19 +1,62 @@
-// Small screens browse the same graph from the center, with all four
-// starting questions readable at once and follow-ups one short swipe away.
-export function compactQuestionMap(width, viewportWidth, nodes){
- const cx=width/2,height=244,cy=height/2;
- const groupOrder=new Map([['choice',[-1,-1]],['storage',[1,-1]],['phone',[-1,1]],['love',[1,1]]]);
- const rootWidth=Math.max(96,...nodes.filter(n=>n.kind==='root').map(n=>n.w));
- const rootInset=Math.min(92,Math.max(52,(viewportWidth-rootWidth)/2-13));
- const leafInset=Math.min(227,cx-78);
- const seen=new Map();
- const positions=nodes.map(node=>{
-  const group=node.parent||node.id;
-  const [side,tier]=groupOrder.get(group)??[1,1];
-  if(node.kind==='root')return {node,x:cx+side*rootInset,y:cy+tier*58};
-  const rank=seen.get(group)??0;
-  seen.set(group,rank+1);
-  return {node,x:cx+side*leafInset,y:cy+tier*61+(rank===0?-28:28)};
+import {at,fullTurn,roundedTrack} from './orbitLayout.js';
+
+const order=['love','phone','choice','storage'];
+const start=-.055;
+const bound=(value,lo,hi)=>Math.max(lo,Math.min(hi,value));
+
+function arrange(nodes){
+ return order.flatMap((id,group)=>{
+  const root=nodes.find(n=>n.id===id);
+  const children=nodes.filter(n=>n.parent===id).sort((a,b)=>a.angle-b.angle);
+  if(!root)return [];
+  return [
+   {...root,phase:group/4},
+   ...children.map((n,i)=>({...n,phase:group/4+(i===0?-1/16:1/16)})),
+  ];
  });
- return {width,height,positions};
+}
+
+function position(routers,node,phase){
+ return at(node.kind==='root'?routers.inner:routers.outer,start+node.phase+phase);
+}
+
+function clear(nodes,routers,onlyInner=false){
+ const packed=onlyInner?nodes.filter(n=>n.kind==='root'):nodes;
+ for(let f=0;f<360;f++){
+  const points=packed.map(n=>position(routers,n,f/360));
+  for(let i=0;i<packed.length;i++)for(let j=i+1;j<packed.length;j++){
+   if(Math.abs(points[i].x-points[j].x)<(packed[i].w+packed[j].w)/2+4&&
+      Math.abs(points[i].y-points[j].y)<(packed[i].h+packed[j].h)/2+4)return false;
+  }
+ }
+ return true;
+}
+
+// Independently fit two constant-speed tracks when the viewport changes.
+// Previous and next questions retain their place in each group while orbiting.
+export function compactQuestionMap(width,viewportWidth,nodes,viewportHeight=820){
+ const slots=arrange(nodes);
+ const roots=slots.filter(n=>n.kind==='root'),leaves=slots.filter(n=>n.kind==='leaf');
+ const dimensions=cards=>[Math.max(44,...cards.map(n=>n.w)),Math.max(32,...cards.map(n=>n.h))];
+ const [rw,rh]=dimensions(roots),[lw,lh]=dimensions(leaves);
+ const innerWidth=Math.min(288,viewportWidth);
+ let inner;
+ for(let innerHeight=162;innerHeight<=238;innerHeight+=6){
+  inner=roundedTrack(innerWidth,innerHeight,rw,rh);
+  if(clear(slots,{inner},true))break;
+ }
+ let height=bound(Math.round(viewportHeight*.35),274,332),outer;
+ const floor=height;
+ for(;height<=floor+120;height+=8){
+  outer=roundedTrack(width,height,lw,lh);
+  if(clear(slots,{inner,outer})||height===floor+120)break;
+ }
+ return {width,height,slots,inner,outer};
+}
+
+export function mobileOrbitPositions(track,angle){
+ return track.slots.map(node=>{
+  const p=position(track,node,angle/fullTurn);
+  return {node,x:track.width/2+p.x,y:track.height/2+p.y};
+ });
 }

@@ -1,5 +1,5 @@
 import {angleDelta,fitQuestionTrack,fullTurn,orbitEdge,orbitPositions} from './orbitLayout.js';
-import {compactQuestionMap} from './compactQuestionMap.js';
+import {compactQuestionMap,mobileOrbitPositions} from './compactQuestionMap.js';
 
 export function mountKnowledgeWeb(root) {
  const panel=root.querySelector('[data-question-web]');
@@ -14,7 +14,7 @@ export function mountKnowledgeWeb(root) {
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  let visible=false,hovering=false,drag=null,suppressClick=false,angle=0,clock=0,request=0,dirty=false,track=null,signature='';
  let panning=false,scrollTimer=0,priorViewportWidth=0;
- const run=()=>track&&!track.positions&&visible&&!document.hidden&&!reduce.matches&&!hovering&&!drag&&!scrollTimer&&!viewport.contains(document.activeElement);
+ const run=()=>track&&visible&&!document.hidden&&!reduce.matches&&!hovering&&!drag&&!scrollTimer&&!viewport.contains(document.activeElement);
  const schedule=()=>{if(!request)request=requestAnimationFrame(frame)};
  const invalidate=()=>{dirty=true;schedule();};
 
@@ -33,7 +33,7 @@ export function mountKnowledgeWeb(root) {
  function draw(){
   if(!track)return;
   const centers=new Map([['center',{x:track.width/2,y:track.height/2}]]);
-  for(const {node,x,y} of (track.positions??orbitPositions(track,angle))){
+  for(const {node,x,y} of (track.slots?mobileOrbitPositions(track,angle):orbitPositions(track,angle))){
    node.link.style.transform=`translate3d(${(x-node.w/2).toFixed(2)}px,${(y-node.h/2).toFixed(2)}px,0)`;
    centers.set(node.id,{x,y});
   }
@@ -50,10 +50,11 @@ export function mountKnowledgeWeb(root) {
   const compact=parseFloat(getComputedStyle(viewport).getPropertyValue("--map-compact"))===1;
   viewport.toggleAttribute('data-compact',compact);
   const cards=links.map(link=>({id:link.dataset.node,parent:link.dataset.parent,link,angle:Number(link.dataset.angle),kind:link.classList.contains('question-node--root')?'root':'leaf',w:link.offsetWidth,h:link.offsetHeight}));
-  const key=[width,viewportWidth,min,...cards.flatMap(n=>[n.w,n.h])].join('/');
+  const screenHeight=Math.round(window.innerHeight/24)*24;
+  const key=[width,viewportWidth,min,compact?screenHeight:0,...cards.flatMap(n=>[n.w,n.h])].join('/');
   if(key===signature)return;
   const bias=panning&&track?viewport.scrollLeft+priorViewportWidth/2-track.width/2:0;
-  signature=key;track=compact?compactQuestionMap(width,viewportWidth,cards):fitQuestionTrack(width,min,cards);priorViewportWidth=viewportWidth;
+  signature=key;track=compact?compactQuestionMap(width,viewportWidth,cards,screenHeight):fitQuestionTrack(width,min,cards);priorViewportWidth=viewportWidth;
   panning=width>viewportWidth+1;
   viewport.dataset.mapMode=panning?'pan':'orbit';
   viewport.setAttribute('aria-label',panning?'可左右滑览的知识网':'可旋转的知识网');
@@ -127,10 +128,12 @@ export function mountKnowledgeWeb(root) {
   size.disconnect();view.disconnect();life.disconnect();
   reduce.removeEventListener('change',schedule);
   document.removeEventListener('visibilitychange',schedule);
+  window.removeEventListener('resize',measure);
   clearTimeout(scrollTimer);
   if(request)cancelAnimationFrame(request);
  }
  reduce.addEventListener('change',schedule);
  document.addEventListener('visibilitychange',schedule);
+ window.addEventListener('resize',measure);
  measure();
 }

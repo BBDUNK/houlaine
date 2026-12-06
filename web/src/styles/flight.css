@@ -380,7 +380,8 @@
 .journey-entry.journey-entry{
  background:radial-gradient(ellipse at 50% 54%,#edf5ff,transparent 68%),linear-gradient(var(--surface) 12%,#f5f9ff);
 }
-.journey-entry .journey-home-actions{width:min(100%,21rem);max-width:none;grid-template-columns:minmax(0,1fr);gap:.52rem}
+.journey-home-entry{width:min(100%,21rem);min-width:0;display:grid;justify-items:center;gap:7px}
+.journey-entry .journey-home-actions{width:100%;max-width:none;grid-template-columns:minmax(0,1fr);gap:.52rem}
 .journey-entry .journey-entry-action{padding-inline:8px;text-align:center}
 @media(max-width:380px){.journey-entry .journey-entry-action{font-size:.82rem}}
 @media(max-width:520px){.journey-entry{gap:8px}.journey-entry-copy p{margin-top:5px}}

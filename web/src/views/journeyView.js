@@ -20,10 +20,12 @@ export function journeyEntryView(catalog) {
       <p>${esc(homeDescription)}</p>
     </header>
     ${knowledgeWebView(catalog,companionFigure({},'home'))}
-    <p class="journey-entry-tagline">${esc(homeTagline)}</p>
-    <div class="journey-home-actions">
-      <a class="primary journey-entry-action" href="#/ask">我有想问的具体问题</a>
-      <a class="secondary journey-entry-action" href="#/setup">了解自己可能感兴趣的问题 <span aria-hidden="true">→</span></a>
+    <div class="journey-home-entry">
+      <p class="journey-entry-tagline">${esc(homeTagline)}</p>
+      <div class="journey-home-actions">
+        <a class="primary journey-entry-action" href="#/ask">我有想问的具体问题</a>
+        <a class="secondary journey-entry-action" href="#/setup">了解自己可能感兴趣的问题 <span aria-hidden="true">→</span></a>
+      </div>
     </div>
     <div class="journey-wisdom-slot" data-home-wisdom></div>
     <small class="journey-demo-version" aria-label="当前版本：${esc(demoVersionLabel)}">${esc(demoVersionLabel)}</small>
