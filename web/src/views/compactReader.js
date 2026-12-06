@@ -1,5 +1,5 @@
 import { esc } from './common.js';
-import {answerReader,voteLabel} from '../answerReader.js';
+import {answerLead,answerReader,storedExcerpt,voteLabel} from '../answerReader.js';
 import voteSnapshot from '../dot-votes.js';
 
 const tones = ['blue', 'jade', 'amber', 'violet'];
@@ -39,7 +39,6 @@ export function wholeStory(person) {
   }
   return { paragraphs, evidence: [...evidence].map(([quote,url])=>({quote,url})) };
 }
-const n = new Intl.NumberFormat('zh-CN');
 export function authorCards(people, { open, nextHref, nextAction, galaxyHref, previousGalaxyHref, planetHref, backAction, editorial = false, readingMode, topicTitle } = {}) {
   const columns = sortAuthors(people).map(person => {
     const count = votesFor(person);
@@ -48,11 +47,12 @@ export function authorCards(people, { open, nextHref, nextAction, galaxyHref, pr
       : wholeStory(person);
     const url = person.sourceUrl ?? person.url;
     const badge = (person.author ?? '').trim().slice(0,1) || '知';
-    const excerpt=evidence.find(row=>sourceKey(row.url)&&sourceKey(row.url)===sourceKey(url))?.quote;
+    const excerpt=storedExcerpt(url,evidence.find(row=>sourceKey(row.url)&&sourceKey(row.url)===sourceKey(url))?.quote || person.excerpt);
     const hint=url?.includes('zhuanlan.zhihu.com') ? (person.title || topicTitle) : (topicTitle || person.title);
     const editorialGuide = (Array.isArray(person.readingGuide) ? person.readingGuide : [person.readingGuide]).filter(Boolean);
-    const guide = paragraphs.length ? paragraphs : editorialGuide.length ? [] : person.title && url ? ['本条仅收录标题与来源，完整观点请读知乎原文。'] : [];
-    const preview = paragraphs[0]?.length >= 100 ? paragraphs[0] : '';
+    const noText = url ? '此条仅收录原文链接，正文请在知乎查看。' : '此条暂无可显示的正文。';
+    const guide = paragraphs.length ? paragraphs : editorialGuide.length || excerpt ? [] : [noText];
+    const preview = answerLead(paragraphs.length ? paragraphs : editorialGuide, excerpt ? '原帖摘录：'+excerpt+'…' : noText);
     const guideLabel=person.format || (readingMode==='archive'?'编辑导读 · 非答主全文':readingMode==='zhida'?'知乎直答整理 · 非全文':readingMode?'基于知乎材料的 AI 整理 · 非全文':editorial?'亲历整理':'AI 整理');
     const isOpen = open != null && open === person.id;
     const next = nextHref?.(person);
@@ -61,7 +61,7 @@ export function authorCards(people, { open, nextHref, nextAction, galaxyHref, pr
       <summary><span class="compact-planet" aria-hidden="true">${esc(badge)}</span><span class="compact-author-text"><strong>${esc(person.author)}</strong>
       ${(editorial || readingMode) && person.title ? `<span class="compact-answer-title">${esc(person.title)}</span>` : ''}
       <span class="compact-votes answer-vote-label">${voteLabel(count)}</span>
-      ${preview ? `<span class="compact-excerpt">${esc(preview)}</span>` : ''}</span>
+      <span class="answer-card-preview compact-excerpt">${esc(preview)}</span></span>
       <span class="compact-expand" aria-hidden="true"></span></summary>
       <div class="compact-story">
         ${editorialGuide.length ? `<aside class="answer-guide" aria-label="编辑阅读提示"><strong>编辑阅读提示</strong>${editorialGuide.map(p=>`<p class="story-text">${esc(p)}</p>`).join('')}</aside>` : ''}
