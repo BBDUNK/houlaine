@@ -12,12 +12,25 @@ const ensureMemo=(map,key,load)=>{
  }
  return map.get(key);
 };
+// Keep a stable read-ahead even for a one-sentence answer. The reader uses its
+// own full paragraph array; the preview never becomes the expanded body.
+export function answerLead(paragraphs, fallback = '') {
+ const clean = value => typeof value === 'string' ? value.replace(/\s+/gu,' ').trim() : '';
+ const text = (paragraphs??[]).map(clean).filter(Boolean).join('　') || clean(fallback);
+ const units = Array.from(text);
+ return units.length>160 ? units.slice(0,160).join('').trimEnd()+'…' : text;
+}
+const withheldIds = new Set(['2112550755710269093','2111811602169193812']);
+export function storedExcerpt(url, excerpt) {
+ const ref=sourceRef(url);
+ if(!ref?.id || withheldIds.has(ref.qid) || typeof excerpt!=='string')return '';
+ return Array.from(excerpt.trim()).slice(0,24).join('');
+}
 export function answerReader({url,hint,author,excerpt,count,guide,guideLabel='AI 整理'}) {
  const ref=sourceRef(url);
  const exact=ref?.id;
  const label=ref?.qid?'阅读知乎原答全文':'阅读知乎原文全文';
- const withheld=['2112550755710269093','2111811602169193812'].includes(ref?.qid);
- const quote=withheld?'':Array.from(excerpt??'').slice(0,24).join('');
+ const quote=storedExcerpt(url,excerpt);
  return `<section class="answer-reader" data-source="${esc(exact?ref.url:'')}" data-hint="${esc(hint)}" data-author="${esc(author)}" data-known-votes="${countOf(count)!==null}">
    ${guide?.length ? `<div class="answer-guide">
      ${guide.map(p=>`<p class="story-text">${esc(p)}</p>`).join('')}

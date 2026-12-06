@@ -24,7 +24,7 @@ test('v1.1 renders the previously hidden short answers, as well as the verified 
   assert.match(html,/阅读知乎原文全文|阅读知乎原答全文/);
   assert.doesNotMatch(html,/原文依据/);
  }
- assert.equal(demoVersionLabel,'测试版 1.2');
+ assert.equal(demoVersionLabel,'测试版 1.2.1');
 });
 test('source-backed archive adds distinct families and labeled readable guide content',()=>{
  assert.equal(archive.length,76);

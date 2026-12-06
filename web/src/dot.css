@@ -28,7 +28,7 @@ button:focus-visible,a:focus-visible,#dot-question:focus-visible,.dot-next:focus
 .dot-card-text{flex:1;min-width:0;display:grid;gap:3px;overflow-wrap:anywhere}
 .dot-card-text strong{line-height:1.4;font-size:16px}
 .dot-meta,.dot-source,.dot-next-tag{font-size:13px;color:#4d5b70}
-.dot-card-mark{font-size:21px;line-height:1.15;color:#415a83}
+.dot-card-mark{flex:none;font-size:.8125rem;line-height:1.5;color:#0968cb}
 .dot-story{padding:0 15px 16px;min-width:0;scroll-margin-top:12px}
 .dot-story p{font-size:16px;line-height:1.85;margin:10px 0 14px;overflow-wrap:anywhere}
 .dot-source{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
