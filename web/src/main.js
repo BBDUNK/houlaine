@@ -7,9 +7,11 @@ import './styles/step-controls.css';
 import './styles/journey-launch.css';
 import './styles/ask.css';
 import { contextualQuestion, localMatches, questionText } from '../../shared/question-match.mjs';
-import { askView } from './views/askView.js';
-import { sampleFromPayload } from '../../shared/ask-schema.mjs';
-import { getSamples, saveSample, sampleAsCollection, zhihuAskUrl } from './askFlight.js';
+import { recommendedQuestions } from './relatedQuestions.js';
+import { asExploreCollections,sourceFamily } from '../../shared/explore-sources.mjs';
+import { askView,isDemoSupported } from './views/askView.js';
+
+
 import './styles/discovery.css';
 import './styles/flight.css';
 import './styles/planets.css';
@@ -18,7 +20,7 @@ import './styles/courses.css';
 import { branchLink, comparisonLink, parseHash, plazaLink, questionLink, readingLink } from './router.js';
 import { advance, atChoice, forReading, reading } from './store.js';
 import { copyInvitation, shareQuestion } from './share.js';
-import { askZhihu, generateWorldline, generationAvailable, loadPrivateSamples } from './api.js';
+import { generateWorldline, generationAvailable } from './api.js';
 import { plazaResults, plazaView } from './views/plazaView.js';
 import { answersView } from './views/discoveryCards.js';
 import { companionView, journeyEntryView, journeyMapView, journeyTone, journeyView, setupView } from './views/journeyView.js';
@@ -59,8 +61,8 @@ let plazaReturn = '#/plaza';
 let availabilityCheck;
 let mapLocation, mapSignature, explicitTrailChoice = false, pendingAccordion;
 let hotData={}, fixedHot=[], randomPending=false, navigationSection='journey';
-const ask={phase:'idle',input:'',about:'',request:null,redirect:0,redirecting:false};
-const savedSamples=()=>catalog?.filter(item=>item.isPrivateImport)??[];
+const ask={phase:'idle',input:'',about:'',};
+
 const emptyFilters = { query: '', category: '', threads: '', format: '', gender: '', sort: '' };
 let filters = { ...emptyFilters };
 const locationKey = () => location.hash + '\n' + JSON.stringify(history.state?.houlaineReading ?? null);
@@ -173,7 +175,7 @@ function draw(moveFocus = true, fromPortrait) {
   }
   if (page === 'ask') {
     title='我有想问的具体问题';
-    main.innerHTML=askView(ask,{nav,samples:savedSamples(),catalog});
+    main.innerHTML=askView(ask,{nav,catalog});
   }
   if (page === 'random') {
     title='随机旅途';
@@ -200,7 +202,12 @@ function draw(moveFocus = true, fromPortrait) {
     const base = { id: `network:${galaxy.id}`, href: root, title: galaxy.title, kind: 'galaxy', tone: galaxy.tone };
     const galaxyStop = recordJourneyStop(base);
     networkStop = person ? recordJourneyStop({ ...base, href, title: `${person.author}的星球`, kind: 'planet' }) : galaxyStop;
-    main.innerHTML = networkView(context);
+    const verified=context.following.map(node=>({
+      id:'network:'+node.id,title:node.title,href:'#/network/'+node.id,knownSources:node.people.map(p=>sourceFamily(p.source)),
+      reason:'沿着这位答主最后的处境，看看另一位答主怎样面对接下来的选择。',
+    }));
+    const choices=context.next ? recommendedQuestions(base,person,null,catalog,visited,verified) : [];
+    main.innerHTML = networkView({...context,choices});
     title = person?.title ?? galaxy.title;
   }
   if (page === 'question') {
@@ -258,7 +265,7 @@ function draw(moveFocus = true, fromPortrait) {
   if (moveFocus) { main.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'instant' }); }
   delete orbitReading.previous;
   delete orbitReading.travel;
-  loadOpenedAnswers(main);
+  loadOpenedAnswers(main,{offline:true});
   renderedLocation = locationKey();
 }
 
@@ -299,16 +306,13 @@ function navigate(moveFocus, saved) {
   if(route.page==='ask'){
     const about=typeof route.about==='string'?route.about.trim().replace(/\s+/g,' ').slice(0,160):'';
     if(ask.about!==about || ask.topic!==route.topic || ask.fromBranch!==route.fromBranch || previousPage!=='ask'){
-      stopAskRedirect(); ask.request?.abort();ask.request=null;
+
       Object.assign(ask,{phase:'idle',about,topic:route.topic,fromBranch:route.fromBranch,input:'',error:null});
     }
     if(previousPage!== 'ask' && !ask.input)try{
       const draft=sessionStorage.getItem('zhitu-ask-draft');
       if(draft) { ask.input=questionText(draft);sessionStorage.removeItem('zhitu-ask-draft'); }
     }catch{}
-  }else{
-    stopAskRedirect();
-    if(ask.request){ask.request.abort();ask.request=null;ask.phase='idle';}
   }
   if (route.page !== 'custom') {
     if (custom.request) { custom.request.abort(); custom.request = null; }
@@ -567,18 +571,6 @@ async function onAction(event) {
     location.hash = '#/setup';
     return;
   }
-  if(action==='ask-example'){
-    ask.input=button.dataset.value;
-    const field=main.querySelector('#ask-question');field.value=ask.input;field.focus();
-    return;
-  }
-  if(action==='ask-expand-search'){await runAsk(ask.input,true);return;}
-  if(action==='ask-stop-redirect'){stopAskRedirect();showAskResult();return;}
-  if(action==='ask-copy'){
-    try{await navigator.clipboard.writeText(ask.input);showNotice('已复制问题');}
-    catch{const field=main.querySelector('#ask-question');field?.focus();field?.select();showNotice('已选中问题文字，可以手动复制');}
-    return;
-  }
   if (action === 'mascot-help') {
     main.querySelector('#setup-mascot-dialog')?.showModal();
     return;
@@ -784,7 +776,7 @@ function rememberComparisonStage(index) {
   }
   comparisonPeople.set('_stage', index);
   history.replaceState(keepStepMarker(), '', comparisonLink(question, comparisonPeople));
-  loadOpenedAnswers(main);
+  loadOpenedAnswers(main,{offline:true});
   renderedLocation = locationKey();
 }
 
@@ -868,64 +860,27 @@ function updateFilters(form) {
 function savePlazaLocation() {
   plazaReturn = plazaLink(filters);
   history.replaceState(keepStepMarker(), '', plazaReturn);
-  loadOpenedAnswers(main);
+  loadOpenedAnswers(main,{offline:true});
   renderedLocation = locationKey();
 }
 
-function stopAskRedirect(){
-  clearTimeout(ask.redirect);ask.redirect=0;ask.redirecting=false;
-}
-function showAskResult(focus=true){
+function showAskResult(){
   if(page!=='ask')return;
   draw(false);
-  if(focus)main.querySelector(ask.phase==='local'||ask.phase==='created'?'.ask-context-choice a':'#ask-result')?.focus({preventScroll:true});
+  main.querySelector(ask.phase==='local'?'.ask-context-choice a':'#ask-result')?.focus({preventScroll:true});
 }
-function goToZhihu(){
-  if(page!=='ask'||ask.phase!=='not_found'||!ask.redirecting)return;
-  stopAskRedirect();
-  try{sessionStorage.setItem('zhitu-ask-draft',ask.input);}catch{}
-  showAskResult(false);
-  location.assign(zhihuAskUrl);
-}
-async function runAsk(input,remoteOnly=false) {
-  if(ask.request)return;
-  stopAskRedirect();
+function runAsk(input) {
   ask.input=questionText(input);
   if(ask.input.length<4){
-    Object.assign(ask,{phase:'error',error:'再写具体一点，例如「买二手手机怎么验机？」'});
+    Object.assign(ask,{phase:'error',error:'再写具体一点，或从下方选择一个问题。'});
     showAskResult();return;
   }
-  const searchQuestion=contextualQuestion(ask.input,ask.about);
+  const query=contextualQuestion(ask.input,ask.about);
   const context=questionText(ask.about);
-  const scope=context && ask.input!==context?catalog.filter(item=>questionText(item.title)!==context):catalog;
-  const matches=remoteOnly?[]:localMatches(searchQuestion,scope);
-  if(matches.length){Object.assign(ask,{phase:'local',items:matches});showAskResult();return;}
-  const request=new AbortController();
-  const timer=setTimeout(()=>request.abort(),62000);
-  ask.request=request;ask.phase='loading';showAskResult();
-  try{
-    const result=await askZhihu(searchQuestion,request.signal);
-    if(ask.request!==request)return;
-    if(result.status==='created'){
-      const saved=saveSample(result.sample);
-      if(!saved)throw Error('取得了知乎材料，但新样本未通过校验。');
-      const same=catalog.find(item=>item.sourceUrl===saved.sourceUrl&&item.id!==saved.id);
-      if(same){Object.assign(ask,{phase:'local',items:[same]});showAskResult();return;}
-      const [collection]=makeCatalog([],[sampleAsCollection(saved)]);
-      catalog=[...catalog.filter(item=>item.id!==collection.id),collection];
-      Object.assign(ask,{phase:'created',sample:collection,persisted:result.persisted===true});
-    } else if(result.status==='sources'){
-      Object.assign(ask,{phase:'sources',sources:result.sources});
-    } else if(result.status==='not_found'){
-      Object.assign(ask,{phase:'not_found',redirecting:true});
-      ask.redirect=setTimeout(goToZhihu,5000);
-    } else throw Error('知乎没有返回可以确认的结果，暂不跳转。');
-    showAskResult();
-  }catch(error){
-    if(ask.request!==request)return;
-    Object.assign(ask,{phase:'error',error:error.name==='AbortError'?'知乎查询超时，请再试一次。':String(error.message).slice(0,180)});
-    showAskResult();
-  }finally{clearTimeout(timer);if(ask.request===request)ask.request=null;}
+  const scope=catalog.filter(item=>isDemoSupported(item)&&(!context||ask.input===context||questionText(item.title)!==context));
+  const matches=localMatches(query,scope);
+  Object.assign(ask,{phase:matches.length?'local':'demo_miss',items:matches,error:null});
+  showAskResult();
 }
 async function onSubmit(event) {
   if(event.target.id==='ask-form'){
@@ -998,15 +953,14 @@ async function load(name) {
 
 async function start() {
   try {
-    const [stories, auditSample, answerCollections, snapshot, edition, samples, privateSamples] = await Promise.all([
+    const [stories, auditSample, answerCollections, snapshot, edition, samples, archive, archiveGuides, relationships] = await Promise.all([
       load('worldlines'), load('audit-sample'), load('answer-collections'),
-      load('hot-snapshot').catch(()=>null), load('zhihu-edition').catch(()=>null), load('knowledge-samples').catch(()=>null), loadPrivateSamples(),
+      load('hot-snapshot').catch(()=>null), load('zhihu-edition').catch(()=>null), load('knowledge-samples').catch(()=>null), load('explore-archive').catch(()=>({groups:[]})), load('archive-reading-guides').catch(()=>({})), load('relationship-exploration').catch(()=>({collections:[]})),
     ]);
     hotData=snapshot ?? {};
     fixedHot=hotGroups(hotData,edition?.hotAnswers);
     questions = stories.worldlines.map(forReading);
-    const privateCatalog=[...new Map([...getSamples(),...privateSamples.map(sampleFromPayload).filter(Boolean)].map(sample=>[sample.id,sample])).values()];
-    catalog = makeCatalog(questions, [...answerCollections.collections,...(edition?.collections??[]),...(samples?.collections??[]),...fixedHot,...privateCatalog.map(sampleAsCollection)]);
+    catalog = makeCatalog(questions, [...answerCollections.collections,...(edition?.collections??[]),...(samples?.collections??[]),...asExploreCollections(archive.groups,{guides:archiveGuides}),...(relationships.collections??[]),...fixedHot]);
     flight.stops = flight.stops.flatMap(stop => {
       if (!stop || typeof stop.href !== 'string' || !stop.href.startsWith('#/')) return [];
       const route = parseHash(stop.href);
@@ -1025,7 +979,7 @@ async function start() {
     window.addEventListener('popstate', syncHistory);
     window.addEventListener('keydown', onKeydown);
     window.addEventListener('resize', positionMapCompanion);
-    bindAnswerReaders(main);
+    bindAnswerReaders(main,{offline:true});
     main.addEventListener('click', onAction);
     journeyMap.addEventListener('click', resetAtBase);
     main.addEventListener('submit', onSubmit);

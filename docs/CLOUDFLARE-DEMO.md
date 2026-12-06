@@ -1,0 +1,6 @@
+# Cloudflare 演示站同步
+- Git 集成生产分支：`demo`；根目录：仓库根目录；静态输出见 `wrangler.jsonc`，目录为 `web/dist`。不在 Cloudflare 配任何知乎凭据。
+- 构建命令在面板里填普通文本 `npm --prefix web ci && npm run build`，**不要粘贴两边的反引号**。正式成功构建使用 `npx wrangler@4.171.0 deploy`。
+- PR #10 的预览在构建阶段报 `/bin/sh: 1: added: not found`，因为被反引号括住的 npm 命令被 Shell 当作命令替换；它甚至未运行预览发布命令。其 GitHub Actions 构建成功。后续 `demo@9b913b1` 的正式构建使用无反引号的命令并成功，版本 `873a5569-f99b-426b-b3eb-b48437e614d9`，公开 JS 也核对到新增文案。不为让 PR 上线而更改生产分支。
+- 发布后验证 Cloudflare 对应提交的成功检查，再请求正式站的 `/demo-version.json`；`version` 应为候选演示版号，`commit` 应为合入后的 `origin/demo` SHA。随后使用未登录窗口从首页进入阅读实测。并非 PR 检查成功就代表正式站已更新。
+- 生成版本文件使用 Cloudflare 自带的 `WORKERS_CI_COMMIT_SHA`，本地可指定 `DEMO_BUILD_COMMIT`；未设置时保留 `commit: null`。

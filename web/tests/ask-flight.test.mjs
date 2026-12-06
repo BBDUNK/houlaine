@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {localMatches} from '../../shared/question-match.mjs';
-import {getSamples,saveSample,sampleAsCollection,followUpLink,followUpTopic,followUpReaderLink,zhihuAskUrl} from '../src/askFlight.js';
+import {getSamples,saveSample,sampleAsCollection,followUpLink,followUpTopic,followUpReaderLink} from '../src/askFlight.js';
 import {askView} from '../src/views/askView.js';
 import {parseHash,branchLink} from '../src/router.js';
 import {makeCatalog} from '../src/discovery.js';
@@ -33,11 +33,13 @@ test('new samples survive reload and keep a canonical reader URL, with no raw qu
  assert.match(page,/阅读知乎原答全文/);
  assert.doesNotMatch(page,/AI 分析/);
 });
-test('only the confirmed nothing-found state offers asking on Zhihu',()=>{
- assert.match(askView({phase:'not_found'}),/去知乎提问/);
- assert.match(askView({phase:'not_found'}),new RegExp(zhihuAskUrl.replace('?','\\?')));
- assert.doesNotMatch(askView({phase:'error',error:'服务超时'}),/去知乎提问/);
- assert.doesNotMatch(askView({phase:'sources',sources:[]}),/去知乎提问/);
+test('demo misses explain the limit and leave an offline question list instead of redirecting',()=>{
+ const page=askView({phase:'demo_miss'},{catalog:corpus});
+ assert.match(page,/额度限制/);
+ assert.match(page,/站内暂未收录相近问题/);
+ assert.match(page,/sample-used-phone/);
+ assert.match(page,/查看全部/);
+ assert.doesNotMatch(page,/去知乎提问|继续查知乎/);
 });
 test('the Bitcoin follow-up shows just one galaxy that goes straight to answer authors',()=>{
  const snapshot=load('hot-snapshot');
@@ -55,7 +57,7 @@ test('the Bitcoin follow-up shows just one galaxy that goes straight to answer a
  const matched=askView({...state,phase:'local',items:[item,groups[1]]},{catalog:groups});
  assert.equal((matched.match(/class="journey-suggestion surface compact-galaxy"/g)??[]).length,1);
  assert.doesNotMatch(matched,/可直接追问|复仇者联盟/);
- assert.match(matched,/不是这题？继续查知乎/);
+ assert.doesNotMatch(matched,/继续查知乎/);
 });
 test('a follow-up retains its original branch; unknown titles do not create fake galaxy links',()=>{
  const topic={id:'topic1',format:'answers',title:'熟悉的问题？',branches:[
@@ -67,5 +69,5 @@ test('a follow-up retains its original branch; unknown titles do not create fake
  assert.equal(followUpTopic([topic],'不认识的题',topic.id),null);
  const page=askView({phase:'idle',about:'不认识的题'},{catalog:[topic]});
  assert.doesNotMatch(page,/可直接追问|compact-galaxy/);
- assert.match(page,/查找回答/);
+ assert.match(page,/查找站内回答/);
 });
