@@ -1,6 +1,47 @@
+import { relatedReading } from './relatedTopics.js';
+
 // Subject and context must occur in the same sentence or two adjacent sentences.
 const connections = [
+  ['college-major', /高考|分数线|选科|选考|考试成绩|新高考/u, /填报|填哪些学校|志愿|能报的专业|目标专业|招生目录|可报专业/u, '成绩和选科已经确定时，怎样判断志愿里的专业适不适合自己'],
+  ['source-2108517710493640272', /合租|室友|同学也住了进来|三个人换了住处/u, /轮流做饭|分担洗碗|帮忙洗碗|一起做饭|共用厨房/u, '合租中怎样商量厨房、清洁和轮值'],
+  ['rel-next-distance', /异地相处|两地分居|分居[^。]{0,14}(?:和|与)[^。]{0,8}|分隔两地/u, /回消息|联系|见面|长聊|视频|通话|晚安/u, '相隔两地后怎样约定联系和见面的节奏'],
+  ['rel-next-rebuild', /分开的头|分开之后|分开以后|分手|失恋|离婚后/u, /忍不住|流泪|想哭|重新适应|还会想|重新打算|失眠|找回生活/u, '分开后怎样从反复想念回到自己的日常'],
+  ['rel-next-shared-money', /伴侣账户|对方账户|伴侣的财务|两个人的财务|一起还钱|夫妻财务/u, /开支|收入|债务|欠下|赌债|风险|还债|还贷|预算/u, '伴侣有债务或收入变动时，怎样谈清共同支出和财务边界'],
+  ['family-care', /准备复工|请[^，。]{1,7}帮忙带|父母帮忙带|接送孩子|孩子的接送/u, /孩子|姑妈|上班|工作|试用期|请假/u, '复工时怎样把照看、接送和工作时间排到一起'],
+  ['source-2031838118991618946', /南下任教|赴外省上班|去外地上班|换城市工作|去外地任教|在外地入职/u, /离家|工资|收入|签约|当地机会|家人/u, '为工作换城市时，除了收入还要怎样衡量离家和工作机会'],
+  ['edition-career-gap', /被辞退|被裁员|裁掉|重新谋职|辞掉工作后|离开上一份工作/u, /投递|面试|找工作|应聘|录用|重新开始找|下一步该去哪|接下来能做什么/u, '离开上一份工作后怎样安排过渡和下一轮求职'],
+  ['career-freelance-entrepreneur', /开了自己的工作室|准备一起[^。]{0,4}创业|创业工作室|从零创业|开过店|开奶茶店|开餐饮店/u, /客户|亏了|亏损|成本|赔偿金|积蓄|收入|存款|经营/u, '自己经营时怎样验证需求并判断能承受多少经营成本'],
+  ['freelance-or-employment', /没有固定工资|没有稳定收入|收入覆盖不了开支|独立接活|创业失败/u, /回去上班|回去找工作|重新上班|找客户|报价|推广|储蓄|日常开销/u, '自主接活收入不稳定时怎样决定继续还是回到公司'],
+  ['later-fire-vs-return-work', /提前退休|低欲望退休|财务独立|FIRE/iu, /赔偿|积蓄|资产|股息|回去上班|减少开支|辞职/u, '拿到一段不工作的选择权后，别人怎样安排开支并考虑回去上班'],
+  ['career-foreign-vs-bigtech-startup', /外企|创业公司|大厂|头部公司/u, /准时下班|按点下班|下班.+自由|早十晚六|前司大厂|岗位职责|搭团队和做产品|请假没人盘问|工作与生活的边界/u, '在不同公司待过的人怎样比较工作节奏和职责'],
+  ['city-buy-vs-rent-mortgage', /首付|高月供|还贷|背房贷|买下一套房/u, /应急|开销|涨租|工资|现金流|租房|房东|按揭|积蓄/u, '买房和长期租房会怎样改变每个月的现金流'],
+  ['sample-commute-transit', /跨省上班|跨城上班|上班通勤|坐到工位|出门到坐在工位/u, /班次|过夜|换乘|交通和住宿|路线|房租|调整住处/u, '通勤长期占用时间时，搬近工作地能省下多少'],
+  ['source-2064231032883247081', /骑行|骑车通勤|骑车上下班/u, /临停车辆|摔伤|路段|事故|避让|机动车/u, '长期骑车上班，怎样绕开事故和临停车辆多的路段'],
+  ['source-2094440911790985403', /幼儿园|新小班|孩子入园/u, /换洗衣物|园方|入园前|入睡时间|午餐时间|陪同|分离焦虑/u, '孩子入园前，怎样跟老师交接并调整作息'],
+  ['sample-bedroom', /卧室|入户门|门缝|楼道谈话|临街房间/u, /声音叫醒|隔音条|噪音|白噪音|隔音|晚上也安静/u, '睡眠受声音影响后，入住的人试过哪些遮挡和隔音办法'],
+  ['sample-adult-study', /上班|工作之余|下班|边工作|边上班/u, /晚上看书|通勤时听课|节假日复习|学到生疏|排计划[^。]{0,12}按天学|自考本科|边上班边复习/u, '已经工作的人怎样给自考或备考留出时间'],
 
+  ['source-2095138716406892267', /二手单反|二手微单|二手相机/u, /预算|机身|入门|新手|练手|镜头/u, '选定二手相机后，现场或收货时应该逐项检查哪些部件'],
+  ['sample-audio-kit', /领夹麦克风|手机领夹麦|手机麦克风/u, /声音清晰|用户听不清|短视频|手机拍摄|支架|口播|风噪/u, '已经准备拿手机拍视频时，哪些收音场景值得单独加麦克风'],
+  ['sample-creative-storage', /音轨|补录|剪片|剪出第一条|录音文件|第一条片/u, /素材|视频|画面|成片|配乐|文件|录音|项目/u, '手里有多份画面和声音后，怎样整理素材并保留有效版本'],
+  ['sample-edit-video', /分镜|导入素材|剪辑时|成片|回看音频/u, /画面|内容|字幕|项目|音乐|视频|素材/u, '素材已经拍完或归档后，怎样完成第一次剪辑'],
+  ['sample-photo-backup', /全家相册|高清照片|手机上传|照片视频|导出相册/u, /NAS|云盘|硬盘|备份|同步|网盘|容量/u, '照片已经存进某个设备后，怎样留一份独立备份'],
+  ['source-2015748056121890401', /备份盘|备份硬盘|磁盘阵列|镜像阵列|全家相册备份|异地备份/u, /硬盘|副本|崩溃|误删|恢复|故障|同步|NAS/u, '备份能不能找得回来，怎样用第二份副本和恢复测试确认'],
+  ['sample-electronics-reuse', /旧iPhone|旧 iPhone|旧机|换下来的手机|电池更换后|换完电池/u, /备用|出售|转卖|循环利用|闲置|不再当主力|回收/u, '手机退出主力使用后，怎样比较备用、转卖和回收'],
+  ['sample-consumer-warranty', /换电池|官方维修|授权维修|养生壶停止烧水|本地维修/u, /保修期|配件的报价|进灰|后盖没粘牢|返修|维修单|维权/u, '发现售后问题时，维修记录、保修期限和实物检查怎样帮助沟通'],
+  ['sample-refurbished-computer', /二手笔记本|二手电脑|二手轻薄本/u, /首台|预算|性价比|更倾向|显卡|学生|处理器/u, '确定把二手电脑纳入预算后，怎样检查锁、电池及保修'],
+  ['sample-eye-comfort', /纸质书|Kindle|墨水屏|电子书阅读器/iu, /通勤阅读|晚上读书|阅读习惯|屏幕反光|频繁翻页|读电子书|睡前听读/u, '开始读电子书后，怎样比较阅读器和平板对阅读的影响'],
+  ['sample-reading-habit', /电子书阅读器|电子阅读器|墨水屏|电纸书|电子书|社区图书馆/u, /沉浸|笔记|读进去|随身|阅读|每天读|坚持/u, '有了适合的设备或空间以后，怎样把偶尔读书变成日常'],
+  ['edition-home-cooking', /独居做饭|一人做饭|一个人做饭|一人份|洗碗机/u, /坚持不下去|清洗|洗碗|煎煮|常用的锅|买菜|厨具/u, '厨具用顺手以后，怎样安排采买和清洗才愿意长期自己做饭'],
+  ['sample-cook-kit', /电煮锅|空气炸锅|电饭煲|微波炉|不粘锅/u, /老旧线路|出租房|出租屋|独居|一周做饭|洗碗|简单做饭/u, '出租屋准备开火时，怎样按实际做饭频率选常用厨具'],
+  ['sample-home-pet-clean', /猫毛|猫砂|养了两只猫|家里养猫|浮毛/u, /集尘|清洁|滤网|噪声|灰尘|沙发|打扫|档位/u, '有猫的家怎样分别处理落毛、猫砂和日常清洁'],
+  ['sample-vacuum', /毛团|吸尘器|扫地机器人|厨房油污|湿垃圾/u, /猫毛|浮毛|养猫|重度污渍|地面杂物|清理|重污/u, '要清理毛发和地面杂物时，扫地机与洗地机分别擅长什么'],
+  ['sample-museum', /参观博物馆|博物馆|展品|一个展/u, /清单|事前|串联的路线|一个场景|看展|志愿讲解|策展|器物/u, '以馆藏或某个展为出行重点时，怎样做功课才看得进去'],
+  ['sample-volunteer', /场馆|博物馆|游客|展厅/u, /讲解员|志愿讲解|志愿者|馆内秩序|维护秩序|展厅拍摄/u, '熟悉展览以后，也可以看看馆里的志愿者怎样讲解、引导和协作'],
+  ['sample-travel-pack', /旅馆|酒店|落地当天|外地住|同一区域/u, /打包|找路|少换|行李|重新收好|背包/u, '独自旅行时怎样打包，才不会把在路上的时间耗在换住处和收拾上'],
+  ['source-2062624593932543847', /移动硬盘|机械硬盘|资料归档|视频素材|NAS/iu, /合计容量|制作副本|坏盘|归档|同步|存档|历史素材|素材库/u, '资料量变大后，怎样验证长期存储和定期备份的成本'],
+  ['sample-open-source', /GitHub|Git 命令|仓库|公开实现/iu, /候选人实际改过|小修复|合入|改动背景|第一次没通过|找不到一个能跑|第一次提交/u, '能读懂项目之后，怎样选一个小问题并完成第一次提交'],
+  ['edition-open-source', /社区仓库|开源的契机|第一个 PR|提交了个人 GitHub|合入仓库/iu, /项目|导师|学生|代码|前端|技术栈|论文/u, '已经有第一个项目或小改动，怎样把这段开源经历继续积累下来'],
   ['childhood-geography', /村小|乡镇学校|县城读书|农村学校|留守儿童|随迁子女/u, /转学|上学|师资|学籍|进城|教学|读书|升学/u, '童年读书的地方怎样影响后来的选择'],
   ['school-boarding', /住校|寄宿|寝室|宿舍/u, /查寝|作息|离家|通学|走读|学校|夜自习|班主任/u, '住校和走读在管理及日常生活上各有什么代价'],
   ['source-395483790', /独生|独生女|独生子女/u, /养老|父母变老|父母生病|住院|异地照护|照顾父母/u, '在外地生活时怎样分担父母养老和就医'],
@@ -158,7 +199,7 @@ export function answerEvidence(person, item) {
   return passages.filter(([body])=>typeof body==='string').flatMap(([body,label])=>{
     const sentences = body.match(/[^。！？；\n]+[。！？；]?/gu) ?? [];
     const rows = sentences.map(sentence=>sentence.trim())
-      .filter(sentence=>sentence.length>=9 && !/^(?:原文|原帖|原材料|文章未|材料未|检索片段|目前可见|现有材料)/u.test(sentence));
+      .filter(sentence=>sentence.length>=6 && !/^(?:原文|原帖|原材料|文章未|材料未|检索片段|目前可见|现有材料)/u.test(sentence));
     return rows.flatMap((text,i)=>{
       const next = rows[i+1];
       const combined = next && text.length+next.length<=110;
@@ -193,13 +234,14 @@ function permits(target, evidence, ending) {
   }
   if (target.id === 'univ-phd-vs-work' || target.id === 'edition-postgrad-next') {
     return /硕士|研究生|读博|直博/u.test(text) &&
-      !/不适合科研|放下[^。]{0,9}直博|放弃读博|已经读博|博士后|博士毕业|通过[^。]{0,5}答辩|办理?脱产手续/u.test(ending);
+      !settledPostgradOutcome.test(ending) &&
+      !/不适合科研|放下[^。]{0,9}直博|通过[^。]{0,5}答辩|办理?脱产手续/u.test(ending);
   }
   return true;
 }
 
-export function evidenceContinuations(item, person, candidates, ending) {
-  const evidence = answerEvidence(person,item);
+const settledPostgradOutcome = /博士毕业|博士论文|博士后|攻读博士|已经读博|已读博|已经工作|已经就业|已经入职|放弃读博|决定就业|进入职场|拿到[^。]{0,12}录用|工作了半年/u;
+export function evidenceContinuations(item, person, candidates, ending, evidence = answerEvidence(person,item)) {
   if (!evidence.length) return [];
   const matches = [];
   for (const [id,subject,context,decision] of connections) {
@@ -215,7 +257,8 @@ export function evidenceContinuations(item, person, candidates, ending) {
       matches.push({id,excerpt,score,decision,signal:a,context:b});
     }
   }
-  if (matches.length) return matches.sort((a,b)=>b.score-a.score || b.excerpt.index-a.excerpt.index);
+  const adjacent = relatedReading(item,evidence,candidates,ending,keywords).filter(match=>permits(candidates.get(match.id),match.excerpt,ending));
+  if (matches.length) return [...matches.sort((a,b)=>b.score-a.score || b.excerpt.index-a.excerpt.index), ...adjacent];
 
   // For the smaller tail, require two independent, infrequent terms from a same-category question.
   // A generic category, two partial matches, or topic metadata alone cannot supply answer evidence.
@@ -234,13 +277,13 @@ export function evidenceContinuations(item, person, candidates, ending) {
       if (score>=9) matches.push({id:row.id,excerpt,score,signal:distinct[0],context:distinct[1]});
     }
   }
-  return matches.sort((a,b)=>b.score-a.score || b.excerpt.index-a.excerpt.index);
+  return [...matches.sort((a,b)=>b.score-a.score || b.excerpt.index-a.excerpt.index), ...adjacent];
 }
 
 export function evidenceReason(match) {
-  const {excerpt,decision,signal,context} = match;
-  const detail = excerpt.text.length<=105 ? excerpt.text : trimToSignals(excerpt.text,signal,context);
-  const continuation = decision ? '接着看'+decision+'。' : '可以对照另一篇同时谈到「'+signal+'」和「'+context+'」的回答。';
+  const {excerpt,decision,signal,context,related} = match;
+  const detail = excerpt.text.length<=105 || !signal ? excerpt.text : trimToSignals(excerpt.text,signal,context);
+  const continuation = decision ? (related ? '相关话题值得继续看的是' : '接着看')+decision+'。' : '可以对照另一篇同时谈到「'+signal+'」和「'+context+'」的回答。';
   return excerpt.label+'「'+detail+'」 '+continuation;
 }
 

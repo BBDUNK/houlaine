@@ -1,7 +1,8 @@
 import { sourceFamily } from '../../shared/explore-sources.mjs';
 import { coreText } from '../../shared/question-match.mjs';
 import { branchLink } from './router.js';
-import { evidenceContinuations, evidenceReason } from './relatedEvidence.js';
+import { answerEvidence, evidenceContinuations, evidenceReason } from './relatedEvidence.js';
+import { educationContinuations, educationProgress, followsEducation } from './educationProgress.js';
 
 // A rule matches what the person did or faced and names the specific question that continues it.
 const directContinuations = [
@@ -75,8 +76,10 @@ export function recommendedQuestions(item, person, branch, catalog = [], visited
   const candidates = new Map(catalog.filter(row => !prior.has(row.id) && !row.isHot && !row.isPrivateImport && key(row.title) !== currentTitle).map(row => [row.id, row]));
   const choices = [], used = new Set();
   const {ending,title}=describe(person,item);
+  const evidence = answerEvidence(person,item);
+  const progress = educationProgress(evidence,ending);
   const add = (id, { branch: routeId, href, title, reason, knownSources } = {}) => {
-    if (used.has(id) || prior.has(id) || choices.length >= max || !reason) return;
+    if (used.has(id) || prior.has(id) || choices.length >= max || !reason || !followsEducation(progress,id,routeId)) return;
     const destination = candidates.get(id);
     const routes = destination?.branches ?? destination?.routes ?? [];
     const selected = routeId ? routes.find(route => route.id === routeId) : undefined;
@@ -93,6 +96,9 @@ export function recommendedQuestions(item, person, branch, catalog = [], visited
   for(const link of person?.nextLinks??[]) add(link.to,link);
   // Reviewed continuations can opt out of broader suggestions.
   if (person?.nextLinksOnly) return choices;
+  for (const next of educationContinuations(progress)) {
+    if (!used.has(next.insteadOf)) add(next.id,next);
+  }
   for (const candidate of branchTopics[item.id+'/'+branch?.id]??[]) add(candidate.id,candidate);
   const chosenReview=(reviewed[item.id]??[]).find(([re])=>re.test([ending,title].join(' ')));
   for(const id of chosenReview?.[1]??[]){
@@ -125,7 +131,7 @@ export function recommendedQuestions(item, person, branch, catalog = [], visited
   }
 
   if (!choices.length) {
-    for (const match of evidenceContinuations(item,person,candidates,ending)) {
+    for (const match of evidenceContinuations(item,person,candidates,ending,evidence)) {
       const before = choices.length;
       add(match.id,{reason:evidenceReason(match)});
       if (choices.length > before) break;

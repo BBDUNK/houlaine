@@ -13,7 +13,7 @@ export function companionView(selections) {
     <dl class="companion-gear">${gear.map(({ step, option }) => `<div><dt>${step.slot}</dt><dd>${option?.gear ?? '待选择'}</dd></div>`).join('')}</dl>`;
 }
 
-export function journeyEntryView(catalog) {
+export function journeyEntryView(catalog, previousStop) {
   return `<section class="journey-entry surface" aria-labelledby="journey-entry-title">
     <header class="journey-entry-copy">
       <h1 id="journey-entry-title">${esc(homeLead)}<span>${esc(homeFocus)}</span></h1>
@@ -26,6 +26,7 @@ export function journeyEntryView(catalog) {
         <a class="primary journey-entry-action" href="#/ask">我有想问的具体问题</a>
         <a class="secondary journey-entry-action" href="#/setup">了解自己可能感兴趣的问题 <span aria-hidden="true">→</span></a>
       </div>
+      ${previousStop ? `<a class="text-button journey-resume" href="${esc(previousStop.href)}">继续上次探索</a>` : ''}
     </div>
     <div class="journey-wisdom-slot" data-home-wisdom></div>
     <small class="journey-demo-version" aria-label="当前版本：${esc(demoVersionLabel)}">${esc(demoVersionLabel)}</small>
@@ -68,7 +69,7 @@ export function journeySuggestions(flight, catalog, current) {
     <ul>${items.map(({ item }) => {
       const stop = flight.stops.findLast(visit => visit.id === item.id);
       const tone = stop?.tone ?? colors[nextColor++ % colors.length];
-      const href = stop?.href ?? branchLink(item);
+      const href = (current && stop?.href) || branchLink(item);
       return `<li><a class="journey-suggestion surface" href="${esc(href)}" data-journey-stop="${esc(item.id)}" data-tone="${esc(tone)}">${galaxyIcon(tone)}<span>${esc(item.title)}</span></a></li>`;
     }).join('')}</ul>
   </section>`;

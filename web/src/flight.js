@@ -1,3 +1,5 @@
+import { restoreTrail } from './journeyPath.js';
+
 export const pilotId = 'study-domestic-vs-abroad';
 
 const byAge = {
@@ -158,7 +160,8 @@ export function loadFlight() {
     const completed = Array.isArray(saved?.completed)
       ? [...new Set(saved.completed.filter(id => ['study-domestic', 'study-abroad'].includes(id)))] : [];
     const stops = Array.isArray(saved?.stops) ? saved.stops : [];
-    return { step, done: saved?.done === true || step === flightSteps.length, selections, completed, stops, trailCursor: stops.some(stop=>stop?.href===saved?.trailCursor) ? saved.trailCursor : null,
+    return { step, done: saved?.done === true || step === flightSteps.length, selections, completed,
+      ...restoreTrail(stops,saved?.trailCursor),
       note: typeof saved?.note === 'string' ? saved.note.slice(0, 160) : '' };
   } catch {
     return empty;

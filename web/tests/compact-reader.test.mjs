@@ -18,6 +18,17 @@ test('only the redundant banner is removed from recommendation base',()=>{
  assert.match(recommendations,/为你推荐的问题/);
  assert.doesNotMatch(recommendations,/调整刘看山搭配|在深圳工作多年|<h1>推荐与续读/);
 });
+
+test('base recommendations open the question instead of resuming its saved reader',()=>{
+ const saved=nextReadingLink(q,route,people[0]);
+ const markup=journeyView({stops:[
+   {id:q.id,href:'#/w/grad-four-paths/direct-tech',kind:'galaxy',tone:'blue'},
+   {id:q.id,href:saved,kind:'planet',tone:'blue'},
+ ],selections:{}},[q]);
+ assert.match(markup,/href="#\/w\/grad-four-paths" data-journey-stop="grad-four-paths"/);
+ assert.ok(!markup.includes(saved));
+});
+
 test('four routes are full-width clickable galaxy rows, not a map or card grid',()=>{
  const show=choiceView(q,{featured:true});
  assert.equal((show.match(/class="journey-suggestion surface compact-galaxy"/g)||[]).length,4);
