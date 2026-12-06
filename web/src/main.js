@@ -23,10 +23,10 @@ import { copyInvitation, shareQuestion } from './share.js';
 import { generateWorldline, generationAvailable } from './api.js';
 import { plazaResults, plazaView } from './views/plazaView.js';
 import { answersView } from './views/discoveryCards.js';
-import { companionView, journeyEntryView, journeyMapView, journeyTone, journeyView, setupView } from './views/journeyView.js';
+import { journeyEntryView, journeyMapView, journeyTone, journeyView, setupView } from './views/journeyView.js';
 import { orbitView } from './views/orbitView.js';
 import { categories, formats, genders, makeCatalog, threadModes } from './discovery.js';
-import { chooseFlightOption, flightSteps, loadFlight, optionsForStep, saveFlight } from './flight.js';
+import { chooseFlightOption, flightSteps, loadFlight, saveFlight } from './flight.js';
 import { resolveActiveRouteIds } from './comparison.js';
 import { choiceView } from './views/choiceView.js';
 import { worldlineView } from './views/worldlineView.js';
@@ -891,7 +891,7 @@ async function onSubmit(event) {
   if (event.target.id === 'journey-form') {
     event.preventDefault();
     const stage = flightSteps[flight.step];
-    const value = event.target.elements.experience.value;
+    const value = event.submitter?.name === 'experience' ? event.submitter.value : null;
     if (!stage || !chooseFlightOption(flight.selections,stage,value)) return;
     flight.step += 1;
     drawJourneyStep();
@@ -995,18 +995,6 @@ async function start() {
       }
       const form = event.target.form;
       if (form?.id === 'plaza-filters' && event.target.tagName === 'SELECT') updateFilters(form);
-      if (form?.id === 'journey-form' && event.target.name === 'experience') {
-        const stage = flightSteps[flight.step];
-        const option = optionsForStep(stage,flight.selections).find(item => item.id === event.target.value);
-        if (!option) return;
-        chooseFlightOption(flight.selections,stage,option.id);
-        saveFlight(flight);
-        if(!stage.slot){ main.querySelector('#equipment-status').textContent='已选择'+option.label; return; }
-        const preview = main.querySelector('#companion-preview');
-        preview.innerHTML = companionView(flight.selections);
-        preview.dataset.equipped = stage.id;
-        main.querySelector('#equipment-status').textContent = '已装备' + option.gear;
-      }
     });
     main.addEventListener('mouseover', event => {
       const card = event.target.closest('.audit-event-card');
