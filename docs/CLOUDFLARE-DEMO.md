@@ -9,3 +9,4 @@
 
 - 正式构建和分支预览各有配置，不能从其中一套成功推断另一套相同。到该 Worker 的 Settings → Build → Preview base（预览基础）核对纯文本 Build command，预览发布命令保持 `npx wrangler preview`。不要更改访问范围。
 - PR #11 的首个预览以及一次 Retry 都在构建阶段报了相同的反引号错误。保存后刷新面板检查字段值，再看由新分支更新触发的构建日志。验证命令不含反引号之后，仍需要等预览部署成功，不能把没有报 Shell 错当成已发布。
+- 在分支 `feat/DEMO-20-reading-depth-v12` 的独立 Build 设置移除外层反引号并刷新验证。下一次构建 `8a6733f2` 前端已编译完成，Wrangler 明确提示缺少 `previews` 块。按 [Cloudflare Worker Previews 配置](https://developers.cloudflare.com/workers/previews/configuration/) 增加空块；静态目录、生产分支、访问设置保持原样。
