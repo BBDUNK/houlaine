@@ -1,10 +1,11 @@
-import {angleDelta,fitQuestionTrack,fullTurn,orbitEdge,orbitPositions,spiralPath} from './orbitLayout.js';
+import {angleDelta,fitQuestionTrack,fullTurn,orbitEdge,orbitLanes,orbitPositions,spiralPath} from './orbitLayout.js';
 
 export function mountKnowledgeWeb(root) {
  const panel=root.querySelector('[data-question-web]');
  if(!panel)return;
  const viewport=panel.querySelector('.question-web-window');
  const svg=panel.querySelector('svg');
+ const lanes=[...panel.querySelectorAll('.question-lanes path')];
  const links=[...panel.querySelectorAll('[data-node]')];
  const edges=[...panel.querySelectorAll('.question-edge')].map(el=>({
   el,from:el.dataset.from,to:el.dataset.to,mode:el.classList.contains('question-edge--related')?'related':el.classList.contains('question-edge--follow')?'follow':'start',
@@ -53,6 +54,7 @@ export function mountKnowledgeWeb(root) {
   signature=key;track=fitQuestionTrack(width,min,cards);
   viewport.style.height=track.height+'px';
   svg.setAttribute('viewBox',`0 0 ${width} ${track.height}`);
+  orbitLanes(track).forEach((path,i)=>lanes[i].setAttribute('d',path));
   backdrop.setAttribute('transform',`translate(${width/2} ${track.height/2}) scale(${width*.00478} ${track.height*.00472})`);
   draw();viewport.dataset.ready='true';
  }

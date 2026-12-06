@@ -12,4 +12,3 @@ export function readableTopic(catalog,id,routeId,authorId) {
  return branchLink(item,routeId??(authorId?choice.branch.id:undefined),'',authorId?choice.planet.id:undefined);
 }
 
-export const homeLaunch=catalog=>readableTopic(catalog,'sample-used-phone','discussion','2061399008833188688');

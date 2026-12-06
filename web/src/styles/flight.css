@@ -380,6 +380,6 @@
 .journey-entry.journey-entry{
  background:radial-gradient(ellipse at 50% 54%,#edf5ff,transparent 68%),linear-gradient(var(--surface) 12%,#f5f9ff);
 }
-.journey-entry .journey-home-actions{width:min(100%,31rem);max-width:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.journey-entry .journey-home-actions{width:min(100%,21rem);max-width:none;grid-template-columns:minmax(0,1fr);gap:.52rem}
 .journey-entry .journey-entry-action{padding-inline:8px;text-align:center}
 @media(max-width:380px){.journey-entry .journey-entry-action{font-size:.82rem}}

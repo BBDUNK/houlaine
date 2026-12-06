@@ -4,7 +4,6 @@ import { flightSteps, recommendFlights, selectedGear, optionsForStep } from '../
 import { branchLink } from '../router.js';
 import { esc } from './common.js';
 import { companionFigure, wearable } from './companionView.js';
-import {homeLaunch} from '../homeExploration.js';
 import { galaxyIcon } from './networkView.js';
 import { knowledgeWebView } from './knowledgeWebView.js';
 
@@ -15,7 +14,6 @@ export function companionView(selections) {
 }
 
 export function journeyEntryView(catalog) {
-  const entry=homeLaunch(catalog);
   return `<section class="journey-entry surface" aria-labelledby="journey-entry-title">
     <header class="journey-entry-copy">
       <h1 id="journey-entry-title">${esc(homeLead)}<span>${esc(homeFocus)}</span></h1>
@@ -24,9 +22,10 @@ export function journeyEntryView(catalog) {
     </header>
     ${knowledgeWebView(catalog,companionFigure({},'home'))}
     <div class="journey-home-actions">
-      <a class="primary journey-entry-action" href="${esc(entry ?? '#/ask')}">${entry?'开启第一次探索':'从已收录问题开始'}</a>
-      <a class="secondary journey-entry-action" href="#/setup">定制我的探索旅程 <span aria-hidden="true">→</span></a>
+      <a class="primary journey-entry-action" href="#/ask">我有想问的具体问题</a>
+      <a class="secondary journey-entry-action" href="#/setup">了解自己可能感兴趣的问题 <span aria-hidden="true">→</span></a>
     </div>
+    <div class="journey-wisdom-slot" data-home-wisdom></div>
     <small class="journey-demo-version" aria-label="当前版本：${esc(demoVersionLabel)}">${esc(demoVersionLabel)}</small>
   </section>`;
 }

@@ -1,7 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {homeLaunch} from '../src/homeExploration.js';
 import {knowledgeMapModel} from '../src/views/knowledgeWebView.js';
 import {makeCatalog} from '../src/discovery.js';
 import {parseHash} from '../src/router.js';
@@ -30,7 +29,8 @@ test('four question nodes and eight follow-ups all link to source-backed answers
  assert.ok(!partial.edges.some(edge=>edge.from==='choice'||edge.to==='choice'||edge.from==='work'));
 });
 
-test('first trip starts with the previously verified Zhihu answer',()=>{
- assert.equal(parseHash(homeLaunch(catalog)).person,'2061399008833188688');
- assert.equal(homeLaunch(catalog.filter(x=>x.id!=='sample-used-phone')),null);
+test('the first exploration opens the original demo search route',()=>{
+ const home=readFileSync(new URL('../src/views/journeyView.js',import.meta.url),'utf8');
+ assert.match(home,/href="#\/ask">我有想问的具体问题/);
+ assert.match(home,/data-home-wisdom/);
 });

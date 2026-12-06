@@ -45,14 +45,14 @@ function initialOrder(nodes){
 
 function pointFor(table,slot,phase,count,inset) {
  const point=at(table,phase+slot/count-.11);
- return {x:point.x*inset,y:point.y*inset};
+ return {x:point.x*inset[0],y:point.y*inset[1]};
 }
 
 function fits(table,nodes,inset){
  const count=nodes.length;
  for(let frame=0;frame<sampleCount;frame++){
   const phase=frame/sampleCount;
-  const coords=nodes.map((node,i)=>pointFor(table,i,phase,count,node.kind==='root'?inset:1));
+  const coords=nodes.map((node,i)=>pointFor(table,i,phase,count,node.kind==='root'?inset:[1,1]));
   for(let i=0;i<count;i++)for(let j=i+1;j<count;j++){
    // The six pixel margin absorbs the distance between the proof samples.
    if(Math.abs(coords[i].x-coords[j].x)<(nodes[i].w+nodes[j].w)/2+6&&Math.abs(coords[i].y-coords[j].y)<(nodes[i].h+nodes[j].h)/2+6)return false;
@@ -64,31 +64,50 @@ function fits(table,nodes,inset){
 export function fitQuestionTrack(width,minHeight,nodes){
  const order=initialOrder(nodes);
  const maxW=Math.max(44,...order.map(n=>n.w)),maxH=Math.max(34,...order.map(n=>n.h));
- const inset=width<400?.988:width<650?.965:.91;
- let height=minHeight,table;
- // Refit only on resize or when card dimensions change. No collision detection
- // or ad hoc position nudges happen while dragging or animating.
- for(let step=0;step<21;step++){
-  table=roundedTrack(width,height,maxW,maxH);
-  if(fits(table,order,inset)||step===20)break;
-  height+=26;
+ const preferred=width<295?[.79,.985]:width<400?[.66,.94]:width<550?[.59,.87]:width<840?[.79,.91]:[.56,.66];
+ const contours=[preferred,[.79,.94],[.84,.969],[.9,.985]];
+ // Cap the preferred height before testing a shallower inner contour. Each
+ // contour still has a separate track, including on the foldable cover widths.
+ for(const inset of contours){
+  for(let step=0;step<=7;step++){
+   const height=minHeight+step*26;
+   const table=roundedTrack(width,height,maxW,maxH);
+   if(fits(table,order,inset))return {width,height,order,table,inset};
+  }
  }
- return {width,height,order,table,inset};
+ const inset=contours.at(-1);
+ for(let step=8;step<=20;step++){
+  const height=minHeight+step*26;
+  const table=roundedTrack(width,height,maxW,maxH);
+  if(fits(table,order,inset)||step===20)return {width,height,order,table,inset};
+ }
 }
 
 export function orbitPositions(track,angle){
  const {width,height,order,table,inset}=track;
  const phase=angle/fullTurn, cx=width/2,cy=height/2;
  return order.map((node,i)=>{
-  const p=pointFor(table,i,phase,order.length,node.kind==='root'?inset:1);
+  const p=pointFor(table,i,phase,order.length,node.kind==='root'?inset:[1,1]);
   return {node,x:cx+p.x,y:cy+p.y};
  });
 }
 
+export function orbitLanes(track){
+ const {width,height,table,inset}=track;
+ return [inset,[1,1]].map(([sx,sy])=>'M'+table.filter((_,i)=>i%8===0).map(p=>
+  `${(width/2+p.x*sx).toFixed(1)} ${(height/2+p.y*sy).toFixed(1)}`).join(' L')+'Z');
+}
+
 export function orbitEdge(a,b,mode){
  const dx=b.x-a.x,dy=b.y-a.y;
- const curve=mode==='related'?.24:mode==='follow'?.13:.14;
- return `M${a.x.toFixed(1)} ${a.y.toFixed(1)} Q${((a.x+b.x)/2-dy*curve).toFixed(1)} ${((a.y+b.y)/2+dx*curve).toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
+ const curve=mode==='related'?.24:mode==='follow'?.11:.14;
+ const control={x:(a.x+b.x)/2-dy*curve,y:(a.y+b.y)/2+dx*curve};
+ const xy=p=>`${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+ if(mode!=='follow')return `M${xy(a)} Q${xy(control)} ${xy(b)}`;
+ // Split the curve for a direction mark, without adding another painted line.
+ const mix=(x,y,t)=>({x:x.x+(y.x-x.x)*t,y:x.y+(y.y-x.y)*t});
+ const left=mix(a,control,.55),right=mix(control,b,.55),mid=mix(left,right,.55);
+ return `M${xy(a)} Q${xy(left)} ${xy(mid)} Q${xy(right)} ${xy(b)}`;
 }
 
 // A quiet spiral backdrop. Compute its geometry once; only its transform

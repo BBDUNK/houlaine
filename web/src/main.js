@@ -153,6 +153,11 @@ function resetAtBase(event) {
 }
 
 function draw(moveFocus = true, fromPortrait) {
+  // Preserve the one page-rotating quote when the home card is replaced.
+  const wisdom=document.querySelector('#site-wisdom');
+  if(main.contains(wisdom))document.querySelector('.site-footer').prepend(wisdom);
+  const footer=document.querySelector('.site-footer');
+  footer.classList.toggle('site-footer--home',page==='home');
   const nav=rememberStep();
   const visited=flight.stops.slice(0,Math.max(0,flight.stops.findIndex(stop=>stop.href===flight.trailCursor))).map(stop=>stop.id);
   let title = '浏览故事';
@@ -165,6 +170,7 @@ function draw(moveFocus = true, fromPortrait) {
   if (page === 'home') {
     main.innerHTML = journeyEntryView(catalog);
     mountKnowledgeWeb(main);
+    if(wisdom)main.querySelector('[data-home-wisdom]').append(wisdom);
     title = '首页';
   }
   if (page === 'recommendations') {

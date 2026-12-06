@@ -60,3 +60,14 @@
 /* On touch screens, horizontal swipes turn the orbit; vertical swipes still
    scroll the surrounding page, and pinch zoom remains available. */
 @media(pointer:coarse){.question-web-window{touch-action:pan-y pinch-zoom}}
+
+.question-lanes{fill:none;stroke:#84a8dd;stroke-width:1;opacity:.33}
+.question-lanes path:first-child{stroke:#91b8ed;stroke-width:1.25}
+.question-node--root{font-weight:800}
+.question-web-kanshan .voyager{--voyager-size:clamp(170px,19vw,222px)}
+@media(max-width:920px) and (min-width:751px){
+ .question-node{width:114px}
+ .question-node--root{width:120px}
+}
+@media(max-width:750px){.question-web-kanshan .voyager{--voyager-size:clamp(108px,26vw,172px)}}
+@media(max-width:435px){.question-web-kanshan .voyager{--voyager-size:clamp(104px,29vw,126px)}}
