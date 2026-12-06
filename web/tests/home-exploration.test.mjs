@@ -32,6 +32,6 @@ test('two life questions and their four follow-ups link to source-backed answers
 
 test('the first exploration opens the original demo search route',()=>{
  const home=readFileSync(new URL('../src/views/journeyView.js',import.meta.url),'utf8');
- assert.match(home,/href="#\/ask">我有想问的具体问题/);
+ assert.match(home,/href="#\/ask">浏览已收录的问题/);
  assert.match(home,/data-home-wisdom/);
 });

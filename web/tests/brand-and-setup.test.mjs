@@ -9,10 +9,10 @@ import { renderDot } from '../src/dot-view.js';
 
 test('the website, pilot reader and shared text use 问乎, with the choice-to-question positioning',async()=>{
  assert.equal(productName,'问乎');
- assert.equal(homeLead+homeFocus,'答案之外，还有整个世界。');
- assert.match(homeDescription,/知乎的真实回答.*继续追问/);
- assert.equal(homeTagline,'不断探索，在知识的宇宙中遨游');
- assert.equal(homeFocus,'还有整个世界。');
+ assert.equal(homeLead+homeFocus,'当初没走的路，后来怎样？');
+ assert.match(homeDescription,/知乎答主.*回到岔路口.*继续追问/);
+ assert.equal(homeTagline,'点星轨上的题目，直接开始。');
+ assert.equal(homeFocus,'后来怎样？');
  const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.match(html,/<title>问乎/);
  assert.doesNotMatch(html,/知径/);

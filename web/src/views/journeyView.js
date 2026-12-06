@@ -23,8 +23,8 @@ export function journeyEntryView(catalog) {
     <div class="journey-home-entry">
       <p class="journey-entry-tagline">${esc(homeTagline)}</p>
       <div class="journey-home-actions">
-        <a class="primary journey-entry-action" href="#/ask">我有想问的具体问题</a>
-        <a class="secondary journey-entry-action" href="#/setup">了解自己可能感兴趣的问题 <span aria-hidden="true">→</span></a>
+        <a class="primary journey-entry-action" href="#/ask">浏览已收录的问题</a>
+        <a class="secondary journey-entry-action" href="#/setup">按我的经历找故事 <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="journey-wisdom-slot" data-home-wisdom></div>

@@ -10,8 +10,8 @@ import { parseHash } from '../src/router.js';
 import { homeLead, homeFocus } from '../src/brand.js';
 
 test('the homepage uses the new two-part headline',()=>{
- assert.equal(homeLead,'答案之外，');
- assert.equal(homeFocus,'还有整个世界。');
+ assert.equal(homeLead,'当初没走的路，');
+ assert.equal(homeFocus,'后来怎样？');
 });
 test('age and childhood filter real options; old choices that become incompatible are cleared',()=>{
  assert.deepEqual(flightSteps.map(x=>x.id),['age','childhood','fork']);
