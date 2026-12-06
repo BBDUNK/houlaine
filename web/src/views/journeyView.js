@@ -1,10 +1,10 @@
 import { homeDescription, homeFocus, homeLead, homeTagline } from '../brand.js';
 import { demoVersionLabel } from '../demoVersion.js';
 import { flightSteps, recommendFlights, selectedGear, optionsForStep } from '../flight.js';
-import { branchLink } from '../router.js';
+import { branchLink, parseHash } from '../router.js';
 import { esc } from './common.js';
 import { companionFigure, wearable } from './companionView.js';
-import { galaxyIcon } from './networkView.js';
+import { galaxyIcon, planetIcon, spaceTones as tones } from './spaceIcons.js';
 import { knowledgeWebView } from './knowledgeWebView.js';
 
 export function companionView(selections) {
@@ -32,8 +32,6 @@ export function journeyEntryView(catalog) {
   </section>`;
 }
 
-const tones = ['blue', 'jade', 'amber', 'violet', 'rose', 'cyan'];
-const planet = tone => `<span class="route-planet ${tones.includes(tone) ? `route-planet--${tone}` : ''}" aria-hidden="true"></span>`;
 export function journeyTone(stops) {
   return tones.find(tone => !stops.some(stop => stop.tone === tone))
     ?? tones[(tones.indexOf(stops.at(-1)?.tone) + 1) % tones.length];
@@ -46,7 +44,7 @@ export function journeyMapView(stops, selections, active) {
       const here = stop.href === active;
       const future = i > cursor+1;
       const mark = stop.kind === 'galaxy' ? galaxyIcon(stop.tone) : stop.kind === 'base'
-        ? '<span class="route-rocket" aria-hidden="true">🚀</span>' : planet(stop.tone);
+        ? '<span class="route-rocket" aria-hidden="true">🚀</span>' : planetIcon(parseHash(stop.href).person,stop.tone);
       const title = esc(stop.title);
       const type = stop.kind === 'galaxy' ? '星系 · ' : stop.kind === 'planet' ? '星球 · ' : '';
       return `<li class="route-stop${future?' route-stop--future':''}" data-stop-kind="${esc(stop.kind ?? 'galaxy')}" data-stop-href="${esc(stop.href)}">

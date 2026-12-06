@@ -5,9 +5,7 @@ export const categories = {
   later: '中年与退休', hobbies: '兴趣与生活', tech: '科技与创作', culture: '社会与文化', shopping:'购物与消费', creative:'内容创作', travel:'旅行与文化', research:'我的新问题',
 };
 
-export const formats = { story: '亲历故事', answers: '原答对照' };
 export const genders = { woman: '女性', man: '男性', undisclosed: '未注明' };
-export const threadModes = { multi: '三线 / 四线多轨', dual: '经典双线' };
 
 export const discoveryTopics = [
   'rural', 'small-town', 'city-childhood', 'moving-childhood', 'childhood',

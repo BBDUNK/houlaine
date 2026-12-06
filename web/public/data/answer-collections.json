@@ -799,7 +799,13 @@
               "summary": "西瓜麻麻原本做设计，产后如果回去工作，收入还可以。但伴侣的父母要留在老家照顾更年长的亲人，自己的父母尚未退休。两边都无法接手，她也不放心送孩子去托班，最后辞职全职照顾孩子。\n\n她不想把这段决定变成对孩子索取回报的理由，所以带娃期间仍想留点时间学习，也尝试做自媒体给自己留条后路。有人问愿不愿意为了孩子辞职，她想到的首先是家里能不能安排照顾、经济能否撑住，以及自己会不会带着牺牲感走进日复一日的照护。",
               "url": "https://www.zhihu.com/question/1970831319362700496/answer/2107897474631328942?utm_medium=openapi_platform&utm_source=b38f6831b176",
               "gender": "woman",
-              "evidence": "全职带娃的同时也别丢掉学习和成长"
+              "evidence": "全职带娃的同时也别丢掉学习和成长",
+              "nextLinks": [
+                {
+                  "to": "sample-adult-study",
+                  "reason": "西瓜麻麻写到，辞职照顾孩子后仍想留点时间学习，也试做自媒体给自己留条后路。接着看日常被切得很碎时，怎样留出一小段能持续学习的时间。"
+                }
+              ]
             },
             {
               "title": "全职带娃一周年回顾",
@@ -1108,7 +1114,14 @@
               "title": "在间隔年准备申请和自学",
               "author": "米老鼠",
               "summary": "米老鼠本科毕业后决定得晚，2014 年留出一年准备出国。前半年考英语、申美国硕士、回学校旁听计算机课，后半年自学和练编程题，也靠游泳维持作息。离开了原来的同学圈，曾为不知道以后会怎样而孤独。这一年却让作者看到转向计算机和之后求职的可能。\n\n在美国十多年后，作者又停下来一次。前一次是为开始新生活准备，第二次主要因为一直奔波、搬过许多次家，想恢复体力和心情，也为下一段家庭生活留余地。后面会怎么样当时还说不清，能先喘口气已经很重要。",
-              "url": "https://www.zhihu.com/question/35785303/answer/2064649552871813390?utm_medium=openapi_platform&utm_source=b38f6831b176"
+              "url": "https://www.zhihu.com/question/35785303/answer/2064649552871813390?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "nextLinks": [
+                {
+                  "to": "source-639345718",
+                  "reason": "米老鼠曾用一年的空档申请硕士、旁听计算机课和自学编程。接着看换专业时，别人怎么比较跨专业读研和先去实习。"
+                }
+              ],
+              "nextLinksOnly": true
             }
           ]
         },
@@ -1120,13 +1133,31 @@
               "title": "先攒钱，再去澳大利亚打工度假",
               "author": "羊迪",
               "summary": "羊迪 2015 年本科毕业，在北京一家地产公司干满一年，攒下约 20 万元，拿到澳大利亚打工度假签证后，于 2016 年夏辞职。工作中的浮躁感、手上的储蓄和签证凑到一起，才让间隔年从念头变成出发日期。\n\n回来后，他放下已到谈薪阶段的大厂机会，跨到广告公司做策划。十个月里常加班，从新人做到接管三个小项目，最后在第十一个月又辞了。间隔年的影响后来体现在对工作方式的要求上，他更难接受仅靠持续加班衡量投入。",
-              "url": "https://www.zhihu.com/question/625621129/answer/3254719995?utm_medium=openapi_platform&utm_source=b38f6831b176"
+              "url": "https://www.zhihu.com/question/625621129/answer/3254719995?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "nextLinks": [
+                {
+                  "to": "source-2047789930378683464",
+                  "reason": "羊迪从澳大利亚回来后，从地产跨到广告公司做策划。接着看有了工作经验之后，跨行业找工作要做哪些准备。"
+                },
+                {
+                  "to": "edition-career-gap",
+                  "reason": "羊迪回来后做了十个多月广告策划，又辞了职，也写到自己很难接受持续加班。接着看离职后留出一段空档，怎样重新找工作。"
+                }
+              ],
+              "nextLinksOnly": true
             },
             {
               "title": "把间隔留给休息和回家",
               "author": "吴敌Materials",
               "summary": "吴敌Materials 工作七年，换过公司和几座城市，有三次春节在工地和同事一起过，没真正好好休息。留出一段间隔后，才终于能把时间用在回家和自己想试的事上，还报了全日制考研，想看看多年以前放弃直博是不是选错了。\n\n重新学习以后，他发现工作时是身体累，读书时是注意力和体力都吃不消。备考断断续续，反倒让他慢慢放下对当初没去直博的后悔，更清楚自己并不适合科研的日常。",
-              "url": "https://zhuanlan.zhihu.com/p/14292679654?utm_medium=openapi_platform&utm_source=b38f6831b176"
+              "url": "https://zhuanlan.zhihu.com/p/14292679654?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "nextLinks": [
+                {
+                  "to": "sample-adult-study",
+                  "reason": "吴敌Materials 写到重新备考时注意力和体力跟不上。接着看已经工作多年的人怎样分配学习和休息时间。"
+                }
+              ],
+              "nextLinksOnly": true
             }
           ]
         }

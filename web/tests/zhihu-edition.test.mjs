@@ -47,7 +47,8 @@ test('API batches render known votes first, real sources and an optional dedicat
  assert.match(reader,new RegExp(String(votesFor(first))+' 赞同'));
  const after=answersView(item,'discussion',next.id,null,{after:true,catalog});
  assert.match(after,/接下来想看什么/);
- assert.match(after,/#\/answers\/edition-drawing\/discussion/);
+ assert.doesNotMatch(after,/#\/answers\/edition-drawing\/discussion/);
+ assert.match(after,/这篇回答暂时没有合适的续读/);
  assert.equal(branchLink(item),'#/answers/'+item.id+'/discussion');
 });
 test('fixed plaza displays ranks 1–5 and exposes exactly 6–10 behind the expansion',()=>{

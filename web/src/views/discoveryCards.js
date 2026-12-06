@@ -7,11 +7,11 @@ import { stepControls } from './stepControls.js';
 import { recommendedQuestions } from '../relatedQuestions.js';
 import { eligibleBranches, galaxyPlanets } from '../galaxy.js';
 
-export function discoveryCard(item, gender = '', stats) {
-  const branches = eligibleBranches(item, gender);
+export function discoveryCard(item, stats, tags = []) {
+  const branches = eligibleBranches(item);
   const story = item.format === 'story';
-  const people = branches.reduce((sum, branch) => sum + galaxyPlanets(branch, gender).length, 0);
-  const href = branchLink(item, undefined, gender);
+  const people = branches.reduce((sum, branch) => sum + galaxyPlanets(branch).length, 0);
+  const href = branchLink(item);
   const multi = branches.length >= 3;
   return `<article class="topic-card surface${multi ? ' topic-card--multi' : ''}">
     <a class="topic-card-link" href="${esc(href)}">
@@ -21,6 +21,7 @@ export function discoveryCard(item, gender = '', stats) {
       </div>
       <h3>${esc(item.title)}</h3>
       <p>${esc(item.premise)}</p>
+      ${tags.length ? '<ul class="plaza-card-tags" aria-label="情境标签">'+tags.map(tag=>'<li>'+esc(tag)+'</li>').join('')+'</ul>' : ''}
       <span class="topic-card-action">查看题目 <span aria-hidden="true">→</span></span>
     </a>
   </article>`;

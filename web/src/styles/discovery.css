@@ -1,10 +1,44 @@
 .plaza-filters {
   display: grid;
-  grid-template-columns: minmax(160px, 1.6fr) repeat(4, minmax(100px, 1fr)) auto;
-  gap: 8px 10px;
-  align-items: end;
+  gap: 13px;
   padding: clamp(12px, 2vw, 19px);
 }
+.plaza-filter-main {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  gap: 9px 12px;
+  align-items: end;
+}
+.plaza-facet-row { min-inline-size: 0; margin: 0 0 8px; padding: 0; border: 0; }
+.plaza-facet-row:last-child { margin-bottom: 0; }
+.plaza-facet-row legend { padding: 0 0 4px; font-size: var(--small); font-weight: 680; }
+.plaza-facet-options, .plaza-active, .plaza-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.plaza-facet-chip, .plaza-active-chip {
+  min-height: 34px;
+  padding: 3px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: var(--small);
+  text-align: start;
+}
+.plaza-facet-chip:hover, .plaza-active-chip:hover { border-color: var(--zhihu-border); }
+.plaza-facet-chip[aria-pressed="true"], .plaza-active-chip {
+  color: var(--zhihu-hover);
+  background: var(--zhihu-soft);
+  border-color: var(--zhihu-border);
+}
+.plaza-facet-chip span { margin-inline-start: 3px; color: var(--ink-secondary); font-variant-numeric: tabular-nums; }
+.plaza-filter-footer { display: flex; justify-content: flex-end; border-top: 1px solid var(--line); padding-top: 8px; }
+.plaza-active { margin-top: 10px; color: var(--ink-secondary); font-size: var(--small); }
+.plaza-card-tags { list-style: none; padding: 0; margin: 0 0 10px; }
+.plaza-card-tags li { background: var(--surface-subtle); border-radius: 999px; padding: 2px 8px; font-size: var(--caption); color: var(--ink-secondary); }
+
 .filter-clear { padding-inline: 5px; white-space: nowrap; }
 .result-head { margin-block: 20px 9px; }
 .result-count { color: var(--ink-secondary); font-size: var(--small); }
@@ -199,7 +233,8 @@
   .choice-grid[data-count="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 660px) {
-  .plaza-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plaza-filter-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plaza-query { grid-column: 1 / -1; }
   .plaza-query { grid-column: 1 / -1; }
   .filter-clear { justify-self: start; }
   .orbit-layout, .custom-layout, .audit-pair { grid-template-columns: minmax(0, 1fr); }

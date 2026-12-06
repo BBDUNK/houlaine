@@ -1,5 +1,5 @@
-import { categories, formats, genders, threadModes } from '../discovery.js';
-import { eligibleBranches, matchesGender } from '../galaxy.js';
+import { categories } from '../discovery.js';
+import { activePlazaFilters, facetValues, matchPlaza, plazaSearchPriority, plazaTagOptions, readingForms } from '../plazaFacets.js';
 import { discoveryCard } from './discoveryCards.js';
 import { esc } from './common.js';
 import { rankFeatured, plazaSorts } from '../plazaRank.js';
@@ -27,28 +27,48 @@ export function hotTopicsView(data, groups = hotGroups(data)) {
 }
 
 export function plazaResults(catalog, filters, selections = {}) {
-  const terms=String(filters.query??'').trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-  const items=catalog.filter(item=>{
-    if(filters.category && item.category!==filters.category)return false;
-    if(filters.format && item.format!==filters.format)return false;
-    const branches=eligibleBranches(item,filters.gender);
-    if(filters.threads==='multi' && branches.length<3)return false;
-    if(filters.threads==='dual' && branches.length!==2)return false;
-    if(filters.gender && !(item.genders??[]).includes(filters.gender))return false;
-    if(!terms.length)return true;
-    const text=[item.title,item.premise,categories[item.category],...branches.flatMap(branch=>[
-      branch.name,...(branch.answers??branch.narrators??[]).filter(answer=>matchesGender(answer,filters.gender))
-        .flatMap(answer=>[answer.title,answer.author,answer.summary,answer.badge]),
-    ])].join(' ').toLocaleLowerCase();
-    return terms.every(term=>text.includes(term));
-  });
-  const results=rankFeatured(items,{selections,sort:filters.sort,branchesFor:item=>eligibleBranches(item,filters.gender).map(branch=>({...branch,
-    narrators:branch.narrators?.filter(person=>matchesGender(person,filters.gender)),
-    answers:branch.answers?.filter(person=>matchesGender(person,filters.gender)),
-  }))});
+  const items=matchPlaza(catalog,filters);
+  const results=rankFeatured(items,{selections,sort:filters.sort});
+  if (!filters.sort && filters.query) {
+    results.sort((a,b)=>plazaSearchPriority(b.item,filters.query)-plazaSearchPriority(a.item,filters.query));
+  }
   return `<p class="result-count" role="status">${results.length} 个问题</p>
-    ${results.length?`<div class="topic-grid">${results.map(row=>discoveryCard(row.item,filters.gender,row)).join('')}</div>`:
-      '<div class="empty surface"><h3>没有匹配的主题</h3><button type="button" class="secondary" data-action="clear-filters">重置筛选</button></div>'}`;
+    ${results.length?`<div class="topic-grid">${results.map(row=>discoveryCard(row.item,row,cardTags(row.item,filters))).join('')}</div>`:
+      '<div class="empty surface"><h3>没有符合当前条件的问题</h3><button type="button" class="secondary" data-action="clear-filters">清空筛选</button></div>'}`;
+}
+
+
+function cardTags(item, filters) {
+  const options = plazaTagOptions([item], item.category);
+  const selected = facetValues(filters.tag);
+  const ids = [...selected.filter(id=>options[id]),...Object.keys(options)];
+  return [...new Set(ids.map(id=>options[id]))].slice(0,3);
+}
+
+function facetRow(name, label, options, catalog, filters) {
+  const selected = facetValues(filters[name]);
+  const available = matchPlaza(catalog,{...filters,[name]:''});
+  const field = name==='tag' ? 'plazaTags' : 'plazaReading';
+  const buttons = Object.entries(options).map(([id,title])=>{
+    const count = available.filter(item=>item[field].includes(id)).length;
+    return '<button type="button" class="plaza-facet-chip" data-action="plaza-facet" data-field="'+name+'" data-value="'+id+
+      '" aria-pressed="'+selected.includes(id)+'">'+esc(title)+' <span aria-hidden="true">'+count+'</span></button>';
+  });
+  return buttons.length ? '<fieldset class="plaza-facet-row"><legend>'+label+'</legend><div class="plaza-facet-options">'+buttons.join('')+'</div></fieldset>' : '';
+}
+
+export function plazaFilterFacets(catalog, filters) {
+  const tags = filters.category ? facetRow('tag','具体情境',plazaTagOptions(catalog,filters.category),catalog,filters) : '';
+  return tags+facetRow('reading','阅读形式',readingForms,catalog,filters);
+}
+
+export function plazaActiveFilters(catalog, filters) {
+  const active = activePlazaFilters(filters,catalog);
+  if (!active.length) return '';
+  return '<div class="plaza-active" aria-label="已选条件"><span>已选</span>'+active.map(({name,id,label})=>
+    '<button type="button" class="plaza-active-chip" data-action="remove-plaza-filter" data-field="'+name+'" data-value="'+id+
+    '" aria-label="取消'+esc(label)+'">'+esc(label)+' <span aria-hidden="true">×</span></button>'
+  ).join('')+'</div>';
 }
 
 export function plazaView(catalog, filters, selections={}, hot={}, fixedHot=[]) {
@@ -58,14 +78,17 @@ export function plazaView(catalog, filters, selections={}, hot={}, fixedHot=[]) 
     <section class="plaza-featured" aria-labelledby="plaza-featured-title">
       <header class="page-head"><h2 id="plaza-featured-title" tabindex="-1">精华问题</h2></header>
       <form id="plaza-filters" class="plaza-filters surface" role="search" aria-label="筛选精华问题">
-        <label class="field plaza-query">搜索<input type="search" name="query" maxlength="120" value="${esc(filters.query)}" placeholder="搜话题或答主"></label>
-        ${select('sort','排序',plazaSorts,filters.sort,'为你推荐')}
-        ${select('category','主题',categories,filters.category)}
-        ${select('threads','路线数',threadModes,filters.threads)}
-        ${select('format','内容形式',formats,filters.format)}
-        ${select('gender','答主性别',genders,filters.gender)}
-        <button type="button" class="text-button filter-clear" data-action="clear-filters">重置</button>
+        <div class="plaza-filter-main">
+          <label class="field plaza-query">搜索<input type="search" name="query" maxlength="120" value="${esc(filters.query)}" placeholder="搜问题、关键词或答主"></label>
+          ${select('category','主题',categories,filters.category)}
+          ${select('sort','排序',plazaSorts,filters.sort,'为你推荐')}
+        </div>
+        <div id="plaza-facets">${plazaFilterFacets(catalog,filters)}</div>
+        <div class="plaza-filter-footer">
+          <button type="button" class="text-button filter-clear" data-action="clear-filters">清空筛选</button>
+        </div>
       </form>
+      <div id="plaza-active-filters">${plazaActiveFilters(catalog,filters)}</div>
       <section id="plaza-results" aria-label="筛选结果">${plazaResults(catalog,filters,selections)}</section>
     </section>
   </div>`;

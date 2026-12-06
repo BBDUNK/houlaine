@@ -372,3 +372,49 @@
 - 基于 demo 的 `8517597`，在 `fix/DEMO-41-home-button-copy` 恢复「我有想问的具体问题」，与原有「了解自己可能感兴趣的问题」一同对齐 `477c8787`。两个链接分别指向提问页和装配页。
 - 81 项测试、两份数据校验和生产构建通过。两个入口的 HTML 与 `477c8787` 一致，无凭据健康检查通过，首页返回 HTTP 200。
 - 待通过 PR 集成至 demo。
+
+
+## DEMO-41 二手手机答主级追问
+
+- 基于 demo 的 79587fe，在 fix/DEMO-41-phone-followups 本地验收。果农小明先接手机电池，再接二手笔记本当面验机。老方先接网购退换，再接二手相机开箱留证。两位答主的已核对推荐不以通用题补位，原有航线去重继续生效。
+- 82 项测试、两份数据校验和生产构建通过。浏览器逐一打开四条推荐，确认均到达对应题目。本地预览端口 8798。
+
+
+## DEMO-41 全量读后推荐检查
+
+- 以 demo 的 79587fe 为基线，延续二手手机本地修复。按答主结尾、标题或已核对连线推荐，删除宽泛的多答主通用补位。缺少可靠推荐时提供回精华区入口。
+- 本地全量检查 563 个答主入口（含固定热榜和深圳样例）。376 个入口给出 603 条推荐，187 个入口显示空状态。覆盖检验推荐可达性、阶段错误和间隔年答主差异，具体相关性未逐条人工校对。
+
+
+### 强相关性复核
+
+- 仅采用答主级连线、已有经核对的具体处境连线，以及能从答主正文结尾直接提取情境短语的对应题。去掉题目级兜底和共词匹配，阶段不符的旧推荐也已调整。
+- 563 个入口重新遍历。本轮在初始航线下输出 72 条推荐，涉及 48 个入口。其余入口等待补充能由原答支持的素材。86 项测试、两份数据校验和构建通过。
+
+
+### 扩充有依据的续读
+
+- 保留答主级、已核对的一跳。其余逐个用题库寻找同一问题或能直接解释的延伸，以该答主摘录或经标注的站内整理中的具体句子为依据。多人共用的索引导读不作为答主证据。
+- 563 个入口的回归遍历验证可达性。初始航线下，224 个入口显示共 248 条续读，339 个保持空状态。具体相关性由规则检查和样本核对，未逐条人工审定。
+
+
+## DEMO-42 知识广场筛选
+
+- 基于 79587fe 和当前本地续读改动在 feat/DEMO-42-plaza-filters 实现。195 个现有题目均有可用的情境标签和阅读形式。标签和阅读形式组内可多选，跨组组合匹配。筛选面板显示搜索、主题、排序、具体情境和阅读形式。旧广场链接里的路线数和答主性别条件会被清除。
+- 浏览器核对中职别名与职高个人经历、研究生毕业别名与硕士毕业多路线对照、二手 iPhone 别名与二手手机实用方法。复核取消标签、刷新、读题后返回。使用无凭据本地端口 8799。
+
+
+## DEMO-43 星系与星球图标
+
+- 按反馈保留六色地表星球，星系重做为斜视的水彩星云薄盘。内置 ImageGen 透明底生成，导出两个 576×384 的图集。提示词分别采用「六色圆形地表和低饱和画面」和「浅色 UI 用的六色斜视旋臂水彩星系」，3×2 等距排版。
+- 同一答主在阅读和航线使用同一图标，既有火箭和活动描边继续显示。浏览器核对 28 px 的航线与约 34 px 的答主图标，点开职高答主并复核目标资源。93 项测试、数据校验与构建通过。无凭据本地端口 8800。
+
+### 图标生成提示词
+
+- 星球图集（内置 ImageGen，透明底）
+
+  game-assets. Create one production sprite sheet for Zhitu, a clean Chinese reading app: exactly six solid SPHERICAL PLANET icon cutouts in a rigid 3-column by 2-row grid on a TRUE TRANSPARENT alpha background. The image must be landscape 3:2, with six exactly equal square cells. Icon centres are at x 16.67%,50%,83.33% of the canvas and y 25%,75%. Every globe has diameter ~72% of its square cell with ample uniform padding and no contact between cells. Exact order: row 1 sapphire blue ocean world, jade green continent world, honey amber rocky world. Row 2 amethyst violet mineral world, coral rose desert world, blue teal ice world. Match a restrained Japanese miniature tabletop aesthetic, dimensionally shaded matte enamel, luminous upper left lighting and clear mid-to-deep lower right edge for visibility on very pale blue UI. Bold broad colour patches, two to three terrain bands or plains that remain legible at 24px. Simple circular silhouettes, full discs, no moons, no rings, no buildings, no text, no loose stars, no space backdrop, no cards, no borders, no guides, no large shadow outside the art. Only the six globes with real transparent alpha around them.
+
+- 星系图集（内置 ImageGen，透明底）
+
+  game-assets. Create a revised set of 6 beautifully delicate spiral galaxy UI icons, a tasteful pale-interface astronomy atlas drawn in rich coloured ink and watercolour, on genuine transparent alpha. Design cue: real Hubble view of a slightly inclined M51-type grand-design spiral galaxy simplified into an icon, not a propeller, coil, tornado, shell, candy or thick 3D swoosh. Each galaxy has a compact warm-white stellar nucleus, broad luminous soft star disk with fine feathered spiral dust lanes within its silhouette, a restrained deep-colour contour for contrast on a very light blue app. Shape is a graceful low ellipse inclined diagonally at only ~18 degrees and seen from above enough to see the spiral. Use graphic restraint and leave strong negative space. No thick glossy tubes, neon rim, dramatic vignette, motion-blur smear, scattered exterior dots, planets, rings drawn as outlines, drop shadows, outer glow, text, frames, checkered background, or cards. Crisp silhouette and local contrast at a 28px UI size. Keep all six forms and scale consistent and only change the hue: first row sapphire blue, eucalyptus jade, amber honey, second row soft violet, warm rose, and cool teal. Output one landscape 3:2 sprite sheet with exactly three columns by two rows, six equal square cells, centered at 16.67%, 50%, 83.33% horizontally and 25%, 75% vertically. Each icon is 82% of its cell width and approximately 56% of its cell height. Keep ~12% open padding on all sides; celled arrangement must be accurately centered for CSS sprite display. Transparent between and around every separate cutout. No other marks.

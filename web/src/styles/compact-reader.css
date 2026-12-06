@@ -13,7 +13,7 @@
 .compact-answer>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:.65rem;cursor:pointer;list-style:none;padding:1rem}
 .compact-answer>summary::-webkit-details-marker{display:none}
 .compact-answer>summary:focus-visible,.compact-galaxy:focus-visible{outline:2px solid #0873ed;outline-offset:-3px}
-.compact-planet{width:2.15rem;height:2.15rem;display:grid;place-items:center;border-radius:50%;background:#e9f3ff;color:#1865be;font-size:.88rem;font-weight:700}
+.compact-answer>summary .route-planet{width:2.15rem}
 .compact-author-text{display:grid;gap:.15rem;min-width:0;overflow-wrap:anywhere}
 .compact-author-text strong{font-size:1rem;font-weight:730;color:#182b4a}
 .compact-votes,.compact-sources{font-size:.8125rem;color:#4e617c}

@@ -26,11 +26,12 @@ import { branchLink, comparisonLink, parseHash, plazaLink, questionLink, reading
 import { advance, atChoice, forReading, reading } from './store.js';
 import { copyInvitation, shareQuestion } from './share.js';
 import { generateWorldline, generationAvailable } from './api.js';
-import { plazaResults, plazaView } from './views/plazaView.js';
+import { plazaActiveFilters, plazaFilterFacets, plazaResults, plazaView } from './views/plazaView.js';
 import { answersView } from './views/discoveryCards.js';
 import { journeyEntryView, journeyMapView, journeyTone, journeyView, setupView } from './views/journeyView.js';
 import { orbitView } from './views/orbitView.js';
-import { categories, formats, genders, makeCatalog, threadModes } from './discovery.js';
+import { makeCatalog } from './discovery.js';
+import { addPlazaFacets, facetValues, plazaTagOptions, readPlazaFilters } from './plazaFacets.js';
 import { chooseFlightOption, flightSteps, loadFlight, saveFlight } from './flight.js';
 import { resolveActiveRouteIds } from './comparison.js';
 import { choiceView } from './views/choiceView.js';
@@ -45,7 +46,6 @@ import { networkContext, networkJumpReason } from './network.js';
 import { networkView } from './views/networkView.js';
 import { registerPath, resetTrail } from './journeyPath.js';
 import { pickRandomGalaxy, randomView } from './views/randomView.js';
-import { plazaSorts } from './plazaRank.js';
 import { hotGroups } from './zhihuEditions.js';
 import { bindStepTargets } from './stepNavigation.js';
 
@@ -63,12 +63,13 @@ let mapComparePeople;
 let comparisonPeople;
 let comparisonReturn;
 let plazaReturn = '#/plaza';
+let plazaSection = '';
 let availabilityCheck;
 let mapLocation, mapSignature, explicitTrailChoice = false, pendingAccordion;
 let hotData={}, fixedHot=[], randomPending=false, navigationSection='journey';
 const ask={phase:'idle',input:'',about:'',};
 
-const emptyFilters = { query: '', category: '', threads: '', format: '', gender: '', sort: '' };
+const emptyFilters = readPlazaFilters(new URLSearchParams(), []);
 let filters = { ...emptyFilters };
 const locationKey = () => location.hash + '\n' + JSON.stringify(history.state?.houlaineReading ?? null);
 const custom = { input: '', available: null, error: '', result: null, question: null, request: null, comparing: false, people: null, replayTimers: [], replaying: false };
@@ -331,11 +332,12 @@ function navigate(moveFocus, saved) {
     clearCustomReplay();
   }
   if (route.page === 'plaza') {
-    const params = route.filters;
-    const get = (key, options) => Object.hasOwn(options, params.get(key)) ? params.get(key) : '';
-    filters = { query: (params.get('query') ?? '').slice(0, 120), category: get('category', categories),
-      threads: get('threads', threadModes), format: get('format', formats), gender: get('gender', genders), sort:get('sort',plazaSorts) };
-    plazaReturn = plazaLink(filters);
+    filters = readPlazaFilters(route.filters,catalog.filter(item=>!item.isHot));
+    plazaSection = route.filters.get('section')==='featured' ? 'featured' : '';
+    plazaReturn = plazaLink({...filters,section:plazaSection});
+    if (route.filters.has('threads') || route.filters.has('gender')) {
+      history.replaceState(history.state, '', plazaReturn);
+    }
   }
   question = route.page === 'custom' ? custom.question : questions.find(item => item.id === route.id);
   if (previousPage === 'compare' && route.page === 'question' && route.branch && question === previousQuestion) {
@@ -626,10 +628,20 @@ async function onAction(event) {
     main.querySelector('#plaza-filters input').focus({ preventScroll: true });
     return;
   }
-  if (action === 'plaza-sector') {
-    const form = main.querySelector('#plaza-filters');
-    form.elements.category.value = button.dataset.value;
-    updateFilters(form);
+  if (action === 'plaza-facet' || action === 'remove-plaza-filter') {
+    const {field,value} = button.dataset;
+    if (field==='tag' || field==='reading') {
+      const selected = facetValues(filters[field]);
+      filters[field] = selected.includes(value) ? selected.filter(id=>id!==value).join(',') : [...selected,value].join(',');
+    } else {
+      filters[field] = '';
+      const control = main.querySelector('#plaza-filters').elements[field];
+      if (control) control.value = '';
+      if (field==='category') filters.tag = '';
+    }
+    refreshPlaza();
+    const replacement = [...main.querySelectorAll('[data-action="plaza-facet"]')].find(chip=>chip.dataset.field===field && chip.dataset.value===value);
+    (replacement ?? main.querySelector('#plaza-filters input'))?.focus({preventScroll:true});
     return;
   }
   if (action === 'orbit-motion') {
@@ -875,24 +887,24 @@ function drawJourneyStep() {
 }
 
 function updateFilters(form) {
-  const previousCategory = filters.category;
-  for (const key of Object.keys(filters)) filters[key] = form.elements[key].value;
+  for (const key of ['query','category','sort']) filters[key] = form.elements[key].value;
+  const options = plazaTagOptions(catalog.filter(item=>!item.isHot),filters.category);
+  filters.tag = facetValues(filters.tag).filter(id=>Object.hasOwn(options,id)).join(',');
+  refreshPlaza();
+}
+
+function refreshPlaza() {
   savePlazaLocation();
-  main.querySelector('#plaza-results').innerHTML = plazaResults(catalog.filter(item=>!item.isHot), filters, flight.selections);
-  if (previousCategory !== filters.category) {
-    for (const sector of main.querySelectorAll('[data-action="plaza-sector"]')) {
-      const active = sector.dataset.value === filters.category;
-      sector.setAttribute('aria-pressed', String(active));
-      sector.querySelector('[data-course]')?.toggleAttribute('data-course-active', active);
-    }
-    renderFlightMaps(main);
-  }
+  const publicCatalog = catalog.filter(item=>!item.isHot);
+  main.querySelector('#plaza-facets').innerHTML = plazaFilterFacets(publicCatalog,filters);
+  main.querySelector('#plaza-active-filters').innerHTML = plazaActiveFilters(publicCatalog,filters);
+  main.querySelector('#plaza-results').innerHTML = plazaResults(publicCatalog,filters,flight.selections);
+  loadOpenedAnswers(main,{offline:true});
 }
 
 function savePlazaLocation() {
-  plazaReturn = plazaLink(filters);
+  plazaReturn = plazaLink({...filters,section:plazaSection});
   history.replaceState({}, '', plazaReturn);
-  loadOpenedAnswers(main,{offline:true});
   renderedLocation = locationKey();
 }
 
@@ -992,7 +1004,7 @@ async function start() {
     hotData=snapshot ?? {};
     fixedHot=hotGroups(hotData,edition?.hotAnswers);
     questions = stories.worldlines.map(forReading);
-    catalog = makeCatalog(questions, [...answerCollections.collections,...(edition?.collections??[]),...(samples?.collections??[]),...asExploreCollections(archive.groups,{guides:archiveGuides}),...(relationships.collections??[]),...fixedHot]);
+    catalog = makeCatalog(questions, [...answerCollections.collections,...(edition?.collections??[]),...(samples?.collections??[]),...asExploreCollections(archive.groups,{guides:archiveGuides}),...(relationships.collections??[]),...fixedHot]).map(addPlazaFacets);
     flight.stops = flight.stops.flatMap(stop => {
       if (!stop || typeof stop.href !== 'string' || !stop.href.startsWith('#/')) return [];
       const route = parseHash(stop.href);

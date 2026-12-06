@@ -49,7 +49,7 @@ test('next question follows the same branch’s individual answer, and excludes 
  const b=recommendedQuestions(item,second,branch,catalog);
  const ids = choices=>choices.map(row=>parseHash(row.href).id);
  assert.equal(ids(a)[0],'source-2042260787004176323');
- assert.equal(ids(b)[0],'bigtech-vs-civil-service');
+ assert.deepEqual(ids(b),['public-or-company']);
  assert.ok(a.every(row=>row.reason)&&b.every(row=>row.reason));
  assert.ok(!ids(recommendedQuestions(item,first,branch,catalog,ids(a))).some(id=>ids(a).includes(id)));
  assert.deepEqual(recommendedQuestions({id:'new',title:'不相关的问题'},{title:'无法确认处境'},null,catalog),[]);

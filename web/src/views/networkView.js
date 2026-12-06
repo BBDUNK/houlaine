@@ -4,9 +4,7 @@ import { answerLead } from '../answerReader.js';
 import { esc, sourceLink } from './common.js';
 import { nextQuestionRows } from './compactReader.js';
 
-export function galaxyIcon(tone) {
-  return `<span class="route-galaxy route-planet--${esc(tone)}" aria-hidden="true"></span>`;
-}
+import { galaxyIcon, planetIcon } from './spaceIcons.js';
 
 export function networkView({ galaxy, person, root, href, next, choices=[] }) {
   if (!person) return `<section class="network-page">
@@ -14,7 +12,7 @@ export function networkView({ galaxy, person, root, href, next, choices=[] }) {
     <header class="network-head">${galaxyIcon(galaxy.tone)}<h1>${esc(galaxy.title)}</h1></header>
     <h2>选一位答主</h2>
     <ul class="network-list">${galaxy.people.map(item => `<li><a class="journey-suggestion surface" href="${root}/${item.id}">
-      <span class="route-planet route-planet--${esc(galaxy.tone)}" aria-hidden="true"></span>
+      ${planetIcon(item.id,galaxy.tone)}
       <span><strong>${esc(item.author)}</strong><small>${esc(item.title)}</small><span class="answer-card-preview">${esc(answerLead(item.story,item.start))}</span></span>
     </a></li>`).join('')}</ul>
   </section>`;
