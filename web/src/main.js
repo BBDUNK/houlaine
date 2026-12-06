@@ -1,3 +1,5 @@
+import {showAtlas} from './atlasDialog.js';
+import './styles/atlas.css';
 import {bindAnswerReaders,loadOpenedAnswers} from './answerReader.js';
 import './styles/tokens.css';
 import { homeFocus, homeLead, productName } from './brand.js';
@@ -528,6 +530,18 @@ async function onAction(event) {
   const button = event.target.closest('button[data-action]');
   if (!button || button.disabled) return;
   const action = button.dataset.action;
+  if(action==='generate-atlas'){
+    if(page==='custom'&&question&&custom.readerAfter){
+      const {route}=reading(question,state);
+      const reader=route?.narrators.find(person=>person.id===custom.readerAfter);
+      if(reader){
+        const stops=[{id:question.id,href:'#/custom?topic',title:question.title,kind:'galaxy'},
+          {id:question.id,href:'#/custom?person',title:reader.author,kind:'planet'}];
+        void showAtlas({stops,trailCursor:stops[1].href});return;
+      }
+    }
+    void showAtlas(flight);return;
+  }
 
   if (action === 'toggle-hot-topics' && page === 'plaza') {
     const expanded = button.getAttribute('aria-expanded') === 'false';

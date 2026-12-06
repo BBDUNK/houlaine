@@ -1,3 +1,5 @@
+import {showAtlas} from './atlasDialog.js';
+import './styles/atlas.css';
 import {bindAnswerReaders,loadOpenedAnswers} from './answerReader.js';
 import './styles/compact-reader.css';
 import { current, fromHash, getGalaxy, normalize, starting, toHash, transition } from './dot-route.js';
@@ -143,14 +145,15 @@ root.addEventListener('click', event => {
   const btn = event.target.closest('button[data-action]');
   if (!btn || !root.contains(btn)) return;
   const { action, value } = btn.dataset;
+  if(action==='generate-atlas'){void showAtlas(flight);return;}
   const previousPerson = current(state).stop.person;
   const next = transition(state, action, value);
   if (next === state) return;
   markHistory(true, window.scrollY);
   state = next;
-  markHistory(!['reveal','advance','back','alternate','previous-galaxy'].includes(action));
+  markHistory(!['reveal','advance','back','alternate','previous-galaxy','resume-answer'].includes(action));
   paint(action === 'advance' || action === 'pick' && previousPerson !== value);
-  if (['reveal','advance','back','alternate','previous-galaxy'].includes(action)) focus('#dot-question', true);
+  if (['reveal','advance','back','alternate','previous-galaxy','resume-answer'].includes(action)) focus('#dot-question', true);
   else if (action === 'pick') focus('#dot-answer-' + CSS.escape(value));
   else focus('.dot-card-button');
 });

@@ -1,3 +1,4 @@
+import {atlasActions} from './atlasView.js';
 import { categories, genders } from '../discovery.js';
 import { branchLink } from '../router.js';
 import { esc, sourceLink } from './common.js';
@@ -40,9 +41,7 @@ export function answersView(item, branchId, personId, gender, options = {}) {
       ${stepControls(options.nav,branchLink(item,galaxy.id,selectedGender,after.id))}
       <header class="page-head"><h1>接下来想看什么？</h1></header>
       ${nextQuestionRows(choices)}
-      <div class="compact-return button-row">
-        <a class="secondary" href="${esc(branchLink(item,galaxy.id,selectedGender,after.id))}">返回刚才的回答</a>
-      </div>
+      ${atlasActions({href:branchLink(item,galaxy.id,selectedGender,after.id)})}
     </section>`;
   }
   const nextHref = person => {

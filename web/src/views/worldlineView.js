@@ -1,3 +1,4 @@
+import {atlasActions} from './atlasView.js';
 import { esc } from './common.js';
 import { reading } from '../store.js';
 import { branchLink, questionLink, nextReadingLink, readingLink } from '../router.js';
@@ -47,7 +48,7 @@ export function worldlineView(q, state, options = {}) {
       ${options.custom ? '' : stepControls(options.nav,readingLink(q,route,after))}
       <header class="page-head"><h1>接下来想看什么？</h1></header>
       ${nextQuestionRows(choices)}
-      <div class="compact-return button-row">${goBack}</div>
+      ${atlasActions(options.custom?{action:'reader-return'}:{href:readingLink(q,route,after),extra:goBack})}
     </section>`;
   }
   return `<section class="compact-topic compact-reader">
