@@ -49,7 +49,8 @@ test('the Bitcoin follow-up shows just one galaxy that goes straight to answer a
  const state={phase:'idle',about:route.about,topic:route.topic,fromBranch:route.fromBranch,input:''};
  const page=askView(state,{catalog:groups});
  assert.equal(route.about,item.title);
- assert.ok(page.indexOf('</textarea>')<page.indexOf('可直接追问'));
+ assert.ok(page.indexOf('测试版暂不开放搜索')<page.indexOf('可直接追问'));
+ assert.doesNotMatch(page,/<textarea|查找站内回答/);
  assert.equal((page.match(/class="journey-suggestion surface compact-galaxy"/g)??[]).length,1);
  assert.match(page,/#\/answers\/hot-2112653176428152060\/discussion/);
  assert.doesNotMatch(page,/沿用上一题|data-action="ask-example"|问乎里已经有相近的问题/);
@@ -69,5 +70,18 @@ test('a follow-up retains its original branch; unknown titles do not create fake
  assert.equal(followUpTopic([topic],'不认识的题',topic.id),null);
  const page=askView({phase:'idle',about:'不认识的题'},{catalog:[topic]});
  assert.doesNotMatch(page,/可直接追问|compact-galaxy/);
- assert.match(page,/查找站内回答/);
+ assert.match(page,/测试版暂不开放搜索/);
+ assert.doesNotMatch(page,/<textarea|查找站内回答/);
+ const fallback=askView({phase:'idle',about:'不认识的题'},{catalog:corpus});
+ assert.match(fallback,/可以直接探索的问题/);
+ assert.match(fallback,/#\/answers\/sample-used-phone/);
+});
+
+test('the demo search area is replaced by an informational placeholder',()=>{
+ const page=askView({phase:'idle'},{catalog:corpus});
+ assert.match(page,/ask-search-placeholder[^>]+aria-label="测试版搜索说明"/);
+ assert.match(page,/测试版暂不开放搜索/);
+ assert.doesNotMatch(page,/<form|<textarea|查找站内回答|输入感兴趣的问题/);
+ assert.match(page,/可以直接探索的问题/);
+ assert.match(page,/查看全部/);
 });

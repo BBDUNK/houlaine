@@ -27,6 +27,8 @@
 
 .ask-panel .page-head{margin-bottom:12px}
 .ask-demo-note{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;margin-bottom:16px;border:1px solid var(--zhihu-border);border-radius:12px;background:var(--surface-blue,#eff5ff);color:var(--ink)}
+.ask-search-placeholder{min-height:76px;align-items:center;margin-bottom:0}
+.ask-search-placeholder .ask-demo-icon{margin-top:0}
 .ask-demo-note strong{font-size:.94rem}
 .ask-demo-note p,.ask-supported>p{font-size:.875rem;line-height:1.55;color:var(--ink-secondary);margin:.24em 0 0}
 .ask-demo-icon{display:grid;place-items:center;flex:0 0 21px;width:21px;height:21px;margin-top:2px;border-radius:50%;border:1px solid currentColor;color:var(--zhihu-hover);font-weight:750;font-size:.85rem;line-height:1;font-style:normal}

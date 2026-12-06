@@ -58,3 +58,5 @@
 - DEMO-28（测试版 1.4 海报修订）：去掉导出图左上大标题，突出光年和刘看山；按路线长度排版并收紧短路线画布。分支 `fix/DEMO-28-compact-poster`，目标 `demo`。
 
 - DEMO-29（测试版 1.4 首页文案）：在首页介绍下新增「不断探索，在知识的宇宙中遨游」。分支 `fix/DEMO-29-home-tagline`，目标 `demo`。
+
+- DEMO-30（测试版 1.4 提问页）：用额度说明占用搜索位置，保留可点击的追问和已收录题库。分支 `fix/DEMO-30-demo-search-placeholder`，目标 `demo`。
