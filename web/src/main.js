@@ -17,6 +17,8 @@ import { askView,isDemoSupported } from './views/askView.js';
 
 import './styles/discovery.css';
 import './styles/flight.css';
+import './styles/knowledge-web.css';
+import {mountKnowledgeWeb} from './knowledgeWeb.js';
 import './styles/planets.css';
 import './styles/journeys.css';
 import './styles/courses.css';
@@ -162,6 +164,7 @@ function draw(moveFocus = true, fromPortrait) {
     : ['question', 'compare'].includes(page) ? question : ['orbit', 'answers'].includes(page) ? collection : null;
   if (page === 'home') {
     main.innerHTML = journeyEntryView(catalog);
+    mountKnowledgeWeb(main);
     title = '首页';
   }
   if (page === 'recommendations') {

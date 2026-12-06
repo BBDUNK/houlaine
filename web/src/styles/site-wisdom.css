@@ -1,0 +1,6 @@
+.site-wisdom{
+ box-sizing:border-box;margin:0 auto;padding:12px max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom));
+ max-width:70ch;text-align:center;color:#687487;font-size:.78rem;line-height:1.65;
+}
+.site-wisdom a{color:inherit;text-decoration:none}
+.site-wisdom a:hover,.site-wisdom a:focus-visible{text-decoration:underline}

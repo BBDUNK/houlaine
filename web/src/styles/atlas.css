@@ -44,3 +44,7 @@
 .atlas-kind--planet{color:#14625f;background:#e8f7f5}
 .atlas-art{max-height:46dvh;overflow:auto;border-radius:10px;border:1px solid #dce7f5;overscroll-behavior:contain}
 .atlas-art img{width:100%;max-height:none;border-radius:0;background:#fff}
+.atlas-art{overflow-x:hidden;overflow-y:auto;scrollbar-width:auto;scrollbar-color:#acc6ea #edf4fe;scroll-behavior:auto}
+.atlas-art img{display:block;min-height:0;height:auto;max-height:none;object-fit:initial}
+.atlas-scroll-hint{margin:0 0 .4rem;color:#546b88;font-size:.78rem}
+.atlas-scroll-hint[hidden]{display:none}

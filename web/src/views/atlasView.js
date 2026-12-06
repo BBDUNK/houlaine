@@ -16,7 +16,8 @@ export function atlasDialog(atlas) {
   <div class="atlas-summary" aria-label="探索数据"><strong>本次探索走过了 <b>${atlas.lightYears}</b> 光年</strong><span>${esc(atlasCoverageLabel(atlas))}</span></div>
   <p class="atlas-explain">已探索 ${atlas.explored} 个不同问题${atlas.total ? `，站内共 ${atlas.total} 个可读星系` : ''}。光年是旅程里程，跨题和造访星球都会累积。</p>
   <p class="atlas-status" role="status">${nodes?'正在生成海报…':'还没有走过星系，读完一个回答后就能生成海报。'}</p>
-  <div class="atlas-art" hidden><img alt="刘看山陪你走过的星系和星球，依照探索顺序排列"></div>
+  <p class="atlas-scroll-hint" id="atlas-scroll-hint" hidden>滚轮、滑动或上下键可查看完整海报</p>
+  <div class="atlas-art" role="region" aria-label="海报预览" aria-describedby="atlas-scroll-hint" hidden><img alt="刘看山陪你走过的星系和星球，依照探索顺序排列"></div>
   <div class="atlas-dialog-actions">
    <a class="primary atlas-download" download="${esc(productName)}-探索海报.png" hidden>下载 PNG 海报</a>
    <a class="atlas-start-over" href="#/">开始新的探索！</a>

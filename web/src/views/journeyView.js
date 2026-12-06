@@ -4,7 +4,7 @@ import { flightSteps, recommendFlights, selectedGear, optionsForStep } from '../
 import { branchLink } from '../router.js';
 import { esc } from './common.js';
 import { companionFigure, wearable } from './companionView.js';
-import {homeDestinations,homeExploration} from '../homeExploration.js';
+import {homeLaunch} from '../homeExploration.js';
 import { galaxyIcon } from './networkView.js';
 import { knowledgeWebView } from './knowledgeWebView.js';
 
@@ -15,40 +15,20 @@ export function companionView(selections) {
 }
 
 export function journeyEntryView(catalog) {
-  const sample = homeExploration(catalog);
-  const topics = homeDestinations(catalog).map(({title,href,label})=>
-    `<a class="journey-topic" href="${esc(href)}">
-      <span class="journey-topic-copy"><small>${esc(label)}</small><strong>${esc(title)}</strong></span>
-      <span class="journey-topic-arrow" aria-hidden="true">→</span>
-    </a>`).join('');
-  const trail = sample?.trail.length > 1 ? `<ol class="journey-example-trail" aria-label="示例：一条可走通的路线">
-    ${sample.trail.map(({name,reason})=>`<li${reason?` title="${esc(reason)}"`:''}>${esc(name)}</li>`).join('')}
-  </ol>` : '';
+  const entry=homeLaunch(catalog);
   return `<section class="journey-entry surface" aria-labelledby="journey-entry-title">
     <header class="journey-entry-copy">
       <h1 id="journey-entry-title">${esc(homeLead)}<span>${esc(homeFocus)}</span></h1>
       <p>${esc(homeDescription)}</p>
       <p class="journey-entry-tagline">${esc(homeTagline)}</p>
     </header>
+    ${knowledgeWebView(catalog,companionFigure({},'home'))}
     <div class="journey-home-actions">
-      <a class="primary journey-entry-action" href="${esc(sample?.entry ?? '#/ask')}">${sample?'开启第一次探索':'从已收录问题开始'}</a>
+      <a class="primary journey-entry-action" href="${esc(entry ?? '#/ask')}">${entry?'开启第一次探索':'从已收录问题开始'}</a>
       <a class="secondary journey-entry-action" href="#/setup">定制我的探索旅程 <span aria-hidden="true">→</span></a>
     </div>
-    <div class="journey-entry-stage">
-      ${knowledgeWebView()}
-      <div class="journey-entry-portrait" role="img" aria-label="刘看山">${companionFigure({}, 'home')}</div>
-      ${topics ? `<nav class="journey-topics" aria-label="从这里继续追问">${topics}</nav>` : ''}
-    </div>
-    ${trail}
-    <a class="journey-catalog-link" href="#/ask">浏览已收录问题 <span aria-hidden="true">→</span></a>
     <small class="journey-demo-version" aria-label="当前版本：${esc(demoVersionLabel)}">${esc(demoVersionLabel)}</small>
-  </section>
-  ${sample?.trail.length > 1 ? `<section class="journey-poster-teaser surface" aria-labelledby="journey-poster-teaser">
-    <div><h2 id="journey-poster-teaser">每一次好奇，都有迹可循</h2><p>结束探索后，把亲自走过的路线带走。</p></div>
-    <figure class="journey-poster-example"><figcaption>探索海报示意</figcaption>
-      <strong>${sample.atlas.lightYears} <span>光年</span></strong><p>${sample.atlas.galaxies} 个星系 · ${sample.atlas.planets} 颗星球</p>
-    </figure>
-  </section>` : ''}`;
+  </section>`;
 }
 
 const tones = ['blue', 'jade', 'amber', 'violet', 'rose', 'cyan'];

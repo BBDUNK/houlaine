@@ -1,5 +1,6 @@
 import {atlasOf} from './atlasJourney.js';
 import {atlasDialog} from './views/atlasView.js';
+import {bindPosterScroll} from './posterScroll.js';
 
 export async function showAtlas(flight, fallback, universe) {
  const existing=document.getElementById('knowledge-atlas-dialog');
@@ -26,6 +27,8 @@ export async function showAtlas(flight, fallback, universe) {
  dialog.showModal();
  if(!model.nodes.length)return;
  const status=dialog.querySelector('.atlas-status');
+ const preview=dialog.querySelector('.atlas-art');
+ bindPosterScroll(dialog,preview,dialog.querySelector('#atlas-scroll-hint'));
  try{
   const {renderAtlasPoster}=await import('./atlasPoster.js');
   const blob=await renderAtlasPoster(model,{mascotUrl:import.meta.env.BASE_URL+'flight/kanshan-portrait.webp',selections});
@@ -35,7 +38,7 @@ export async function showAtlas(flight, fallback, universe) {
   const download=dialog.querySelector('.atlas-download');
   download.href=url;
   download.hidden=false;
-  dialog.querySelector('.atlas-art').hidden=false;
+  preview.hidden=false;
   status.textContent='';
  }catch{
   if(dialog.open)status.textContent='暂时没能生成图片。本次航线还在，可以展开下方文字版，或关闭后再试。';
