@@ -418,3 +418,29 @@
 - 星系图集（内置 ImageGen，透明底）
 
   game-assets. Create a revised set of 6 beautifully delicate spiral galaxy UI icons, a tasteful pale-interface astronomy atlas drawn in rich coloured ink and watercolour, on genuine transparent alpha. Design cue: real Hubble view of a slightly inclined M51-type grand-design spiral galaxy simplified into an icon, not a propeller, coil, tornado, shell, candy or thick 3D swoosh. Each galaxy has a compact warm-white stellar nucleus, broad luminous soft star disk with fine feathered spiral dust lanes within its silhouette, a restrained deep-colour contour for contrast on a very light blue app. Shape is a graceful low ellipse inclined diagonally at only ~18 degrees and seen from above enough to see the spiral. Use graphic restraint and leave strong negative space. No thick glossy tubes, neon rim, dramatic vignette, motion-blur smear, scattered exterior dots, planets, rings drawn as outlines, drop shadows, outer glow, text, frames, checkered background, or cards. Crisp silhouette and local contrast at a 28px UI size. Keep all six forms and scale consistent and only change the hue: first row sapphire blue, eucalyptus jade, amber honey, second row soft violet, warm rose, and cool teal. Output one landscape 3:2 sprite sheet with exactly three columns by two rows, six equal square cells, centered at 16.67%, 50%, 83.33% horizontally and 25%, 75% vertically. Each icon is 82% of its cell width and approximately 56% of its cell height. Keep ~12% open padding on all sides; celled arrangement must be accurately centered for CSS sprite display. Transparent between and around every separate cutout. No other marks.
+
+## DEMO-44 航线保存与节点去重
+
+- 基于 demo 的 8b49178。私人旅途首页提供「继续上次探索」，保留读到的答主及所在页面。旧航线载入时合并重复节点。
+- 本地 8811 核对了国内外读研对照切答主和阶段、进星系再着陆，以及二手手机续读切换广场、返回私人旅途、切换答主和刷新。96 项测试、数据校验与构建通过。
+
+- 同题的答主共用一个星球节点，切换时更新名称和链接。旧航线同题的多个答主节点也会合并。8811 已复测果农小明与老方来回切换、读后推荐和刷新，96 项测试及构建通过。
+
+### 主基地定位与阶段续读
+
+- 主基地高亮和吉祥物位置按页面更新。已走航线保留原来的阅读进度和可点击节点。
+- 增加硕士论文阶段的毕业去向衔接，补充换城市工作、失业求职、家庭安排和实用题中的明确线索。没有推断答主选择了哪条未来路线。无历史初始条件下，563 个答主入口有续读的从 224 增至 264，自动校验了目的地和答主入口。
+- 端口 8811 浏览器通过主基地返回、旧节点点击、风很念旧的推荐依据和目标落地。98 项测试、数据校验及构建通过。
+
+### 主基地淡化与常见情境续读
+
+- 主基地作为航线的可视起点，其后节点统一淡化。私人旅途仍可继续上次探索。8811 浏览器核对火箭透明度为 1，与读研星系和钟无艳星球的 0.26 区分一致。
+- 钟无艳的读研回顾可以接硕士毕业去向。强关联用完后，只有答主正文命中具体共同情境才继续推荐同主题题目，避免把早期经历、热榜和已读题目当作后续。
+- 全库 563 个入口中 456 个有续读。排除固定热榜后是 456 / 524，剩余 68 个未找到合适的题目。浏览器核对钟无艳续读、返回主基地、恢复阅读及硕士毕业三条路线。99 项测试、数据校验、构建通过。
+
+- 返回主基地暂时保留淡化的航线。选推荐题时从该题入口开始新航线，私人旅途仍能在选题前恢复上次阅读。本地复测重选旧题、另选新题和刷新，100 项测试与构建通过。
+
+### 按学业现状续读
+
+- 推荐先识别已入读硕士、硕士即将毕业、博士收尾、已有毕业后工作等状态，所有推荐入口共同避免跳回已走过的关口。硕士在读可预看毕业去向。风清云使用盲审通过及原岗位取消的依据，接求职重启、专业经验应用及创业验证；Kana Nagato 以高校教学科研为现实入口，接其他人的硕士就业路线。
+- 本地 8811 验证两位答主的推荐与落地。当前普通题库 524 个答主入口，460 个有续读，64 个还没有匹配。待补方向包括博士进入民办专科后的发展、停薪读博后的回岗、工作后所遇学历门槛。103 项测试、数据校验与构建通过。

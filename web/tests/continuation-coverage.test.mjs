@@ -171,3 +171,70 @@ test('existing questions are matched using actual answer wording and the current
  const other=options(topic,otherBranch,caregiver,[]);
  assert.ok(other.every(choice=>parseHash(choice.href).id!=='edition-county-return'));
 });
+
+test('a masters thesis with a direction leads to the graduation decision for this author',()=>{
+ const topic=map.get('study-domestic-vs-abroad');
+ const [branch,person]=answers(topic).find(([,p])=>p.author==='风很念旧');
+ const choices=options(topic,branch,person,[]);
+ assert.equal(parseHash(choices[0].href).id,'univ-phd-vs-work');
+ const quote=choices[0].reason.match(/「([^」]+)」/u)?.[1];
+ assert.ok(quote && person.scenes.at(-1).text.includes(quote));
+ assert.match(choices[0].reason,/读博.*就业/);
+ assert.ok(!options(topic,branch,person,['univ-phd-vs-work','edition-postgrad-next']).some(choice=>/硕士毕业/.test(choice.title)));
+});
+
+test('a retrospective masters account can continue to graduation even without a reported outcome',()=>{
+ const topic=map.get('study-domestic-vs-abroad');
+ const [branch,person]=answers(topic).find(([,p])=>p.author==='钟无艳');
+ const choices=options(topic,branch,person,[]);
+ assert.equal(parseHash(choices[0].href).id,'univ-phd-vs-work');
+ assert.match(choices[0].reason,/答主经历整理「回顾读研体验时/);
+ const [otherBranch,exited]=answers(topic).find(([,p])=>p.author==='德语森林研习社');
+ assert.ok(options(topic,otherBranch,exited,[]).every(choice=>!/硕士毕业/.test(choice.title)));
+ const early={summary:'我现在读研一，硕士期间读专业书和翻论文。学习怎么做实验，暂时还没考虑毕业后的事。'};
+ const next=options(topic,branch,early,[]);
+ assert.deepEqual(next.map(choice=>parseHash(choice.href).id),['univ-phd-vs-work','source-661361999']);
+ assert.ok(next.every(choice=>choice.reason.includes('我现在读研一')));
+});
+
+test('common topics get a grounded comparison and ignore a bare title or a visited destination',()=>{
+ const topic=map.get('sample-balcony');
+ const [branch,person]=answers(topic).find(([,p])=>p.author==='若艾蓠');
+ const choices=options(topic,branch,person,[]);
+ const next=choices.find(choice=>parseHash(choice.href).id==='edition-balcony-growing');
+ assert.ok(next);
+ assert.match(next.reason,/种菜土|浇水|番茄|盆土/);
+ assert.ok(!options(topic,branch,person,['edition-balcony-growing']).some(choice=>choice.href===next.href));
+ assert.deepEqual(options(topic,branch,{title:'阳台种菜',summary:'我现在在读历史书，还没想好接下来做什么。'},[]),[]);
+});
+
+test('doctoral exit connects to employment and product validation ahead of old degree decisions',()=>{
+ const topic=map.get('grad-four-paths');
+ const [branch,person]=answers(topic).find(([,p])=>p.author==='风清云');
+ const choices=options(topic,branch,person,[]);
+ const paths=choices.map(choice=>parseHash(choice.href));
+ assert.deepEqual(paths.map(path=>path.id),['edition-career-gap','source-2047789930378683464','career-freelance-entrepreneur']);
+ assert.equal(paths[2].branch,'solo-indie');
+ assert.match(choices[0].reason,/工作因八月无法拿到双证被直接取消/);
+ assert.match(choices[1].reason,/盲审.*过关/);
+});
+
+test('a faculty path compares employment after a masters while peer choices do not change the selected stage',()=>{
+ const topic=map.get('grad-four-paths');
+ const [branch,person]=answers(topic).find(([,p])=>p.author==='Kana Nagato');
+ const choices=options(topic,branch,person,[]);
+ assert.deepEqual(choices.map(choice=>[parseHash(choice.href).id,parseHash(choice.href).branch]),[['univ-phd-vs-work','master-work']]);
+ assert.match(choices[0].reason,/科研与教学并行/);
+ const other={summary:'我只是打算考研，还没开始读。身边有人已经博士毕业，不知道自己是否要继续。'};
+ assert.ok(options(topic,branch,other,[]).every(choice=>!/博士之后|硕士毕业/.test(choice.title)));
+});
+
+test('stage filtering also applies to verified recommendations and prevents backwards jumps',()=>{
+ const topic=map.get('grad-four-paths');
+ const [branch,person]=answers(topic).find(([,p])=>p.author==='风清云');
+ const early={id:'graduate-or-work',reason:'本科毕业去向'};
+ const masters={id:'univ-phd-vs-work',reason:'硕士毕业去向'};
+ const choices=recommendedQuestions(topic,person,branch,catalog,[],[early,masters]);
+ assert.ok(choices.length);
+ assert.ok(choices.every(choice=>![early.id,masters.id].includes(parseHash(choice.href).id)));
+});

@@ -124,33 +124,24 @@ function drawJourneyMap(stop, from) {
 
 function recordJourneyStop(topic, fork = false) {
   const href = topic.href ?? location.hash;
-  const existing = flight.stops.find(stop=>stop.href===href);
+  const existing = flight.stops.find(stop=>stop.id===topic.id && stop.kind===(topic.kind ?? 'galaxy'));
   const tone = topic.tone ?? existing?.tone ?? journeyTone(flight.stops);
   return registerPath(flight,[{id:topic.id,href,title:topic.title,kind:topic.kind ?? 'galaxy',tone}],fork);
 }
 
-function recordReadingTrail(item, route, selectedPerson, fork) {
-  const top = {id:item.id,href:branchLink(item),title:item.title,kind:'galaxy'};
-  const steps = [top];
-  if (route) {
-    const group = {id:item.id,href:branchLink(item, route.id, answerGender),title:route.name,kind:'galaxy'};
-    if (group.href !== top.href) steps.push(group);
-    if (selectedPerson) steps.push({id:item.id,
-      href:item.format === 'answers' ? branchLink(item,route.id,answerGender,selectedPerson.id) : readingLink(item,route,selectedPerson),
-      title:selectedPerson.author,kind:'planet'});
-  }
-  const existingTone = flight.stops.find(stop=>stop.id===item.id)?.tone ?? journeyTone(flight.stops);
-  return registerPath(flight,steps.map(node=>({...node,tone:existingTone})),fork);
+function recordReadingTrail(item, selectedPerson, fork) {
+  const tone = flight.stops.find(stop=>stop.id===item.id)?.tone ?? journeyTone(flight.stops);
+  const topic = {id:item.id,href:branchLink(item),title:item.title,kind:'galaxy',tone};
+  const href = location.hash;
+  const nodes = selectedPerson
+    ? [topic,{...topic,href,title:selectedPerson.author,kind:'planet'}]
+    : [{...topic,href}];
+  return registerPath(flight,nodes,fork);
 }
 
-function resetAtBase(event) {
-  const link = event.target.closest('a');
-  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  if (link.hash === '#/journey' && link.hash === location.hash) {
-    resetTrail(flight);
-    saveFlight(flight);
-    draw(false);
-  }
+function restartJourney() {
+  resetTrail(flight);
+  saveFlight(flight);
 }
 
 function draw(moveFocus = true, fromPortrait) {
@@ -168,7 +159,7 @@ function draw(moveFocus = true, fromPortrait) {
     ? { ...question, href: branch ? questionLink(question.id) + '/' + encodeURIComponent(branch) : questionLink(question.id), kind: 'galaxy' }
     : ['question', 'compare'].includes(page) ? question : ['orbit', 'answers'].includes(page) ? collection : null;
   if (page === 'home') {
-    main.innerHTML = journeyEntryView(catalog);
+    main.innerHTML = journeyEntryView(catalog,flight.stops.find(stop=>stop.href===flight.trailCursor));
     mountKnowledgeWeb(main);
     if(wisdom)main.querySelector('[data-home-wisdom]').append(wisdom);
     title = '首页';
@@ -212,8 +203,7 @@ function draw(moveFocus = true, fromPortrait) {
     const context = networkContext(parseHash(location.hash));
     const { galaxy, person, root, href } = context;
     const base = { id: `network:${galaxy.id}`, href: root, title: galaxy.title, kind: 'galaxy', tone: galaxy.tone };
-    const galaxyStop = recordJourneyStop(base);
-    networkStop = person ? recordJourneyStop({ ...base, href, title: `${person.author}的星球`, kind: 'planet' }) : galaxyStop;
+    networkStop = registerPath(flight,person ? [base,{...base,href,title:person.author,kind:'planet'}] : [base],forkTrail);
     const verified=context.following.map(node=>({
       id:'network:'+node.id,title:node.title,href:'#/network/'+node.id,knownSources:node.people.map(p=>sourceFamily(p.source)),
       reason:networkJumpReason(person,node),
@@ -233,13 +223,13 @@ function draw(moveFocus = true, fromPortrait) {
   if (page === 'question' && question) {
     const group = state.routeId ? reading(question,state).route : null;
     const person = group?.narrators.find(item=>item.id===parseHash(location.hash).person);
-    stop = recordReadingTrail(question,group,person,forkTrail);
+    stop = recordReadingTrail(question,person,forkTrail);
   } else if (page === 'answers' && collection) {
     const group = collection.branches.find(item=>item.id===branch);
     const direct = (group?.answers ?? []).find(item=>item.id===personId);
     const label = main.querySelector('details[open] .compact-author-text strong')?.textContent;
     const person = direct ?? (personId && label ? {id:personId,author:label} : null);
-    stop = recordReadingTrail(collection,group,person,forkTrail);
+    stop = recordReadingTrail(collection,person,forkTrail);
   } else if (!stop && topic) stop = recordJourneyStop(topic,forkTrail);
   if (stop) saveFlight(flight);
   if (page === 'custom') {
@@ -306,10 +296,6 @@ function navigate(moveFocus, saved) {
     flight.step = 0;
     flight.done = false;
     flight.selections = {};
-    saveFlight(flight);
-  }
-  if (route.page === 'home' || route.page === 'recommendations' && previousPage !== 'recommendations') {
-    resetTrail(flight);
     saveFlight(flight);
   }
   if (route.legacy) {
@@ -515,6 +501,7 @@ async function onAction(event) {
   const plain = !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
   const newDestination = event.target.closest('a.compact-galaxy, a[data-journey-stop], .plaza-hot-list a, .topic-card-link');
   if (plain && newDestination) {
+    if (page === 'recommendations' && newDestination.hasAttribute('data-journey-stop')) restartJourney();
     explicitTrailChoice = true;
     if (newDestination.hash.startsWith('#/network/')) {
       try { sessionStorage.setItem('zhijing-explicit-network-choice',newDestination.hash); } catch {}
@@ -557,7 +544,7 @@ async function onAction(event) {
       if(reader){
         const stops=[{id:question.id,href:'#/custom?topic',title:question.title,kind:'galaxy'},
           {id:question.id,href:'#/custom?person',title:reader.author,kind:'planet'}];
-        void showAtlas({stops,trailCursor:stops[1].href,selections:flight.selections},undefined,atlasUniverse(catalog));return;
+        void showAtlas({stops,trailCursor:stops[1].href,selections:flight.selections},undefined,atlasUniverse(catalog),restartJourney);return;
       }
     }
     void showAtlas(flight,undefined,atlasUniverse(catalog));return;
@@ -1025,7 +1012,6 @@ async function start() {
     window.addEventListener('resize', positionMapCompanion);
     bindAnswerReaders(main,{offline:true});
     main.addEventListener('click', onAction);
-    journeyMap.addEventListener('click', resetAtBase);
     main.addEventListener('submit', onSubmit);
     main.addEventListener('change', event => {
       const select = event.target;

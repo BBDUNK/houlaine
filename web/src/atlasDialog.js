@@ -2,7 +2,7 @@ import {atlasOf} from './atlasJourney.js';
 import {atlasDialog} from './views/atlasView.js';
 import {bindPosterScroll} from './posterScroll.js';
 
-export async function showAtlas(flight, fallback, universe) {
+export async function showAtlas(flight, fallback, universe, onStartOver) {
  const existing=document.getElementById('knowledge-atlas-dialog');
  if(existing?.open)return;
  const model=atlasOf(flight,fallback,universe);
@@ -23,7 +23,10 @@ export async function showAtlas(flight, fallback, universe) {
  dialog.addEventListener('close',cleanup,{once:true});
  window.addEventListener('hashchange',close);
  dialog.querySelector('[data-atlas-close]').addEventListener('click',close);
- dialog.querySelector('.atlas-start-over').addEventListener('click',close);
+ dialog.querySelector('.atlas-start-over').addEventListener('click',()=>{
+  onStartOver?.();
+  close();
+ });
  dialog.showModal();
  if(!model.nodes.length)return;
  const status=dialog.querySelector('.atlas-status');

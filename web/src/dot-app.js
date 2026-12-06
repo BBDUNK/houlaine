@@ -11,7 +11,7 @@ import { forReading } from './store.js';
 import { recommendedQuestions } from './relatedQuestions.js';
 import { renderDot } from './dot-view.js';
 import { loadFlight, saveFlight } from './flight.js';
-import { registerPath } from './journeyPath.js';
+import { registerPath, resetTrail } from './journeyPath.js';
 import { bindStepTargets } from './stepNavigation.js';
 import { journeyMapView } from './views/journeyView.js';
 import votes from './dot-votes.js';
@@ -51,7 +51,7 @@ function networkTrail(fork = false) {
   if (!state.active) return null;
   const nodes = state.stops.flatMap(stop => {
     const ctx = getGalaxy(stop.galaxy,stop.person);
-    const base = {id:ctx.galaxy.id,href:ctx.root,title:ctx.galaxy.title,kind:'galaxy',tone:ctx.galaxy.tone};
+    const base = {id:'network:'+ctx.galaxy.id,href:ctx.root,title:ctx.galaxy.title,kind:'galaxy',tone:ctx.galaxy.tone};
     return ctx.person ? [base,{...base,href:ctx.href,title:ctx.person.author,kind:'planet'}] : [base];
   });
   const stop = registerPath(flight,nodes,fork);
@@ -152,7 +152,7 @@ root.addEventListener('click', event => {
   if(action==='generate-atlas'){
     const saved={...flight,stops:[...flight.stops],selections:{...flight.selections}};
     const from=location.hash;
-    void catalogReady.then(()=>{if(location.hash===from)void showAtlas(saved,undefined,universe);});
+    void catalogReady.then(()=>{if(location.hash===from)void showAtlas(saved,undefined,universe,()=>{resetTrail(flight);saveFlight(flight);});});
     return;
   }
   const previousPerson = current(state).stop.person;

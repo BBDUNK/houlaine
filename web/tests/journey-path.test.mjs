@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { registerPath, resetTrail, visitTrail } from '../src/journeyPath.js';
+import { registerPath, resetTrail, restoreTrail, visitTrail } from '../src/journeyPath.js';
 import { forReading, atChoice, advance } from '../src/store.js';
 import { answersView } from '../src/views/discoveryCards.js';
 import { worldlineView } from '../src/views/worldlineView.js';
@@ -47,4 +47,57 @@ test('renting and device questions have different continuation labels',()=>{
  const phone=collections.find(item=>item.id==='sample-used-phone');
  assert.match(answersView(rent,'discussion','2050203627273425450'),/href="[^"]*after=1">沿这段经历继续看看<\/a>/);
  assert.match(answersView(phone,'discussion','2061399008833188688'),/href="[^"]*after=1">前往下一个问题<\/a>/);
+});
+
+
+const topicStop = (id,href,kind='galaxy') => ({id,href,kind,title:id});
+test('compare stages, orbit and branch views share one question node',()=>{
+ const path=fresh();
+ const id='study-domestic-vs-abroad';
+ const compare=topicStop(id,'#/compare/'+id);
+ const later=topicStop(id,compare.href+'?study-domestic=research-direction&_stage=3');
+ const orbit=topicStop(id,'#/orbit/'+id+'/study-domestic?person=research-direction');
+ const branch=topicStop(id,'#/w/'+id+'/study-domestic');
+ for (const node of [compare,later,orbit,branch]) registerPath(path,[node]);
+ assert.deepEqual(path.stops,[branch]);
+ assert.equal(path.trailCursor,branch.href);
+});
+
+test('reading, follow-up and alternate authors reuse one planet per question',()=>{
+ const path=fresh();
+ const id='sample-used-phone';
+ const question=topicStop(id,'#/answers/'+id+'/discussion');
+ const author=topicStop(id,question.href+'?person=first','planet');
+ const after=topicStop(id,author.href+'&after=1','planet');
+ const other=topicStop(id,question.href+'?person=second','planet');
+ registerPath(path,[question,author]);
+ registerPath(path,[question,after]);
+ assert.deepEqual(path.stops,[question,after]);
+ registerPath(path,[question,other],true);
+ assert.deepEqual(path.stops,[question,other]);
+ assert.equal(path.trailCursor,other.href);
+ const nextQuestion=topicStop('career-break','#/w/career-break');
+ const nextAuthor=topicStop('career-break',nextQuestion.href+'/travel?person=third','planet');
+ registerPath(path,[nextQuestion,nextAuthor],true);
+ assert.deepEqual(path.stops,[question,other,nextQuestion,nextAuthor]);
+ visitTrail(path,other);
+ registerPath(path,[question,author],true);
+ assert.deepEqual(path.stops,[question,author]);
+});
+
+test('saved duplicate nodes are collapsed without losing the selected view or future questions',()=>{
+ const id='study-domestic-vs-abroad';
+ const compare=topicStop(id,'#/compare/'+id);
+ const later=topicStop(id,compare.href+'?_stage=3');
+ const orbit=topicStop(id,'#/orbit/'+id+'/study-domestic');
+ const author=topicStop(id,'#/w/'+id+'/study-domestic?person=research-direction','planet');
+ const other=topicStop(id,'#/w/'+id+'/study-abroad?person=sydney-seven-years','planet');
+ const end=topicStop('career-break','#/answers/career-break');
+ const saved = [compare,later,orbit,author,other,end];
+ assert.deepEqual(restoreTrail(saved,later.href),{
+   stops:[later,other,end],trailCursor:later.href,
+ });
+ assert.deepEqual(restoreTrail(saved,author.href),{
+   stops:[orbit,author,end],trailCursor:author.href,
+ });
 });
