@@ -1,4 +1,4 @@
-import {answerReader,voteLabel} from './answerReader.js';
+import {answerLead,answerReader,voteLabel} from './answerReader.js';
 import { productName } from './brand.js';
 import { bridgeCopy, current, getGalaxy, sortPeople, sourceUrl, vote } from './dot-route.js';
 import { nextQuestionRows } from './views/compactReader.js';
@@ -41,6 +41,7 @@ export function renderDot(state, snapshot = {}, showIntegratedRail = false, nav,
     const open = item.id === person?.id;
     const count = vote(item, snapshot);
     const url = sourceUrl(item.source);
+    const preview = answerLead(item.story,item.start || '此条暂无可显示的正文。');
     const storyId = 'dot-story-' + esc(item.id);
     const buttonId = 'dot-answer-' + esc(item.id);
     const detail = open ? `<div id="${storyId}" class="dot-story" role="region" aria-labelledby="${buttonId}">
@@ -48,7 +49,7 @@ export function renderDot(state, snapshot = {}, showIntegratedRail = false, nav,
       <div class="dot-story-actions"><button class="dot-back" type="button" data-action="previous-galaxy">返回上一个问题</button><button class="dot-primary" type="button" data-action="reveal">前往下一个问题</button></div>
     </div>` : `<div id="${storyId}" hidden></div>`;
     return `<li class="dot-answer${open ? ' is-open' : ''}"><button id="${buttonId}" class="dot-card-button" type="button" data-action="pick" data-value="${esc(item.id)}" aria-expanded="${open}" aria-controls="${storyId}">
-      ${planetMark}<span class="dot-card-text"><strong>${esc(item.title)}</strong><span class="dot-meta">${esc(item.author)} · <span class="answer-vote-label">${voteLabel(count)}</span></span></span><span class="dot-card-mark" aria-hidden="true">${open ? '−' : '+'}</span>
+      ${planetMark}<span class="dot-card-text"><strong>${esc(item.title)}</strong><span class="dot-meta">${esc(item.author)} · <span class="answer-vote-label">${voteLabel(count)}</span></span>${open ? '' : `<span class="answer-card-preview">${esc(preview)}</span>`}</span><span class="dot-card-mark" aria-hidden="true">${open ? '收起' : '展开'}</span>
     </button>${detail}</li>`;
   }).join('') : '';
   return shell(`${title}<ul id="dot-answers" class="dot-answers" aria-label="答主回答"${state.active ? '' : ' hidden'}>${answers}</ul>`);

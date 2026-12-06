@@ -1,3 +1,4 @@
+import { answerLead } from '../answerReader.js';
 import { esc, sourceLink } from './common.js';
 import { nextQuestionRows } from './compactReader.js';
 
@@ -12,7 +13,7 @@ export function networkView({ galaxy, person, root, href, next, choices=[] }) {
     <h2>选一位答主</h2>
     <ul class="network-list">${galaxy.people.map(item => `<li><a class="journey-suggestion surface" href="${root}/${item.id}">
       <span class="route-planet route-planet--${esc(galaxy.tone)}" aria-hidden="true"></span>
-      <span><strong>${esc(item.author)}</strong><small>${esc(item.title)}</small></span>
+      <span><strong>${esc(item.author)}</strong><small>${esc(item.title)}</small><span class="answer-card-preview">${esc(answerLead(item.story,item.start))}</span></span>
     </a></li>`).join('')}</ul>
   </section>`;
 
