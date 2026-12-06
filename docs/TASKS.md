@@ -41,3 +41,5 @@
 - DEMO-19（测试版 1.1）：测试版 1.0 以 `origin/demo@daf37ad` 为基线。补齐短摘要阅读、提问改为本地样本、扩充知乎来源、按答主处境继续探索并展示版本；候选由 `feat/DEMO-19-offline-exploration-v11` 通过 PR 审查进入 `demo`。不修改 `dot`、`main` 或 Cloudflare。
 
 - DEMO-20（测试版 1.2）：长导读、恋爱深路径、各主题出处与真实分支覆盖、构建版本溯源。目标 `demo`，分支 `feat/DEMO-20-reading-depth-v12`，不触碰 `dot` 和 `main`；等待互审与线上验收。
+
+- [x] DEMO-22 原答扩充已完成，共补入本地 188 条改写素材，其中本轮 144 条。以 demo 最新提交为基线，核对来源、正文和阅读入口。

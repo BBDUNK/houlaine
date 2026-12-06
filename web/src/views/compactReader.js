@@ -53,7 +53,7 @@ export function authorCards(people, { open, nextHref, nextAction, galaxyHref, pr
     const editorialGuide = (Array.isArray(person.readingGuide) ? person.readingGuide : [person.readingGuide]).filter(Boolean);
     const guide = paragraphs.length ? paragraphs : editorialGuide.length ? [] : person.title && url ? ['本条仅收录标题与来源，完整观点请读知乎原文。'] : [];
     const preview = paragraphs[0]?.length >= 100 ? paragraphs[0] : '';
-    const guideLabel=readingMode==='archive'?'编辑导读 · 非答主全文':readingMode==='zhida'?'知乎直答整理 · 非全文':readingMode?'基于知乎材料的 AI 整理 · 非全文':editorial?'亲历整理':'AI 整理';
+    const guideLabel=person.format || (readingMode==='archive'?'编辑导读 · 非答主全文':readingMode==='zhida'?'知乎直答整理 · 非全文':readingMode?'基于知乎材料的 AI 整理 · 非全文':editorial?'亲历整理':'AI 整理');
     const isOpen = open != null && open === person.id;
     const next = nextHref?.(person);
     const single = planetHref?.(person);

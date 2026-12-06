@@ -13,17 +13,21 @@ const archive = asExploreCollections(load('explore-archive').groups);
 const catalog = makeCatalog(load('worldlines').worldlines,[
  ...load('answer-collections').collections,...load('knowledge-samples').collections,...load('zhihu-edition').collections,...archive
 ]);
-test('v1.1 renders the previously hidden short answers, as well as the verified source',()=>{
+test('expanded answers and legacy short guidance keep the verified source',()=>{
  const item=catalog.find(x=>x.id==='later-35-layoff-paths');
  const branch=item.branches.find(b=>b.id==='stay-or-downgrade');
  for(const p of branch.answers){
-  assert.ok(p.summary.length<100);
+  const paragraphs=p.summary.split('\n\n');
+  assert.ok(paragraphs.length>=2);
   const html=answersView(item,branch.id,p.url.split('/').at(-1));
-  assert.ok(html.includes(p.summary));
-  assert.match(html,/编辑阅读提示/);
+  for(const paragraph of paragraphs) assert.ok(html.includes(paragraph));
   assert.match(html,/阅读知乎原文全文|阅读知乎原答全文/);
   assert.doesNotMatch(html,/原文依据/);
  }
+ const original=branch.answers[0];
+ const short={...original,summary:'旧素材只有一句导读。'};
+ const legacy={...item,branches:[{...branch,answers:[short]}]};
+ assert.match(answersView(legacy,branch.id,short.url.split('/').at(-1)),/编辑阅读提示/);
  assert.equal(demoVersionLabel,'测试版 1.2');
 });
 test('source-backed archive adds distinct families and labeled readable guide content',()=>{
