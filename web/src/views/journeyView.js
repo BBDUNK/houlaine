@@ -1,4 +1,5 @@
 import { homeDescription, homeFocus, homeLead } from '../brand.js';
+import { demoVersionLabel } from '../demoVersion.js';
 import { flightSteps, recommendFlights, selectedGear, optionsForStep } from '../flight.js';
 import { branchLink, questionLink } from '../router.js';
 import { esc } from './common.js';
@@ -40,6 +41,7 @@ export function journeyEntryView(selections, questions) {
       <a class="primary journey-entry-action" href="#/ask">我有想问的具体问题</a>
       <a class="secondary journey-entry-action" href="#/setup">了解自己可能遇到的问题 <span aria-hidden="true">→</span></a>
     </div>
+    <small class="journey-demo-version" aria-label="当前版本：${esc(demoVersionLabel)}">${esc(demoVersionLabel)}</small>
   </section>`;
 }
 

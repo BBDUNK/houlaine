@@ -1,6 +1,7 @@
 import {answerReader,voteLabel} from './answerReader.js';
 import { productName } from './brand.js';
 import { bridgeCopy, current, getGalaxy, sortPeople, sourceUrl, vote } from './dot-route.js';
+import { nextQuestionRows } from './views/compactReader.js';
 import { stepControls } from './views/stepControls.js';
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, c =>
@@ -9,7 +10,7 @@ const shortNames = { shenzhen: '深圳去留', housing: '住房', schooling: '�
 const galaxyMark = '<svg aria-hidden="true" viewBox="0 0 32 32" class="dot-glyph dot-glyph-galaxy"><ellipse cx="16" cy="16" rx="14" ry="6.6" transform="rotate(-33 16 16)" fill="none" stroke="currentColor" stroke-width="1.55"/><ellipse cx="16" cy="16" rx="10" ry="4" transform="rotate(-33 16 16)" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7"/><circle cx="16" cy="16" r="2.5" fill="currentColor"/><circle cx="26" cy="6" r="1.5" fill="currentColor"/></svg>';
 const planetMark = '<svg aria-hidden="true" viewBox="0 0 28 28" class="dot-glyph dot-glyph-planet"><circle cx="14" cy="14" r="8.5" fill="currentColor" opacity=".19"/><circle cx="14" cy="14" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 15c4-3 8-1 12-3M9 18c3-1 6-1 9-2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>';
 
-export function renderDot(state, snapshot = {}, showIntegratedRail = false, nav, activeSection = 'journey') {
+export function renderDot(state, snapshot = {}, showIntegratedRail = false, nav, activeSection = 'journey', additional = undefined) {
   const { stop, context } = current(state);
   const { galaxy, person } = context;
   const trail = showIntegratedRail || state.stops.length < 2 ? '' : '<nav class="dot-trail" aria-label="走过的问题">' + state.stops.map((s, i) => {
@@ -28,7 +29,8 @@ export function renderDot(state, snapshot = {}, showIntegratedRail = false, nav,
       <h1 class="dot-question" id="dot-question" tabindex="-1">接下来想看什么？</h1>
       <p class="dot-bridge">${esc(options.length ? (bridgeCopy[person.id] ?? person.end.text) : person.end.text)}</p>
       ${options.length ? `<ul class="dot-destinations" aria-label="新的问题">${options.map(g => `<li><button class="dot-next-option" type="button" data-action="advance" data-value="${esc(g.id)}">${galaxyMark}<span>${esc(g.title)}</span></button></li>`).join('')}</ul>`
-        : '<p class="dot-no-path">暂时没有能接上的下一站。</p>'}
+        : ''}
+      ${additional?.length ? nextQuestionRows(additional) : additional===null ? '<p class="dot-no-path" role="status">正在打开演示样本…</p>' : !options.length ? '<p class="dot-no-path">暂时没有能接上的下一站。</p>' : ''}
       <button class="dot-back" type="button" data-action="alternate">回「${label}」换答主</button>
     </section>`);
   }
