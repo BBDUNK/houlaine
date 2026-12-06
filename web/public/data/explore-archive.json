@@ -1,0 +1,1548 @@
+{
+  "provider": "zhihu_search",
+  "collectedOn": "2026-12-06",
+  "categories": [
+    "city",
+    "career",
+    "school",
+    "university",
+    "relationships",
+    "later",
+    "shopping",
+    "tech",
+    "creative",
+    "hobbies",
+    "travel",
+    "culture"
+  ],
+  "groups": [
+    {
+      "id": "source-2110691897027072243",
+      "title": "租房时,怎样判断房子的隔音情况?",
+      "sourceUrl": "https://www.zhihu.com/question/2110691897027072243",
+      "answers": [
+        {
+          "id": "2112171825161582259",
+          "url": "https://www.zhihu.com/question/2110691897027072243/answer/2112171825161582259",
+          "author": "溪语传声",
+          "votes": 4,
+          "excerpt": "我从来没有租过房子，但是以一个住过很多房"
+        }
+      ],
+      "category": "city",
+      "topics": [
+        "租房隔音差 怎样判断隔音"
+      ],
+      "guide": "看房时区分窗户、墙体和楼道的噪声，比较何时能现场测试。"
+    },
+    {
+      "id": "source-2104893690330330416",
+      "title": "租房时,怎么判断隔音差是墙体问题还是正常生活声?",
+      "sourceUrl": "https://www.zhihu.com/question/2104893690330330416",
+      "answers": [
+        {
+          "id": "2106792822628209226",
+          "url": "https://www.zhihu.com/question/2104893690330330416/answer/2106792822628209226",
+          "author": "租房小白白",
+          "votes": 0,
+          "excerpt": "可以敲墙听声来判断 👍如果敲击声沉闷、厚"
+        }
+      ],
+      "category": "city",
+      "topics": [
+        "租房隔音差 怎样判断隔音"
+      ],
+      "guide": "看房时区分窗户、墙体和楼道的噪声，比较何时能现场测试。"
+    },
+    {
+      "id": "source-14090392468",
+      "title": "租的房子临街窗户隔音差怎么办?",
+      "sourceUrl": "https://www.zhihu.com/question/14090392468",
+      "answers": [
+        {
+          "id": "2029873755888019028",
+          "url": "https://www.zhihu.com/question/14090392468/answer/2029873755888019028",
+          "author": "知租侠",
+          "votes": 1,
+          "excerpt": "棉可以吸附噪音 虽不能完全隔绝，但是减弱"
+        }
+      ],
+      "category": "city",
+      "topics": [
+        "租房隔音差 怎样判断隔音"
+      ],
+      "guide": "看房时区分窗户、墙体和楼道的噪声，比较何时能现场测试。"
+    },
+    {
+      "id": "source-2051273350375274448",
+      "title": "你会为了缩短通勤时间而换工作或搬家吗?",
+      "sourceUrl": "https://www.zhihu.com/question/2051273350375274448",
+      "answers": [
+        {
+          "id": "2053389887299117663",
+          "url": "https://www.zhihu.com/question/2051273350375274448/answer/2053389887299117663",
+          "author": "蓝色星空",
+          "votes": 43,
+          "excerpt": "就在去年，我侄子就是这样做的，当时他出来"
+        }
+      ],
+      "category": "city",
+      "topics": [
+        "长距离通勤 搬家 时间成本"
+      ],
+      "guide": "对照每天节省的时间、租金和跨城交通的固定成本。"
+    },
+    {
+      "id": "source-646909951",
+      "title": "上班通勤时间长,要不要搬家,离公司近一点?",
+      "sourceUrl": "https://www.zhihu.com/question/646909951",
+      "answers": [
+        {
+          "id": "3418357126",
+          "url": "https://www.zhihu.com/question/646909951/answer/3418357126",
+          "author": "浅色流光",
+          "votes": 6,
+          "excerpt": "按我的经验看，缩短通勤时间非常有必要，长"
+        }
+      ],
+      "category": "city",
+      "topics": [
+        "长距离通勤 搬家 时间成本"
+      ],
+      "guide": "对照每天节省的时间、租金和跨城交通的固定成本。"
+    },
+    {
+      "id": "source-p-2088557418854850828",
+      "title": "每月花3000元跨省上班的杭州姑娘,到底划不划算?我用三本账算了一遍",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2088557418854850828",
+      "answers": [
+        {
+          "id": "2088557418854850828",
+          "url": "https://zhuanlan.zhihu.com/p/2088557418854850828",
+          "author": "larry",
+          "votes": 2,
+          "excerpt": "这是杭州姑娘小林一天的开头。 她做广告，"
+        }
+      ],
+      "category": "city",
+      "topics": [
+        "长距离通勤 搬家 时间成本"
+      ],
+      "guide": "对照每天节省的时间、租金和跨城交通的固定成本。"
+    },
+    {
+      "id": "source-2047789930378683464",
+      "title": "转行到底难不难?放弃深耕多年的行业,跨领域求职,该做好哪些准备才不踩坑?",
+      "sourceUrl": "https://www.zhihu.com/question/2047789930378683464",
+      "answers": [
+        {
+          "id": "2075932182435066913",
+          "url": "https://www.zhihu.com/question/2047789930378683464/answer/2075932182435066913",
+          "author": "罗丹丹 Luna",
+          "votes": 1,
+          "excerpt": "・我解决过什么问题； ・我承担了什么责任"
+        }
+      ],
+      "category": "career",
+      "topics": [
+        "工作几年转行 降薪 空窗期"
+      ],
+      "guide": "对照转行准备、收入波动和能够承受的空窗期。"
+    },
+    {
+      "id": "source-2042260787004176323",
+      "title": "在降薪和职场空窗期,你会选择哪一个?",
+      "sourceUrl": "https://www.zhihu.com/question/2042260787004176323",
+      "answers": [
+        {
+          "id": "2042386450109519609",
+          "url": "https://www.zhihu.com/question/2042260787004176323/answer/2042386450109519609",
+          "author": "萤火虫",
+          "votes": 1,
+          "excerpt": "跟着公司同时也出了一份通知，在公司内部将"
+        }
+      ],
+      "category": "career",
+      "topics": [
+        "工作几年转行 降薪 空窗期"
+      ],
+      "guide": "对照转行准备、收入波动和能够承受的空窗期。"
+    },
+    {
+      "id": "source-2092589652817532360",
+      "title": "失业后每天都很焦虑,又怕随便找工作更后悔,该怎么安排这段空窗期?",
+      "sourceUrl": "https://www.zhihu.com/question/2092589652817532360",
+      "answers": [
+        {
+          "id": "2097607279122048853",
+          "url": "https://www.zhihu.com/question/2092589652817532360/answer/2097607279122048853",
+          "author": "暖色调",
+          "votes": 2,
+          "excerpt": "失业后每天都很焦虑，又怕随便找工作更后悔"
+        }
+      ],
+      "category": "career",
+      "topics": [
+        "工作几年转行 降薪 空窗期"
+      ],
+      "guide": "对照转行准备、收入波动和能够承受的空窗期。"
+    },
+    {
+      "id": "source-p-2068982357999277885",
+      "title": "从传统行业转行互联网, 薪资变化实录。",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2068982357999277885",
+      "answers": [
+        {
+          "id": "2068982357999277885",
+          "url": "https://zhuanlan.zhihu.com/p/2068982357999277885",
+          "author": "冬季不太热",
+          "votes": 1,
+          "excerpt": "国企离开时9,500 元（税后 7,30"
+        }
+      ],
+      "category": "career",
+      "topics": [
+        "工作几年转行 降薪 空窗期"
+      ],
+      "guide": "对照转行准备、收入波动和能够承受的空窗期。"
+    },
+    {
+      "id": "source-p-2009729331740571124",
+      "title": "在家上班月入4000元,外地上班薪资多少才值得去?",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2009729331740571124",
+      "answers": [
+        {
+          "id": "2009729331740571124",
+          "url": "https://zhuanlan.zhihu.com/p/2009729331740571124",
+          "author": "70后的你",
+          "votes": 1,
+          "excerpt": "一年下来，能多存近40500元，这个金额"
+        }
+      ],
+      "category": "career",
+      "topics": [
+        "异地跳槽 房租和工资怎么算"
+      ],
+      "guide": "比较跨城换工作的到手收入、住房条件和留下来的机会。"
+    },
+    {
+      "id": "source-2031838118991618946",
+      "title": "要不要跳槽去外地?",
+      "sourceUrl": "https://www.zhihu.com/question/2031838118991618946",
+      "answers": [
+        {
+          "id": "2040742273797861508",
+          "url": "https://www.zhihu.com/question/2031838118991618946/answer/2040742273797861508",
+          "author": "之乎者也",
+          "votes": 1,
+          "excerpt": "如果是我选的话，选择留下： 1、400公"
+        }
+      ],
+      "category": "career",
+      "topics": [
+        "异地跳槽 房租和工资怎么算"
+      ],
+      "guide": "比较跨城换工作的到手收入、住房条件和留下来的机会。"
+    },
+    {
+      "id": "source-626815849",
+      "title": "跨城市跳槽,有哪些需要特别注意的?",
+      "sourceUrl": "https://www.zhihu.com/question/626815849",
+      "answers": [
+        {
+          "id": "3256277681",
+          "url": "https://www.zhihu.com/question/626815849/answer/3256277681",
+          "author": "小范爱吃菜",
+          "votes": 4,
+          "excerpt": "泻药！随着社会发展和就业机会的多元化，越"
+        },
+        {
+          "id": "3256121628",
+          "url": "https://www.zhihu.com/question/626815849/answer/3256121628",
+          "author": "西瓜酥",
+          "votes": 0,
+          "excerpt": "路过，我认为跨城市跳槽要提前了解下你想要"
+        }
+      ],
+      "category": "career",
+      "topics": [
+        "异地跳槽 房租和工资怎么算"
+      ],
+      "guide": "比较跨城换工作的到手收入、住房条件和留下来的机会。"
+    },
+    {
+      "id": "source-2066779053881930319",
+      "title": "幼儿园新小班分离焦虑,你们有什么好办法呢?",
+      "sourceUrl": "https://www.zhihu.com/question/2066779053881930319",
+      "answers": [
+        {
+          "id": "2107187099980001282",
+          "url": "https://www.zhihu.com/question/2066779053881930319/answer/2107187099980001282",
+          "author": "王妈带俩娃",
+          "votes": 0,
+          "excerpt": "作为远嫁带俩娃的全职妈妈，大宝从两岁背小"
+        },
+        {
+          "id": "2074833000152549097",
+          "url": "https://www.zhihu.com/question/2066779053881930319/answer/2074833000152549097",
+          "author": "似兰斯馨",
+          "votes": 14,
+          "excerpt": "应对孩子刚入幼儿园这件事，家长不要心慌，"
+        },
+        {
+          "id": "2078037714113508195",
+          "url": "https://www.zhihu.com/question/2066779053881930319/answer/2078037714113508195",
+          "author": "梦幻追光",
+          "votes": 7,
+          "excerpt": "孩子入园情绪崩溃，别再只会说「放学就来接"
+        }
+      ],
+      "category": "school",
+      "topics": [
+        "孩子第一次上幼儿园 分离焦虑"
+      ],
+      "guide": "对照入园前准备、分离过程和不同家庭的观察。"
+    },
+    {
+      "id": "source-2094440911790985403",
+      "title": "孩子上幼儿园前家长可以做哪些准备呢?",
+      "sourceUrl": "https://www.zhihu.com/question/2094440911790985403",
+      "answers": [
+        {
+          "id": "2094818193135223282",
+          "url": "https://www.zhihu.com/question/2094440911790985403/answer/2094818193135223282",
+          "author": "蔡祎一",
+          "votes": 3,
+          "excerpt": "还有邻居家的孩子，入园前爷爷奶奶喂饭喂到"
+        }
+      ],
+      "category": "school",
+      "topics": [
+        "孩子第一次上幼儿园 分离焦虑"
+      ],
+      "guide": "对照入园前准备、分离过程和不同家庭的观察。"
+    },
+    {
+      "id": "source-2078430947683447836",
+      "title": "小朋友初入园,家长如何应对分离焦虑?",
+      "sourceUrl": "https://www.zhihu.com/question/2078430947683447836",
+      "answers": [
+        {
+          "id": "2078778696773657747",
+          "url": "https://www.zhihu.com/question/2078430947683447836/answer/2078778696773657747",
+          "author": "天津早知道学校",
+          "votes": 1,
+          "excerpt": "很多人会觉得 “大人有什么好焦虑的”，其"
+        }
+      ],
+      "category": "school",
+      "topics": [
+        "孩子第一次上幼儿园 分离焦虑"
+      ],
+      "guide": "对照入园前准备、分离过程和不同家庭的观察。"
+    },
+    {
+      "id": "source-661361999",
+      "title": "跨考985电子信息研究生,目前研一升研二,该如何为实习和就业做准备?",
+      "sourceUrl": "https://www.zhihu.com/question/661361999",
+      "answers": [
+        {
+          "id": "1892262734944531809",
+          "url": "https://www.zhihu.com/question/661361999/answer/1892262734944531809",
+          "author": "shine2333333",
+          "votes": 1,
+          "excerpt": "导师能够放养已经是很大的幸运，能去互联网"
+        }
+      ],
+      "category": "university",
+      "topics": [
+        "跨专业考研 读研 实习 选择"
+      ],
+      "guide": "比较跨专业时，读研、实习和直接应聘分别补什么能力。"
+    },
+    {
+      "id": "source-639345718",
+      "title": "想做与本专业无关的工作,现在是选择跨专业考研还是实习呢?",
+      "sourceUrl": "https://www.zhihu.com/question/639345718",
+      "answers": [
+        {
+          "id": "3361393551",
+          "url": "https://www.zhihu.com/question/639345718/answer/3361393551",
+          "author": "葱葱酱向前冲",
+          "votes": 0,
+          "excerpt": "最好的方法还是考研 但还是要看具体的行业"
+        },
+        {
+          "id": "3437810502",
+          "url": "https://www.zhihu.com/question/639345718/answer/3437810502",
+          "author": "未命名",
+          "votes": 1,
+          "excerpt": "我感觉可以实习和考研并行。 实习可以让你"
+        }
+      ],
+      "category": "university",
+      "topics": [
+        "跨专业考研 读研 实习 选择"
+      ],
+      "guide": "比较跨专业时，读研、实习和直接应聘分别补什么能力。"
+    },
+    {
+      "id": "source-1902381825055237675",
+      "title": "双非一本车辆工程想转行自动驾驶,考研还是实习找工作?",
+      "sourceUrl": "https://www.zhihu.com/question/1902381825055237675",
+      "answers": [
+        {
+          "id": "2112680681801360998",
+          "url": "https://www.zhihu.com/question/1902381825055237675/answer/2112680681801360998",
+          "author": "悠闲的郭某某",
+          "votes": 0,
+          "excerpt": "看了上面大V说的，显然不适合你。以前硕士"
+        }
+      ],
+      "category": "university",
+      "topics": [
+        "跨专业考研 读研 实习 选择"
+      ],
+      "guide": "比较跨专业时，读研、实习和直接应聘分别补什么能力。"
+    },
+    {
+      "id": "source-p-588149764",
+      "title": "女生一个人租房住,如何保证租房和自身的安全",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/588149764",
+      "answers": [
+        {
+          "id": "588149764",
+          "url": "https://zhuanlan.zhihu.com/p/588149764",
+          "author": "报告队长",
+          "votes": 7,
+          "excerpt": "很多学生毕业出来工作后，都要经历租房。 "
+        }
+      ],
+      "category": "relationships",
+      "topics": [
+        "一个人租房 独居 安全"
+      ],
+      "guide": "从看房、入住与邻里环境三个阶段比较独居要考虑什么。"
+    },
+    {
+      "id": "source-21226201",
+      "title": "一个人在外地租房子自己一人住需要注意哪些?",
+      "sourceUrl": "https://www.zhihu.com/question/21226201",
+      "answers": [
+        {
+          "id": "2112170195733304309",
+          "url": "https://www.zhihu.com/question/21226201/answer/2112170195733304309",
+          "author": "逗比不逗",
+          "votes": 0,
+          "excerpt": "一个人住出租房安全第一。门口装个感应灯，"
+        }
+      ],
+      "category": "relationships",
+      "topics": [
+        "一个人租房 独居 安全"
+      ],
+      "guide": "从看房、入住与邻里环境三个阶段比较独居要考虑什么。"
+    },
+    {
+      "id": "source-2013415968316081805",
+      "title": "独身女性租房,需要面对哪些挑战?",
+      "sourceUrl": "https://www.zhihu.com/question/2013415968316081805",
+      "answers": [
+        {
+          "id": "2023005913846433641",
+          "url": "https://www.zhihu.com/question/2013415968316081805/answer/2023005913846433641",
+          "author": "知租侠",
+          "votes": 3,
+          "excerpt": "女生一个人租房的话，安全最重要！安全最重"
+        }
+      ],
+      "category": "relationships",
+      "topics": [
+        "一个人租房 独居 安全"
+      ],
+      "guide": "从看房、入住与邻里环境三个阶段比较独居要考虑什么。"
+    },
+    {
+      "id": "source-395483790",
+      "title": "那些在异地打拼并扎根的独生子女们,有没有想过父母老了后怎么照顾他们?",
+      "sourceUrl": "https://www.zhihu.com/question/395483790",
+      "answers": [
+        {
+          "id": "2104200691623450242",
+          "url": "https://www.zhihu.com/question/395483790/answer/2104200691623450242",
+          "author": "芝辉家政",
+          "votes": 0,
+          "excerpt": "父母在外地、自己一年回不去几趟，先别急着"
+        }
+      ],
+      "category": "later",
+      "topics": [
+        "照顾父母 异地工作 家庭分工"
+      ],
+      "guide": "考虑异地照护时，比较在地亲友、时间与工作弹性的作用。"
+    },
+    {
+      "id": "source-614409286",
+      "title": "异地打拼,父母生病该怎么办,如何平衡工作和照顾父母?",
+      "sourceUrl": "https://www.zhihu.com/question/614409286",
+      "answers": [
+        {
+          "id": "3160140308",
+          "url": "https://www.zhihu.com/question/614409286/answer/3160140308",
+          "author": "冷暖自知",
+          "votes": 0,
+          "excerpt": "夫妻双方应进行家庭事务分工，确保在老人需"
+        }
+      ],
+      "category": "later",
+      "topics": [
+        "照顾父母 异地工作 家庭分工"
+      ],
+      "guide": "考虑异地照护时，比较在地亲友、时间与工作弹性的作用。"
+    },
+    {
+      "id": "source-2086356527091400917",
+      "title": "作为独生子女,您是如何处理异地父母的养老问题的?",
+      "sourceUrl": "https://www.zhihu.com/question/2086356527091400917",
+      "answers": [
+        {
+          "id": "2098578514421325929",
+          "url": "https://www.zhihu.com/question/2086356527091400917/answer/2098578514421325929",
+          "author": "亲Ai的",
+          "votes": 1,
+          "excerpt": "先回应“力不从心”：异地照应父母，不一定"
+        }
+      ],
+      "category": "later",
+      "topics": [
+        "照顾父母 异地工作 家庭分工"
+      ],
+      "guide": "考虑异地照护时，比较在地亲友、时间与工作弹性的作用。"
+    },
+    {
+      "id": "source-p-2064520214360880027",
+      "title": "二手笔记本电脑,保姆级验机教程!",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2064520214360880027",
+      "answers": [
+        {
+          "id": "2064520214360880027",
+          "url": "https://zhuanlan.zhihu.com/p/2064520214360880027",
+          "author": "从头学电脑",
+          "votes": 1,
+          "excerpt": "开箱后第一步是外观检查：重点看机身四角有"
+        }
+      ],
+      "category": "shopping",
+      "topics": [
+        "买二手电脑 当面验机 检查"
+      ],
+      "guide": "比较线下验机和远程验机能确认的项目，以及两者留下的盲区。"
+    },
+    {
+      "id": "source-p-2085462886441293534",
+      "title": "二手电脑远程验机经验:闲鱼买电脑怕翻车?隔空看配置、跑分、查硬盘、通电时长,远程验机避坑实测",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2085462886441293534",
+      "answers": [
+        {
+          "id": "2085462886441293534",
+          "url": "https://zhuanlan.zhihu.com/p/2085462886441293534",
+          "author": "鸽芷咕",
+          "votes": 2,
+          "excerpt": "・第一句话就敢说死。前面我发给学长的话术"
+        }
+      ],
+      "category": "shopping",
+      "topics": [
+        "买二手电脑 当面验机 检查"
+      ],
+      "guide": "比较线下验机和远程验机能确认的项目，以及两者留下的盲区。"
+    },
+    {
+      "id": "source-p-2025643192985364216",
+      "title": "新电脑疯狂涨价,挑选二手笔记本需要注意什么(避坑+验机一步到位)",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2025643192985364216",
+      "answers": [
+        {
+          "id": "2025643192985364216",
+          "url": "https://zhuanlan.zhihu.com/p/2025643192985364216",
+          "author": "狗头数码指南",
+          "votes": 2,
+          "excerpt": "第一个大坑：看到ES/QS等处理器和一些"
+        }
+      ],
+      "category": "shopping",
+      "topics": [
+        "买二手电脑 当面验机 检查"
+      ],
+      "guide": "比较线下验机和远程验机能确认的项目，以及两者留下的盲区。"
+    },
+    {
+      "id": "source-p-2072339232727815110",
+      "title": "二手家电避坑指南:再便宜也别碰这4类,白送都是安全隐患",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2072339232727815110",
+      "answers": [
+        {
+          "id": "2072339232727815110",
+          "url": "https://zhuanlan.zhihu.com/p/2072339232727815110",
+          "author": "烟台装修高师傅",
+          "votes": 0,
+          "excerpt": "第三类：冰箱和洗衣机，这是二手市场翻新最"
+        }
+      ],
+      "category": "shopping",
+      "topics": [
+        "二手家电 验货 维修成本"
+      ],
+      "guide": "把购买价、搬装、故障风险和售后一起算，不只看标价。"
+    },
+    {
+      "id": "source-p-2041933070811542680",
+      "title": "二手空调怎么选?这份避坑指南看完少花冤枉钱",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2041933070811542680",
+      "answers": [
+        {
+          "id": "2041933070811542680",
+          "url": "https://zhuanlan.zhihu.com/p/2041933070811542680",
+          "author": "洛阳淘特电器严选",
+          "votes": 0,
+          "excerpt": "以洛阳淘特电器二手空调的出货数据来看，1"
+        }
+      ],
+      "category": "shopping",
+      "topics": [
+        "二手家电 验货 维修成本"
+      ],
+      "guide": "把购买价、搬装、故障风险和售后一起算，不只看标价。"
+    },
+    {
+      "id": "source-p-2107540856374929006",
+      "title": "蒲城二手厨房电器怎么选?本地回收渠道与门店验货方式对比",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2107540856374929006",
+      "answers": [
+        {
+          "id": "2107540856374929006",
+          "url": "https://zhuanlan.zhihu.com/p/2107540856374929006",
+          "author": "知乎用户M5hz4",
+          "votes": 0,
+          "excerpt": "选购蒲城二手厨房电器时，首先应查看电器铭"
+        }
+      ],
+      "category": "shopping",
+      "topics": [
+        "二手家电 验货 维修成本"
+      ],
+      "guide": "把购买价、搬装、故障风险和售后一起算，不只看标价。"
+    },
+    {
+      "id": "source-2065759848747348855",
+      "title": "洗烘一体机真的值得入手吗?相较于独立洗烘套装,它的优劣势有哪些?",
+      "sourceUrl": "https://www.zhihu.com/question/2065759848747348855",
+      "answers": [
+        {
+          "id": "2094743320039789468",
+          "url": "https://www.zhihu.com/question/2065759848747348855/answer/2094743320039789468",
+          "author": "大郭街拍",
+          "votes": 0,
+          "excerpt": "我就不直接给你答案了，因为我觉得你内心是"
+        }
+      ],
+      "category": "shopping",
+      "topics": [
+        "洗烘一体 维修 空间 取舍"
+      ],
+      "guide": "比较实际洗烘容量、等待时间和摆放空间。"
+    },
+    {
+      "id": "source-531333891",
+      "title": "洗烘一体机要烘两次才干应该换洗烘套装吗?",
+      "sourceUrl": "https://www.zhihu.com/question/531333891",
+      "answers": [
+        {
+          "id": "2077713600186169171",
+          "url": "https://www.zhihu.com/question/531333891/answer/2077713600186169171",
+          "author": "zhiTeMMb",
+          "votes": 0,
+          "excerpt": "沈阳新房规划洗烘机叠放时，先模拟开门、转"
+        }
+      ],
+      "category": "shopping",
+      "topics": [
+        "洗烘一体 维修 空间 取舍"
+      ],
+      "guide": "比较实际洗烘容量、等待时间和摆放空间。"
+    },
+    {
+      "id": "source-491205550",
+      "title": "洗烘一体机好还是单独烘干机好?",
+      "sourceUrl": "https://www.zhihu.com/question/491205550",
+      "answers": [
+        {
+          "id": "2069347625120407953",
+          "url": "https://www.zhihu.com/question/491205550/answer/2069347625120407953",
+          "author": "王鑫星",
+          "votes": 0,
+          "excerpt": "因为这时候“烘干”已经不是洗衣机偶尔附带"
+        }
+      ],
+      "category": "shopping",
+      "topics": [
+        "洗烘一体 维修 空间 取舍"
+      ],
+      "guide": "比较实际洗烘容量、等待时间和摆放空间。"
+    },
+    {
+      "id": "source-1991105170180950009",
+      "title": "个人重要数据,你们都用什么方式进行备份和存储,才感觉最安心?",
+      "sourceUrl": "https://www.zhihu.com/question/1991105170180950009",
+      "answers": [
+        {
+          "id": "1991835815094002034",
+          "url": "https://www.zhihu.com/question/1991105170180950009/answer/1991835815094002034",
+          "author": "花宝宝",
+          "votes": 10,
+          "excerpt": "我用的群晖，Photos应用打开”自动备"
+        },
+        {
+          "id": "2059345116393894884",
+          "url": "https://www.zhihu.com/question/1991105170180950009/answer/2059345116393894884",
+          "author": "设计虱聊科技",
+          "votes": 0,
+          "excerpt": "云存储我也研究过。手机厂商的云服务，免费"
+        }
+      ],
+      "category": "tech",
+      "topics": [
+        "照片备份 异地备份 NAS 恢复"
+      ],
+      "guide": "把备份、同步和恢复分开看，尤其留意是否验证恢复。"
+    },
+    {
+      "id": "source-p-1981438800732385366",
+      "title": "NAS玩家必看:黑群晖RAID0崩盘,数据恢复经验分享",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/1981438800732385366",
+      "answers": [
+        {
+          "id": "1981438800732385366",
+          "url": "https://zhuanlan.zhihu.com/p/1981438800732385366",
+          "author": "小鲸社长",
+          "votes": 6,
+          "excerpt": "天塌了家人们，我稳定运行2年多的黑群晖小"
+        }
+      ],
+      "category": "tech",
+      "topics": [
+        "照片备份 异地备份 NAS 恢复"
+      ],
+      "guide": "把备份、同步和恢复分开看，尤其留意是否验证恢复。"
+    },
+    {
+      "id": "source-2015748056121890401",
+      "title": "对个人用户而言,如何制定一套高效、安全的长期数据备份策略?",
+      "sourceUrl": "https://www.zhihu.com/question/2015748056121890401",
+      "answers": [
+        {
+          "id": "2111492414623978841",
+          "url": "https://www.zhihu.com/question/2015748056121890401/answer/2111492414623978841",
+          "author": "zhiuyP1DemO",
+          "votes": 2,
+          "excerpt": "对个人用户来说，想要长期安全保管照片、文"
+        }
+      ],
+      "category": "tech",
+      "topics": [
+        "照片备份 异地备份 NAS 恢复"
+      ],
+      "guide": "把备份、同步和恢复分开看，尤其留意是否验证恢复。"
+    },
+    {
+      "id": "source-p-2081335824705234846",
+      "title": "照片备份是什么意思?别把同步当备份",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2081335824705234846",
+      "answers": [
+        {
+          "id": "2081335824705234846",
+          "url": "https://zhuanlan.zhihu.com/p/2081335824705234846",
+          "author": "xiaoyun123",
+          "votes": 0,
+          "excerpt": "身边至少有三四个朋友，都说自己备份了照片"
+        }
+      ],
+      "category": "tech",
+      "topics": [
+        "照片备份 异地备份 NAS 恢复"
+      ],
+      "guide": "把备份、同步和恢复分开看，尤其留意是否验证恢复。"
+    },
+    {
+      "id": "source-p-2091891801598777325",
+      "title": "换手机照片怎样原图迁移?6种实用方案对比与避坑技巧",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2091891801598777325",
+      "answers": [
+        {
+          "id": "2091891801598777325",
+          "url": "https://zhuanlan.zhihu.com/p/2091891801598777325",
+          "author": "小张的随手分享",
+          "votes": 1,
+          "excerpt": "2. 分辨率 对比迁移前后的像素尺寸。如"
+        }
+      ],
+      "category": "tech",
+      "topics": [
+        "换手机 相册 原图 迁移"
+      ],
+      "guide": "换机不仅要传得过去，还可以核对原图和时间信息。"
+    },
+    {
+      "id": "source-p-2085365134000767179",
+      "title": "换手机后照片怎么迁移?3种常见方法对比,原图是否完整这样检查",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2085365134000767179",
+      "answers": [
+        {
+          "id": "2085365134000767179",
+          "url": "https://zhuanlan.zhihu.com/p/2085365134000767179",
+          "author": "小张的随手分享",
+          "votes": 1,
+          "excerpt": "换新手机之后，很多人第一件事就是把旧手机"
+        }
+      ],
+      "category": "tech",
+      "topics": [
+        "换手机 相册 原图 迁移"
+      ],
+      "guide": "换机不仅要传得过去，还可以核对原图和时间信息。"
+    },
+    {
+      "id": "source-p-2084288107009123948",
+      "title": "换机照片怎么迁移才不容易丢?不同照片数量选择方法不同",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2084288107009123948",
+      "answers": [
+        {
+          "id": "2084288107009123948",
+          "url": "https://zhuanlan.zhihu.com/p/2084288107009123948",
+          "author": "小张的随手分享",
+          "votes": 1,
+          "excerpt": "一、先判断：迁过去的照片还是不是原图？ "
+        }
+      ],
+      "category": "tech",
+      "topics": [
+        "换手机 相册 原图 迁移"
+      ],
+      "guide": "换机不仅要传得过去，还可以核对原图和时间信息。"
+    },
+    {
+      "id": "source-p-2094830434966419416",
+      "title": "领夹麦克风真的能解决视频杂音吗?领夹麦推荐2026年性价比怎么选?西圣、大疆、南卡、猛犸、博雅、闪克、神牛等热门款自媒体领夹麦克风测评分析,附收音避坑指南,看完再入手不白花冤枉钱!",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2094830434966419416",
+      "answers": [
+        {
+          "id": "2094830434966419416",
+          "url": "https://zhuanlan.zhihu.com/p/2094830434966419416",
+          "author": "海客谈瀛洲",
+          "votes": 8,
+          "excerpt": "博雅mini2是老牌音频厂商的入门机型，"
+        }
+      ],
+      "category": "creative",
+      "topics": [
+        "视频收音 麦克风 环境噪声"
+      ],
+      "guide": "比较录音环境、噪声来源和设备方案。含器材推荐时留意商品推广。"
+    },
+    {
+      "id": "source-1969537284803105374",
+      "title": "视频直播,哪个麦克风效果好?",
+      "sourceUrl": "https://www.zhihu.com/question/1969537284803105374",
+      "answers": [
+        {
+          "id": "2096289730719753734",
+          "url": "https://www.zhihu.com/question/1969537284803105374/answer/2096289730719753734",
+          "author": "川先生",
+          "votes": 3,
+          "excerpt": "我比较看重Mike3的一点，是它没有只把"
+        },
+        {
+          "id": "2103464946822538235",
+          "url": "https://www.zhihu.com/question/1969537284803105374/answer/2103464946822538235",
+          "author": "小呆瓜波波",
+          "votes": 109,
+          "excerpt": "直播收音和日常语音聊天的需求并不完全相同"
+        }
+      ],
+      "category": "creative",
+      "topics": [
+        "视频收音 麦克风 环境噪声"
+      ],
+      "guide": "比较录音环境、噪声来源和设备方案。含器材推荐时留意商品推广。"
+    },
+    {
+      "id": "source-p-2097438133994386648",
+      "title": "无线领夹麦克风怎么选?外景收音杂音大怎么办?直播麦克风哪个好?30多天实测6款领夹麦克风,西圣、猛玛、南卡、影石、大疆热门无线收音麦克风横向对比,讲解麦克风选购要点,自媒体博主收音设备避坑指南",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2097438133994386648",
+      "answers": [
+        {
+          "id": "2097438133994386648",
+          "url": "https://zhuanlan.zhihu.com/p/2097438133994386648",
+          "author": "不吃辣",
+          "votes": 14,
+          "excerpt": "5.续航和配套功能贴合你的拍摄需求 日常"
+        }
+      ],
+      "category": "creative",
+      "topics": [
+        "视频收音 麦克风 环境噪声"
+      ],
+      "guide": "比较录音环境、噪声来源和设备方案。含器材推荐时留意商品推广。"
+    },
+    {
+      "id": "source-p-2111811398498108789",
+      "title": "活动拍完的素材怎么归档,才能让一次拍摄产生多次价值?",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2111811398498108789",
+      "answers": [
+        {
+          "id": "2111811398498108789",
+          "url": "https://zhuanlan.zhihu.com/p/2111811398498108789",
+          "author": "活动直播公司摄行",
+          "votes": 0,
+          "excerpt": "活动拍完的素材怎么归档，才能让一次拍摄产"
+        }
+      ],
+      "category": "creative",
+      "topics": [
+        "拍摄剪辑 素材整理 硬盘归档"
+      ],
+      "guide": "对照拍摄、剪辑和复用三个环节的命名、目录和备份。"
+    },
+    {
+      "id": "source-2062624593932543847",
+      "title": "有没有一套真正适合普通人的长期存储方案?",
+      "sourceUrl": "https://www.zhihu.com/question/2062624593932543847",
+      "answers": [
+        {
+          "id": "2075528252286821823",
+          "url": "https://www.zhihu.com/question/2062624593932543847/answer/2075528252286821823",
+          "author": "Anson",
+          "votes": 11,
+          "excerpt": "UGOS Pro自带的智能相册功能，彻底"
+        }
+      ],
+      "category": "creative",
+      "topics": [
+        "拍摄剪辑 素材整理 硬盘归档"
+      ],
+      "guide": "对照拍摄、剪辑和复用三个环节的命名、目录和备份。"
+    },
+    {
+      "id": "source-27989246",
+      "title": "大神们做混剪,大量素材是怎样搜集整理的?对于海量的素材,有何先进的项目管理经验?",
+      "sourceUrl": "https://www.zhihu.com/question/27989246",
+      "answers": [
+        {
+          "id": "2061508188898321100",
+          "url": "https://www.zhihu.com/question/27989246/answer/2061508188898321100",
+          "author": "李华",
+          "votes": 7,
+          "excerpt": "一个人在雨中奔跑 疲惫地坐在办公室 人物"
+        }
+      ],
+      "category": "creative",
+      "topics": [
+        "拍摄剪辑 素材整理 硬盘归档"
+      ],
+      "guide": "对照拍摄、剪辑和复用三个环节的命名、目录和备份。"
+    },
+    {
+      "id": "source-p-2063205877549736648",
+      "title": "剪辑师的硬盘为什么越整理越乱?试试换一种方式管理本地素材",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2063205877549736648",
+      "answers": [
+        {
+          "id": "2063205877549736648",
+          "url": "https://zhuanlan.zhihu.com/p/2063205877549736648",
+          "author": "李华",
+          "votes": 0,
+          "excerpt": "口播和采访，还可以按照说过的话找 剪辑采"
+        }
+      ],
+      "category": "creative",
+      "topics": [
+        "拍摄剪辑 素材整理 硬盘归档"
+      ],
+      "guide": "对照拍摄、剪辑和复用三个环节的命名、目录和备份。"
+    },
+    {
+      "id": "source-p-2095821368378105960",
+      "title": "二手相机的快门数怎么查?多少算高?",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2095821368378105960",
+      "answers": [
+        {
+          "id": "2095821368378105960",
+          "url": "https://zhuanlan.zhihu.com/p/2095821368378105960",
+          "author": "机客汇数码回收",
+          "votes": 1,
+          "excerpt": "先说结论：快门数是判断机身使用强度的重要"
+        }
+      ],
+      "category": "creative",
+      "topics": [
+        "买二手相机 快门 验机"
+      ],
+      "guide": "比较快门记录、开箱和当面验机能分别排查什么。"
+    },
+    {
+      "id": "source-p-2099096120429392934",
+      "title": "网购二手相机,收到货后应该怎么开箱和验机?",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2099096120429392934",
+      "answers": [
+        {
+          "id": "2099096120429392934",
+          "url": "https://zhuanlan.zhihu.com/p/2099096120429392934",
+          "author": "机客汇数码回收",
+          "votes": 1,
+          "excerpt": "先说结论：收到二手相机，先别急着拆，先拿"
+        }
+      ],
+      "category": "creative",
+      "topics": [
+        "买二手相机 快门 验机"
+      ],
+      "guide": "比较快门记录、开箱和当面验机能分别排查什么。"
+    },
+    {
+      "id": "source-p-2099082833704785111",
+      "title": "同城面交买二手相机,验机流程怎么安排?",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2099082833704785111",
+      "answers": [
+        {
+          "id": "2099082833704785111",
+          "url": "https://zhuanlan.zhihu.com/p/2099082833704785111",
+          "author": "机客汇数码回收",
+          "votes": 0,
+          "excerpt": "先说结论：同城面交是买二手相机比较稳妥的"
+        }
+      ],
+      "category": "creative",
+      "topics": [
+        "买二手相机 快门 验机"
+      ],
+      "guide": "比较快门记录、开箱和当面验机能分别排查什么。"
+    },
+    {
+      "id": "source-p-2095138716406892267",
+      "title": "买二手相机,有没有一份从头到尾的验机清单?",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2095138716406892267",
+      "answers": [
+        {
+          "id": "2095138716406892267",
+          "url": "https://zhuanlan.zhihu.com/p/2095138716406892267",
+          "author": "机客汇数码回收",
+          "votes": 0,
+          "excerpt": "先说结论：二手相机验机可以按“外观→卡口"
+        }
+      ],
+      "category": "creative",
+      "topics": [
+        "买二手相机 快门 验机"
+      ],
+      "guide": "比较快门记录、开箱和当面验机能分别排查什么。"
+    },
+    {
+      "id": "source-2019376965262558188",
+      "title": "第一次尝试户外露营,有哪些必备的入门级装备推荐?",
+      "sourceUrl": "https://www.zhihu.com/question/2019376965262558188",
+      "answers": [
+        {
+          "id": "2019869004651607578",
+          "url": "https://www.zhihu.com/question/2019376965262558188/answer/2019869004651607578",
+          "author": "WXZJX心灵加油站",
+          "votes": 2,
+          "excerpt": "第一次露营不必追求“一步到位”，选择成熟"
+        }
+      ],
+      "category": "hobbies",
+      "topics": [
+        "第一次露营 装备租借 新手"
+      ],
+      "guide": "把天气和场地约束放在采购清单之前，比较借、租、买。"
+    },
+    {
+      "id": "source-1915314668878135757",
+      "title": "露营装备怎么选,是租赁还是自己购买?",
+      "sourceUrl": "https://www.zhihu.com/question/1915314668878135757",
+      "answers": [
+        {
+          "id": "1971634191079826299",
+          "url": "https://www.zhihu.com/question/1915314668878135757/answer/1971634191079826299",
+          "author": "户外桌椅技术宅",
+          "votes": 3,
+          "excerpt": "露营装备是租还是买，这确实是新手最纠结的"
+        }
+      ],
+      "category": "hobbies",
+      "topics": [
+        "第一次露营 装备租借 新手"
+      ],
+      "guide": "把天气和场地约束放在采购清单之前，比较借、租、买。"
+    },
+    {
+      "id": "source-1976406585547957715",
+      "title": "新手露营要注意什么?",
+      "sourceUrl": "https://www.zhihu.com/question/1976406585547957715",
+      "answers": [
+        {
+          "id": "1976407133319866007",
+          "url": "https://www.zhihu.com/question/1976406585547957715/answer/1976407133319866007",
+          "author": "ternip",
+          "votes": 0,
+          "excerpt": "一、新手露营常见误区 & 对应问题 1."
+        }
+      ],
+      "category": "hobbies",
+      "topics": [
+        "第一次露营 装备租借 新手"
+      ],
+      "guide": "把天气和场地约束放在采购清单之前，比较借、租、买。"
+    },
+    {
+      "id": "source-1955587812318512499",
+      "title": "第一次独自旅行,有哪些必备的行李装备清单?",
+      "sourceUrl": "https://www.zhihu.com/question/1955587812318512499",
+      "answers": [
+        {
+          "id": "1955931049340178544",
+          "url": "https://www.zhihu.com/question/1955587812318512499/answer/1955931049340178544",
+          "author": "jacobfeng",
+          "votes": 2,
+          "excerpt": "1.证件，身份证/护照/驾照 2.手机 "
+        },
+        {
+          "id": "1957815957796947237",
+          "url": "https://www.zhihu.com/question/1955587812318512499/answer/1957815957796947237",
+          "author": "爱运动的数码王姐",
+          "votes": 7,
+          "excerpt": "地平线8号行李箱设计了多个收纳区域和分隔"
+        },
+        {
+          "id": "1955916035547987976",
+          "url": "https://www.zhihu.com/question/1955587812318512499/answer/1955916035547987976",
+          "author": "总红爱旅游",
+          "votes": 2,
+          "excerpt": "谢邀。 1.身份证。如果出国记得带护照和"
+        }
+      ],
+      "category": "travel",
+      "topics": [
+        "一个人旅行 行李 准备"
+      ],
+      "guide": "对照出行天数、目的地和负重，再判断哪些物品值得带。"
+    },
+    {
+      "id": "source-2058068759005471035",
+      "title": "「只带一只包的旅行」有哪些极致的打包技巧?",
+      "sourceUrl": "https://www.zhihu.com/question/2058068759005471035",
+      "answers": [
+        {
+          "id": "2058125679187736083",
+          "url": "https://www.zhihu.com/question/2058068759005471035/answer/2058125679187736083",
+          "author": "kelsen李",
+          "votes": 1,
+          "excerpt": "我习惯一个人旅游，经常性是一个背包就走，"
+        }
+      ],
+      "category": "travel",
+      "topics": [
+        "一个人旅行 行李 准备"
+      ],
+      "guide": "对照出行天数、目的地和负重，再判断哪些物品值得带。"
+    },
+    {
+      "id": "source-19641816",
+      "title": "如何准备一个人独自旅行?",
+      "sourceUrl": "https://www.zhihu.com/question/19641816",
+      "answers": [
+        {
+          "id": "3083643955",
+          "url": "https://www.zhihu.com/question/19641816/answer/3083643955",
+          "author": "山色有无中",
+          "votes": 9,
+          "excerpt": "4、接上一条，在同一个城市里高铁站在郊区"
+        }
+      ],
+      "category": "travel",
+      "topics": [
+        "一个人旅行 行李 准备"
+      ],
+      "guide": "对照出行天数、目的地和负重，再判断哪些物品值得带。"
+    },
+    {
+      "id": "source-2064231032883247081",
+      "title": "在城市里通勤骑行,如何规划路线才能既安全又高效?",
+      "sourceUrl": "https://www.zhihu.com/question/2064231032883247081",
+      "answers": [
+        {
+          "id": "2064328996054160779",
+          "url": "https://www.zhihu.com/question/2064231032883247081/answer/2064328996054160779",
+          "author": "Technocratti",
+          "votes": 1,
+          "excerpt": "选择 1）有非机动隔离带的道路 2）没有"
+        }
+      ],
+      "category": "hobbies",
+      "topics": [
+        "通勤骑车 安全 路线"
+      ],
+      "guide": "比较路线距离、路口复杂度、骑行条件与换乘备选。"
+    },
+    {
+      "id": "source-2050460283018142495",
+      "title": "通勤骑行,如何在复杂的城市交通中保证人身安全?",
+      "sourceUrl": "https://www.zhihu.com/question/2050460283018142495",
+      "answers": [
+        {
+          "id": "2050539205755934439",
+          "url": "https://www.zhihu.com/question/2050460283018142495/answer/2050539205755934439",
+          "author": "林利",
+          "votes": 5,
+          "excerpt": "只说骑行意识 1.电动车,老头乐,三轮比"
+        },
+        {
+          "id": "2050511353157247831",
+          "url": "https://www.zhihu.com/question/2050460283018142495/answer/2050511353157247831",
+          "author": "是太阳呀",
+          "votes": 3,
+          "excerpt": "分情况，本人骑摩托车通勤 1、摩托车、电"
+        }
+      ],
+      "category": "hobbies",
+      "topics": [
+        "通勤骑车 安全 路线"
+      ],
+      "guide": "比较路线距离、路口复杂度、骑行条件与换乘备选。"
+    },
+    {
+      "id": "source-1976248189435803145",
+      "title": "城市上班族想尝试骑行通勤,有哪些实用经验或避坑指南?",
+      "sourceUrl": "https://www.zhihu.com/question/1976248189435803145",
+      "answers": [
+        {
+          "id": "2040085474354651523",
+          "url": "https://www.zhihu.com/question/1976248189435803145/answer/2040085474354651523",
+          "author": "洒家大宽",
+          "votes": 25,
+          "excerpt": "很简单，至少别当那个打岔的大爷，告诉别人"
+        },
+        {
+          "id": "1976727224339149236",
+          "url": "https://www.zhihu.com/question/1976248189435803145/answer/1976727224339149236",
+          "author": "特洛诺米",
+          "votes": 4,
+          "excerpt": "1.不知道应该选什么样的自行车（比如山地"
+        }
+      ],
+      "category": "hobbies",
+      "topics": [
+        "通勤骑车 安全 路线"
+      ],
+      "guide": "比较路线距离、路口复杂度、骑行条件与换乘备选。"
+    },
+    {
+      "id": "source-p-648303441",
+      "title": "社区图书馆,收留了年轻人的诗与远方",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/648303441",
+      "answers": [
+        {
+          "id": "648303441",
+          "url": "https://zhuanlan.zhihu.com/p/648303441",
+          "author": "字母榜",
+          "votes": 3,
+          "excerpt": "当你还在大热天挤地铁去市区图书馆人挤人、"
+        }
+      ],
+      "category": "culture",
+      "topics": [
+        "社区图书馆 自习 学习空间"
+      ],
+      "guide": "对照社区图书馆、自习室和家中工作空间的实际使用条件。"
+    },
+    {
+      "id": "source-6129520200",
+      "title": "付费自习室野蛮生长至近 7 万家,用户都是哪些群体?在自习室的学习效率真的会更高吗?",
+      "sourceUrl": "https://www.zhihu.com/question/6129520200",
+      "answers": [
+        {
+          "id": "51072851463",
+          "url": "https://www.zhihu.com/question/6129520200/answer/51072851463",
+          "author": "Ailaw",
+          "votes": 2,
+          "excerpt": "我提供另外一个选择：社区图书馆 每个社区"
+        }
+      ],
+      "category": "culture",
+      "topics": [
+        "社区图书馆 自习 学习空间"
+      ],
+      "guide": "对照社区图书馆、自习室和家中工作空间的实际使用条件。"
+    },
+    {
+      "id": "source-655280880",
+      "title": "对于长时间工作或学习的人来说,如何打造一个既舒适又能提高效率的空间?",
+      "sourceUrl": "https://www.zhihu.com/question/655280880",
+      "answers": [
+        {
+          "id": "3494507566",
+          "url": "https://www.zhihu.com/question/655280880/answer/3494507566",
+          "author": "Jack-peizhong",
+          "votes": 8,
+          "excerpt": "说到这个问题，我就得推荐一下我家附近最近"
+        }
+      ],
+      "category": "culture",
+      "topics": [
+        "社区图书馆 自习 学习空间"
+      ],
+      "guide": "对照社区图书馆、自习室和家中工作空间的实际使用条件。"
+    },
+    {
+      "id": "source-2105450460442375642",
+      "title": "租住恒温恒湿新风科技住宅开窗通风致墙面发霉遭房东索赔,责任该如何划分?",
+      "sourceUrl": "https://www.zhihu.com/question/2105450460442375642",
+      "answers": [
+        {
+          "id": "2105575623175555036",
+          "url": "https://www.zhihu.com/question/2105450460442375642/answer/2105575623175555036",
+          "author": "空气流通防疫技术",
+          "votes": 1,
+          "excerpt": "墙面发霉，这是房子的问题，不是居住的问题"
+        }
+      ],
+      "category": "city",
+      "topics": [
+        "出租房 霉菌 通风"
+      ],
+      "guide": "对照入住前记录、异常出现时间及后续沟通过程。"
+    },
+    {
+      "id": "source-2069405507849282109",
+      "title": "短租房墙壁反复发霉能否要求退租?",
+      "sourceUrl": "https://www.zhihu.com/question/2069405507849282109",
+      "answers": [
+        {
+          "id": "2070220964860802204",
+          "url": "https://www.zhihu.com/question/2069405507849282109/answer/2070220964860802204",
+          "author": "宣纸君",
+          "votes": 1,
+          "excerpt": "看租房合同里有没有写墙体发霉相关的内容，"
+        }
+      ],
+      "category": "city",
+      "topics": [
+        "出租房 霉菌 通风"
+      ],
+      "guide": "对照入住前记录、异常出现时间及后续沟通过程。"
+    },
+    {
+      "id": "source-p-2107967529813660921",
+      "title": "租来的房子里发霉,责任怎么划",
+      "sourceUrl": "https://zhuanlan.zhihu.com/p/2107967529813660921",
+      "answers": [
+        {
+          "id": "2107967529813660921",
+          "url": "https://zhuanlan.zhihu.com/p/2107967529813660921",
+          "author": "zhiRLHBsTeU",
+          "votes": 0,
+          "excerpt": "租房遇到床垫发霉，容易出现两种极端：一种"
+        }
+      ],
+      "category": "city",
+      "topics": [
+        "出租房 霉菌 通风"
+      ],
+      "guide": "对照入住前记录、异常出现时间及后续沟通过程。"
+    },
+    {
+      "id": "source-2108517710493640272",
+      "title": "合租时,公共区域的卫生规则该怎样约定?",
+      "sourceUrl": "https://www.zhihu.com/question/2108517710493640272",
+      "answers": [
+        {
+          "id": "2108956260074902462",
+          "url": "https://www.zhihu.com/question/2108517710493640272/answer/2108956260074902462",
+          "author": "Gary",
+          "votes": 0,
+          "excerpt": "一句话结论：各自房间各自负责，公区轮流来"
+        },
+        {
+          "id": "2109961865983955831",
+          "url": "https://www.zhihu.com/question/2108517710493640272/answer/2109961865983955831",
+          "author": "浅浅微笑",
+          "votes": 1,
+          "excerpt": "谢邀。 公共区域的卫生提前沟通好规则。 "
+        }
+      ],
+      "category": "relationships",
+      "topics": [
+        "合租 公共区域 约定"
+      ],
+      "guide": "比较合租安排时，哪些规则应在入住前说清楚。"
+    },
+    {
+      "id": "source-2103810356409911027",
+      "title": "留学合租时,怎样和室友约定公共区域的使用规则?",
+      "sourceUrl": "https://www.zhihu.com/question/2103810356409911027",
+      "answers": [
+        {
+          "id": "2104530785051075486",
+          "url": "https://www.zhihu.com/question/2103810356409911027/answer/2104530785051075486",
+          "author": "梦想者",
+          "votes": 1,
+          "excerpt": "1.卧室是私人空间，未经对方邀请绝不能踏"
+        }
+      ],
+      "category": "relationships",
+      "topics": [
+        "合租 公共区域 约定"
+      ],
+      "guide": "比较合租安排时，哪些规则应在入住前说清楚。"
+    },
+    {
+      "id": "source-12733180158",
+      "title": "第一次租房,应该先合租过渡,还是多花点钱住单身公寓?",
+      "sourceUrl": "https://www.zhihu.com/question/12733180158",
+      "answers": [
+        {
+          "id": "2103428816064533907",
+          "url": "https://www.zhihu.com/question/12733180158/answer/2103428816064533907",
+          "author": "我很好",
+          "votes": 1,
+          "excerpt": "2，合租安全，一个人住睡觉可能都担心有没"
+        }
+      ],
+      "category": "relationships",
+      "topics": [
+        "合租 公共区域 约定"
+      ],
+      "guide": "比较合租安排时，哪些规则应在入住前说清楚。"
+    },
+    {
+      "id": "source-2042028142475437526",
+      "title": "家用路由器坏了该怎么处理?",
+      "sourceUrl": "https://www.zhihu.com/question/2042028142475437526",
+      "answers": [
+        {
+          "id": "2072940509073617363",
+          "url": "https://www.zhihu.com/question/2042028142475437526/answer/2072940509073617363",
+          "author": "外太空的金山",
+          "votes": 1,
+          "excerpt": "家用路由器坏了该怎么处理？ ——别着急买"
+        }
+      ],
+      "category": "tech",
+      "topics": [
+        "家中断网 路由器 排查"
+      ],
+      "guide": "先对照设备与故障出现的范围，再区分偶发和持续掉线。"
+    },
+    {
+      "id": "source-11522195916",
+      "title": "无线路由器频繁掉线的原因有哪些,有什么解决办法吗?",
+      "sourceUrl": "https://www.zhihu.com/question/11522195916",
+      "answers": [
+        {
+          "id": "2081697035149915820",
+          "url": "https://www.zhihu.com/question/11522195916/answer/2081697035149915820",
+          "author": "外太空的金山",
+          "votes": 0,
+          "excerpt": "02 有线正常、只有无线掉线？从易到难逐"
+        }
+      ],
+      "category": "tech",
+      "topics": [
+        "家中断网 路由器 排查"
+      ],
+      "guide": "先对照设备与故障出现的范围，再区分偶发和持续掉线。"
+    },
+    {
+      "id": "source-1542387860",
+      "title": "怎么排查路由器网络频繁掉线的问题?",
+      "sourceUrl": "https://www.zhihu.com/question/1542387860",
+      "answers": [
+        {
+          "id": "61705318135",
+          "url": "https://www.zhihu.com/question/1542387860/answer/61705318135",
+          "author": "萌大叔vincentist",
+          "votes": 2,
+          "excerpt": "1、检查光功率。 光功率不足是丢包和掉线"
+        },
+        {
+          "id": "15220702064",
+          "url": "https://www.zhihu.com/question/1542387860/answer/15220702064",
+          "author": "IT狂人日志",
+          "votes": 4,
+          "excerpt": "鄙人在苏州做 IT技术服务20多年了，见"
+        }
+      ],
+      "category": "tech",
+      "topics": [
+        "家中断网 路由器 排查"
+      ],
+      "guide": "先对照设备与故障出现的范围，再区分偶发和持续掉线。"
+    },
+    {
+      "id": "source-661046665",
+      "title": "我在考虑领养一只流浪猫,你有什么建议吗?",
+      "sourceUrl": "https://www.zhihu.com/question/661046665",
+      "answers": [
+        {
+          "id": "2021980357738733799",
+          "url": "https://www.zhihu.com/question/661046665/answer/2021980357738733799",
+          "author": "猫猫城",
+          "votes": 22,
+          "excerpt": "首先为你的想法点赞！领养流浪猫不仅能挽救"
+        }
+      ],
+      "category": "hobbies",
+      "topics": [
+        "领养猫 租房 养猫 开销"
+      ],
+      "guide": "比较固定开销、偶发医疗开销和租住环境的约束。"
+    },
+    {
+      "id": "source-630690603",
+      "title": "月薪 3000 可以养猫吗?一个月大概多少支出?",
+      "sourceUrl": "https://www.zhihu.com/question/630690603",
+      "answers": [
+        {
+          "id": "3296020256",
+          "url": "https://www.zhihu.com/question/630690603/answer/3296020256",
+          "author": "宠联医疗家宠家护",
+          "votes": 1,
+          "excerpt": "您有自己的房子吗？如果是租房可能比较困难"
+        }
+      ],
+      "category": "hobbies",
+      "topics": [
+        "领养猫 租房 养猫 开销"
+      ],
+      "guide": "比较固定开销、偶发医疗开销和租住环境的约束。"
+    },
+    {
+      "id": "source-2053192271688885659",
+      "title": "请问:养一只猫要花多少钱?",
+      "sourceUrl": "https://www.zhihu.com/question/2053192271688885659",
+      "answers": [
+        {
+          "id": "2075887306368611763",
+          "url": "https://www.zhihu.com/question/2053192271688885659/answer/2075887306368611763",
+          "author": "暴富的喵喵们",
+          "votes": 18,
+          "excerpt": "这个问题，在我看来，跟养孩子一样，我的回"
+        }
+      ],
+      "category": "hobbies",
+      "topics": [
+        "领养猫 租房 养猫 开销"
+      ],
+      "guide": "比较固定开销、偶发医疗开销和租住环境的约束。"
+    }
+  ]
+}

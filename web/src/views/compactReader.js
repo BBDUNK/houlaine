@@ -50,10 +50,10 @@ export function authorCards(people, { open, nextHref, nextAction, galaxyHref, pr
     const badge = (person.author ?? '').trim().slice(0,1) || '知';
     const excerpt=evidence.find(row=>sourceKey(row.url)&&sourceKey(row.url)===sourceKey(url))?.quote;
     const hint=url?.includes('zhuanlan.zhihu.com') ? (person.title || topicTitle) : (topicTitle || person.title);
-    const hasBriefOnly=(editorial || readingMode) && paragraphs.length === 1 && paragraphs[0].length < 100;
-    const guide=hasBriefOnly ? [] : paragraphs;
-    const preview=guide[0];
-    const guideLabel=readingMode==='zhida'?'知乎直答整理 · 非全文':readingMode?'基于知乎材料的 AI 整理 · 非全文':editorial?'亲历整理':'AI 整理';
+    const editorialGuide = (Array.isArray(person.readingGuide) ? person.readingGuide : [person.readingGuide]).filter(Boolean);
+    const guide = paragraphs.length ? paragraphs : editorialGuide.length ? [] : person.title && url ? ['本条仅收录标题与来源，完整观点请读知乎原文。'] : [];
+    const preview = paragraphs[0]?.length >= 100 ? paragraphs[0] : '';
+    const guideLabel=readingMode==='archive'?'编辑导读 · 非答主全文':readingMode==='zhida'?'知乎直答整理 · 非全文':readingMode?'基于知乎材料的 AI 整理 · 非全文':editorial?'亲历整理':'AI 整理';
     const isOpen = open != null && open === person.id;
     const next = nextHref?.(person);
     const single = planetHref?.(person);
@@ -64,6 +64,7 @@ export function authorCards(people, { open, nextHref, nextAction, galaxyHref, pr
       ${preview ? `<span class="compact-excerpt">${esc(preview)}</span>` : ''}</span>
       <span class="compact-expand" aria-hidden="true"></span></summary>
       <div class="compact-story">
+        ${editorialGuide.length ? `<aside class="answer-guide" aria-label="编辑阅读提示"><strong>编辑阅读提示</strong>${editorialGuide.map(p=>`<p class="story-text">${esc(p)}</p>`).join('')}</aside>` : ''}
         ${answerReader({url,hint,author:person.author,excerpt,count,guide,guideLabel})}
         <div class="compact-story-actions">
           ${previousGalaxyHref ? `<a class="secondary" href="${esc(previousGalaxyHref)}">返回上一个问题</a>`
@@ -79,8 +80,7 @@ export function authorCards(people, { open, nextHref, nextAction, galaxyHref, pr
 export function nextQuestionRows(choices) {
   return choices.length
     ? `<section aria-label="选择下一站"><ul class="compact-galaxies">${choices.map((choice,index) => {
-      return galaxyRow({ ...choice, tone: tones[index] }).replace('</li>',
-        choice.reason ? `<p class="compact-next-context">${esc(choice.reason)}</p></li>` : '</li>');
+      return galaxyRow({ ...choice, tone: tones[index] });
     }).join('')}</ul></section>`
     : '<p class="compact-no-next">暂时没有与这段经历相关的下一题。</p>';
 }

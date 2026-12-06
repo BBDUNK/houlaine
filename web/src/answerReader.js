@@ -21,7 +21,7 @@ export function answerReader({url,hint,author,excerpt,count,guide,guideLabel='AI
  return `<section class="answer-reader" data-source="${esc(exact?ref.url:'')}" data-hint="${esc(hint)}" data-author="${esc(author)}" data-known-votes="${countOf(count)!==null}">
    ${guide?.length ? `<div class="answer-guide">
      ${guide.map(p=>`<p class="story-text">${esc(p)}</p>`).join('')}
-     ${quote ? `<details class="compact-evidence"><summary>原文依据</summary><blockquote>${esc(quote)}…</blockquote></details>` : ''}
+     
    </div>` : exact ? `<blockquote class="answer-original-quote"${quote?'':' hidden'}>${esc(quote)}${quote?'…':''}</blockquote>
      <p class="answer-original-note"${quote?'':' hidden'}>原帖摘录</p>` : ''}
    ${exact ? `<div class="compact-sources">${guide?.length ? `<span>${esc(guideLabel)}</span>` : ''}${sourceLink(ref.url,label)}</div>`
@@ -60,13 +60,15 @@ function loadOriginal(panel){
   patchExcerpt(panel,result.excerpt);
  }).catch(()=>{delete panel.dataset.originalLoaded;});
 }
-export function loadOpenedAnswers(root){
+export function loadOpenedAnswers(root,{offline=false}={}){
+ if(offline)return;
  for(const panel of root.querySelectorAll('.compact-answer[open] .answer-reader,.dot-answer.is-open .answer-reader')){
   const card=panel.closest('.compact-answer,.dot-answer');
   if(card)loadOriginal(panel);
  }
 }
-export function bindAnswerReaders(root){
+export function bindAnswerReaders(root,{offline=false}={}){
+ if(offline)return;
  root.addEventListener('toggle',event=>{
   if(event.target.matches?.('.compact-answer[open]')){
    const panel=event.target.querySelector('.answer-reader');

@@ -1,6 +1,10 @@
 import {bindAnswerReaders,loadOpenedAnswers} from './answerReader.js';
 import './styles/compact-reader.css';
 import { current, fromHash, getGalaxy, normalize, starting, toHash, transition } from './dot-route.js';
+import { asExploreCollections } from '../../shared/explore-sources.mjs';
+import { makeCatalog } from './discovery.js';
+import { forReading } from './store.js';
+import { recommendedQuestions } from './relatedQuestions.js';
 import { renderDot } from './dot-view.js';
 import { loadFlight, saveFlight } from './flight.js';
 import { registerPath } from './journeyPath.js';
@@ -14,7 +18,7 @@ import './dot.css';
 import './styles/step-controls.css';
 
 const root = document.querySelector('#dot-app');
-bindAnswerReaders(root);
+bindAnswerReaders(root,{offline:true});
 const flight = loadFlight();
 try { localStorage.removeItem('houlaine.dot.reader.v1'); } catch {}
 const deep = fromHash(location.hash);
@@ -22,6 +26,20 @@ const snapshot = history.state?.dot;
 const resume = snapshot && toHash(snapshot) === location.hash;
 let state = resume ? normalize(snapshot) : deep ?? starting();
 let scrollTimer, positionRail, activeSection='journey';
+let demoCatalog=null;
+const load = name => fetch(import.meta.env.BASE_URL + 'data/' + name + '.json').then(response=>{
+ if(!response.ok)throw Error(name);
+ return response.json();
+});
+Promise.all(['worldlines','answer-collections','zhihu-edition','knowledge-samples','explore-archive'].map(load))
+ .then(([world,answers,edition,samples,archive])=>{
+  demoCatalog=makeCatalog(world.worldlines.map(forReading),[...answers.collections,...edition.collections,...samples.collections,...asExploreCollections(archive.groups)]);
+  if(current(state).stop.showNext)paint();
+ }).catch(()=>{
+  demoCatalog=[];
+  if(current(state).stop.showNext)paint();
+ });
+
 try { activeSection=sessionStorage.getItem('zhitu-primary-section') || 'journey'; } catch {}
 window.addEventListener('resize',()=>positionRail?.());
 function networkTrail(fork = false) {
@@ -39,8 +57,16 @@ function paint(fork = false) {
   const prior = root.querySelector('.map-kanshan .voyager')?.getBoundingClientRect();
   const scroll = root.querySelector('.journey-map-rail')?.scrollLeft ?? 0;
   const stop = networkTrail(fork);
-  root.innerHTML = renderDot(state, votes, Boolean(stop), rememberStep(), activeSection);
-  loadOpenedAnswers(root);
+  const currentRoute=current(state);
+  const {galaxy,person,following}=currentRoute.context;
+  const visited=flight.stops.slice(0,Math.max(0,flight.stops.findIndex(row=>row.href===flight.trailCursor))).map(row=>row.id);
+  const choices=currentRoute.stop.showNext && demoCatalog ? recommendedQuestions(
+   {id:'network:'+galaxy.id,title:galaxy.title},
+   person,null,demoCatalog,visited,[],
+   {max:following.length?3:4}
+  ) : null;
+  root.innerHTML = renderDot(state, votes, Boolean(stop), rememberStep(), activeSection, choices);
+  loadOpenedAnswers(root,{offline:true});
   if (!stop) { positionRail=undefined; return; }
   const nav = document.createElement('nav');
   nav.className='journey-map';
