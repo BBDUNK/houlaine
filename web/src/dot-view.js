@@ -2,7 +2,7 @@ import {atlasActions} from './views/atlasView.js';
 import {answerLead,answerReader,voteLabel} from './answerReader.js';
 import { productName } from './brand.js';
 import { bridgeCopy, current, getGalaxy, sortPeople, sourceUrl, vote } from './dot-route.js';
-import { galaxyRow, nextQuestionRows } from './views/compactReader.js';
+import { experienceNextLabel, galaxyRow, nextQuestionRows } from './views/compactReader.js';
 import { stepControls } from './views/stepControls.js';
 import {networkJumpReason} from './network.js';
 
@@ -47,7 +47,7 @@ export function renderDot(state, snapshot = {}, showIntegratedRail = false, nav,
     const buttonId = 'dot-answer-' + esc(item.id);
     const detail = open ? `<div id="${storyId}" class="dot-story" role="region" aria-labelledby="${buttonId}">
       ${answerReader({url,hint:galaxy.title,author:item.author,count,guide:item.story,guideLabel:'AI 根据知乎原答整理 · 非全文'})}
-      <div class="dot-story-actions"><button class="dot-back" type="button" data-action="previous-galaxy">返回上一个问题</button><button class="dot-primary" type="button" data-action="reveal">前往下一个问题</button></div>
+      <div class="dot-story-actions"><button class="dot-back" type="button" data-action="previous-galaxy">返回上一个问题</button><button class="dot-primary" type="button" data-action="reveal">${experienceNextLabel}</button></div>
     </div>` : `<div id="${storyId}" hidden></div>`;
     return `<li class="dot-answer${open ? ' is-open' : ''}"><button id="${buttonId}" class="dot-card-button" type="button" data-action="pick" data-value="${esc(item.id)}" aria-expanded="${open}" aria-controls="${storyId}">
       ${planetMark}<span class="dot-card-text"><strong>${esc(item.title)}</strong><span class="dot-meta">${esc(item.author)} · <span class="answer-vote-label">${voteLabel(count)}</span></span>${open ? '' : `<span class="answer-card-preview">${esc(preview)}</span>`}</span><span class="dot-card-mark" aria-hidden="true">${open ? '收起' : '展开'}</span>

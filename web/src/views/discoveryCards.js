@@ -2,7 +2,7 @@ import {atlasActions} from './atlasView.js';
 import { categories, genders } from '../discovery.js';
 import { branchLink } from '../router.js';
 import { esc, sourceLink } from './common.js';
-import { authorCards, galaxyRow, nextQuestionRows } from './compactReader.js';
+import { authorCards, experienceNextLabel, galaxyRow, nextQuestionRows } from './compactReader.js';
 import { stepControls } from './stepControls.js';
 import { recommendedQuestions } from '../relatedQuestions.js';
 import { eligibleBranches, galaxyPlanets } from '../galaxy.js';
@@ -25,6 +25,8 @@ export function discoveryCard(item, gender = '', stats) {
     </a>
   </article>`;
 }
+
+const experienceCategories = new Set(['childhood', 'school', 'university', 'career', 'city', 'relationships', 'later']);
 
 export function answersView(item, branchId, personId, gender, options = {}) {
   if(item.readingMode && !branchId)branchId=item.branches[0]?.id;
@@ -51,7 +53,8 @@ export function answersView(item, branchId, personId, gender, options = {}) {
   return `<section class="compact-topic compact-reader">
     <div class="crumb">${item.readingMode ? stepControls(options.nav,'#/plaza') : galaxy ? `<a href="${esc(branchLink(item,undefined,selectedGender))}" class="back">返回路线</a>` : stepControls(options.nav)}</div>
     <header class="page-head"><h1>${esc(galaxy?.name ?? item.title)}</h1></header>
-    ${galaxy && people.length ? authorCards(people,{topicTitle:item.title,open:personId,editorial:true,readingMode:item.readingMode,nextHref,galaxyHref:branchLink(item,galaxy.id,selectedGender), previousGalaxyHref:item.readingMode?undefined:previousGalaxyHref,
+    ${galaxy && people.length ? authorCards(people,{topicTitle:item.title,open:personId,editorial:true,readingMode:item.readingMode,nextHref,
+        nextLabel:experienceCategories.has(item.category) ? experienceNextLabel : undefined,galaxyHref:branchLink(item,galaxy.id,selectedGender), previousGalaxyHref:item.readingMode?undefined:previousGalaxyHref,
         planetHref:person=>branchLink(item,galaxy.id,selectedGender,person.id)})
       : item.isHot ? `<p>暂未收录可核实的同题回答。</p>${sourceLink(item.sourceUrl,'查看知乎原题')}`
       : galaxy ? '<p>暂无符合筛选的答主。</p>'

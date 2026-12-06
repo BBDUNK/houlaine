@@ -47,7 +47,7 @@ import { registerPath, resetTrail } from './journeyPath.js';
 import { pickRandomGalaxy, randomView } from './views/randomView.js';
 import { plazaSorts } from './plazaRank.js';
 import { hotGroups } from './zhihuEditions.js';
-import { followStep, keepStepMarker, rememberStep } from './stepNavigation.js';
+import { bindStepTargets } from './stepNavigation.js';
 
 const main = document.querySelector('main');
 const journeyMap = document.querySelector('#journey-map');
@@ -158,7 +158,6 @@ function draw(moveFocus = true, fromPortrait) {
   if(main.contains(wisdom))document.querySelector('.site-footer').prepend(wisdom);
   const footer=document.querySelector('.site-footer');
   footer.classList.toggle('site-footer--home',page==='home');
-  const nav=rememberStep();
   const visited=flight.stops.slice(0,Math.max(0,flight.stops.findIndex(stop=>stop.href===flight.trailCursor))).map(stop=>stop.id);
   let title = '浏览故事';
   let networkStop;
@@ -187,14 +186,14 @@ function draw(moveFocus = true, fromPortrait) {
   }
   if (page === 'ask') {
     title='我有想问的具体问题';
-    main.innerHTML=askView(ask,{nav,catalog});
+    main.innerHTML=askView(ask,{catalog});
   }
   if (page === 'random') {
     title='随机旅途';
     main.innerHTML=randomView(flight.selections);
   }
   if (page === 'answers') {
-    main.innerHTML = answersView(collection, branch, personId, answerGender, { after:parseHash(location.hash).after, nav, catalog, visited });
+    main.innerHTML = answersView(collection, branch, personId, answerGender, { after:parseHash(location.hash).after, catalog, visited });
     title = collection.title;
   }
   if (page === 'orbit') {
@@ -225,8 +224,8 @@ function draw(moveFocus = true, fromPortrait) {
   if (page === 'question') {
     const readerRoute = parseHash(location.hash);
     main.innerHTML = state.routeId
-      ? worldlineView(question, state, { person:readerRoute.person, after:readerRoute.after && readerRoute.person, questions, nav, catalog, visited })
-      : choiceView(question, { featured: true, nav });
+      ? worldlineView(question, state, { person:readerRoute.person, after:readerRoute.after && readerRoute.person, questions, catalog, visited })
+      : choiceView(question, { featured: true });
     title = question.title;
   }
   let stop = networkStop;
@@ -272,6 +271,7 @@ function draw(moveFocus = true, fromPortrait) {
   }
   for (const link of main.querySelectorAll('[data-return-plaza]')) link.setAttribute('href', plazaReturn);
   renderFlightMaps(main);
+  bindStepTargets(main, flight.stops, stop?.href, navigationSection === 'plaza' ? plazaReturn : '#/journey');
   drawJourneyMap(stop, fromPortrait);
   if (moveFocus && page !== 'setup' && page !== 'recommendations') main.firstElementChild?.classList.add('course-arrival');
   if (moveFocus) { main.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'instant' }); }
@@ -286,7 +286,7 @@ function setReadingHistory(next, push = false, keepStop = false) {
   const url = page === 'question' && scene ? readingLink(question, route, narrator, scene) : '';
   const saved = { houlaineReading: next };
   if (keepStop && page === 'question') saved.journeyStopHref = history.state?.journeyStopHref ?? location.hash;
-  history[push ? 'pushState' : 'replaceState'](push ? saved : keepStepMarker(saved), '', url);
+  history[push ? 'pushState' : 'replaceState'](saved, '', url);
 }
 
 function navigate(moveFocus, saved) {
@@ -497,9 +497,9 @@ function runCustomReplay() {
 }
 
 async function onAction(event) {
-  const stepButton=event.target.closest('button[data-step-direction]');
+  const stepButton=event.target.closest('button[data-step-target]');
   if(stepButton && !stepButton.disabled){
-    followStep(stepButton.dataset.stepDirection,stepButton.dataset.stepFallback);
+    location.hash = stepButton.dataset.stepTarget;
     return;
   }
   const plain = !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
@@ -524,7 +524,7 @@ async function onAction(event) {
     return;
   }
   if (page === 'plaza' && event.target.closest('.topic-card-link, .plaza-hot-list a')) {
-    history.replaceState(keepStepMarker({ plazaScroll: window.scrollY }), '');
+    history.replaceState({ plazaScroll: window.scrollY }, '');
   }
   const auditCard = event.target.closest('.audit-event-card');
   if (auditCard) {
@@ -654,7 +654,7 @@ async function onAction(event) {
     custom.comparing = false;
     custom.people = null;
     state = atChoice(null);
-    history.replaceState(keepStepMarker(), '');
+    history.replaceState({}, '');
     draw();
     main.querySelector('#custom-form textarea')?.focus();
     return;
@@ -674,21 +674,21 @@ async function onAction(event) {
     }
     if (next.length === allIds.length) people.delete('_lanes');
     else people.set('_lanes', next.join(','));
-    if (page === 'compare') history.replaceState(keepStepMarker(), '', comparisonLink(question, people));
+    if (page === 'compare') history.replaceState({}, '', comparisonLink(question, people));
     draw(false);
     return;
   }
   if (action === 'compare-all-lanes') {
     const people = page === 'custom' ? custom.people : comparisonPeople;
     people.delete('_lanes');
-    if (page === 'compare') history.replaceState(keepStepMarker(), '', comparisonLink(question, people));
+    if (page === 'compare') history.replaceState({}, '', comparisonLink(question, people));
     draw(false);
     return;
   }
   if (action === 'compare-swap-gap') {
     const people = page === 'custom' ? custom.people : comparisonPeople;
     people.set(button.dataset.route, button.dataset.person);
-    if (page === 'compare') history.replaceState(keepStepMarker(), '', comparisonLink(question, people));
+    if (page === 'compare') history.replaceState({}, '', comparisonLink(question, people));
     draw(false);
     showNotice('已为你切换记录该阶段的同路答主');
     return;
@@ -748,13 +748,13 @@ async function onAction(event) {
   }
   if (action === 'choose-again') {
     if (page === 'question') {
-      history.replaceState(keepStepMarker(), '', questionLink(question.id));
+      history.replaceState({}, '', questionLink(question.id));
       navigate(true);
       return;
     }
     state = atChoice(question.id);
     custom.comparing = false;
-    history.replaceState(keepStepMarker(), '');
+    history.replaceState({}, '');
     draw(true);
     return;
   }
@@ -799,7 +799,7 @@ function rememberComparisonStage(index) {
     return;
   }
   comparisonPeople.set('_stage', index);
-  history.replaceState(keepStepMarker(), '', comparisonLink(question, comparisonPeople));
+  history.replaceState({}, '', comparisonLink(question, comparisonPeople));
   loadOpenedAnswers(main,{offline:true});
   renderedLocation = locationKey();
 }
@@ -883,7 +883,7 @@ function updateFilters(form) {
 
 function savePlazaLocation() {
   plazaReturn = plazaLink(filters);
-  history.replaceState(keepStepMarker(), '', plazaReturn);
+  history.replaceState({}, '', plazaReturn);
   loadOpenedAnswers(main,{offline:true});
   renderedLocation = locationKey();
 }
@@ -1012,7 +1012,7 @@ async function start() {
       if (select.dataset.compareRoute) {
         const people = page === 'custom' ? custom.people : comparisonPeople;
         people.set(select.dataset.compareRoute, select.value);
-        if (page === 'compare') history.replaceState(keepStepMarker(), '', comparisonLink(question, people));
+        if (page === 'compare') history.replaceState({}, '', comparisonLink(question, people));
         draw(false);
         document.getElementById(select.id)?.focus({ preventScroll: true });
         return;

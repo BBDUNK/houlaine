@@ -2,6 +2,8 @@ import { esc } from './common.js';
 import {answerLead,answerReader,storedExcerpt,voteLabel} from '../answerReader.js';
 import voteSnapshot from '../dot-votes.js';
 
+export const experienceNextLabel = '沿这段经历继续看看';
+
 const tones = ['blue', 'jade', 'amber', 'violet'];
 const safeTone = tone => tones.includes(tone) ? tone : 'blue';
 export function galaxyRow({ title, href, tone, action, value, reason, pilot = false }) {
@@ -39,7 +41,7 @@ export function wholeStory(person) {
   }
   return { paragraphs, evidence: [...evidence].map(([quote,url])=>({quote,url})) };
 }
-export function authorCards(people, { open, nextHref, nextAction, galaxyHref, previousGalaxyHref, planetHref, backAction, editorial = false, readingMode, topicTitle } = {}) {
+export function authorCards(people, { open, nextHref, nextAction, galaxyHref, previousGalaxyHref, planetHref, backAction, editorial = false, readingMode, topicTitle, nextLabel = '前往下一个问题' } = {}) {
   const columns = sortAuthors(people).map(person => {
     const count = votesFor(person);
     const { paragraphs, evidence } = (editorial || readingMode)
@@ -69,8 +71,8 @@ export function authorCards(people, { open, nextHref, nextAction, galaxyHref, pr
         <div class="compact-story-actions">
           ${previousGalaxyHref ? `<a class="secondary" href="${esc(previousGalaxyHref)}">返回上一个问题</a>`
             : backAction ? `<button class="secondary" type="button" data-action="${esc(backAction)}">返回上一个问题</button>` : ''}
-        ${next ? `<a class="primary compact-next" href="${esc(next)}">前往下一个问题</a>`
-          : nextAction ? `<button class="primary compact-next" type="button" data-action="${esc(nextAction)}" data-author="${esc(person.id)}">前往下一个问题</button>` : ''}
+        ${next ? `<a class="primary compact-next" href="${esc(next)}">${esc(nextLabel)}</a>`
+          : nextAction ? `<button class="primary compact-next" type="button" data-action="${esc(nextAction)}" data-author="${esc(person.id)}">${esc(nextLabel)}</button>` : ''}
         </div>
       </div>
     </details></li>`;

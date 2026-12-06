@@ -2,7 +2,7 @@ import {atlasActions} from './atlasView.js';
 import { esc } from './common.js';
 import { reading } from '../store.js';
 import { branchLink, questionLink, nextReadingLink, readingLink } from '../router.js';
-import { authorCards, nextQuestionRows } from './compactReader.js';
+import { authorCards, experienceNextLabel, nextQuestionRows } from './compactReader.js';
 import { recommendedQuestions } from '../relatedQuestions.js';
 import { stepControls } from './stepControls.js';
 
@@ -53,7 +53,7 @@ export function worldlineView(q, state, options = {}) {
       ? '<button class="back" type="button" data-action="choose-again">返回路线</button>'
       : `<a class="back" href="${esc(questionLink(q.id))}">返回路线</a>`}</div>
     <header class="page-head"><h1>${esc(route.name)}</h1></header>
-    ${authorCards(route.narrators,{topicTitle:q.title,open:options.person,nextHref:options.custom?null:person=>nextReadingLink(q,route,person),
+    ${authorCards(route.narrators,{topicTitle:q.title,open:options.person,nextLabel:experienceNextLabel,nextHref:options.custom?null:person=>nextReadingLink(q,route,person),
       galaxyHref:options.custom?null:root, previousGalaxyHref:options.custom?null:questionLink(q.id), planetHref:options.custom?null:person=>readingLink(q,route,person),
       backAction:options.custom?'choose-again':null, nextAction:options.custom?'reader-next':null})}
   </section>`;

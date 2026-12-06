@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { trailStepTargets } from '../src/stepNavigation.js';
 import { choiceView } from '../src/views/choiceView.js';
 import { worldlineView } from '../src/views/worldlineView.js';
 import { fromHash,transition,toHash } from '../src/dot-route.js';
@@ -25,4 +26,24 @@ test('a follow-on Shenzhen answer can return to the earlier question in its visi
  s=transition(s,'advance','housing');
  s=transition(s,'pick','sanrenxing');
  assert.equal(toHash(transition(s,'previous-galaxy')),'#/network/shenzhen');
+});
+
+test('arrows follow the saved route after revisiting an earlier question', () => {
+ const stops = [
+  { id: 'city', href: '#/w/city' },
+  { id: 'city', href: '#/w/city/stay' },
+  { id: 'city', href: '#/w/city/stay?person=author' },
+  { id: 'rent', href: '#/answers/rent' },
+  { id: 'rent', href: '#/answers/rent/solo' },
+ ];
+ assert.deepEqual(trailStepTargets(stops, '#/answers/rent/solo', '#/journey'), {
+  back: '#/w/city', forward: undefined
+ });
+ assert.deepEqual(trailStepTargets(stops, '#/w/city', '#/journey'), {
+  back: '#/journey', forward: '#/w/city/stay'
+ });
+ assert.deepEqual(trailStepTargets(stops, '#/w/city/stay', '#/journey'), {
+  back: '#/w/city', forward: '#/w/city/stay?person=author'
+ });
+ assert.deepEqual(trailStepTargets([], undefined, '#/plaza'), { back: '#/plaza' });
 });

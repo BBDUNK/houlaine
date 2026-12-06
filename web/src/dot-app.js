@@ -12,7 +12,7 @@ import { recommendedQuestions } from './relatedQuestions.js';
 import { renderDot } from './dot-view.js';
 import { loadFlight, saveFlight } from './flight.js';
 import { registerPath } from './journeyPath.js';
-import { followStep, rememberStep, stepStateWithoutMarker } from './stepNavigation.js';
+import { bindStepTargets } from './stepNavigation.js';
 import { journeyMapView } from './views/journeyView.js';
 import votes from './dot-votes.js';
 import './styles/tokens.css';
@@ -70,7 +70,8 @@ function paint(fork = false) {
    person,null,demoCatalog,visited,[],
    {max:following.length?3:4}
   ) : null;
-  root.innerHTML = renderDot(state, votes, Boolean(stop), rememberStep(), activeSection, choices);
+  root.innerHTML = renderDot(state, votes, Boolean(stop), undefined, activeSection, choices);
+  bindStepTargets(root, flight.stops, stop?.href, '#/journey');
   loadOpenedAnswers(root,{offline:true});
   if (!stop) { positionRail=undefined; return; }
   const nav = document.createElement('nav');
@@ -110,7 +111,7 @@ function focus(selector, top = false) {
 function markHistory(replace, y = 0) {
   const next = { ...history.state, dot: state, dotY: y };
   if (replace) history.replaceState(next, '', toHash(state));
-  else history.pushState(stepStateWithoutMarker(next), '', toHash(state));
+  else history.pushState(next, '', toHash(state));
 }
 history.scrollRestoration = 'manual';
 let initialFork = false;
@@ -124,9 +125,9 @@ markHistory(true, Number.isFinite(y) ? y : 0);
 if (Number.isFinite(y)) requestAnimationFrame(() => window.scrollTo(0, y));
 
 root.addEventListener('click', event => {
-  const stepButton=event.target.closest('button[data-step-direction]');
+  const stepButton=event.target.closest('button[data-step-target]');
   if(stepButton && !stepButton.disabled){
-    followStep(stepButton.dataset.stepDirection,stepButton.dataset.stepFallback);
+    location.hash = stepButton.dataset.stepTarget;
     return;
   }
   const anchor = event.target.closest('.journey-map a');
