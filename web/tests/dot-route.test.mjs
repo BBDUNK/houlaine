@@ -66,7 +66,7 @@ test('choice screen is separate and offers either new question or return to the 
  assert.match(renderDot(chooser), /data-value="housing"/);
  assert.match(renderDot(chooser), /data-value="schooling"/);
  assert.match(renderDot(chooser), /data-step-fallback="#\/network\/shenzhen\/rex"/);
- assert.match(renderDot(chooser), /生成探索海报/);
+ assert.match(renderDot(chooser), /结束探索，生成海报/);
  assert.doesNotMatch(renderDot(chooser), /回「深圳去留」换答主/);
  const school = t(chooser, 'advance', 'schooling');
  assert.equal(toHash(school), '#/network/schooling');

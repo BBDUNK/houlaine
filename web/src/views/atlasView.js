@@ -3,7 +3,7 @@ import {productName} from '../brand.js';
 import {esc} from './common.js';
 
 export function atlasActions() {
- return `<div class="atlas-actions"><button class="atlas-generate" type="button" data-action="generate-atlas">生成探索海报</button></div>`;
+ return `<div class="atlas-actions"><button class="atlas-generate" type="button" data-action="generate-atlas">结束探索，生成海报</button></div>`;
 }
 
 export function atlasDialog(atlas) {

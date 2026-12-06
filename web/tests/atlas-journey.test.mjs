@@ -25,7 +25,7 @@ test('network root and branch aliases never create false jumps',()=>{
 });
 test('only the compact red poster action remains; download precedes restart and route text is escaped',()=>{
  const html=atlasActions();
- assert.match(html,/<button class="atlas-generate" type="button" data-action="generate-atlas">生成探索海报/);
+ assert.match(html,/<button class="atlas-generate" type="button" data-action="generate-atlas">结束探索，生成海报/);
  assert.doesNotMatch(html,/返回刚才|换答主|知识星图/);
  const view=atlasDialog({nodes:[{kind:'planet',title:'<甲>'}],lightYears:20,explored:1,total:200,coverage:.5,planets:1,galaxies:0});
  assert.match(view,/你的探索海报/);

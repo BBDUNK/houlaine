@@ -41,7 +41,7 @@ test('the reader shows the story and keeps the source link before the next quest
  const chooser=worldlineView(q,state,{after:people[0].id,questions});
  assert.match(chooser,/接下来想看什么/);
  assert.match(chooser,/data-step-fallback="#\/w\/grad-four-paths\/direct-tech\?person=/);
- assert.match(chooser,/生成探索海报/);
+ assert.match(chooser,/结束探索，生成海报/);
  assert.doesNotMatch(chooser,/回「直接进厂工作」换答主|返回刚才的回答继续探索/);
  assert.match(chooser,/#\/w\/bigtech-vs-civil-service/);
  assert.doesNotMatch(chooser,/compact-story/);
