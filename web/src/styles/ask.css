@@ -24,3 +24,19 @@
 .ask-context-choice>span{font-size:.8rem;color:var(--ink-secondary)}
 
 .ask-context-choice .ask-other-search{justify-self:start;min-height:40px;text-align:left}
+
+.ask-panel .page-head{margin-bottom:12px}
+.ask-demo-note{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;margin-bottom:16px;border:1px solid var(--zhihu-border);border-radius:12px;background:var(--surface-blue,#eff5ff);color:var(--ink)}
+.ask-demo-note strong{font-size:.94rem}
+.ask-demo-note p,.ask-supported>p{font-size:.875rem;line-height:1.55;color:var(--ink-secondary);margin:.24em 0 0}
+.ask-demo-icon{display:grid;place-items:center;flex:0 0 21px;width:21px;height:21px;margin-top:2px;border-radius:50%;border:1px solid currentColor;color:var(--zhihu-hover);font-weight:750;font-size:.85rem;line-height:1;font-style:normal}
+.ask-supported{margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
+.ask-supported h2{font-size:1.05rem}
+.ask-supported .compact-galaxies{margin-top:9px;gap:7px}
+.ask-supported .compact-galaxy{min-height:44px;box-shadow:none}
+.ask-page .ask-context-choice{margin:6px 0 0}
+.journey-demo-version{justify-self:end;align-self:end;color:var(--ink-secondary);font-size:.78rem;font-variant-numeric:tabular-nums;line-height:1.35}
+
+.ask-all-questions { margin-top: 1rem; }
+.ask-all-questions summary { color: var(--blue, #056de8); cursor: pointer; font-weight: 600; }
+.ask-all-questions ul { margin-top: .75rem; }

@@ -208,12 +208,12 @@
   padding: 10px 7px;
   cursor: pointer;
 }
-.gear-option input { position: absolute; inset: 8px 8px auto auto; accent-color: var(--zhihu); margin: 0; }
+.gear-option { font: inherit; color: inherit; background: var(--surface, #fff); }
 .gear-option .option-wearable { width: 34px; }
 .gear-option strong, .gear-option small { display: block; }
 .gear-option strong { font-size: var(--small); line-height: 1.35; }
 .gear-option small { margin-top: 2px; color: var(--ink-secondary); font-size: var(--caption); }
-.gear-option:hover, .gear-option:has(:checked) { border-color: var(--zhihu-border); background: var(--surface-blue); }
+.gear-option:hover, .gear-option[data-chosen="true"] { border-color: var(--zhihu-border); background: var(--surface-blue); }
 .setup-actions, .setup-tools, .setup-page > .entry-links { justify-content: center; }
 .setup-actions { margin-top: 10px; }
 .setup-tools { font-size: var(--small); }
@@ -336,7 +336,8 @@
 .route-stop--future::before {opacity:.65}
 .setup-form .journey-options{display:grid;grid-auto-flow:row;grid-template-columns:minmax(0,1fr);gap:9px;overflow:visible;padding:2px 0 8px;max-width:none}
 .setup-form .gear-option{position:relative;min-width:0;width:100%;min-height:62px;display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto;justify-items:start;align-items:center;text-align:left;gap:12px;padding:10px 46px 10px 14px;scroll-snap-align:none}
-.setup-form .gear-option input{inset:50% 16px auto auto;transform:translateY(-50%);width:17px;height:17px}
+.setup-form .gear-option-next{position:absolute;inset-inline-end:16px;inset-block-start:50%;transform:translateY(-50%);color:var(--zhihu);font-weight:700;font-size:1rem}
+.setup-form .gear-option:focus-visible{outline:2px solid var(--zhihu);outline-offset:2px}
 .setup-form .gear-option small{font-size:.81rem}
 /* Three columns keep the featured topics around, not underneath, Liu Kanshan. */
 

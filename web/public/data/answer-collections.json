@@ -351,13 +351,15 @@
               "title": "毕业工作三年，当了一轮班主任",
               "author": "Mistake",
               "summary": "作者回看没有读研后三年带班的经历，以及工作收入怎样帮助家里。",
-              "url": "https://www.zhihu.com/question/27235089/answer/389588760?utm_medium=openapi_platform&utm_source=b38f6831b176"
+              "url": "https://www.zhihu.com/question/27235089/answer/389588760?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "readingGuide": "先看毕业直接工作给作者带来了哪些实际责任，再看收入在家庭中起到什么作用。和读研路线对照时，不必只比较最后的职位。"
             },
             {
               "title": "留在三线城市找第一份工作",
               "author": "一匹毛绒毯",
               "summary": "作者从毕业后留在三线城市说起，记录收入和初入职场的感受。",
-              "url": "https://www.zhihu.com/question/463556683/answer/1929979451?utm_medium=openapi_platform&utm_source=b38f6831b176"
+              "url": "https://www.zhihu.com/question/463556683/answer/1929979451?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "readingGuide": "把毕业起薪和城市选择分开问：对第一份工作来说，留下是降低安顿成本，还是已有更贴合的工作机会？其他人的收入不能直接套到自己的城市。"
             }
           ],
           "topics": [
@@ -372,13 +374,15 @@
               "title": "工作五年后回学校",
               "author": "MY麦子",
               "summary": "设计专业毕业生写下从广告公司、互联网运营到自由职业，再回学校读研的经历。",
-              "url": "https://www.zhihu.com/question/2040025675365610552/answer/2042665512811882264?utm_medium=openapi_platform&utm_source=b38f6831b176"
+              "url": "https://www.zhihu.com/question/2040025675365610552/answer/2042665512811882264?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "readingGuide": "注意顺序：这篇写的是先经历几种岗位再读研，不是毕业立刻升学。对照时可问，工作之后读研是为了更明确的方向，还是为了离开原来的路？"
             },
             {
               "title": "在事业单位工作期间备考",
               "author": "千年等一回",
               "summary": "作者回顾在三线城市工作的四年，以及留着原工作准备考试的选择。",
-              "url": "https://www.zhihu.com/question/51512096/answer/305156661?utm_medium=openapi_platform&utm_source=b38f6831b176"
+              "url": "https://www.zhihu.com/question/51512096/answer/305156661?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "readingGuide": "保留原工作备考与脱产备考不同。可以把每周能投入的时间、没有录取时的退路、想读的具体方向分开比较。"
             }
           ],
           "topics": [
@@ -1078,18 +1082,20 @@
           "name": "独生子女视角",
           "answers": [
             {
-              "title": "远嫁后才读懂独生女的孤单",
+              "title": "童年三口之家，成年后重新理解手足",
               "author": "KiKi成长说",
-              "summary": "答主远嫁广东大家庭八年才慢慢适应满桌喧闹，直到父亲离世独自操办丧事，第一次强烈渴望有手足商量。",
+              "summary": "作者小时候即使过年也只有一家三口。父亲去世后，她第一次很强烈地希望自己有兄弟姐妹。\n\n后来她看着自己的两个孩子一起成长，也有打闹和争吵，仍会羡慕他们拥有彼此。文章表达的是作者的感受变化，并不意味着独生子女都会有同样的体验。",
               "url": "https://www.zhihu.com/question/28295740/answer/1302983172?utm_medium=openapi_platform&utm_source=b38f6831b176",
-              "gender": "woman"
+              "gender": "woman",
+              "evidence": "我如此强烈的希望我有一个兄弟姐妹"
             },
             {
-              "title": "七零后独生女回望父辈的选择",
+              "title": "从父辈的多子女经历，回看家里为何只生一个",
               "author": "桃李墨子",
-              "summary": "父亲是多孩家庭吃苦最多的老大，因此顶住重男轻女压力只生她一个；虽有暑假孤单，长大后才懂父母的坚定。",
+              "summary": "作者回忆父亲谈起自己小时候，觉得兄弟姐妹太多曾让他吃过苦，因此不愿让孩子再遭同样的罪，决定不论男女只生一个。\n\n作者后来才意识到，父母在当时也承受了外界看法带来的压力。这篇更适合读个体家庭作出决定的背景，而不是拿来判断哪种家庭人数最好。",
               "url": "https://www.zhihu.com/question/1893232649948083207/answer/1895241794821813200?utm_medium=openapi_platform&utm_source=b38f6831b176",
-              "gender": "woman"
+              "gender": "woman",
+              "evidence": "不管男女只生一个"
             },
             {
               "title": "和表姐妹一起长大的独生童年",
@@ -1104,11 +1110,12 @@
           "name": "多孩家庭视角",
           "answers": [
             {
-              "title": "三兄弟分居三省，大事一句话帮衬",
+              "title": "兄弟住在三地，大家庭仍相互帮衬",
               "author": "闲邪存诚",
-              "summary": "买房赞助、就医转账、孩子入学互相托底，亲兄弟毫无隔阂，但妯娌间对大家庭边界的分歧也成为新烦恼。",
+              "summary": "作者和两位兄弟分别生活在北京、山东和浙江。尽管不住在同一处，大家庭里遇到事情，兄弟仍会互相帮忙。\n\n他也写到，兄弟各自有了小家后，配偶未必习惯他们继续这样照拂大家庭。帖子同时记录了互助的好处，以及照顾原生家庭与小家庭之间的分歧。",
               "url": "https://www.zhihu.com/question/2036770518695678114/answer/2037176040729137926?utm_medium=openapi_platform&utm_source=b38f6831b176",
-              "gender": "man"
+              "gender": "man",
+              "evidence": "全都会相互帮衬"
             },
             {
               "title": "工作后被偏心索取的委屈",
@@ -1460,10 +1467,12 @@
           "name": "互联网大厂",
           "answers": [
             {
-              "title": "管培进大厂两年，熬夜汇报后跳外企考公",
+              "title": "毕业管培进大厂，后来转向考公",
               "author": "残雪饮冰",
-              "summary": "部门默认十点下班、每天向隔级汇报承压，领完第二份年终奖后毅然离场。",
-              "url": "https://www.zhihu.com/question/1978781831131338077/answer/1987575112682206027?utm_medium=openapi_platform&utm_source=b38f6831b176"
+              "summary": "作者毕业后以管培身份进入互联网公司，两年里所在团队常在晚上十点后下班，周五相对早一些。他提到直接向隔级上级汇报，也写到收入够一个人使用。\n\n后来他考了苏南一座城市的公务员，自述已适应新的工作，不愿再回互联网公司。这里是一个人对原工作强度和后来选择的回顾，不是两类工作的普遍结论。",
+              "url": "https://www.zhihu.com/question/1978781831131338077/answer/1987575112682206027?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "readingGuide": "这里可以和 jazzy 的帖子并读：一篇从毕业做管培写起，另一篇在企业做了多年才进入体制。分别看两个人是怎样重新衡量安稳和工作节奏的。",
+              "evidence": "考了苏南某个城市的公务员"
             },
             {
               "title": "前大厂人悄悄在传统零售与外企“上岸”",
@@ -1478,11 +1487,13 @@
           "name": "外企求平衡",
           "answers": [
             {
-              "title": "从字节去上海德企：早十晚六与 15 天年假",
+              "title": "从字节的全栈岗位换到一家德国外企",
               "author": "拓跋阿秀",
-              "summary": "亲历小厂、字节与德企全栈开发，详述五点半下班买菜健身的真实作息与请假自由。",
+              "summary": "作者先在字节跳动的抖音部门做全栈开发，后来进入一家德国外企。新工作仍在上午十点半左右到工位，但他写到傍晚五点半就能收拾离开。\n\n提早下班带来的变化很具体：有时能赶上去菜市场买菜，也有时间到健身房上课。这是作者本人在两份岗位间的作息对照。",
               "url": "https://www.zhihu.com/question/319753897/answer/3390184784?utm_medium=openapi_platform&utm_source=b38f6831b176",
-              "gender": "man"
+              "gender": "man",
+              "readingGuide": "不要只记住外企标签。把入职前后的上下班时间和下班后能安排什么放在一起读，再判断自己看重的是工时、请假自由，还是岗位内容。",
+              "evidence": "晚上五点半就收拾东西走了"
             },
             {
               "title": "40+ 老外企人如何延续职业下半场",
@@ -1589,22 +1600,26 @@
           "name": "落脚新一线 / 强二线",
           "answers": [
             {
-              "title": "从上海张江回成都天府软件园的六年对照",
+              "title": "上海和成都的工作与日常对照",
               "author": "AIinside企业智能",
-              "summary": "从工作节奏、园区餐饮、房价倍数到卖掉上海郊区房回成都换别墅，给出极其具体的双城账本。",
-              "url": "https://www.zhihu.com/question/22631142/answer/133329614?utm_medium=openapi_platform&utm_source=b38f6831b176"
+              "summary": "作者以自己从事的软件互联网行业作比较：在成都的工作压力较小，工资比上海略低。闲暇多了之后，出去逛街、看电影和旅行的次数都在增加。\n\n他也回忆，在上海工作时曾和同事谈论卖房回省城的设想。回答同时关心工资、空闲时间和住房选择，并不是用一项指标给两座城市下结论。",
+              "url": "https://www.zhihu.com/question/22631142/answer/133329614?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "readingGuide": "比较迁居时，把工资变化和节奏变化分开，再看空闲时间有没有变成实实在在的生活。不同城市和岗位的案例不能直接互换。",
+              "evidence": "比上海轻松一些，压力小一些"
             },
             {
               "title": "普通人的清醒回流：不是躺平县城而是新一线",
               "author": "Allen.林",
               "summary": "分析薪资追不上房价后年轻人成批回流新一线与二线城市的务实逻辑。",
-              "url": "https://zhuanlan.zhihu.com/p/2045546409831692030?utm_medium=openapi_platform&utm_source=b38f6831b176"
+              "url": "https://zhuanlan.zhihu.com/p/2045546409831692030?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "readingGuide": "这篇主要是对回流选择的分析，不是对某个具体家庭多年生活的跟踪。对照个人帖子时，可以核对哪些理由确实适用于自己所在的行业和城市。"
             },
             {
               "title": "按行业密度选城：小城不是退路，大城非唯一解",
               "author": "偶然路过",
               "summary": "区分强集群行业（AI/金融）与地域根植行业（教培/医疗/制造），给出冷静的选城坐标系。",
-              "url": "https://zhuanlan.zhihu.com/p/2100539505883232045?utm_medium=openapi_platform&utm_source=b38f6831b176"
+              "url": "https://zhuanlan.zhihu.com/p/2100539505883232045?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "readingGuide": "把“大城还是小城”改成更具体的问题：目标行业的岗位在哪些地方集中？如果第一份工作不合适，备选岗位是否仍在同一座城？"
             }
           ]
         },
@@ -1652,19 +1667,22 @@
               "title": "19 年买房 110 万，算清机会成本后的痛感",
               "author": "香辣小鱼干",
               "summary": "亲历者把首付 80 万的机会成本、房贷利息与当地租房支出逐项摊开，算出一笔扎心的账。",
-              "url": "https://www.zhihu.com/question/664778037/answer/3603654366?utm_medium=openapi_platform&utm_source=b38f6831b176"
+              "url": "https://www.zhihu.com/question/664778037/answer/3603654366?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "readingGuide": "读成本账时，首付占用资金、每月月供和租金是不同维度。个人买房时点与价格是案例背景，不是现在的价格或建议。"
             },
             {
               "title": "期房烂尾三年，边租房边还贷后起诉银行",
               "author": "爱开黑的猫",
               "summary": "记录掏空积蓄首付三十万在郑州买期房却遭遇烂尾、被迫边租房边月供五千四的沉重教训。",
-              "url": "https://zhuanlan.zhihu.com/p/2111918502865002936?utm_medium=openapi_platform&utm_source=b38f6831b176"
+              "url": "https://zhuanlan.zhihu.com/p/2111918502865002936?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "readingGuide": "重点看交付未兑现后，两种付款怎样同时出现。这个案例提醒读者区分交房时间、租约和贷款义务；具体法律问题不能从一篇帖子外推。"
             },
             {
               "title": "老家买房空着、工作城继续租房的双重焦虑",
               "author": "豆豆的糖",
               "summary": "交房后没钱装修空置在老家，人在异地继续付房租攒钱，道出“回不去又留不下”的夹心状态。",
-              "url": "https://www.zhihu.com/question/291941064/answer/1898210036947321680?utm_medium=openapi_platform&utm_source=b38f6831b176"
+              "url": "https://www.zhihu.com/question/291941064/answer/1898210036947321680?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "readingGuide": "分开看房子所在地和工作所在地。房子空置时，工作地仍要租住，老家的住房并不会抵消工作地的现金支出。"
             }
           ]
         },
@@ -1676,13 +1694,15 @@
               "title": "加杠杆买房的北漂：舍掉房子，换来自由",
               "author": "网易看客",
               "summary": "失业叠加父亲生病后认清职场现实，放弃杠杆房产卸下重担，重新找回喘息空间。",
-              "url": "https://zhuanlan.zhihu.com/p/26518057532?utm_medium=openapi_platform&utm_source=b38f6831b176"
+              "url": "https://zhuanlan.zhihu.com/p/26518057532?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "readingGuide": "这篇报道里同时出现了工作和家庭变化。读时可比较这些条件怎样改变承受固定开支的能力，而不是把卖房本身当作对所有人都有效的解法。"
             },
             {
               "title": "如果一辈子租房：免去大额月供的轻盈与代价",
               "author": "净水楼台闲得慌",
               "summary": "对照身边背房贷不敢请假换工作的朋友，推演长期租房换取职业自由与现金流的真实得失。",
-              "url": "https://zhuanlan.zhihu.com/p/2065053881269220914?utm_medium=openapi_platform&utm_source=b38f6831b176"
+              "url": "https://zhuanlan.zhihu.com/p/2065053881269220914?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "readingGuide": "这篇多用身边比较与推演。把长期租房的现金占用、搬迁灵活性和居住不确定性分别列清，比简单问租还是买更有用。"
             }
           ]
         }
@@ -1829,20 +1849,23 @@
               "title": "被裁程序员群像：降薪苟住与转体制的真实分化",
               "author": "zhihuCoder",
               "summary": "不灌鸡汤也不贩卖焦虑，盘点 38 岁大厂前同事降薪保工作与成功转型体制的真实对照。",
-              "url": "https://www.zhihu.com/question/1906719818914168980/answer/2036519057994819370?utm_medium=openapi_platform&utm_source=b38f6831b176"
+              "url": "https://www.zhihu.com/question/1906719818914168980/answer/2036519057994819370?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "readingGuide": "这篇是同事群像，不是一位答主先降薪、再考公的连续经历。对照两种走法时，可以先分开看：守住熟悉的工作意味着什么，换跑道又要重新适应什么？"
             },
             {
               "title": "在企业干了 14 年，35 岁考上苏南公务员",
               "author": "jazzy",
               "summary": "中年以新人身份重新进体制干细碎基础活，分享从企业老兵归零学习、换取安稳的心态调整。",
-              "url": "https://www.zhihu.com/question/1991243146005324336/answer/2097459524118525038?utm_medium=openapi_platform&utm_source=b38f6831b176"
+              "url": "https://www.zhihu.com/question/1991243146005324336/answer/2097459524118525038?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "readingGuide": "这不是一篇备考教程。更值得比较的是已经在企业干了多年，再以新人身份做起时，自己最难割舍的是熟悉的工作方式、已有的职业积累，还是原来的收入预期。"
             },
             {
               "title": "35 岁上海写 Vue 失业：双城通勤戛然而止",
               "author": "假如我是一只鹰",
               "summary": "记录此前每周坐夜车往返上海与新乡、突然失业后不卖惨也不装洒脱的真实过渡期。",
               "url": "https://zhuanlan.zhihu.com/p/2106437545932474187?utm_medium=openapi_platform&utm_source=b38f6831b176",
-              "gender": "man"
+              "gender": "man",
+              "readingGuide": "这篇的切入点是失业打断了每周在上海和新乡之间往返的生活。读完可以分开两层：下一份工作本身怎么找，原来为这份工作安排的两地生活又要怎么重排。现有导读不把这段过渡写成已经找到出路。"
             }
           ]
         },
@@ -1854,19 +1877,22 @@
               "title": "35 岁筛掉的不是技术，是只剩一种活法的人",
               "author": "Jacky Yang",
               "summary": "观察身边平稳渡过 35 岁门槛的程序员，总结往硬件现场靠拢与提前留好第二条线的真实出路。",
-              "url": "https://www.zhihu.com/question/1906719818914168980/answer/2108280083450434310?utm_medium=openapi_platform&utm_source=b38f6831b176"
+              "url": "https://www.zhihu.com/question/1906719818914168980/answer/2108280083450434310?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "readingGuide": "把同事的几种做法分开看：往与硬件和现场相关的工作走，是在原有能力上换场景；提前留一条副线，则是在仍有主业时准备替选。别把观察到的个案当成一条通用年龄线。"
             },
             {
               "title": "一边找工作一边接小项目：普通人的缓冲垫",
               "author": "程序猿火锅",
               "summary": "戳破“被裁做自媒体一夜翻盘”的神话，记录多数人靠熟人系统单与兼职慢慢垫起安全网的现实。",
-              "url": "https://www.zhihu.com/question/1906719818914168980/answer/2042362790405464323?utm_medium=openapi_platform&utm_source=b38f6831b176"
+              "url": "https://www.zhihu.com/question/1906719818914168980/answer/2042362790405464323?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "readingGuide": "这篇适合拿来讨论空档期如何过渡。小项目缓解现金流和接到稳定工作是两件事，可以分别问：手边有没有现成客户，找工作的时间还够不够用？"
             },
             {
               "title": "35 岁沪漂软件测试被裁后的复盘",
               "author": "芝士青年OoO",
               "summary": "无房贷但每月房租社保五千，复盘缺乏自动化不可替代性被年轻六岁同事顶替的教训与突围思路。",
-              "url": "https://www.zhihu.com/question/1897190422754882527/answer/2038182152840468032?utm_medium=openapi_platform&utm_source=b38f6831b176"
+              "url": "https://www.zhihu.com/question/1897190422754882527/answer/2038182152840468032?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "readingGuide": "把复盘拆成两个问题：哪些支出不随失业立刻消失？已有经验里，哪些技能仍能证明下一份工作的价值？这是个人复盘，不等于年轻就是唯一的招聘优势。"
             }
           ]
         }

@@ -50,7 +50,7 @@ test('next-step view shows a specific reason and skips visited places',()=>{
 test('matching uses the ending, excludes hot topics and cannot reuse an early setback',()=>{
  const item={id:'example',title:'毕业后的选择'};
  const person={scenes:[{text:'刚毕业遇到空窗失业。'},{text:'后来开始摸索做生意。'}]};
- const candidate=(id,title,isHot)=>({id,title,isHot,format:'answers',branches:[{name:'真实答主',answers:[{id:'a'}]}]});
+ const candidate=(id,title,isHot)=>({id,title,isHot,format:'answers',branches:[{name:'真实答主',answers:[{id:'a',url:'https://www.zhihu.com/question/'+(100+id.length)+'/answer/900'}]}]});
  const list=[candidate('work-gap','失业后怎么过空窗期？'),candidate('hot-business','想创业怎么开店？',true),candidate('real-business','从小生意开始学创业？')];
  assert.deepEqual(recommendedQuestions(item,person,{},list).map(row=>row.href),['#/answers/real-business']);
  assert.deepEqual(recommendedQuestions(item,person,{},list,['real-business']),[]);

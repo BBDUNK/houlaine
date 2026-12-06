@@ -2,7 +2,7 @@ name: Demo checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, demo]
   pull_request:
 
 permissions:
@@ -25,3 +25,5 @@ jobs:
       - run: node pipeline/validate.mjs web/public/data/stories.json
       - run: npm test
       - run: npm run build
+      - name: Verify release metadata carries this build commit
+        run: node -e 'const p = require("./web/dist/demo-version.json"); if (p.commit !== process.env.GITHUB_SHA) process.exit(1)'

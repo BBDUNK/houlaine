@@ -1,4 +1,5 @@
 import { homeDescription, homeFocus, homeLead } from '../brand.js';
+import { demoVersionLabel } from '../demoVersion.js';
 import { flightSteps, recommendFlights, selectedGear, optionsForStep } from '../flight.js';
 import { branchLink, questionLink } from '../router.js';
 import { esc } from './common.js';
@@ -40,6 +41,7 @@ export function journeyEntryView(selections, questions) {
       <a class="primary journey-entry-action" href="#/ask">我有想问的具体问题</a>
       <a class="secondary journey-entry-action" href="#/setup">了解自己可能遇到的问题 <span aria-hidden="true">→</span></a>
     </div>
+    <small class="journey-demo-version" aria-label="当前版本：${esc(demoVersionLabel)}">${esc(demoVersionLabel)}</small>
   </section>`;
 }
 
@@ -108,7 +110,6 @@ export function setupView(flight) {
         <p>刘看山是一只来自北极的白色小狐狸，也是知乎的吉祥物。在知途里，它就是你的旅伴：戴上你选的帽子，背上行囊，陪你去看不同答主走过的路。</p>
         <form method="dialog"><button class="secondary" autofocus>知道了</button></form>
       </dialog>
-      <p class="sr-only" id="equipment-status" role="status"></p>
     </header>
     <section class="setup-form surface" aria-label="搭配选项">
       <ol class="setup-steps" aria-label="搭配步骤">${flightSteps.map((item, index) =>
@@ -121,16 +122,13 @@ export function setupView(flight) {
         <fieldset>
           <legend id="journey-question" tabindex="-1">${stage.prompt}</legend>
           <p class="setup-hint">${stage.detail}</p>
-          <div class="journey-options" role="group" aria-label="${stage.label}选项">${optionsForStep(stage,selections).map(option => `<label class="gear-option">
-            <input type="radio" name="experience" value="${option.id}" ${selections[stage.id] === option.id ? 'checked' : ''} required>
+          <div class="journey-options" role="group" aria-label="${stage.label}选项">${optionsForStep(stage,selections).map(option => `<button type="submit" name="experience" value="${option.id}" class="gear-option" data-chosen="${selections[stage.id] === option.id}">
             <span class="option-wearable">${stage.slot?wearable(stage.id, option):'<span class="age-step-symbol" aria-hidden="true"></span>'}</span>
             <span><strong>${option.label}</strong>${option.gear?`<small>${option.gear}</small>`:''}</span>
-          </label>`).join('')}</div>
+            <span class="gear-option-next" aria-hidden="true">${selections[stage.id] === option.id ? '✓' : '›'}</span>
+          </button>`).join('')}</div>
         </fieldset>
-        <div class="setup-actions button-row">
-          ${step ? '<button type="button" class="secondary" data-action="journey-previous">上一步</button>' : ''}
-          <button class="primary" type="submit">${step === flightSteps.length - 1 ? '查看推荐故事' : '下一步'} <span aria-hidden="true">→</span></button>
-        </div>
+        ${step ? '<div class="setup-actions button-row"><button type="button" class="secondary" data-action="journey-previous">上一步</button></div>' : ''}
       </form>
     </section>
     <div class="button-row entry-links">

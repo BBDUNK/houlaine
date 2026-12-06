@@ -71,3 +71,12 @@ test('personal recommendations keep the selected postgraduate direction and dive
  assert.ok(results.filter(({item})=>item.category==='university').length<=2);
  assert.ok(results.some(({item})=>item.category==='career'));
 });
+test('guided setup submits directly from a named option, with no separate Next control',()=>{
+ const view=readFileSync(new URL('../src/views/journeyView.js',import.meta.url),'utf8');
+ const setup=view.slice(view.indexOf('export function setupView'));
+ assert.match(setup,/type="submit" name="experience"/);
+ assert.doesNotMatch(setup,/type="radio"|查看推荐故事|>下一步/);
+ assert.match(setup,/journey-previous/);
+ const handler=readFileSync(new URL('../src/main.js',import.meta.url),'utf8');
+ assert.match(handler,/event.submitter\?\.name === 'experience'/);
+});
