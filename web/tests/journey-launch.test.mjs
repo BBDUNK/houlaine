@@ -7,11 +7,13 @@ import { rankFeatured } from '../src/plazaRank.js';
 import { hotTopicsView } from '../src/views/plazaView.js';
 import { pickRandomGalaxy } from '../src/views/randomView.js';
 import { parseHash } from '../src/router.js';
+import { journeyEntryView } from "../src/views/journeyView.js";
 import { homeLead, homeFocus } from '../src/brand.js';
 
 test('the homepage uses the new two-part headline',()=>{
  assert.equal(homeLead,'答案之外，');
  assert.equal(homeFocus,'还有整个世界。');
+ assert.match(journeyEntryView([]),/答案之外，还有<span>整个世界。<\/span>/);
 });
 test('age and childhood filter real options; old choices that become incompatible are cleared',()=>{
  assert.deepEqual(flightSteps.map(x=>x.id),['age','childhood','fork']);

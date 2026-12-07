@@ -1,4 +1,4 @@
-import { homeDescription, homeFocus, homeLead, homeTagline } from '../brand.js';
+import { homeDescription, homeFocusAccent, homeFocusIntro, homeLead, homeTagline } from '../brand.js';
 import { demoVersionLabel } from '../demoVersion.js';
 import { flightSteps, recommendFlights, selectedGear, optionsForStep } from '../flight.js';
 import { branchLink, parseHash } from '../router.js';
@@ -16,7 +16,7 @@ export function companionView(selections) {
 export function journeyEntryView(catalog, previousStop) {
   return `<section class="journey-entry surface" aria-labelledby="journey-entry-title">
     <header class="journey-entry-copy">
-      <h1 id="journey-entry-title">${esc(homeLead)}<span>${esc(homeFocus)}</span></h1>
+      <h1 id="journey-entry-title">${esc(homeLead + homeFocusIntro)}<span>${esc(homeFocusAccent)}</span></h1>
       <p>${esc(homeDescription)}</p>
     </header>
     ${knowledgeWebView(catalog,companionFigure({},'home'))}
