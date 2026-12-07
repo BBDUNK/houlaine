@@ -31,13 +31,13 @@ test('original link and back both precede onward, for the ordinary and Shenzhen 
  const s=advance(q,atChoice(q.id),'choose',route.id);
  const rendered=worldlineView(q,s,{person:route.narrators[0].id,questions:catalog});
  assert.ok(rendered.indexOf('阅读知乎原答全文')>=0);
- const onward='沿这段经历继续看看';
- assert.ok(rendered.includes('>沿这段经历继续看看</a>'));
+ const onward='由此继续探索';
+ assert.ok(rendered.includes('>由此继续探索</a>'));
  assert.ok(rendered.indexOf('阅读知乎原答全文')<rendered.indexOf(onward));
  assert.ok(rendered.indexOf('返回上一个问题')<rendered.indexOf(onward));
  const pilot=renderDot(fromHash('#/network/shenzhen/rex'));
  assert.ok(pilot.indexOf('返回上一个问题')>=0);
- assert.ok(pilot.includes('>沿这段经历继续看看</button>'));
+ assert.ok(pilot.includes('>由此继续探索</button>'));
  assert.ok(pilot.indexOf('返回上一个问题')<pilot.indexOf(onward));
 });
 
@@ -45,7 +45,7 @@ test('renting and device questions have different continuation labels',()=>{
  const {collections}=JSON.parse(fs.readFileSync(new URL('../public/data/knowledge-samples.json',import.meta.url),'utf-8'));
  const rent=collections.find(item=>item.id==='sample-rent-inspect');
  const phone=collections.find(item=>item.id==='sample-used-phone');
- assert.match(answersView(rent,'discussion','2050203627273425450'),/href="[^"]*after=1">沿这段经历继续看看<\/a>/);
+ assert.match(answersView(rent,'discussion','2050203627273425450'),/href="[^"]*after=1">由此继续探索<\/a>/);
  assert.match(answersView(phone,'discussion','2061399008833188688'),/href="[^"]*after=1">前往下一个问题<\/a>/);
 });
 

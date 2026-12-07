@@ -15,7 +15,8 @@ button:focus-visible,a:focus-visible,#dot-question:focus-visible,.dot-next:focus
 .dot-trail [aria-current]{font-weight:700;color:#263a57}
 .dot-main{width:min(100% - 32px,680px);margin:0 auto}
 .dot-question{font-size:clamp(20px,4vw,29px);line-height:1.36;margin:12px 0 16px;overflow-wrap:anywhere;display:flex;align-items:center;gap:12px;color:#182d50}
-.dot-question .route-galaxy,.dot-card-button .route-planet{width:34px}
+.dot-question .route-galaxy{width:42px}
+.dot-card-button .route-planet{width:34px}
 .dot-entry,.dot-next-option{display:flex;align-items:center;text-align:left;gap:12px;width:100%;padding:17px 14px;border:1px solid #cddbf3;border-radius:15px;background:#fff;color:#182d50}
 .dot-entry{font:inherit;box-shadow:0 8px 30px #2d538d13}
 .dot-entry > :nth-child(2),.dot-next-option > :nth-child(2){flex:1;min-width:0}

@@ -3,7 +3,7 @@ import {answerLead,answerReader,storedExcerpt,voteLabel} from '../answerReader.j
 import voteSnapshot from '../dot-votes.js';
 import { galaxyIcon, planetIcon, spaceTones } from './spaceIcons.js';
 
-export const experienceNextLabel = '沿这段经历继续看看';
+export const experienceNextLabel = '由此继续探索';
 
 export function galaxyRow({ title, href, tone, action, value, reason, pilot = false }) {
   const body = `${galaxyIcon(tone)}<span class="compact-galaxy-copy"><span>${esc(title)}</span>${reason ? `<span class="compact-why"><b>推荐理由</b> ${esc(reason)}</span>` : ''}</span><span class="compact-chevron" aria-hidden="true">›</span>`;

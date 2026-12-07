@@ -86,7 +86,7 @@ export function setupView(flight) {
   const { step, selections } = flight;
   const stage = flightSteps[step];
   return `<div class="setup-page">
-    <div class="crumb"><a class="back" href="#/">← 私人旅途</a></div>
+    <div class="crumb"><a class="back" href="#/">← 我的旅途</a></div>
     <header class="setup-preview">
       <div id="companion-preview">${companionView(selections)}</div>
       <h1>搭配刘看山</h1>

@@ -10,11 +10,13 @@ import { renderDot } from '../src/dot-view.js';
 test('the website, pilot reader and shared text use 知途, with the choice-to-question positioning',async()=>{
  assert.equal(productName,'知途');
  assert.equal(homeLead+homeFocus,'答案之外，还有整个世界。');
- assert.match(homeDescription,/知乎的真实回答.*继续追问/);
- assert.equal(homeTagline,'不断探索，在知识的宇宙中遨游');
+ assert.equal(homeDescription,'循着知乎的真实回答，发现更多未知的问题。');
+ assert.equal(homeTagline,'每一个答案，都是下一段旅途的起点。');
  assert.equal(homeFocus,'还有整个世界。');
  const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.match(html,/<title>知途/);
+ assert.match(html,/rel="icon"[^>]+zhitu-mark\.png/);
+ assert.ok(html.includes('>我的旅途</a>'));
  assert.doesNotMatch(html,/知径/);
  assert.match(renderDot(fromHash('#/network/shenzhen')),/aria-label="知途，返回首页"/);
  let share;

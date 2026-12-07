@@ -1,9 +1,11 @@
 import {angleDelta,fitQuestionTrack,fullTurn,orbitEdge,orbitPositions} from './orbitLayout.js';
 import {compactQuestionMap,mobileOrbitPositions} from './compactQuestionMap.js';
+import {mountHomeMascot} from './homeMascot.js';
 
 export function mountKnowledgeWeb(root) {
  const panel=root.querySelector('[data-question-web]');
  if(!panel)return;
+ const stopMascot=mountHomeMascot(panel);
  const viewport=panel.querySelector('.question-web-window');
  const world=viewport.querySelector('.question-web-world');
  const svg=panel.querySelector('svg');
@@ -125,6 +127,7 @@ export function mountKnowledgeWeb(root) {
  const view=new IntersectionObserver(rows=>{visible=rows[0].isIntersecting;schedule();});view.observe(viewport);
  const life=new MutationObserver(()=>{if(!panel.isConnected)stop();});life.observe(root,{childList:true});
  function stop(){
+  stopMascot();
   size.disconnect();view.disconnect();life.disconnect();
   reduce.removeEventListener('change',schedule);
   document.removeEventListener('visibilitychange',schedule);
