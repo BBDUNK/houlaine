@@ -8,11 +8,16 @@ if (!paths.length) {
   throw new Error('用法：node pipeline/dot-votes.mjs pipeline/raw/zhihu/xxx-search.json [...]');
 }
 const readCatalog = name => readFile(new URL('../web/public/data/' + name + '.json', import.meta.url), 'utf8').then(JSON.parse);
-const [stories, answers] = await Promise.all([readCatalog('worldlines'), readCatalog('answer-collections')]);
+const files = ['worldlines', 'answer-collections', 'zhihu-edition', 'knowledge-samples',
+  'relationship-exploration', 'explore-archive'];
+const catalogs = await Promise.all(files.map(readCatalog));
 const known = new Set([
   ...['shenzhen','housing','schooling','commute'].flatMap(id => getGalaxy(id).galaxy.people.map(p=>p.source)),
-  ...stories.worldlines.flatMap(q=>q.branches.flatMap(g=>g.narrators.map(p=>p.sourceUrl))),
-  ...answers.collections.flatMap(q=>q.branches.flatMap(g=>g.answers.map(p=>p.url))),
+  ...catalogs.flatMap(data => [
+    ...(data.worldlines ?? []).flatMap(q=>q.branches.flatMap(g=>g.narrators.map(p=>p.sourceUrl))),
+    ...(data.collections ?? []).flatMap(q=>q.branches.flatMap(g=>g.answers.map(p=>p.url))),
+    ...(data.groups ?? []).flatMap(q=>q.answers.map(p=>p.url)),
+  ]),
 ].map(sourceKey).filter(Boolean));
 const latest = new Map();
 for (const path of paths) {
