@@ -27,6 +27,7 @@ export default {
   "https://www.zhihu.com/question/2070909814851506948/answer/2099081719555036086": 36,
   "https://www.zhihu.com/question/2092546336705060933/answer/2099986554274035498": 3,
   "https://www.zhihu.com/question/2095620598080738493/answer/2098470332101349863": 1,
+  "https://www.zhihu.com/question/2097098383693557840/answer/2098684145484444896": 6,
   "https://www.zhihu.com/question/2099170975975789983/answer/2099980990408144892": 8,
   "https://www.zhihu.com/question/2101093995279541231/answer/2109635913055839615": 7,
   "https://www.zhihu.com/question/2108881590663242489/answer/2109940969697178016": 17,
