@@ -2,6 +2,12 @@
 
 知乎黑客松 S3 互动阅读 Demo。在做选择之前，先看看后来。沿着知乎答主的亲历，看不同选择之后的生活，再从一个人的处境发现下一个问题。可以一键进入真实回答、为刘看山装配装备获取推荐，或者在广场和演示题库选择起点。演示站不提供实时搜索。
 
+## 正式版本与协作
+
+- `main` 是默认分支，承载已验收的正式稳定源码；`demo` 承载集成测试和下一次发布候选。候选通过验证后，才快进同步至 `main`，并在相同 SHA 上做发布归档。
+- 参赛期间保持已有部署来源：[Cloudflare 体验站](https://houlaine.zxgyy-dash.workers.dev/#/) 和 [腾讯云体验站](https://demo.zhituo.cloud/#/) 的实际版本用各自的 `/demo-version.json` 核对。GitHub 默认分支不等于部署分支。
+- 开发和发版依据 [协作规范](AGENTS.md)、[版本记录](docs/DEMO-RELEASES.md) 及 [参赛发布检查](docs/HACKATHON-RELEASE-AUDIT.md)。
+
 ## 本地启动
 
 使用 Node.js 22.12+。Windows 已通过官方 CLI 配置凭证时，在项目根目录运行：
