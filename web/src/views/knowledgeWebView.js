@@ -43,8 +43,8 @@ export function knowledgeMapModel(catalog) {
  return {nodes,edges};
 }
 
-export function knowledgeWebView(catalog,portrait) {
- const {nodes,edges}=knowledgeMapModel(catalog);
+export function knowledgeWebView(catalog,portrait,model = knowledgeMapModel(catalog)) {
+ const {nodes,edges}=model;
  return `<div class="question-web" data-question-web>
    <div class="question-web-window" tabindex="0" role="region" aria-label="可旋转的知识网" >
      <div class="question-web-world">

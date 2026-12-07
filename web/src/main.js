@@ -1,5 +1,3 @@
-import {atlasUniverse} from './atlasJourney.js';
-import {showAtlas} from './atlasDialog.js';
 import './styles/atlas.css';
 import {bindAnswerReaders,loadOpenedAnswers} from './answerReader.js';
 import './styles/tokens.css';
@@ -9,10 +7,7 @@ import './styles/compact-reader.css';
 import './styles/step-controls.css';
 import './styles/journey-launch.css';
 import './styles/ask.css';
-import { contextualQuestion, localMatches, questionText } from '../../shared/question-match.mjs';
-import { recommendedQuestions } from './relatedQuestions.js';
-import { asExploreCollections,sourceFamily } from '../../shared/explore-sources.mjs';
-import { askView,isDemoSupported } from './views/askView.js';
+import { questionText } from '../../shared/question-match.mjs';
 
 
 import './styles/discovery.css';
@@ -24,24 +19,15 @@ import './styles/journeys.css';
 import './styles/courses.css';
 import { branchLink, parseHash, plazaLink, questionLink, readingLink } from './router.js';
 import { canonicalPublicHash, migratePublicTrail } from './publicRoutes.js';
-import { advance, atChoice, forReading, reading } from './store.js';
+import { advance, atChoice, reading } from './store.js';
 import { copyInvitation, shareQuestion } from './share.js';
-import { plazaActiveFilters, plazaFilterFacets, plazaResults, plazaView } from './views/plazaView.js';
-import { answersView } from './views/discoveryCards.js';
 import { journeyEntryView, journeyMapView, journeyTone, journeyView, setupView } from './views/journeyView.js';
-import { makeCatalog } from './discovery.js';
 import { addPlazaFacets, facetValues, plazaTagOptions, readPlazaFilters } from './plazaFacets.js';
 import { chooseFlightOption, flightSteps, loadFlight, saveFlight } from './flight.js';
-import { choiceView } from './views/choiceView.js';
-import { worldlineView } from './views/worldlineView.js';
-import { auditView } from './views/auditView.js';
 import { notFoundView } from './views/notFoundView.js';
-import { renderFlightMaps } from './flightLines.js';
-import { networkContext, networkJumpReason } from './network.js';
-import { networkView } from './views/networkView.js';
+import { networkContext } from './network.js';
 import { registerPath, resetTrail } from './journeyPath.js';
 import { pickRandomGalaxy, randomView } from './views/randomView.js';
-import { hotGroups } from './zhihuEditions.js';
 import { bindStepTargets } from './stepNavigation.js';
 
 const main = document.querySelector('main');
@@ -50,13 +36,16 @@ const notice = document.querySelector('#notice');
 const manual = document.querySelector('#manual');
 const copyField = manual.querySelector('textarea');
 const copyHelp = document.querySelector('#copy-help');
-let questions, catalog, audit, page, question, collection, branch, personId, answerGender, state, noticeTimer, renderedLocation;
+let questions=[], catalog=[], audit, page, question, collection, branch, personId, answerGender, state, noticeTimer, renderedLocation;
 const flight = loadFlight();
 let orbitReading = {};
 let plazaReturn = '#/plaza';
 let plazaSection = '';
 let mapLocation, mapSignature, explicitTrailChoice = false, pendingAccordion;
 let hotData={}, fixedHot=[], randomPending=false, navigationSection='journey';
+const views={};
+const pendingViews={};
+let pendingCatalog, catalogLoaded=false, routeTicket=0;
 const ask={phase:'idle',input:'',about:'',};
 
 const emptyFilters = readPlazaFilters(new URLSearchParams(), []);
@@ -141,14 +130,13 @@ function draw(moveFocus = true, fromPortrait) {
   footer.classList.toggle('site-footer--home',page==='home');
   const visited=flight.stops.slice(0,Math.max(0,flight.stops.findIndex(stop=>stop.href===flight.trailCursor))).map(stop=>stop.id);
   let title = '知识广场';
-  let networkStop;
   const forkTrail = explicitTrailChoice;
   explicitTrailChoice = false;
   const topic = page === 'question' && question
     ? { ...question, href: branch ? questionLink(question.id) + '/' + encodeURIComponent(branch) : questionLink(question.id), kind: 'galaxy' }
     : page === 'answers' ? collection : null;
   if (page === 'home') {
-    main.innerHTML = journeyEntryView(catalog,flight.stops.find(stop=>stop.href===flight.trailCursor));
+    main.innerHTML = journeyEntryView(catalog,flight.stops.find(stop=>stop.href===flight.trailCursor),__ZHITU_HOME_MAP__);
     mountKnowledgeWeb(main);
     if(wisdom)main.querySelector('[data-home-wisdom]').append(wisdom);
     title = '首页';
@@ -163,43 +151,30 @@ function draw(moveFocus = true, fromPortrait) {
   }
   if (page === 'plaza') {
     title='知识广场';
-    main.innerHTML = plazaView(catalog.filter(item=>!item.isHot), filters, flight.selections, hotData, fixedHot);
+    main.innerHTML = views.plaza.plazaView(catalog.filter(item=>!item.isHot), filters, flight.selections, hotData, fixedHot);
   }
   if (page === 'ask') {
     title='我有想问的具体问题';
-    main.innerHTML=askView(ask,{catalog});
+    main.innerHTML=views.ask.askView(ask,{catalog});
   }
   if (page === 'random') {
     title='随机旅途';
     main.innerHTML=randomView(flight.selections);
   }
   if (page === 'answers') {
-    main.innerHTML = answersView(collection, branch, personId, answerGender, { after:parseHash(location.hash).after, catalog, visited });
+    main.innerHTML = views.answers.answersView(collection, branch, personId, answerGender, { after:parseHash(location.hash).after, catalog, visited });
     title = collection.title;
   }
-  if (page === 'audit') { main.innerHTML = auditView(audit); title = '内容如何溯源'; }
+  if (page === 'audit') { main.innerHTML = views.audit.auditView(audit); title = '内容如何溯源'; }
   if (page === 'missing') { main.innerHTML = notFoundView(); title = '未收录的问题'; }
-  if (page === 'network') {
-    const context = networkContext(parseHash(location.hash));
-    const { galaxy, person, root, href } = context;
-    const base = { id: `network:${galaxy.id}`, href: root, title: galaxy.title, kind: 'galaxy', tone: galaxy.tone };
-    networkStop = registerPath(flight,person ? [base,{...base,href,title:person.author,kind:'planet'}] : [base],forkTrail);
-    const verified=context.following.map(node=>({
-      id:'network:'+node.id,title:node.title,href:'#/network/'+node.id,knownSources:node.people.map(p=>sourceFamily(p.source)),
-      reason:networkJumpReason(person,node),
-    }));
-    const choices=context.next ? recommendedQuestions(base,person,null,catalog,visited,verified) : [];
-    main.innerHTML = networkView({...context,choices});
-    title = person?.title ?? galaxy.title;
-  }
   if (page === 'question') {
     const readerRoute = parseHash(location.hash);
     main.innerHTML = state.routeId
-      ? worldlineView(question, state, { person:readerRoute.person, after:readerRoute.after && readerRoute.person, questions, catalog, visited })
-      : choiceView(question, { featured: true });
+      ? views.question.worldlineView(question, state, { person:readerRoute.person, after:readerRoute.after && readerRoute.person, questions, catalog, visited })
+      : views.question.choiceView(question, { featured: true });
     title = question.title;
   }
-  let stop = networkStop;
+  let stop;
   if (page === 'question' && question) {
     const group = state.routeId ? reading(question,state).route : null;
     const person = group?.narrators.find(item=>item.id===parseHash(location.hash).person);
@@ -225,7 +200,7 @@ function draw(moveFocus = true, fromPortrait) {
     else item.removeAttribute('aria-current');
   }
   for (const link of main.querySelectorAll('[data-return-plaza]')) link.setAttribute('href', plazaReturn);
-  renderFlightMaps(main);
+  if(page==='audit')views.audit.renderFlightMaps(main);
   bindStepTargets(main, flight.stops, stop?.href, navigationSection === 'plaza' ? plazaReturn : '#/journey');
   drawJourneyMap(stop, fromPortrait);
   if (moveFocus && page !== 'setup' && page !== 'recommendations') main.firstElementChild?.classList.add('course-arrival');
@@ -287,7 +262,7 @@ function navigate(moveFocus, saved) {
   answerGender = route.gender;
   page = route.page;
   if(page!=='random') randomPending=false;
-  if (page === 'network' && !networkContext(route)) page = 'missing';
+  if (page === 'network') page = 'missing'; // valid network routes use the separate reader shell
   if ((page === 'question' && (!question || branch && !question.routes.some(item => item.id === branch))) ||
       (page === 'answers' && (!collection || branch && !collection.branches.some(item => item.id === branch)))) page = 'missing';
   state = atChoice(question?.id ?? null);
@@ -392,7 +367,9 @@ async function onAction(event) {
   if (!button || button.disabled) return;
   const action = button.dataset.action;
   if(action==='generate-atlas'){
-    void showAtlas(flight,undefined,atlasUniverse(catalog));return;
+    const [{showAtlas},{atlasUniverse}]=await Promise.all([import('./atlasDialog.js'),import('./atlasJourney.js')]);
+    if(button.isConnected)void showAtlas(flight,undefined,atlasUniverse(catalog));
+    return;
   }
 
   if (action === 'toggle-hot-topics' && page === 'plaza') {
@@ -409,13 +386,21 @@ async function onAction(event) {
     if(randomPending)return;
     let previous;
     try { previous=sessionStorage.getItem('zhitu-last-random'); } catch {}
-    const target=pickRandomGalaxy(catalog.filter(item=>!item.isHot),previous);
-    if(!target)return;
     randomPending=true;
     const panel=main.querySelector('.random-journey');
     panel.classList.add('is-launching');
-    panel.querySelector('.random-status').textContent='刘看山正在前往一个意想不到的知识节点…';
+    const status=panel.querySelector('.random-status');
+    status.textContent='刘看山正在前往一个意想不到的知识节点…';
     button.disabled=true;
+    try { await ensureCatalog(); } catch {
+      if (button.isConnected) {
+        randomPending=false; button.disabled=false; panel.classList.remove('is-launching');
+        status.textContent='暂时没能打开题库，请再试一次。';
+      }
+      return;
+    }
+    if(!button.isConnected || location.hash!=='#/random')return;
+    const target=pickRandomGalaxy(catalog.filter(item=>!item.isHot),previous);
     window.setTimeout(()=>{
       if(page!=='random'||location.hash!=='#/random')return;
       try { sessionStorage.setItem('zhitu-last-random',target.id); } catch {}
@@ -588,9 +573,9 @@ function updateFilters(form) {
 function refreshPlaza() {
   savePlazaLocation();
   const publicCatalog = catalog.filter(item=>!item.isHot);
-  main.querySelector('#plaza-facets').innerHTML = plazaFilterFacets(publicCatalog,filters);
-  main.querySelector('#plaza-active-filters').innerHTML = plazaActiveFilters(publicCatalog,filters);
-  main.querySelector('#plaza-results').innerHTML = plazaResults(publicCatalog,filters,flight.selections);
+  main.querySelector('#plaza-facets').innerHTML = views.plaza.plazaFilterFacets(publicCatalog,filters);
+  main.querySelector('#plaza-active-filters').innerHTML = views.plaza.plazaActiveFilters(publicCatalog,filters);
+  main.querySelector('#plaza-results').innerHTML = views.plaza.plazaResults(publicCatalog,filters,flight.selections);
   loadOpenedAnswers(main,{offline:true});
 }
 
@@ -600,30 +585,7 @@ function savePlazaLocation() {
   renderedLocation = locationKey();
 }
 
-function showAskResult(){
-  if(page!=='ask')return;
-  draw(false);
-  main.querySelector(ask.phase==='local'?'.ask-context-choice a':'#ask-result')?.focus({preventScroll:true});
-}
-function runAsk(input) {
-  ask.input=questionText(input);
-  if(ask.input.length<4){
-    Object.assign(ask,{phase:'error',error:'再写具体一点，或从下方选择一个问题。'});
-    showAskResult();return;
-  }
-  const query=contextualQuestion(ask.input,ask.about);
-  const context=questionText(ask.about);
-  const scope=catalog.filter(item=>isDemoSupported(item)&&(!context||ask.input===context||questionText(item.title)!==context));
-  const matches=localMatches(query,scope);
-  Object.assign(ask,{phase:matches.length?'local':'demo_miss',items:matches,error:null});
-  showAskResult();
-}
 async function onSubmit(event) {
-  if(event.target.id==='ask-form'){
-    event.preventDefault();
-    await runAsk(event.target.elements.question.value);
-    return;
-  }
   if (event.target.id === 'journey-form') {
     event.preventDefault();
     const stage = flightSteps[flight.step];
@@ -647,37 +609,74 @@ async function onSubmit(event) {
   }
 }
 
-async function load(name) {
-  const response = await fetch(import.meta.env.BASE_URL + 'data/' + name + '.json');
-  if (!response.ok) throw new Error(name);
-  return response.json();
+const viewLoaders={
+  plaza:()=>import('./views/plazaView.js'),
+  ask:()=>import('./views/askView.js'),
+  answers:()=>import('./views/discoveryCards.js'),
+  question:()=>Promise.all([import('./views/choiceView.js'),import('./views/worldlineView.js')]).then(([choice,story])=>({...choice,...story})),
+  audit:()=>Promise.all([import('./views/auditView.js'),import('./flightLines.js'),import('./demoCatalog.js').then(module=>module.loadPublicData('audit-sample'))])
+   .then(([view,maps,sample])=>{audit=sample;return {...view,...maps};}),
+};
+const catalogPages=new Set(['plaza','ask','recommendations','answers','question','compare','orbit']);
+const retiredReading=hash=>/^#\/(?:compare|orbit|q)(?:[/?]|$)/u.test(hash);
+function ensureView(page) {
+ if(!viewLoaders[page])return Promise.resolve();
+ return pendingViews[page] ??= viewLoaders[page]().then(view=>{views[page]=view;}).catch(error=>{
+  delete pendingViews[page];throw error;
+ });
+}
+function ensureCatalog(){
+ return pendingCatalog??=import('./demoCatalog.js').then(module=>module.fetchDemoCatalog()).then(data=>{
+  hotData=data.hot;fixedHot=data.fixedHot;questions=data.questions;catalog=data.catalog.map(addPlazaFacets);
+  const migrated = migratePublicTrail(flight.stops, flight.trailCursor, catalog);
+  flight.trailCursor = migrated.trailCursor;
+  flight.stops = migrated.stops.flatMap(stop => {
+    if (!stop || typeof stop.href !== 'string' || !stop.href.startsWith('#/')) return [];
+    const route = parseHash(stop.href);
+    if (route.page === 'network') return networkContext(route) ? [stop] : [];
+    const item = catalog.find(entry => entry.id === stop.id);
+    return item && route.id === item.id ? [{ ...stop, title: typeof stop.title === 'string' ? stop.title : item.title }] : [];
+  });
+  if (!flight.stops.some(stop=>stop.href===flight.trailCursor)) flight.trailCursor=null;
+  catalogLoaded=true;
+ }).catch(error=>{pendingCatalog=undefined;throw error;});
 }
 
-async function start() {
-  try {
-    const [stories, auditSample, answerCollections, snapshot, edition, samples, archive, archiveGuides, relationships] = await Promise.all([
-      load('worldlines'), load('audit-sample'), load('answer-collections'),
-      load('hot-snapshot').catch(()=>null), load('zhihu-edition').catch(()=>null), load('knowledge-samples').catch(()=>null), load('explore-archive').catch(()=>({groups:[]})), load('archive-reading-guides').catch(()=>({})), load('relationship-exploration').catch(()=>({collections:[]})),
-    ]);
-    hotData=snapshot ?? {};
-    fixedHot=hotGroups(hotData,edition?.hotAnswers);
-    questions = stories.worldlines.map(forReading);
-    catalog = makeCatalog(questions, [...answerCollections.collections,...(edition?.collections??[]),...(samples?.collections??[]),...asExploreCollections(archive.groups,{guides:archiveGuides}),...(relationships.collections??[]),...fixedHot]).map(addPlazaFacets);
-    const migrated = migratePublicTrail(flight.stops, flight.trailCursor, catalog);
-    flight.trailCursor = migrated.trailCursor;
-    flight.stops = migrated.stops.flatMap(stop => {
-      if (!stop || typeof stop.href !== 'string' || !stop.href.startsWith('#/')) return [];
-      const route = parseHash(stop.href);
-      if (route.page === 'network') return networkContext(route) ? [stop] : [];
-      const item = catalog.find(entry => entry.id === stop.id);
-      return item && route.id === item.id ? [{ ...stop, title: typeof stop.title === 'string' ? stop.title : item.title }] : [];
-    });
-    if (!flight.stops.some(stop=>stop.href===flight.trailCursor)) flight.trailCursor=null;
-    audit = auditSample;
+async function showCurrentRoute(moveFocus=false){
+ const ticket=++routeTicket;
+ const initialHash=location.hash;
+ const route=parseHash(initialHash);
+ const catalogRequired=catalogPages.has(route.page)||retiredReading(initialHash)||
+  (route.page==='home'&&flight.stops.some(stop=>retiredReading(stop.href)));
+ const waiting=[];
+ if(catalogRequired&&!catalogLoaded)waiting.push(ensureCatalog());
+ if(!retiredReading(initialHash)&&viewLoaders[route.page]&&!views[route.page])waiting.push(ensureView(route.page));
+ try {
+   if(waiting.length){
+    main.setAttribute('aria-busy','true');
+    if(moveFocus)main.innerHTML='<p class="loading-status" role="status">正在打开知途…</p>';
+    await Promise.all(waiting);
+   }
+   if(ticket!==routeTicket||initialHash!==location.hash)return;
+   if(retiredReading(initialHash)){
+    const target=parseHash(canonicalPublicHash(initialHash,catalog)).page;
+    if(viewLoaders[target]&&!views[target])await ensureView(target);
+    if(ticket!==routeTicket||initialHash!==location.hash)return;
+   }
+   main.removeAttribute('aria-busy');
+   navigate(moveFocus,history.state?.houlaineReading);
+ }catch{
+   if(ticket!==routeTicket||initialHash!==location.hash)return;
+   main.removeAttribute('aria-busy');
+   main.innerHTML='<section class="empty surface problem-page"><h1>知途暂时加载失败</h1><p>请检查网络连接，再重新加载。</p><button class="primary">重新加载</button></section>';
+   main.querySelector('button').onclick=()=>location.reload();
+ }
+}
+
+function start() {
     try { navigationSection=sessionStorage.getItem('zhitu-primary-section') || 'journey'; } catch {}
-    navigate(false, history.state?.houlaineReading);
     const syncHistory = () => {
-      if (locationKey() !== renderedLocation) navigate(true, history.state?.houlaineReading);
+      if (locationKey() !== renderedLocation) void showCurrentRoute(true);
     };
     window.addEventListener('hashchange', syncHistory);
     window.addEventListener('popstate', syncHistory);
@@ -703,10 +702,7 @@ async function start() {
     main.addEventListener('input', event => {
       if (event.target.form?.id === 'plaza-filters' && event.target.name === 'query') updateFilters(event.target.form);
     });
-  } catch {
-    main.innerHTML = '<section class="empty surface problem-page"><h1>知途暂时加载失败</h1><p>请检查网络连接，再重新加载。</p><button class="primary">重新加载</button></section>';
-    main.querySelector('button').onclick = () => location.reload();
-  }
+    void showCurrentRoute();
 }
 
 manual.addEventListener('click', event => {
@@ -727,5 +723,4 @@ document.querySelector('#retry-copy').addEventListener('click', async () => {
   }
 });
 
-document.querySelector('#skip').onclick = event => { event.preventDefault(); main.focus(); };
 start();

@@ -25,3 +25,17 @@ test('existing GIFs retain their animation data but no longer contain the infini
   assert.equal(single.at(-1),0x3b);
  }
 });
+
+test('transparent WebP clips play once and are less than half the source GIF size',()=>{
+ for(const {name} of homeMascotClips){
+  const path=ext=>new URL('../public/kanshan/'+name+'.'+ext,import.meta.url);
+  const fast=readFileSync(path('webp')), original=readFileSync(path('gif'));
+  assert.equal(fast.subarray(0,4).toString(),'RIFF');
+  assert.equal(fast.subarray(8,12).toString(),'WEBP');
+  assert.ok(fast[20]&0x10,'alpha channel');
+  const anim=fast.indexOf(Buffer.from('ANIM'));
+  assert.ok(anim>12);
+  assert.equal(fast.readUInt16LE(anim+12),1);
+  assert.ok(fast.length<original.length*.45);
+ }
+});

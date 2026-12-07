@@ -1,13 +1,7 @@
-import {atlasUniverse} from './atlasJourney.js';
-import {hotGroups} from './zhihuEditions.js';
-import {showAtlas} from './atlasDialog.js';
 import './styles/atlas.css';
 import {bindAnswerReaders,loadOpenedAnswers} from './answerReader.js';
 import './styles/compact-reader.css';
 import { current, fromHash, getGalaxy, normalize, starting, toHash, transition } from './dot-route.js';
-import { asExploreCollections } from '../../shared/explore-sources.mjs';
-import { makeCatalog } from './discovery.js';
-import { forReading } from './store.js';
 import { recommendedQuestions } from './relatedQuestions.js';
 import { renderDot } from './dot-view.js';
 import { loadFlight, saveFlight } from './flight.js';
@@ -29,20 +23,17 @@ const snapshot = history.state?.dot;
 const resume = snapshot && toHash(snapshot) === location.hash;
 let state = resume ? normalize(snapshot) : deep ?? starting();
 let scrollTimer, positionRail, activeSection='journey';
-let demoCatalog=null, universe=null;
-const load = name => fetch(import.meta.env.BASE_URL + 'data/' + name + '.json').then(response=>{
- if(!response.ok)throw Error(name);
- return response.json();
-});
-const catalogReady=Promise.all(['worldlines','answer-collections','zhihu-edition','knowledge-samples','explore-archive','archive-reading-guides','relationship-exploration','hot-snapshot'].map(name=>load(name).catch(()=>({}))))
- .then(([world,answers,edition,samples,archive,archiveGuides,relationships,hot])=>{
-  demoCatalog=makeCatalog((world.worldlines??[]).map(forReading),[...(answers.collections??[]),...(edition.collections??[]),...(samples.collections??[]),...asExploreCollections(archive.groups,{guides:archiveGuides}),...(relationships.collections??[])]);
-  universe=atlasUniverse([...demoCatalog,...hotGroups(hot,edition.hotAnswers)]);
-  if(current(state).stop.showNext)paint();
+let demoCatalog=null, allCatalog=null, catalogReady;
+function getCatalog() {
+ return catalogReady??=import('./demoCatalog.js').then(module=>module.fetchDemoCatalog({allowIncomplete:true})).then(({catalog})=>{
+  allCatalog=catalog;
+  demoCatalog=catalog.filter(item=>!item.isHot);
+  if(fromHash(location.hash) && current(state).stop.showNext)paint();
  }).catch(()=>{
-  demoCatalog=[];
-  if(current(state).stop.showNext)paint();
+  demoCatalog=[];allCatalog=[];
+  if(fromHash(location.hash) && current(state).stop.showNext)paint();
  });
+}
 
 try { activeSection=sessionStorage.getItem('zhitu-primary-section') || 'journey'; } catch {}
 window.addEventListener('resize',()=>positionRail?.());
@@ -63,6 +54,7 @@ function paint(fork = false) {
   const stop = networkTrail(fork);
   const currentRoute=current(state);
   const {galaxy,person,following}=currentRoute.context;
+  if (currentRoute.stop.showNext && !catalogReady)void getCatalog();
   const visited=flight.stops.slice(0,Math.max(0,flight.stops.findIndex(row=>row.href===flight.trailCursor))).map(row=>row.id);
   const choices=currentRoute.stop.showNext && demoCatalog ? recommendedQuestions(
    {id:'network:'+galaxy.id,title:galaxy.title},
@@ -151,7 +143,9 @@ root.addEventListener('click', event => {
   if(action==='generate-atlas'){
     const saved={...flight,stops:[...flight.stops],selections:{...flight.selections}};
     const from=location.hash;
-    void catalogReady.then(()=>{if(location.hash===from)void showAtlas(saved,undefined,universe,()=>{resetTrail(flight);saveFlight(flight);});});
+    void Promise.all([getCatalog(),import('./atlasDialog.js'),import('./atlasJourney.js')]).then(([, {showAtlas},{atlasUniverse}])=>{
+      if(location.hash===from)void showAtlas(saved,undefined,atlasUniverse(allCatalog),()=>{resetTrail(flight);saveFlight(flight);});
+    });
     return;
   }
   const previousPerson = current(state).stop.person;

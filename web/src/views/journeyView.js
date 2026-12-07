@@ -13,13 +13,13 @@ export function companionView(selections) {
     <dl class="companion-gear">${gear.map(({ step, option }) => `<div><dt>${step.slot}</dt><dd>${option?.gear ?? '待选择'}</dd></div>`).join('')}</dl>`;
 }
 
-export function journeyEntryView(catalog, previousStop) {
+export function journeyEntryView(catalog, previousStop, homeMap) {
   return `<section class="journey-entry surface" aria-labelledby="journey-entry-title">
     <header class="journey-entry-copy">
       <h1 id="journey-entry-title">${esc(homeLead + homeFocusIntro)}<span>${esc(homeFocusAccent)}</span></h1>
       <p>${esc(homeDescription)}</p>
     </header>
-    ${knowledgeWebView(catalog,companionFigure({},'home'))}
+    ${knowledgeWebView(catalog,companionFigure({},'home'),homeMap)}
     <div class="journey-home-entry">
       <p class="journey-entry-tagline">${esc(homeTagline)}</p>
       <div class="journey-home-actions">

@@ -46,26 +46,39 @@ export function mountHomeMascot(panel, base = import.meta.env?.BASE_URL ?? './')
     const clip=deck.shift();
     previous=clip.name;
     try {
-      let blob=cache.get(clip.name);
-      if (!blob) {
-        const response=await fetch(base+'kanshan/'+clip.name+'.gif',{signal:lifetime.signal});
-        if (!response.ok) throw new Error('Mascot clip unavailable');
-        blob=new Blob([mascotSinglePlay(new Uint8Array(await response.arrayBuffer()))],{type:'image/gif'});
-        cache.set(clip.name,blob);
-      }
-      if (generation!==token || !canPlay()) return;
       const next=picture.cloneNode(false);
-      const url=URL.createObjectURL(blob);
-      try {
-        await new Promise((resolve,reject)=>{
-          next.onload=resolve;
-          next.onerror=reject;
-          next.src=url;
-        });
-      } catch(error) {
-        revoke(url);
-        throw error;
+      async function fetchClip(extension) {
+        const key=clip.name+'.'+extension;
+        let blob=cache.get(key);
+        if (!blob) {
+          const response=await fetch(base+'kanshan/'+key,{signal:lifetime.signal});
+          if (!response.ok) throw new Error('Mascot clip unavailable');
+          blob=extension==='gif'
+            ? new Blob([mascotSinglePlay(new Uint8Array(await response.arrayBuffer()))],{type:'image/gif'})
+            : await response.blob();
+          cache.set(key,blob);
+        }
+        if (generation!==token || !canPlay()) return null;
+        const url=URL.createObjectURL(blob);
+        try {
+          await new Promise((resolve,reject)=>{
+            next.onload=resolve;
+            next.onerror=reject;
+            next.src=url;
+          });
+          return url;
+        } catch(error) {
+          revoke(url);
+          throw error;
+        }
       }
+      let url;
+      try { url=await fetchClip('webp'); }
+      catch {
+        if (generation!==token || !canPlay()) return;
+        url=await fetchClip('gif');
+      }
+      if(!url)return;
       if (generation!==token || !canPlay()) {revoke(url);return;}
       next.dataset.mascotClip=clip.name;
       picture.replaceWith(next);
@@ -83,7 +96,7 @@ export function mountHomeMascot(panel, base = import.meta.env?.BASE_URL ?? './')
     running=!running;
     const generation=++token;
     clearTimeout(timer);
-    if (running) void play(generation);
+    if (running) timer=setTimeout(()=>void play(generation),350);
     else {
       picture.src=poster;
       delete picture.dataset.mascotClip;
