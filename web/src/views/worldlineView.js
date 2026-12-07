@@ -1,53 +1,60 @@
-import { esc, sourceLink, back } from './common.js';
-import { questionLink } from '../router.js';
+import {atlasActions} from './atlasView.js';
+import { esc } from './common.js';
 import { reading } from '../store.js';
+import { branchLink, questionLink, nextReadingLink, readingLink } from '../router.js';
+import { authorCards, experienceNextLabel, nextQuestionRows } from './compactReader.js';
+import { recommendedQuestions } from '../relatedQuestions.js';
+import { stepControls } from './stepControls.js';
 
-export function worldlineView(q, state, nextQuestion) {
-  const { route, narrator, scene } = reading(q, state);
-  const last = state.sceneIndex + 1 === narrator.scenes.length;
-  const hasNext = state.narratorIndex + 1 < route.narrators.length;
-  const timeline = route.stageLabels.map(stage => {
-    const index = narrator.scenes.findIndex(item => item.stage === stage);
-    return `<button class="secondary" data-action="jump" data-value="${index}" ${index < 0 ? 'disabled title="这位讲述者没有讲到此节点"' : ''}
-      ${index === state.sceneIndex ? 'aria-current="step"' : ''}>${esc(stage)}</button>`;
-  }).join('');
-  const crosses = q.routes.filter(other => other.id !== route.id).map(other => `<button class="secondary" data-action="cross" data-value="${esc(other.id)}">切到${esc(other.name)}</button>`).join('');
-  const compare = hasNext ? `${narrator.transitionHook ? `<p class="hook">${esc(narrator.transitionHook)}</p>` : ''}<button class="primary" data-action="next-story">${esc(route.switchLabel)}</button>` : '';
-  const followUp = narrator.followUp ? `<aside class="follow-up" aria-label="读后追问">
-    <p><b>评论里的另一条路</b></p>
-    <p>有读者在知乎评论里提到：<q>${esc(narrator.followUp.quote)}</q></p>
-    <p>${esc(narrator.followUp.question)}</p>
-  </aside>` : '';
-  const narrators = route.narrators.length > 1 ? `<div class="narrator-controls" aria-label="同路讲述者">
-    <span>第 ${state.narratorIndex + 1} / ${route.narrators.length} 位</span>
-    ${state.narratorIndex > 0 ? '<button class="text-button" data-action="previous-narrator">同路上一位</button>' : ''}
-    ${hasNext ? '<button class="text-button" data-action="same-route">同路下一位</button>' : ''}
-  </div>` : '';
-  return `<div class="reading-wrap"><div class="crumb">${back}<span aria-hidden="true">/</span>
-    <button class="back crumb-back" data-action="choose-again" aria-label="回到本题选路：${esc(q.title)}">${esc(q.title)}</button>
-  </div>
-    <article class="reading-paper">
-      <div class="reader-top"><span>${esc(route.actionLabel)}</span><span>${state.sceneIndex + 1} / ${narrator.scenes.length}</span></div>
-      <div class="timeline" aria-label="时间节点">${timeline}</div>
-      <p class="byline">讲述者 <b>${esc(narrator.author)}</b> ${narrator.badge ? `<span>· ${esc(narrator.badge)}</span>` : ''}</p>
-      ${narrators}
-      <h1 class="time">${esc(scene.timeLabel)}</h1>
-      <p class="story-text">${esc(scene.text)}</p>
-      <div class="evidence">
-        ${sourceLink(scene.evidenceUrl || narrator.sourceUrl, '查看出处')}
-        ${scene.evidenceQuote ? `<details><summary>本幕依据</summary>
-          <blockquote>${esc(scene.evidenceQuote)}</blockquote>
-          <p>${esc(narrator.sourceNote || narrator.sourceTitle)} 可在出处页搜索这段短句。</p>
-        </details>` : ''}
-      </div>
-      <div class="reader-controls"><button class="secondary" data-action="previous" ${state.sceneIndex === 0 ? 'disabled' : ''}>上一幕</button>
-        ${last ? '' : '<button class="primary" data-action="next">后来呢</button>'}
-        ${crosses}
-      </div>
-    </article>
-    ${last ? `<section class="afterword" aria-label="读完之后">${compare}${followUp}
-      ${q.followUp ? `<p><b>值得再问</b>　${esc(q.followUp)}</p>` : ''}
-      ${nextQuestion ? `<div class="continue"><a href="${questionLink(nextQuestion.id)}"><small>下一条世界线</small>${esc(nextQuestion.title)}</a>
-      <button class="secondary" data-action="share">发给朋友选</button></div>` : ''}</section>` : ''}
-    </div>`;
+// Hand-reviewed links from an available answer's recorded outcome to another question.
+// Where no reviewed links exist, the chooser matches the recorded ending.
+const bridges = {
+  'grad-four-paths': {
+    'canxue-pdd': [
+      { id:'bigtech-vs-civil-service', branch:'enter-civil-service', title:'考上公务员后，工作和生活变成了什么样？',
+        reason:'他离开大厂、考进体制。可以对照其他人换轨后的经历。' },
+      { id:'post-cubicle-three', branch:'foreign-corp', title:'从大厂转去外企，日子会怎样变化？',
+        reason:'他在考公前去过德资外企，这里可以对照另一个人转到德企后的日常。' },
+    ],
+    'eden-county': [
+      { id:'career-freelance-entrepreneur', branch:'small-business', title:'开始做一门小生意，怎么判断有没有真实需求？',
+        reason:'Eden 放下反复考学的执念，开始思考市场价值。下一篇可以看别人怎样在小生意里验证需求。' },
+      { id:'public-or-company', branch:'leave', title:'从稳定岗位走向企业或创业，怎样积累市场需要的能力？',
+        reason:'这一站看看其他原本在体制内的人，如何把积累带到市场上。' },
+    ],
+    'fangcunjian-20y': [
+      { id:'public-or-company', branch:'public', title:'留在基层长期做一线工作，日常是什么样？',
+        reason:'方寸间选择留在一线。这条路可以接着看其他基层工作者的日常。' },
+    ],
+    'jiuyao-sz': [{ id:'shenzhen-network', title:'在深圳工作几年后，留下还是回老家？',
+      reason:'他留在深圳做开发，租住宝安、通勤到南山。可以接着看在深圳工作多年后，其他人为什么留下或离开。' }],
+  },
+};
+export function verifiedNextQuestions(q, narrator, available) {
+  return (bridges[q.id]?.[narrator?.id] ?? []).filter(item =>
+    item.id === 'shenzhen-network' || available?.some(topic=>topic.id===item.id)
+  ).map(item=>item.id==='shenzhen-network' ? {...item,href:'#/network/shenzhen'} : item);
+}
+export function worldlineView(q, state, options = {}) {
+  const { route } = reading(q,state);
+  const after = options.after && route.narrators.find(p=>p.id===options.after);
+  const root = branchLink(q, route.id);
+  if (after) {
+    const choices = recommendedQuestions(q, after, route, options.catalog ?? options.questions, options.visited, verifiedNextQuestions(q, after, options.catalog ?? options.questions));
+    return `<section class="compact-topic compact-chooser">
+      ${options.custom ? stepControls({},'#/',{backAction:'reader-return'}) : stepControls(options.nav,readingLink(q,route,after))}
+      <header class="page-head"><h1>接下来想看什么？</h1></header>
+      ${nextQuestionRows(choices)}
+      ${atlasActions()}
+    </section>`;
+  }
+  return `<section class="compact-topic compact-reader">
+    <div class="crumb">${options.custom
+      ? '<button class="back" type="button" data-action="choose-again">返回路线</button>'
+      : `<a class="back" href="${esc(questionLink(q.id))}">返回路线</a>`}</div>
+    <header class="page-head"><h1>${esc(route.name)}</h1></header>
+    ${authorCards(route.narrators,{topicTitle:q.title,open:options.person,nextLabel:experienceNextLabel,nextHref:options.custom?null:person=>nextReadingLink(q,route,person),
+      galaxyHref:options.custom?null:root, previousGalaxyHref:options.custom?null:questionLink(q.id), planetHref:options.custom?null:person=>readingLink(q,route,person),
+      backAction:options.custom?'choose-again':null, nextAction:options.custom?'reader-next':null})}
+  </section>`;
 }

@@ -1,0 +1,65 @@
+.compact-topic{max-width:760px;margin:0 auto}
+.compact-topic .page-head{margin-bottom:1rem}
+.compact-topic .page-head h1{font-size:clamp(1.38rem,4vw,2rem);line-height:1.4;overflow-wrap:anywhere}
+.compact-topic .crumb{margin-bottom:.65rem}
+.compact-galaxies,.compact-author-list{list-style:none;margin:0;padding:0;min-width:0}
+.compact-galaxies{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem}
+.compact-galaxies .compact-galaxy{width:100%;text-align:left;gap:.7rem;min-height:3.35rem;color:var(--ink,#182b4a);font-size:1rem;font-weight:690}
+.compact-galaxy>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+.compact-galaxy>.route-galaxy{flex:none}
+.compact-chevron{font-size:1.4rem;line-height:1;opacity:.75}
+.compact-author-list{border-radius:14px;overflow:clip}
+.compact-author-list>li+li{border-top:1px solid var(--line,#dce5f1)}
+.compact-answer>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:.65rem;cursor:pointer;list-style:none;padding:1rem}
+.compact-answer>summary::-webkit-details-marker{display:none}
+.compact-answer>summary:focus-visible,.compact-galaxy:focus-visible{outline:2px solid #0873ed;outline-offset:-3px}
+.compact-answer>summary .route-planet{width:2.15rem}
+.compact-author-text{display:grid;gap:.15rem;min-width:0;overflow-wrap:anywhere}
+.compact-author-text strong{font-size:1rem;font-weight:730;color:#182b4a}
+.compact-votes,.compact-sources{font-size:.8125rem;color:#4e617c}
+.answer-card-preview{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:0;margin-top:.3rem;color:var(--ink,#273e59);font-size:.9375rem;font-weight:400;line-height:1.55;overflow-wrap:anywhere}
+.compact-answer[open]>summary .compact-excerpt{display:none}
+.compact-expand{font-size:1.1rem;line-height:1.35;color:#0968cb}
+.compact-expand::before{content:'展开';font-size:.8125rem}
+.compact-answer[open]>summary .compact-expand::before{content:'收起'}
+.compact-story{padding:0 1rem 1rem;min-width:0}
+.compact-story p{font-size:1rem;line-height:1.82;margin:.45rem 0 .85rem;overflow-wrap:anywhere}
+.compact-sources{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.compact-sources a{display:inline-flex;align-items:center;min-height:2.5rem}
+.compact-evidence{margin:.25rem 0 .5rem;color:#345273;font-size:.9rem}
+.compact-evidence summary{cursor:pointer}
+.compact-evidence blockquote{margin:.65rem 0;padding:.1rem .7rem;border-left:3px solid #d8e8fc;overflow-wrap:anywhere}
+.compact-evidence blockquote a{margin-left:.5rem}
+.compact-next,.compact-return{margin-top:.7rem}
+.compact-no-next{font-size:1rem;line-height:1.65;margin:.3rem 0 .85rem;color:#3d526d}
+.compact-answer-title{font-size:.94rem;color:#273e59}
+@media(min-width:650px){.compact-story{padding-left:3.8rem;padding-right:1.2rem}}
+
+.compact-story-actions{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;margin-top:.75rem}
+.compact-story-actions .compact-next{margin-top:0}
+
+.answer-reader{display:grid;gap:.45rem;justify-items:start;min-width:0;margin-bottom:.5rem;max-width:100%;overflow-wrap:anywhere}
+.answer-reader [hidden]{display:none!important}
+.answer-reader .answer-original-note{color:#4e617c;font-size:.86rem;margin:.15rem 0 .35rem}
+.answer-original-quote{margin:.1rem 0 .45rem;padding:.3rem .75rem;border-left:3px solid #d8e8fc;line-height:1.65;color:#304c70}
+.answer-reader .source-link{display:inline-flex;align-items:center;gap:.25rem;min-height:44px}
+
+.compact-galaxy-copy{display:grid;gap:.38rem}
+.compact-why{display:block;color:#3b5578;font-size:.83rem;font-weight:475;line-height:1.55}
+.compact-why b{color:#215b9d;font-weight:700;margin-inline-end:.18em;white-space:nowrap}
+.compact-sources{width:100%;justify-content:space-between;gap:.1rem .5rem}
+.answer-source-kind{display:inline-block;background:#edf4fe;color:#365981;padding:.24rem .46rem;border-radius:6px;font-weight:650;line-height:1.4}
+.dot-destinations .compact-galaxy{min-height:4.25rem;width:100%;text-align:start;color:#152c4e}
+
+/* One visual contract for the primary and return actions in both readers. */
+:is(.compact-story-actions,.dot-story-actions) :is(.reader-back,.reader-primary){
+ display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;
+ border:1px solid var(--zhihu-border,#c7d9f3);border-radius:9px;font-size:.94rem;
+ font-weight:650;line-height:1.4;text-decoration:none;margin:0;
+}
+:is(.compact-story-actions,.dot-story-actions) .reader-primary{
+ background:var(--zhihu,#0063ec);border-color:var(--zhihu,#0063ec);color:#fff;
+}
+:is(.compact-story-actions,.dot-story-actions) .reader-primary:hover{background:var(--zhihu-hover,#0055ca)}
+:is(.compact-story-actions,.dot-story-actions) .reader-back{background:#fff;color:var(--zhihu,#0063ec)}
+:is(.compact-story-actions,.dot-story-actions) .reader-back:hover{background:var(--zhihu-soft,#edf4ff)}

@@ -1,4 +1,6 @@
 import { createHash } from 'node:crypto';
+import { createQuestionAgent } from '../services/questionAgent.mjs';
+import { createAnswerReader } from '../services/answerReader.mjs';
 import { memoryCache } from '../services/memoryCache.mjs';
 import { splitQuestion, worldlineBuilder, exampleQuestions } from '../services/worldlineBuilder.mjs';
 
@@ -6,9 +8,19 @@ function json(res, status, body) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
   res.end(JSON.stringify(body));
 }
+function clientIp(req, config) {
+  if (config.trustProxy) {
+    const forwarded = String(req.headers['x-forwarded-for'] ?? '').split(',')[0].trim();
+    const real = String(req.headers['x-real-ip'] ?? '').trim();
+    if (forwarded) return forwarded.slice(0, 64);
+    if (real) return real.slice(0, 64);
+  }
+  return req.socket.remoteAddress ?? 'unknown';
+}
+
 function requestError(status, message) { return Object.assign(new Error(message), { status }); }
 const cacheKey = pick => createHash('sha256').update(pick.title + '\0' + pick.context).digest('hex');
-async function readQuestion(req) {
+async function readPayload(req) {
   if (!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type'] ?? '')) {
     throw requestError(415, '请求格式必须是 JSON。');
   }
@@ -21,11 +33,15 @@ async function readQuestion(req) {
     if (length > max) { req.resume(); throw requestError(413, '问题太长了。'); }
     chunks.push(chunk);
   }
-  try { return JSON.parse(Buffer.concat(chunks).toString('utf8')).question; }
+  try { return JSON.parse(Buffer.concat(chunks).toString('utf8')); }
   catch { throw requestError(400, '无法读取问题。'); }
 }
 
+const readQuestion=async req=>(await readPayload(req))?.question;
+
 export function api(client, config) {
+  const readAnswer=createAnswerReader({secret:process.env.ZHIHU_ACCESS_SECRET?.trim()});
+  const askAgent=createQuestionAgent({secret:process.env.ZHIHU_ACCESS_SECRET?.trim()});
   const cache = memoryCache(config.cacheSize);
   const rates = memoryCache(256);
   const pending = new Map();
@@ -79,13 +95,15 @@ export function api(client, config) {
     const saved = cache.get('hot');
     if (saved) return saved;
     if (!hotRequest) hotRequest = client.hot().then(items => {
-      const result = items.flatMap(item => {
+      const results = items.flatMap((item,index) => {
         try {
           const url = new URL(item.Url);
-          return url.origin === 'https://www.zhihu.com' && !url.username && !url.password && typeof item.Title === 'string'
-            ? [{ title: item.Title, sourceUrl: url.href }] : [];
+          return url.origin === 'https://www.zhihu.com' && !url.username && !url.password &&
+            /^\/question\/\d+\/?$/.test(url.pathname) && typeof item.Title === 'string' && item.Title.trim()
+            ? [{ title: item.Title.trim(), sourceUrl: url.origin+url.pathname, rank:index+1 }] : [];
         } catch { return []; }
       });
+      const result = {items:results,asOf:new Date().toISOString()};
       cache.put('hot', result, 15 * 60 * 1000);
       return result;
     }).finally(() => { hotRequest = null; });
@@ -104,12 +122,24 @@ export function api(client, config) {
     try {
       if (path === '/api/health' && req.method === 'GET') {
         json(res, 200, { ok: true, generationAvailable: Boolean(client) });
+      } else if(path==='/api/ask' && req.method==='POST'){
+        const origin=req.headers.origin;
+        if(origin && new URL(origin).host!==req.headers.host)throw requestError(403,'请从知途页面提交问题。');
+        json(res,200,await askAgent.search(await readQuestion(req)));
+      } else if ((path==='/api/answer/original'||path==='/api/answer/analyze') && req.method==='POST'){
+        const origin=req.headers.origin;
+        if(origin && new URL(origin).host!==req.headers.host)throw requestError(403,'请从知途页面提交。');
+        const analyze=path.endsWith('/analyze'), key=path+':'+clientIp(req,config), now=Date.now();
+        const rate=rates.get(key)??{count:0,reset:now+60000};
+        if(rate.count>=(analyze?5:12))throw requestError(429,'操作过快，请稍后再试。');
+        rate.count++;rates.put(key,rate,rate.reset-now);
+        json(res,200,await readAnswer(await readPayload(req),{analyze}));
       } else if (path === '/api/hot-forks' && req.method === 'GET') {
         if (!client) throw requestError(503, '当前环境未启用知乎接口。');
-        json(res, 200, { items: await hot() });
+        json(res, 200, await hot());
       } else if (path === '/api/worldline/generate' && req.method === 'POST') {
         if (!client) throw requestError(503, '当前环境未启用实时生成。你仍可阅读预设世界线。');
-        const ip = req.socket.remoteAddress ?? 'unknown';
+        const ip = clientIp(req, config);
         const now = Date.now();
         const rate = rates.get(ip) ?? { count: 0, reset: now + 60000 };
         if (rate.count >= config.perMinute) {
@@ -120,7 +150,7 @@ export function api(client, config) {
         rates.put(ip, rate, rate.reset - now);
         const question = await readQuestion(req);
         const pick = typeof question === 'string' ? splitQuestion(question) : null;
-        if (!pick) throw requestError(422, '请用「A 还是 B」写出两种选择，最多 160 字。');
+        if (!pick) throw requestError(422, '请写出两种选择（如「A 还是 B」「A 和 B 怎么选」或「要不要做某事」），最多 160 字。');
         await sendWorldline(req, res, cacheKey(pick), pick);
       } else json(res, 404, { error: '未找到接口' });
     } catch (error) {

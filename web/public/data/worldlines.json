@@ -1,11 +1,11 @@
 {
-  "version": "2.0.0",
+  "version": "2.2.0",
   "worldlines": [
     {
       "id": "study-domestic-vs-abroad",
       "tag": "主章 · 升学分叉",
       "title": "在国内读研，还是出国读研？",
-      "premise": "四位知乎过来人讲述各自的选择。沿着入学、转折和后来的节点，看看读研怎么改变了他们的日常。",
+      "premise": "六位知乎亲历者写下横跨数年的真实记录。从做决定的那一刻起，国内实验室、扩招选方向、珠三角入编，与南半球海风、德国七年硕博，各自延伸出截然不同的日常。",
       "branches": [
         {
           "id": "study-domestic",
@@ -23,29 +23,29 @@
               "id": "chem-grad",
               "author": "钟无艳",
               "badge": "国内读研 · 转向化学",
-              "sourceTitle": "知乎中文来源",
+              "sourceTitle": "知乎中文原回答",
               "sourceUrl": "https://www.zhihu.com/question/60281888/answer/195530495?utm_medium=openapi_platform&utm_source=b38f6831b176",
               "sourceNote": "根据知乎开放平台返回的中文原文摘录核对。",
-              "transitionHook": "同样在国内读研，有人却在入学时被分到了最不感兴趣的方向。",
+              "transitionHook": "同样在国内读研，有人却在扩招那年入学时被分到了最不感兴趣的方向。",
               "scenes": [
                 {
                   "stage": "做决定时",
                   "timeLabel": "换专业时",
-                  "text": "本科时，钟无艳不喜欢动物实验。读研换到以化学为主、也涉及物理的方向以后，终于遇到了想继续钻研的东西。",
+                  "text": "本科专业横跨化学和生物，钟无艳一直过不了动物实验这一关。实验课必须上，想到动物可能会疼，那种难受也会持续到下课以后。\n\n到了研究生阶段，专业意外换成了以化学为主、带一点物理的方向。之前在课上消耗精力的部分少了，她开始有了主动去看材料和研究问题的兴趣。",
                   "evidenceQuote": "研究生莫名其妙换了专业",
                   "evidenceUrl": "https://www.zhihu.com/question/60281888/answer/195530495?utm_medium=openapi_platform&utm_source=b38f6831b176"
                 },
                 {
                   "stage": "入学后",
                   "timeLabel": "硕士期间",
-                  "text": "钟无艳开始享受读书和看文献。连出门坐火车，也会带几篇论文打发时间，有空翻一翻。",
+                  "text": "硕士期间，读专业书和翻论文逐渐变成钟无艳愿意自己找时间做的事。她写到，出游时担心火车上无聊，收行李也会带上几篇论文。\n\n这种兴趣在实验室外也没消失。车上有空就翻两篇，和本科不得不去上实验课时的紧张相比，这是她用来说明自己为什么读得投入的一个日常细节。",
                   "evidenceQuote": "paper都是必带的东西",
                   "evidenceUrl": "https://www.zhihu.com/question/60281888/answer/195530495?utm_medium=openapi_platform&utm_source=b38f6831b176"
                 },
                 {
                   "stage": "遇到转折时",
                   "timeLabel": "做实验时",
-                  "text": "喜欢这个方向，也会有难熬的时候。做合成拿不到产物，同一组实验反复失败，都是钟无艳记住的读研日常。",
+                  "text": "实验进入具体操作后，喜欢的方向也有磨人的一面。钟无艳提到，做合成时产物迟迟出不来，重复已有实验也可能再次失败。\n\n回顾读研体验时，她把这些时刻和读论文时的享受都写了进去。关于怎样走出实验低谷或毕业后的去向，这篇回答没有进一步交代。",
                   "evidenceQuote": "重复实验又失败啦",
                   "evidenceUrl": "https://www.zhihu.com/question/60281888/answer/195530495?utm_medium=openapi_platform&utm_source=b38f6831b176"
                 }
@@ -55,31 +55,74 @@
               "id": "research-direction",
               "author": "风很念旧",
               "badge": "国内专硕 · 选导师与毕业论文",
-              "sourceTitle": "知乎中文来源",
+              "sourceTitle": "知乎中文专栏",
               "sourceUrl": "https://zhuanlan.zhihu.com/p/575963048?utm_medium=openapi_platform&utm_source=b38f6831b176",
               "sourceNote": "根据知乎开放平台返回的中文原文摘录核对。",
-              "transitionHook": "",
+              "transitionHook": "还有人在师范院校读完专硕后一路记录到 2025 年，从论文外审、签约南下到入编转正，写下了每一笔月薪与心情起伏。",
               "scenes": [
                 {
                   "stage": "做决定时",
-                  "timeLabel": "报读时",
-                  "text": "风很念旧选择了两年制的专业硕士。读研后的学费、住宿和补贴都在账本上，真正棘手的事却出现在开学以后。",
+                  "timeLabel": "报读专硕时",
+                  "text": "风很念旧报考的是两年制专业硕士。入学之前，她把学费、住宿费和每月的补助都仔仔细细记在了账本上，以为经济账算明白就稳妥了，却没想到真正棘手的难题都在开学之后才陆续浮现。",
                   "evidenceQuote": "研究生我选的专硕",
                   "evidenceUrl": "https://zhuanlan.zhihu.com/p/575963048?utm_medium=openapi_platform&utm_source=b38f6831b176"
                 },
                 {
                   "stage": "入学后",
-                  "timeLabel": "刚入学选方向",
-                  "text": "那一届扩招，大家并不能都选到心仪的方向。风很念旧被分到自己最不喜欢的一项，每逢组会都得硬着头皮看英文文献。",
+                  "timeLabel": "刚入学分方向",
+                  "text": "赶上那一届扩招，并不是所有人都能如愿选中心仪的课题组。风很念旧最终被分到了自己最不喜欢的方向，此后每逢组会，都只能硬着头皮啃一篇又一篇晦涩的英文文献。",
                   "evidenceQuote": "被分到了最不喜欢的方向",
                   "evidenceUrl": "https://zhuanlan.zhihu.com/p/575963048?utm_medium=openapi_platform&utm_source=b38f6831b176"
                 },
                 {
                   "stage": "遇到转折时",
                   "timeLabel": "找毕业论文题目时",
-                  "text": "同伴相继定下论文方向，风很念旧却迟迟没有头绪。后来导师把手头项目中的一个方向交给她，论文才总算有了着落。",
+                  "text": "眼看身边的同伴相继敲定了毕业论文框架，风很念旧依然迟迟摸不到头绪。直到导师把手头正在推进的一个项目拆分出子方向与主题交给她，悬了许久的毕业论文才总算有了着落。",
                   "evidenceQuote": "给了我她正在做的项目的一个方向和主题",
                   "evidenceUrl": "https://zhuanlan.zhihu.com/p/575963048?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            },
+            {
+              "id": "hsd-teacher-track",
+              "author": "我亦是愚人",
+              "badge": "哈师大专硕 · 2022–2025 南下入编四年记",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/307702890/answer/1844358498?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文原回答多年更新记录核对。",
+              "transitionHook": "",
+              "followUp": {
+                "quote": "请问学长珠三角在编吗，是去广东那边参加的招聘吗",
+                "question": "为了更稳的编制和薪资离开熟悉的家乡远赴千里之外，这笔得失你会怎么权衡？"
+              },
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "2022 年底实习结束",
+                  "text": "2022 年底，我亦是愚人结束了在哈尔滨市第一中学的实习，最后没有留在那里。他在更新里盘算了自己的竞争力，也提到当地历史教师的收入和师大毕业生在当地求职的处境。\n\n此时专硕学制已经改成三年。他的论文写了约两万字，还剩约一万字。延长的学制给了他继续写论文的时间，而实习告一段落后，毕业去哪里成了下一件要决定的事。",
+                  "evidenceQuote": "我的实习结束啦，没有留在哈一中",
+                  "evidenceUrl": "https://www.zhihu.com/question/307702890/answer/1844358498?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "入学后",
+                  "timeLabel": "2023 年春论文外审与签约",
+                  "text": "2023 年 3 月，论文刚送出外审，他签了珠三角九市之一的一所高中。对当时的他来说，这份工作的条件可以接受，代价是离家很远。\n\n一个月后他还在等外审结果，招聘季却已经让他感觉到了变化。和上一届放在一起看，他觉得同专业找工作的处境明显变难，于是把这一年视作就业行情掉头的时间点。",
+                  "evidenceQuote": "我们可能是个转折点，就业从好到坏的转折点",
+                  "evidenceUrl": "https://www.zhihu.com/question/307702890/answer/1844358498?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "遇到转折时",
+                  "timeLabel": "2024 年入编转正",
+                  "text": "2024 年 2 月，工作满半年后，他在回答里记下自己已经入编，当时还想等转正后再看一年具体能拿多少。到 11 月，他又回来更新了转正消息。\n\n他把这份工作的年收入估在十万元左右，并觉得对于自己的文科背景，这样的结果值得读研。回望在师大度过的六年，他也专门感谢了家人、母校和导师。",
+                  "evidenceQuote": "读研我个人感觉还是值得的，对于文科的毕业生来说",
+                  "evidenceUrl": "https://www.zhihu.com/question/307702890/answer/1844358498?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来",
+                  "timeLabel": "2025 年秋再记账",
+                  "text": "南下任教并转正后，他在第二年的更新里把月到手、绩效年终和公积金折算在一起，给出了月均一万一千元出头的账本。\n\n这份收入对应的是当初签约时就知道的距离。数年后再写这笔账，离家仍然是他会单独提起的代价。他把南下需要慎重考虑的提醒留在了回答里。",
+                  "evidenceQuote": "来南方还是要慎重",
+                  "evidenceUrl": "https://www.zhihu.com/question/307702890/answer/1844358498?utm_medium=openapi_platform&utm_source=b38f6831b176"
                 }
               ]
             }
@@ -101,33 +144,33 @@
               "id": "malaya-media",
               "author": "阿may",
               "badge": "马来西亚 · 传媒硕士",
-              "sourceTitle": "知乎中文来源",
+              "sourceTitle": "知乎中文专栏",
               "sourceUrl": "https://zhuanlan.zhihu.com/p/1961435092737036919?utm_medium=openapi_platform&utm_source=b38f6831b176",
               "sourceNote": "根据知乎开放平台返回的中文原文摘录核对。",
-              "transitionHook": "另一位留学生在出发前就碰上了拒信，后来在德国读了七年。",
+              "transitionHook": "另一位留学生在出发前就碰上了波恩大学的拒信，写邮件申诉翻盘后，在德国一口气读了七年硕博。",
               "followUp": {
                 "quote": "是2年制吗",
-                "question": "如果有两年，课程和实习会各占多少时间？"
+                "question": "如果海外硕士只有一到两年，课程、论文和实习应该怎么分配才不会仓促？"
               },
               "scenes": [
                 {
                   "stage": "做决定时",
                   "timeLabel": "考研失利后",
-                  "text": "国内考研没成，家里预算也有限。阿may 不想再等一年，和父母商量了约三个月，最后去了马来西亚读研。",
+                  "text": "国内考研失利后，阿may 面前还有再等一年的选择。她来自四川小县城，此前没有长期离开父母，家里一开始担心去东南亚读书的安全，留学预算也有限。\n\n她和父母反复沟通了大约三个月。等父母松口时，费用仍然决定着能去哪里。最后她选了马来西亚，在马来亚大学读传媒硕士。",
                   "evidenceQuote": "因为考研失败、预算有限、不想再等一年",
                   "evidenceUrl": "https://zhuanlan.zhihu.com/p/1961435092737036919?utm_medium=openapi_platform&utm_source=b38f6831b176"
                 },
                 {
                   "stage": "入学后",
                   "timeLabel": "读传媒的两年",
-                  "text": "在马来亚大学读传媒时，阿may 经常在文献和工作室之间奔波。学业压力不小，她也记得那两年生活里让自己快乐的部分。",
+                  "text": "读传媒硕士的两年里，阿may 要在文献、工作室和实习相关的要求之间安排时间。她记得异国校园里让自己开心的生活，也记得日程排不过来时的压力。\n\n这些具体的任务和网上看到的轻松留学印象有距离。回顾自己的两年，她单独提醒想报读同类项目的人，先把阅读和实践的学习量算进去。",
                   "evidenceQuote": "除了读文献就是跑工作室",
                   "evidenceUrl": "https://zhuanlan.zhihu.com/p/1961435092737036919?utm_medium=openapi_platform&utm_source=b38f6831b176"
                 },
                 {
                   "stage": "后来",
-                  "timeLabel": "回国后",
-                  "text": "回国面试时，阿may 觉得有些面试官并不看重自己的留学学历。找了一个多月的工作之后，她进了一家外企。",
+                  "timeLabel": "回国求职后",
+                  "text": "回国投递简历和面试时，阿may 明显感受到不少面试官并没有对海外学历给出额外滤镜。顶着这份落差持续找了一个多月工作之后，她最终拿到了心仪的录用通知，进了一家外企。",
                   "evidenceQuote": "最后进了一家外企",
                   "evidenceUrl": "https://zhuanlan.zhihu.com/p/1961435092737036919?utm_medium=openapi_platform&utm_source=b38f6831b176"
                 }
@@ -136,32 +179,633 @@
             {
               "id": "germany-postgrad",
               "author": "德语森林研习社",
-              "badge": "德国 · 硕博七年",
-              "sourceTitle": "知乎中文来源",
+              "badge": "德国 · 波恩硕博七年",
+              "sourceTitle": "知乎中文专栏",
               "sourceUrl": "https://zhuanlan.zhihu.com/p/1926511888340095493?utm_medium=openapi_platform&utm_source=b38f6831b176",
               "sourceNote": "根据知乎开放平台返回的中文原文摘录核对。",
-              "transitionHook": "",
+              "transitionHook": "在海外度过七年之后，真正落地回国走出航站楼廊桥的那一刻，又会迎来怎样的文化对冲？",
               "scenes": [
                 {
                   "stage": "做决定时",
-                  "timeLabel": "决定重新申请时",
-                  "text": "2014 年，作者在国内读研。没到第一个学期结束，他就决定试试重新申请，白天做导师交代的事，夜里准备考试和材料。",
+                  "timeLabel": "2014 年决定重新申请",
+                  "text": "2014 年秋，作者已经在国内一所老牌 985 就读，但第一学期还没结束，就找本科老师了解赴德读书。知道目标路径主要需要自备生活费后，他决定试着重新申请。\n\n正式收到录取前，他继续做手上的科研任务，把语言和申请准备放到夜里。2015 年寒假备考雅思，3 月拿到 7 分，同时等待另一份申请所需的 APS 审核。",
                   "evidenceQuote": "夜里准备考试和申请材料",
                   "evidenceUrl": "https://zhuanlan.zhihu.com/p/1926511888340095493?utm_medium=openapi_platform&utm_source=b38f6831b176"
                 },
                 {
                   "stage": "遇到转折时",
-                  "timeLabel": "申请遇到拒信时",
-                  "text": "材料里缺了一份审核证书，波恩大学先发来了拒信。作者向招生办公室申诉，说明可以报到时补交，随后收到了录取通知。",
+                  "timeLabel": "收到拒信后的申诉",
+                  "text": "2015 年 5 月 26 日，波恩大学发来拒信，理由是材料缺少 APS 证书。当时审核流程已排了很久，他此前是按照项目允许报到时补交的说明先寄出材料的。\n\n他听从前辈建议，给招生办公室发信，说明该项目的补件规则，也讲了自己的准备。6 月 1 日，他收到了录取通知，可以按原计划在当年秋天去波恩。",
                   "evidenceQuote": "我就写邮件给招生办公室",
                   "evidenceUrl": "https://zhuanlan.zhihu.com/p/1926511888340095493?utm_medium=openapi_platform&utm_source=b38f6831b176"
                 },
                 {
                   "stage": "后来",
-                  "timeLabel": "七年后",
-                  "text": "2015 年秋来到德国读研，两年半后完成硕士阶段，又继续读了四年半博士。回望这七年，作者觉得没有留下遗憾。",
+                  "timeLabel": "七年回望",
+                  "text": "作者在德国先用两年半读完硕士，再花四年半攻读博士，2022 年秋完成博士论文。从准备材料到走完全程，中间跨过了两段不同的学业。\n\n回望时，除了两个学位，他也记下了有机农场实习、考驾照和从零基础学到接近歌德 C1 满分的经历。这些具体收获构成了他对那七年的评价。",
                   "evidenceQuote": "这七年，是无憾的",
                   "evidenceUrl": "https://zhuanlan.zhihu.com/p/1926511888340095493?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            },
+            {
+              "id": "sydney-seven-years",
+              "author": "ryyTech",
+              "badge": "澳洲悉尼 · 留学七年归国阵痛",
+              "sourceTitle": "知乎中文专栏",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/1991938250101770223?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文专栏原文摘录核对。",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "2017 年初到悉尼",
+                  "text": "2017 年初到悉尼，ryyTech 拖着行李在机场迷了路。后来参加跨国学生共同组织的活动时，他发现大家可以围绕同一件事协作，各自的背景很少成为被议论的理由。\n\n同学聚餐会聊学术、兴趣和旅行，跟教授交流也更接近平等讨论。对刚到异乡的他而言，这些具体的相处经历让原先对陌生环境的防备慢慢松下来。",
+                  "evidenceQuote": "从2017年在悉尼机场迷路",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/1991938250101770223?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "入学后",
+                  "timeLabel": "悉尼的慢节奏日常",
+                  "text": "在悉尼生活时，他留意到，普通工作日也能在公园遇到野餐、跑步和带小孩的人，下午的咖啡馆同样热闹。工作以外的时间有自己的位置。\n\n他后来和国内朋友讲起这段生活，朋友最惊讶的是过多加班也可能被谈话。在那里积累的社交边界和时间习惯，成为他归国后衡量新生活的一把尺子。",
+                  "evidenceQuote": "在澳洲，加班加多了会被约谈",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/1991938250101770223?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "遇到转折时",
+                  "timeLabel": "2022 年底走出航站楼",
+                  "text": "2022 年底离开悉尼前，他在公寓打包了最后一件卫衣。廊桥接上机舱时，他下意识攥紧行李，耳边是熟悉却久违的各地中文口音。\n\n潮冷的空气和航站楼里的消毒水味，和记忆中的悉尼夏天形成了直接的反差。手机里两万多张照片还留着在南半球的日常，而他已经准备在国内重新开始。",
+                  "evidenceQuote": "南半球的7年时光被压缩成手机里的两万多张照片",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/1991938250101770223?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来",
+                  "timeLabel": "归国三年的水土不服",
+                  "text": "回国进入职场后，ryyTech 仍需要重新适应饭局和工作的沟通方式。薪资和婚恋成了聚餐话题，原先习惯直说的工作问题，有时得先顾及人情和场合。\n\n家人、朋友几年来一直问留学投入值不值。他回顾得更多的是这段适应过程：自己已经在异国形成的一套相处习惯，回到熟悉的地方却需要再学一遍。",
+                  "evidenceQuote": "这种对边界感的不同理解，让我在回国初入职场时觉得格格不入",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/1991938250101770223?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bigtech-vs-civil-service",
+      "tag": "主章 · 职场分叉",
+      "title": "去互联网大厂拼搏，还是考公进体制？",
+      "premise": "一边是高薪、股票、绩效闸刀与随时可能到来的优化；一边是稳定、可规划的生活节奏与缓慢爬坡的收入曲线。四位真正走过这两条路的亲历者，摊开了各自的账本。",
+      "branches": [
+        {
+          "id": "join-bigtech",
+          "name": "去大厂拼搏",
+          "actionLabel": "去互联网大厂拼搏",
+          "switchLabel": "看另一位在大厂熬过八年的人",
+          "stageLabels": [
+            "做决定时",
+            "打拼期",
+            "分水岭",
+            "后来"
+          ],
+          "narrators": [
+            {
+              "id": "haiqianshanqian",
+              "author": "海千山千",
+              "badge": "冷门硕士进北京大厂 · 八年攒下 450 万",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/557847175/answer/1926425779564150993?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文原回答核对。",
+              "transitionHook": "另一位在大厂干了八年的同行，也试过裸考广东省考，最后却在 2026 年意外拿到了 N+1 大礼包。",
+              "followUp": {
+                "quote": "时代不同了",
+                "question": "如果把大厂的高薪与裁员风险放进今天的行业周期里，你还会优先押注前期高积累吗？"
+              },
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "2016 年暑假拒掉老家编外",
+                  "text": "海千山千在 2016 年暑假读研二，冷门专业的就业机会让他有些发愁。这时他接到北京一家大厂的研发实习，岗位和所学方向仍然有一部分重叠。\n\n另一条路是回老家，先争取做年薪七万左右的编外聘员，同时准备考公。这是体制内父母替他考虑的退路。他拒绝后去实习，随后拿到转正机会。",
+                  "evidenceQuote": "当时父母让我留在老家，毕业后找不到工作也可以争取先干几年编外聘员，边干边考公，年薪七万，我拒绝了",
+                  "evidenceUrl": "https://www.zhihu.com/question/557847175/answer/1926425779564150993?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "打拼期",
+                  "timeLabel": "亲历业务由无到有、由盛到衰",
+                  "text": "实习转正后，海千山千在同一家大厂做了近八年研发。他所在的是边缘业务，跟着项目经历从无到有、走到高峰，又看着业务规模回落。\n\n这段时间他的工作由一线研发逐渐扩展到协调两三个人。后来算离职账时，他把这八年视作一个完整的业务周期，而自己实际坐过几个不同的工位角色。",
+                  "evidenceQuote": "跟着所在业务由无到有，由盛到衰，到虚线带两三人",
+                  "evidenceUrl": "https://www.zhihu.com/question/557847175/answer/1926425779564150993?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来",
+                  "timeLabel": "2025 年晚春毕业领大礼包",
+                  "text": "2025 年晚春，海千山千拿到裁员补偿后离开大厂。他把八年积蓄、到账股票、补偿和公积金合在一起算出约四百五十万元。\n\n这是包括离职那一笔在内的累计数字。回头想起当初父母提的七万年薪编外岗位，他判断自己若当时回去，能攒下的金额很难到这个数。",
+                  "evidenceQuote": "八年攒下存款（含大礼包含到账股票）及公积金四百五十万",
+                  "evidenceUrl": "https://www.zhihu.com/question/557847175/answer/1926425779564150993?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            },
+            {
+              "id": "lara-bigtech",
+              "author": "lara",
+              "badge": "大厂八年 · 试考省考后拿到 N+1",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/2008671520495522709/answer/2023579620872562235?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文原回答核对。",
+              "transitionHook": "",
+              "followUp": {
+                "quote": "能攒个四五百万退休，也等于二三十万的公务员二三十年的工资了。关键人家还不一定能拿那么多年",
+                "question": "在高强度工作下几乎挤不出备考时间，你是先攒够本金，还是趁早换赛道？"
+              },
+              "scenes": [
+                {
+                  "stage": "打拼期",
+                  "timeLabel": "大厂干满八年",
+                  "text": "lara 在互联网大厂一干就是八年，攒下了大约 260 万积蓄。按原计划算，如果能撑到三十五岁不被优化，资产大概能摸到四五百万，这比年薪十来万的普通体制岗位要充裕得多。",
+                  "evidenceQuote": "我在大厂干了八年，大概攒了260万左右",
+                  "evidenceUrl": "https://www.zhihu.com/question/2008671520495522709/answer/2023579620872562235?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "分水岭",
+                  "timeLabel": "试探裸考广东省考",
+                  "text": "他也动过「先大厂攒钱再考编」的念头，甚至亲自裸考过一次广东省考，考了大约 130 分。考完他算明白了现实账：以大厂的强度根本挤不出备考时间，大多数大厂人能考上的岗位反而不如继续熬下去。",
+                  "evidenceQuote": "我试过裸考广东省考，大概130左右",
+                  "evidenceUrl": "https://www.zhihu.com/question/2008671520495522709/answer/2023579620872562235?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来",
+                  "timeLabel": "2026 年底更新：意外 N+1",
+                  "text": "2026 年 11 月，lara 回到原回答补了一段更新：自己意外拿到了公司的 N+1 赔偿，手头积蓄越过三百多万大关。如果不婚不育，靠留存的股票和资产，基本已经可以进入低欲望退休状态。",
+                  "evidenceQuote": "意外拿了个N+1，到三百多个了",
+                  "evidenceUrl": "https://www.zhihu.com/question/2008671520495522709/answer/2023579620872562235?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "enter-civil-service",
+          "name": "考公进体制",
+          "actionLabel": "考公上岸进体制",
+          "switchLabel": "看另一位转入体制的程序员",
+          "stageLabels": [
+            "做决定时",
+            "打拼期",
+            "分水岭",
+            "后来"
+          ],
+          "narrators": [
+            {
+              "id": "quwulanggu",
+              "author": "曲误郎顾",
+              "badge": "武汉菊厂写代码 → 32 岁结清房贷后上岸",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/2008671520495522709/answer/2009009425650824723?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文原回答核对。",
+              "transitionHook": "另一位程序员考入体制后，原本以为可以彻底躺平，却发现真正的考验是摸清完全不同的运行规则。",
+              "followUp": {
+                "quote": "想起我们组的pm每天干到一两点都上岸跑了，问他每天加这么多班咋有时间复习，他说有志者事竟成。",
+                "question": "从月到手 25k+ 降到 4.5k，需要提前准备好哪些条件，才能真正换来不内耗的幸福感？"
+              },
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "进大厂第一天就写好退路",
+                  "text": "曲误郎顾在武汉大厂写代码，税后全年收入超过四十万元。入职时他已想过下一步：利用收入先把房贷结掉，留出积蓄，再找合适的体制内岗位。\n\n这让考公并不等于立刻辞职。他把考试安排进还在大厂工作的几年，离开的时间由报考结果、单位条件和家里的账一起决定。",
+                  "evidenceQuote": "我从进大厂的第一天开始，就已经计划钱赚的差不多之后考公养老了",
+                  "evidenceUrl": "https://www.zhihu.com/question/2008671520495522709/answer/2009009425650824723?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "打拼期",
+                  "timeLabel": "2020–2025 年连考练底气",
+                  "text": "2020 年到 2025 年，曲误郎顾多次参加考试。有四次走到政审前他选择放弃，有时进面后被刷，也有几次自己没去。其间他还辅导了妻子和表妹备考。\n\n他把这些考试用来维持可以随时离开的能力。贷款还压在身上，或岗位本身不合意时，拿到一次考试结果也可以继续留在原来的工作。",
+                  "evidenceQuote": "20-25年之间，我上岸后放弃政审4次",
+                  "evidenceUrl": "https://www.zhihu.com/question/2008671520495522709/answer/2009009425650824723?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "分水岭",
+                  "timeLabel": "2024 年 8 月结清贷款",
+                  "text": "2024 年 8 月，曲误郎顾结清了名下贷款。隔年他再一次考上，这回目标单位离家只有四五公里，手里也已经留出几十万元。\n\n这些条件到齐后，他才办理了入职。先前有机会也放弃过，因此这一步更像按自己的计划启动转换，而不是考上哪份工作就马上离开的决定。",
+                  "evidenceQuote": "24年8月结清所有贷款之后，25年上岸才没有放弃，顺利报道",
+                  "evidenceUrl": "https://www.zhihu.com/question/2008671520495522709/answer/2009009425650824723?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来",
+                  "timeLabel": "2026 年的真实账本",
+                  "text": "考公上岸后，曲误郎顾月到手从两万五千元以上降到约四千五百元，全年税后含公积金约十五万元。与收入一起变动的是通勤和下班时间。\n\n他给自己的这段生活打分很高，同时列出能承受这次降薪的前提：房贷已经还清，家里有积蓄，他也愿意按现有节奏工作，没有把提拔列为当前目标。",
+                  "evidenceQuote": "单位离家4-5公里，不用再为中年危机发愁，每天就打卡上班然后下班",
+                  "evidenceUrl": "https://www.zhihu.com/question/2008671520495522709/answer/2009009425650824723?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            },
+            {
+              "id": "xiaoyan-civil",
+              "author": "小颜不想言",
+              "badge": "程序员进体制 · 从水土不服到看懂社会逻辑",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/2008671520495522709/answer/2009977156143428923?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文原回答核对。",
+              "transitionHook": "",
+              "followUp": {
+                "quote": "毕业后先在互联网工作，然后三十岁上岸，还有进步的可能吗",
+                "question": "当你的专业技术优势在体制内不再是核心标尺，你能接受这套全新的评价体系吗？"
+              },
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "收入落差中的选择",
+                  "text": "刚考上编制时，小颜不想言也算过总收入账：哪怕把体制内干到退休的收入全算上，依然不如大厂干到四十五岁多。但最终还是被稳定和长辈的建议说服，想着进体制躺平也挺好。",
+                  "evidenceQuote": "考上后由于收入问题犹豫过，但最终被体制内的稳定战胜",
+                  "evidenceUrl": "https://www.zhihu.com/question/2008671520495522709/answer/2009977156143428923?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "打拼期",
+                  "timeLabel": "受困于「太过专业」",
+                  "text": "真正待久了才发现根本躺不下来。作为程序员，她在工具和专业上领先同事许多，却很快撞上了墙：表现得比领导懂得多、按自己理解执行任务，反而频频碰壁挨骂，一度几乎击垮三观。",
+                  "evidenceQuote": "发现自己也有点受太过专业所累",
+                  "evidenceUrl": "https://www.zhihu.com/question/2008671520495522709/answer/2009977156143428923?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "分水岭",
+                  "timeLabel": "改读社科与历史",
+                  "text": "路已经选了，还得继续走。近两三年里，她开始补读社科和历史书籍，试图真正弄懂体制背后的运行规律。慢慢地，她不再用写代码的线性逻辑要求现实世界，也少了许多无谓的愤怒。",
+                  "evidenceQuote": "于是最近两三年我读了些社科和历史类的书，希望补充体制运行规则的知识",
+                  "evidenceUrl": "https://www.zhihu.com/question/2008671520495522709/answer/2009977156143428923?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来",
+                  "timeLabel": "放弃天价学区房的焦虑",
+                  "text": "她发现体制最大的馈赠，是工作逻辑与社会运行逻辑合二为一。帮家人去政务大厅办事懂了边界，连原本打算背高额贷款换学区房的计划也放下了——家门口的学校就足够安心。",
+                  "evidenceQuote": "按照没考上之前我们家的规划，准备背上高额贷款换个学区房，后来觉得家门口的学校就可以了",
+                  "evidenceUrl": "https://www.zhihu.com/question/2008671520495522709/answer/2009977156143428923?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work-vs-postgrad-retry",
+      "tag": "主章 · 毕业抉择",
+      "title": "本科毕业直接工作，还是脱产二战考研？",
+      "premise": "走出大学校门的那个夏天，有人第一时间跳进社会换取工龄与试错空间，有人不甘心停在原地、把自己关进自习室孤注一掷再考一年。几年后，他们各自走到了哪里？",
+      "branches": [
+        {
+          "id": "direct-work",
+          "name": "本科直接工作",
+          "actionLabel": "本科毕业直接工作",
+          "switchLabel": "看另一位直接工作的过来人",
+          "stageLabels": [
+            "做决定时",
+            "起步期",
+            "分水岭",
+            "后来"
+          ],
+          "narrators": [
+            {
+              "id": "tumu-lingchen",
+              "author": "土木凌晨",
+              "badge": "2013 届土木本科 · 从业十余年",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/1924970968952058302/answer/2045454153300833958?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文原回答核对。",
+              "transitionHook": "另一位 985 本科生在 2015 年直接签进华为销售，看着当年一起出发的同龄人五年后各奔东西。",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "2013 年毕业盘算赛道",
+                  "text": "2013 年土木本科毕业，土木凌晨看到周围不少同学读研或读博，也有人直接去施工、地产和城投等岗位。他自己做课程设计时就不喜欢调研文献。\n\n那年的校招能给正式岗位，也有落户条件。结合家里继续供读的成本和他更愿意做项目实务的倾向，他决定先到土木行业工作。",
+                  "evidenceQuote": "我是13年土木本科毕业，当时没有选择读研直接工作，如今从事相关专业工作十几年",
+                  "evidenceUrl": "https://www.zhihu.com/question/1924970968952058302/answer/2045454153300833958?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "起步期",
+                  "timeLabel": "刚入职时的短暂内耗",
+                  "text": "刚工作时，如果抬头看深造同学所处的高校和研究院，土木凌晨也容易觉得自己的选择窄。项目做得久了，他给现场经验的权重逐渐增加。\n\n施工管理、项目总控和基建审批需要处理具体项目。从自己实际做过的工作回看，他意识到这类岗位的积累，可以用手里完成过的项目来衡量。",
+                  "evidenceQuote": "换做刚入职，我大概率也会陷入这种内耗，但这十多年走来，我彻底想通",
+                  "evidenceUrl": "https://www.zhihu.com/question/1924970968952058302/answer/2045454153300833958?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来",
+                  "timeLabel": "34 岁回望十年履历",
+                  "text": "土木凌晨二十四岁入职，三十四岁时已经积累了约十年的项目经验。他对照的同龄人里，有人约三十岁才从博士阶段毕业，随后还要面对科研考核。\n\n他回望的是自己已经走过的两种成本差别：一边把更多时间用在早期学习，另一边更早拿到项目履历。对自己的土木实践路线，他在回答里给出的评价是不后悔。",
+                  "evidenceQuote": "我 24 岁本科入职，十年过去 34 岁，已经攒下十年完整项目履历",
+                  "evidenceUrl": "https://www.zhihu.com/question/1924970968952058302/answer/2045454153300833958?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            },
+            {
+              "id": "link-cqu",
+              "author": "Link",
+              "badge": "重庆大学本科 · 2015 届入职华为销售",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/286520135/answer/1208788458?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文原回答核对。",
+              "transitionHook": "",
+              "followUp": {
+                "quote": "20届重大车辆…考研失败失去了应届生身份选择很有限，四月了还没找到工作每天都好焦虑",
+                "question": "当你本科就能拿到目标企业的入场券，多换三年社会试错空间还是多拿一张文凭，哪个更值？"
+              },
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "2015 年本科签进华为",
+                  "text": "2015 年从重庆大学本科毕业时，全校一百多人进入华为，Link 是十六名销售新人之一。入职后他发现，同批硕士基本工资只比本科高一千元，进门之后的笔试、面试和考核几乎全在同一起跑线上。",
+                  "evidenceQuote": "15年，研究生只比本科生多1000块基本工资，进了公司，都是同一起跑线",
+                  "evidenceUrl": "https://www.zhihu.com/question/286520135/answer/1208788458?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "分水岭",
+                  "timeLabel": "多出三年的试错筹码",
+                  "text": "在他看来，早工作三年最大的底牌在于年龄和转身余地：本科生在社会上摸爬滚打三年后，依然有底气彻底换赛道；而读研三年再出来，面对接近三十岁的节点，敢不敢轻易跨行已经完全不同。",
+                  "evidenceQuote": "你3年后还能换行业，研究生3年后，你看看他的岁数，还敢不敢随便换行业",
+                  "evidenceUrl": "https://www.zhihu.com/question/286520135/answer/1208788458?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来",
+                  "timeLabel": "五年后同批人各奔东西",
+                  "text": "当年一起入职的同事如今大半各奔东西：留在北上广深的五年后年入五十至八十万，也有人去外企、去字节、回老家考公，而 Link 自己则选择回到家乡另谋他路。每条岔路，都有人觉得好，也有人犯愁。",
+                  "evidenceQuote": "当年我们一起去华为的那些人，现在也是走了大半，各奔东西",
+                  "evidenceUrl": "https://www.zhihu.com/question/286520135/answer/1208788458?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "postgrad-retry",
+          "name": "脱产二战考研",
+          "actionLabel": "脱产二战考研",
+          "switchLabel": "看另一位脱产二战的亲历者",
+          "stageLabels": [
+            "做决定时",
+            "起步期",
+            "分水岭",
+            "后来"
+          ],
+          "narrators": [
+            {
+              "id": "fuzafenluan",
+              "author": "复杂纷乱",
+              "badge": "入职三天辞职二战 · 全院第二逆袭上岸",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/373320923/answer/1837970092?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文原回答核对。",
+              "transitionHook": "但二战并不总以逆袭收尾。另一位 98 年二本女生花钱报了线下集训孤注一掷，查分那天却连国家线都没过。",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "2013 年夏入职三天辞职",
+                  "text": "2013 年夏，复杂纷乱一战落榜，毕业前找工作也不顺利，匆忙签下了一个和专业相关的岗位。底薪一千八百元，加出差补贴约四千元。\n\n上班第三天他辞职。他希望再试一次，争取新的起点，免得做着眼前这份工作时一直回头想，没再考是不是错过了一个机会。",
+                  "evidenceQuote": "在上班三天后，我辞职了",
+                  "evidenceUrl": "https://www.zhihu.com/question/373320923/answer/1837970092?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "起步期",
+                  "timeLabel": "搬进高校旁的城中村",
+                  "text": "高中同学也在准备二战，他便搬到对方学校旁的城中村，先租下一个简单的住处。备考所需的自习环境就在校园里，日常时间主要用来复习。\n\n这段安排从第一份工作退出后开始，和上一年在学校的那次备考分开。能否回到校园正式读书，要等下一次发榜才能知道。",
+                  "evidenceQuote": "我就搬到他学校旁边的城中村里，租了一个简单屋子，每天去学校里的自习室复习备战",
+                  "evidenceUrl": "https://www.zhihu.com/question/373320923/answer/1837970092?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "分水岭",
+                  "timeLabel": "2014 年春全院第二录取",
+                  "text": "2014 年春，复杂纷乱查到自己以全学院总成绩第二被录取。此前租在城中村、去别人的学校找自习室，终于换来了一份能报到的录取结果。\n\n他后来写起那个春天，记住的是再考一次终于有了结果的兴奋。等到九月去学校报到，这一年脱产备考才真正接上了正式的研究生生活。",
+                  "evidenceQuote": "再次考研我成功了，以全学院总成绩第二的名次被录取",
+                  "evidenceUrl": "https://www.zhihu.com/question/373320923/answer/1837970092?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来",
+                  "timeLabel": "毕业工作半年后回望",
+                  "text": "写下回答时，复杂纷乱已经研究生毕业，并在新岗位工作了半年多。他谈到读研期间有每年六千元补助，学校还有不同档位的奖学金。\n\n在他的回顾里，录取是重新进入学校的那一步，补助减轻了继续读书的负担，毕业后又进入工作。为什么值得重考，他是连着这三段来回答的。",
+                  "evidenceQuote": "可以说读研改变我的命运",
+                  "evidenceUrl": "https://www.zhihu.com/question/373320923/answer/1837970092?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            },
+            {
+              "id": "qiao-retry",
+              "author": "淇澳",
+              "badge": "98 年二本脱产二战失利 · 27 岁编外合同制",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/349516833/answer/1757058294?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文原回答多年更新核对。",
+              "transitionHook": "",
+              "followUp": {
+                "quote": "我真的不愿承认自己的平凡和无能，不愿同一眼望到头的生活和解，我就是不想低头，自己折磨自己。",
+                "question": "当拼尽全力的二战依然没换来上岸，是继续三战死磕，还是及时转身进入现实生活？"
+              },
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "一战 280 分后的不甘",
+                  "text": "淇澳是 98 年出生的二本女生，从小羡慕读书似乎毫不费力的同学，也怀着名校情结。大四一战从三月起按时复习，啃数学题啃得磕磕绊绊，总分考了 280 分。不甘心就此认命，她决定脱产二战。",
+                  "evidenceQuote": "所谓无名小卒也有一个成将军的梦，难过的是自己的才华配不上任性",
+                  "evidenceUrl": "https://www.zhihu.com/question/349516833/answer/1757058294?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "起步期",
+                  "timeLabel": "报住学一体线下集训",
+                  "text": "自知自学能力不够强，二战时她花了大笔费用报了住学一体的线下培训机构，孤注一掷地投入进去。考前按照三小时标准一次次做模拟卷，英语二甚至考过六七十分，以为至少能稳妥上岸。",
+                  "evidenceQuote": "二战花了大量的金钱和精力，我也孤注一掷的投身到了二战当中",
+                  "evidenceUrl": "https://www.zhihu.com/question/349516833/answer/1757058294?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "分水岭",
+                  "timeLabel": "2021 年 2 月查分 310 分",
+                  "text": "查分那天，报考 211 应用统计的她只考了 310 分，离 340+ 的国家线仍有一大截，苦学一年的英语二只从 55 涨到 57。盯着屏幕的一刻仿佛被抽空了力气，她没有哭，只觉得高估了自己的不甘。",
+                  "evidenceQuote": "看到成绩的那一刻，仿佛丧失了所有力气，但是我没有哭",
+                  "evidenceUrl": "https://www.zhihu.com/question/349516833/answer/1757058294?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来",
+                  "timeLabel": "27 岁后的现实更新",
+                  "text": "几年后她回到答案顶部补了近况：考研考公考编都试过却没一次成功，如今 27 岁通过招聘进了一家事业单位做编外合同制，年收入八万多、没有上升空间。她学会了坦然接受自己的平凡，却仍在问：未来的路在哪里？",
+                  "evidenceQuote": "坦然接受自己真的是一个很平庸的人，各方面的条件都平平",
+                  "evidenceUrl": "https://www.zhihu.com/question/349516833/answer/1757058294?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pivot-vs-stay-deep",
+      "tag": "主章 · 中年拐点",
+      "title": "30 岁裸辞转行重启，还是留在原行业深耕十年？",
+      "premise": "站在三十岁前后的十字路口，一边是推翻重来、把所有沉没成本清零的冒险；一边是守住熟悉业务、用十年换取护城河或猝不及防的告别。四位过来人写下最真实的一手体感。",
+      "branches": [
+        {
+          "id": "quit-and-pivot",
+          "name": "裸辞转行重启",
+          "actionLabel": "30 岁裸辞转行重启",
+          "switchLabel": "看另一位跨行试错的亲历者",
+          "stageLabels": [
+            "临界点",
+            "阵痛期",
+            "转折点",
+            "后来"
+          ],
+          "narrators": [
+            {
+              "id": "duoduo-pivot",
+              "author": "多多",
+              "badge": "30 岁室内设计师裸辞 → 自学 UI 与运营",
+              "sourceTitle": "知乎中文专栏",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/2043621970328155623?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文专栏原文核对。",
+              "transitionHook": "但裸辞转行并不总是爽文。另一位从工程跨界开炒菜馆的亲历者，赔光本钱后说了一句泼冷水的大实话。",
+              "scenes": [
+                {
+                  "stage": "临界点",
+                  "timeLabel": "30 岁生日的泡面蜡烛",
+                  "text": "30 岁之前，多多在新一线城市做月薪五千的室内设计师，曾连续加班 36 小时趴在桌上睡出满脸键盘印。生日当晚她把蜡烛插在老坛酸菜面盖上问自己：再干五年会更快乐吗？答案是不会，于是她决定裸辞清零。",
+                  "evidenceQuote": "用打火机点的一根生日蜡烛插在泡面盖上",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2043621970328155623?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "阵痛期",
+                  "timeLabel": "存款跌到三位数的半年",
+                  "text": "裸辞像把不会游泳的人直接扔进深海。她用三个月白天看教程、晚上练作品自学 UI 与互联网运营，存款一路从五位数跌到三位数，把三餐缩成一顿正经饭加一顿泡面，半年瘦了十五斤——不是自律，是穷。",
+                  "evidenceQuote": "那段时间我瘦了15斤，不是因为自律，是因为穷",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2043621970328155623?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "转折点",
+                  "timeLabel": "凌晨两点连打三份零工",
+                  "text": "最艰难的一个月里，她同时扛着三份兼职：帮人修图、写公众号推文、给朋友淘宝店当客服。有天凌晨两点独自走在空荡的马路上，她心里涌起一阵委屈：三十岁本科毕业，怎么把自己混成了这样？",
+                  "evidenceQuote": "最惨的一个月，我同时做了三份兼职：帮人P图、写公众号推文、甚至去一个朋友的淘宝店当客服",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2043621970328155623?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来",
+                  "timeLabel": "32 岁点着黄焖鸡的从容",
+                  "text": "转到运营岗后，多多主业月薪约六千元，同时开始通过朋友圈、社群等接设计单。副业由小额单子起步，第一个月约八百元，第六个月做到八千元。\n\n三十二岁时，有一个月设计副业首次超过主业。他把是否开心、是否有完整周末和收入能不能覆盖生活，一起写进对近况的评价。关系和房子的状态也由他按自己的节奏看待。",
+                  "evidenceQuote": "30岁转行、32岁副业收入超主业、至今未婚",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2043621970328155623?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            },
+            {
+              "id": "qiuyu-pivot",
+              "author": "秋屿",
+              "badge": "工程转餐饮倒闭 · 反思「逃离式转行」",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/428132844/answer/2078871388731995824?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文原回答核对。",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "stage": "临界点",
+                  "timeLabel": "2019 年厌倦催工程款",
+                  "text": "2019 年工程行业回款原本还算顺利，但秋屿烦透了每天不是干活就是追工程款的日子。想着做餐饮每笔都是现钱，又能把鸡蛋分开放，他跨界开起了一家炒菜馆。",
+                  "evidenceQuote": "每天不是干活就是要工程款的这种生活也挺烦了，想着这种每笔都是现钱的这种好",
+                  "evidenceUrl": "https://www.zhihu.com/question/428132844/answer/2078871388731995824?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "阵痛期",
+                  "timeLabel": "不懂经营一路走到倒闭",
+                  "text": "跨度太大的代价很快到来。赶上经济下行与疫情，加上对餐饮经营模式一窍不通，炒菜馆一路狂奔到倒闭，手里攒下的一点积蓄打了个水漂。他身边的设计院兄弟辞职开奶茶店，半年也亏了二十万只得回去打工。",
+                  "evidenceQuote": "一路狂奔到倒闭，手里的一点钱和水漂一样",
+                  "evidenceUrl": "https://www.zhihu.com/question/428132844/answer/2078871388731995824?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来",
+                  "timeLabel": "分辨「想逃」还是「想去」",
+                  "text": "踩过坑也见过太多同行折返后，他总结出最痛的一课：多数人转行不是奔赴未来，只是想逃离眼前的厌倦。带着逃离的心态换赛道，往往只是丢掉全部积累，从一个小坑跳进另一个大坑。",
+                  "evidenceQuote": "他们转行，是想 \"逃离\" 现在，而不是 \"奔赴\" 未来",
+                  "evidenceUrl": "https://www.zhihu.com/question/428132844/answer/2078871388731995824?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stay-and-deepen",
+          "name": "原行业深耕",
+          "actionLabel": "留在原行业深耕十年",
+          "switchLabel": "看另一位深耕十年的亲历者",
+          "stageLabels": [
+            "临界点",
+            "阵痛期",
+            "转折点",
+            "后来"
+          ],
+          "narrators": [
+            {
+              "id": "linzi-dev",
+              "author": "码农林子",
+              "badge": "同一家公司写代码十余年 · 从未跳槽",
+              "sourceTitle": "知乎中文专栏",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/2049821443647595022?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文专栏原文核对。",
+              "transitionHook": "同样是在一家公司深耕十年，另一位 34 岁的老员工却在公司盈利之后，收到了一纸最低标准的裁员通知。",
+              "followUp": {
+                "quote": "在一家公司快呆了八年了，又想跳但又不敢跳。频繁纠结中",
+                "question": "一家熟悉到毫无内耗的公司，到底是普通人的保护伞，还是会让人丧失外部竞争力的温床？"
+              },
+              "scenes": [
+                {
+                  "stage": "临界点",
+                  "timeLabel": "入行三四年时的焦虑动摇",
+                  "text": "入行三四年时，码农林子经常看到同行换平台涨薪，或把大量时间投进新框架和高阶架构。他也试着追了一段时间，仍然习惯把手头的业务和线上问题先稳妥处理好。\n\n后来回写十多年的程序员经历，他把这一段列为自己会动摇的时期。那时摆在眼前的问题是该继续做熟悉的一线开发，还是追大家口中更有前景的方向。",
+                  "evidenceQuote": "工作差不多三四年的时候看着身边同事钻研新技术、频繁跳槽涨薪，心里难免动摇",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2049821443647595022?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "转折点",
+                  "timeLabel": "认清边界后的和解",
+                  "text": "跟着热点学了过一阵后，码农林子开始重新估量自己在做好的事情：对接需求、解决线上问题、把前后端协作接顺。碰到底层技术和算法，他给自己的评价更保守。\n\n这份判断让他有了留在熟悉岗位的理由。他承认环境长期固定可能带来视野限制，也会担心被替代，同时不再用架构路线来衡量所有成长。",
+                  "evidenceQuote": "认清自己的能力边界，选择适合自己的节奏，未必不是一件好事",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2049821443647595022?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来",
+                  "timeLabel": "十年换来的低内耗保护伞",
+                  "text": "十多年过去，码农林子在同一家公司留了下来。同事和业务的脉络已经熟悉，沟通和工作节奏更容易预期，也少了进入新团队的磨合。\n\n固定的技术栈和业务范围依然会带来压力。按照他的个人经验，这段稳定抵消了反复试错的一部分成本，让他能把时间留给已经熟悉的工作和生活。",
+                  "evidenceQuote": "对于技术普通的职场人而言，稳定的环境，其实也是一种保护",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2049821443647595022?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            },
+            {
+              "id": "qinrenqiezi",
+              "author": "沁人茄子",
+              "badge": "十年老员工 34 岁突遭裁员 → 携行业资源单干",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/649181494/answer/2068790639349834531?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文原回答核对。",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "stage": "临界点",
+                  "timeLabel": "深耕十年迎来一纸裁员",
+                  "text": "入职十年时，沁人茄子已经从月薪三千的实习生做到负责供应链的部门主管。那天在会议室，老板告诉他公司要转型，岗位即将撤销。\n\n他手里拿到的是一张薄薄的离职通知。原先积累的工龄和岗位责任没有换来更长的过渡时间，对留在同一家公司的预期就在这次谈话里断了。",
+                  "evidenceQuote": "“十年工龄，N+1赔偿，就按最低标准来。”",
+                  "evidenceUrl": "https://www.zhihu.com/question/649181494/answer/2068790639349834531?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "阵痛期",
+                  "timeLabel": "一只帆布包装走十年",
+                  "text": "34 岁的他没有争执，安静收拾完满抽屉的工作笔记、加班记录和咖啡糖纸——一只帆布包，就装下了整整十年。深秋傍晚走出灯火通明的公司大门，他接连失眠，一度陷入前所未有的低谷。",
+                  "evidenceQuote": "一个帆布包，就装下了我整整十年的青春",
+                  "evidenceUrl": "https://www.zhihu.com/question/649181494/answer/2068790639349834531?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "转折点",
+                  "timeLabel": "沉寂半月盘点真正的资产",
+                  "text": "在家调整了半个月，他放弃了陷入恩怨内耗的想法，重新清点自己真正带走的东西：老板以为裁掉的是高薪老员工，却拿不走他十年沉淀下来的供应链渠道、客户关系与市场判断力。",
+                  "evidenceQuote": "老板只看到了我的工龄和薪资，却看不到我十年沉淀的行业资源、供应链渠道和市场经验",
+                  "evidenceUrl": "https://www.zhihu.com/question/649181494/answer/2068790639349834531?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来",
+                  "timeLabel": "咬牙开启个人工作室",
+                  "text": "他拿赔偿金加上积蓄开了自己的工作室。没有团队、没有名气，从跑市场、接客户到做售后全靠亲力亲为，每天熬到凌晨比打工辛苦百倍，但十年深耕留下的底牌，终究托住了他的第二次出发。",
+                  "evidenceQuote": "我用手里微薄的补偿金，加上多年积攒的积蓄，咬牙开启了自己的工作室",
+                  "evidenceUrl": "https://www.zhihu.com/question/649181494/answer/2068790639349834531?utm_medium=openapi_platform&utm_source=b38f6831b176"
                 }
               ]
             }
@@ -173,38 +817,45 @@
       "id": "city-choice",
       "tag": "主章 · 城市去留",
       "title": "当年离开深圳的人，后来还想回来吗？",
-      "premise": "在深圳工作几年后，留下的人和回老家的人，后来各自过得怎么样？",
+      "premise": "在深圳工作几年后，留下扎根的人、搬去二线的人和回到县城的人，沿着房贷、学位与烟火气，各自走出了怎样的十年？",
       "branches": [
         {
           "id": "back-home",
-          "actionLabel": "回老家安顿",
-          "switchLabel": "看看同样回家的人",
+          "name": "回老家安顿",
+          "actionLabel": "回老家或二线安顿",
+          "switchLabel": "看看同样离开深圳的人",
+          "stageLabels": [
+            "起点",
+            "后来",
+            "再后来"
+          ],
           "narrators": [
             {
               "id": "zmpy",
               "author": "Zmpy",
+              "badge": "在深五年 → 回长沙县城",
               "sourceTitle": "知乎中文原回答",
               "sourceUrl": "https://www.zhihu.com/question/332917869/answer/1023509445?utm_medium=openapi_platform&utm_source=b38f6831b176",
               "sourceNote": "根据知乎开放平台返回的中文摘录逐句核对。",
-              "transitionHook": "同样回到长沙，汪撕兔算的是另一笔账。",
+              "transitionHook": "同样回到长沙，前端工程师汪撕兔算的是另一笔关于房子与归属感的账。",
               "scenes": [
                 {
                   "timeLabel": "离开深圳时",
-                  "text": "Zmpy 在深圳工作了整整五年。后来离开深圳，回到了长沙下辖的一个县城。",
+                  "text": "Zmpy 在深圳工作五年，之后回到了长沙下辖的一个县城。回答写于离开深圳第三年，最初为什么决定回去，他没有细讲。\n\n后来回望两地，他仍喜欢深圳的天气，也觉得那里的资源和工作机会更多。那五年的生活经验一直是他判断自己想在哪里工作的参照。",
                   "evidenceQuote": "3年前回来长沙下面的一个县城",
                   "evidenceUrl": "https://www.zhihu.com/question/332917869/answer/1023509445?utm_medium=openapi_platform&utm_source=b38f6831b176",
                   "stage": "起点"
                 },
                 {
                   "timeLabel": "回乡半年",
-                  "text": "才回家半年，Zmpy 就开始后悔当初的选择。那时最想做的事，是再回深圳工作。",
+                  "text": "回到县城约半年，Zmpy 就已后悔，一直想着再回深圳工作。这个念头在他重新安顿下来之前就出现了。\n\n他也知道在深圳买房定居很难。就算只回去生活和工作几年，在他看来也值得考虑。对他而言，想回去的理由首先和工作机会、日常环境有关。",
                   "evidenceQuote": "回来半年就后悔了",
                   "evidenceUrl": "https://www.zhihu.com/question/332917869/answer/1023509445?utm_medium=openapi_platform&utm_source=b38f6831b176",
                   "stage": "后来"
                 },
                 {
                   "timeLabel": "回乡第三年",
-                  "text": "写下回答时，Zmpy 已经成了家。家人希望留在当地工作、生活，Zmpy 自己却还惦记着深圳。",
+                  "text": "写下回答时，Zmpy 已经在亲戚介绍下结婚。家人希望他在当地找一份收入合适的工作，把生活重心放在新组建的家庭上。\n\n他仍想回深圳再工作几年，同时面临家人反对。回答只记录了当时的分歧，没有提到后来是否重新买票回去。",
                   "evidenceQuote": "家人都不同意我再去深圳工作",
                   "evidenceUrl": "https://www.zhihu.com/question/332917869/answer/1023509445?utm_medium=openapi_platform&utm_source=b38f6831b176",
                   "stage": "再后来"
@@ -214,10 +865,11 @@
             {
               "id": "wangsitu",
               "author": "汪撕兔",
+              "badge": "深圳前端三年 → 回长沙买房安顿",
               "sourceTitle": "知乎中文原回答",
               "sourceUrl": "https://www.zhihu.com/question/332917869/answer/1206382907",
               "sourceNote": "根据知乎问题回答接口返回的中文摘录逐句核对。",
-              "transitionHook": "",
+              "transitionHook": "还有人在深圳住了九年城中村，2023 年国庆拖家带口搬到武汉，记下了离开深圳第三年的心理松绑。",
               "scenes": [
                 {
                   "timeLabel": "年前离职",
@@ -241,57 +893,214 @@
                   "stage": "再后来"
                 }
               ]
+            },
+            {
+              "id": "xiaodoubao",
+              "author": "小豆保",
+              "badge": "深漂九年 → 2023 年搬家武汉第三年",
+              "sourceTitle": "知乎中文专栏",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/2045512379753025594?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文专栏原文核对。",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "timeLabel": "2014–2023 在深九年",
+                  "text": "小豆保 2014 年毕业来深，大部分时间住在城中村单间，月薪一万上下、每月省出几千块。2019 年起他开始写公众号，这成了改变人生轨迹的转折；有了家庭后搬去宝安坪洲，常到楼顶吹风看烟火气。",
+                  "evidenceQuote": "于是我从2019年开始写公众号，一直到现在，自媒体这个机遇，可以说改变了我的人生轨迹",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2045512379753025594?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "起点"
+                },
+                {
+                  "timeLabel": "2023 年国庆迁往武汉",
+                  "text": "2023 年国庆节，他一家从深圳搬到武汉，怕儿子不适应哭闹，还专门买了辆玩具挖掘机。迁城第一年他有着很强的不适感，直到第二年，心境才一点点顺过来。",
+                  "evidenceQuote": "第一年我有很强的不适感，第二年开始就好很多了",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2045512379753025594?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "后来"
+                },
+                {
+                  "timeLabel": "离深第三年的松弛",
+                  "text": "到了第三年他发现，当年在深圳背负的隐形压力终于彻底卸下，不再硬着头皮给客户群发推销。如今每次回深圳还能找老友聚餐，他开始接受自己是个普通人：平平安安已胜过大多数人。",
+                  "evidenceQuote": "在深圳那会，隐形的压力很大，来武汉后直接解放了",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2045512379753025594?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "再后来"
+                }
+              ]
             }
-          ],
-          "name": "回老家安顿",
-          "stageLabels": [
-            "起点",
-            "后来",
-            "再后来"
           ]
         },
         {
           "id": "stay-shenzhen",
+          "name": "继续留在深圳",
           "actionLabel": "继续留在深圳",
-          "switchLabel": "看看同样留深的人",
+          "switchLabel": "看看另一位留深十年的亲历者",
+          "stageLabels": [
+            "起点",
+            "后来",
+            "再后来"
+          ],
           "narrators": [
             {
               "id": "rex",
               "author": "Rex",
+              "badge": "留深十年 · 迁户入学未买房",
               "sourceTitle": "知乎中文原回答",
               "sourceUrl": "https://www.zhihu.com/question/556052538/answer/2705893991?utm_medium=openapi_platform&utm_source=b38f6831b176",
               "sourceNote": "根据知乎开放平台返回的中文摘录逐句核对。",
-              "transitionHook": "",
+              "transitionHook": "另一位 2009 年来到深圳的亲历者，咬牙在惠州和罗湖两度买房、月月紧绷收支，却同样肯定深圳的落户底气。",
               "scenes": [
                 {
                   "timeLabel": "年轻时",
-                  "text": "年轻时，Rex 盘算过在深圳赚点钱，之后回老家买房发展。但在深圳待得越久，回去的计划就越难照原样实现。",
+                  "text": "年轻时，Rex 给在深圳工作的生活设过一个期限：攒点钱，回老家买房发展。那时买房的目标在老家，眼下的收入来自深圳。\n\n多年后回看，这个计划已经跟他的家庭生活错开。孩子到了要上学的年纪，在哪落户、在哪接受教育，成为决定去留的实际条件。",
                   "evidenceQuote": "赚一点钱就回老家买房发展了",
                   "evidenceUrl": "https://www.zhihu.com/question/556052538/answer/2705893991?utm_medium=openapi_platform&utm_source=b38f6831b176",
                   "stage": "起点"
                 },
                 {
                   "timeLabel": "孩子要上小学时",
-                  "text": "孩子快上小学时，Rex 把户口迁到深圳。写下回答时，两个孩子都已经在深圳读上了公立学校。",
+                  "text": "孩子快上小学时，Rex 把户口迁到深圳。等到写下回答，两个孩子都已读上深圳的公立学校。\n\n这件事改变了他对停留期限的预期。原来设想赚到钱后回老家买房，等孩子的学校落实，他开始预计一家人还会在深圳生活很长时间。",
                   "evidenceQuote": "现在两个小朋友都上到了公立学校",
                   "evidenceUrl": "https://www.zhihu.com/question/556052538/answer/2705893991?utm_medium=openapi_platform&utm_source=b38f6831b176",
                   "stage": "后来"
                 },
                 {
                   "timeLabel": "在深圳十年时",
-                  "text": "在深圳待了十年，Rex 还没在当地买房，却已经打算长留。租房，或以后去东莞、惠州买房，都是他当时考虑的选项。",
+                  "text": "在深圳待了十年，Rex 已经倾向于长留，住房却还要继续安排。他考虑在深圳买不起就租房，也提到以后可以去东莞或惠州买。\n\n他记录的是那时的打算。两个孩子已在深圳上学，住所仍有几种方案，这两件事可以同时成立，也解释了为什么他会继续留下。",
                   "evidenceQuote": "未来实在不行就去东莞或者惠州买",
                   "evidenceUrl": "https://www.zhihu.com/question/556052538/answer/2705893991?utm_medium=openapi_platform&utm_source=b38f6831b176",
                   "stage": "再后来"
                 }
               ]
+            },
+            {
+              "id": "huiquan-sz",
+              "author": "慧泉读书笔记",
+              "badge": "2009 年抵深十年 · 惠州与罗湖双房贷压力",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/306195248/answer/555320442?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文原回答核对。",
+              "transitionHook": "",
+              "followUp": {
+                "quote": "这种总是考虑下一代的行为，不应该活在当下，适度考虑未来吗？",
+                "question": "一边是老家有房有车有父母搭手的松弛，一边是让孩子在深圳体面入学的重担，你会选哪一边？"
+              },
+              "scenes": [
+                {
+                  "timeLabel": "2009 年只身抵深",
+                  "text": "2009 年 8 月 30 日抵达深圳，三天后正式上班。十年间，他从孤身一人变成两口之家，再迎来孩子，肩上的责任和重担也一层层加码，而留在家乡的同学早已建起大房、买车旅游。",
+                  "evidenceQuote": "这十年的时间，我从最开始一个人，变成两个人，再到现在三个人",
+                  "evidenceUrl": "https://www.zhihu.com/question/306195248/answer/555320442?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "起点"
+                },
+                {
+                  "timeLabel": "惠州与罗湖的房贷重压",
+                  "text": "2015 年在惠州买下 80 平小房，却因通勤太远只能一边背房贷一边在深圳付月租；2018 年秋又咬牙签下罗湖一套房后，扣掉房贷外债和日常花销，每个月能勉强收支平衡就已经算万幸。",
+                  "evidenceQuote": "所以只能背着房贷，付着月租，漂在深圳",
+                  "evidenceUrl": "https://www.zhihu.com/question/306195248/answer/555320442?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "后来"
+                },
+                {
+                  "timeLabel": "依然不后悔的理由",
+                  "text": "即便房价高到让人肝疼，他依然坚定地说不后悔来深圳：比起其他一线城市，深圳的落户政策足够包容，至少孩子不会因为户籍被送回老家变成留守儿童，守住了当年出来闯荡的初衷。",
+                  "evidenceQuote": "至少，我的孩子不会因为户籍的原因，不能在这里上学，然后不得不变成留守儿童",
+                  "evidenceUrl": "https://www.zhihu.com/question/306195248/answer/555320442?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "再后来"
+                }
+              ]
             }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "college-major",
+      "tag": "短章 · 高考志愿",
+      "title": "志愿表上填的专业，后来成了你的生活吗？",
+      "premise": "十八岁填下的专业，有人自己拿了主意，有人听进了家里的建议。十多年后回看，那张志愿表到底决定了多少？",
+      "branches": [
+        {
+          "id": "own-interest",
+          "name": "报自己最想学的专业",
+          "actionLabel": "报自己最想学的专业",
+          "switchLabel": "看看同样自己拿主意的人",
+          "stageLabels": [
+            "起点",
+            "后来"
           ],
-          "name": "继续留在深圳",
+          "narrators": [
+            {
+              "id": "xiao-qiumu",
+              "author": "潇秋木",
+              "badge": "自选专业 · 毕业十余年回望",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/2046182337386492654/answer/2051028923920786510?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文摘录逐句核对。",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "timeLabel": "填志愿时",
+                  "text": "填高考志愿时，潇秋木选了自己想学的专业。毕业十余年后看到新一届考生和家长讨论填报，他又回到这个问题里写下了当年的选择。\n\n他记住的是自己当时确实愿意学。后来转专业、转行的路也由他亲自选过，所以再回看最早的一次决定，他仍愿意作同样的选择。",
+                  "evidenceQuote": "我当年选了自己想学的专业",
+                  "evidenceUrl": "https://www.zhihu.com/question/2046182337386492654/answer/2051028923920786510?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "起点"
+                },
+                {
+                  "timeLabel": "毕业十多年回看",
+                  "text": "潇秋木后来先换了专业，又换了行业。毕业十余年后再看同学的去向，有人做软件、做施工，也有人做金融或开店。\n\n不同人的工作早已越过了当年的专业划分，他自己也经历过两次这样的转向。他把填下的专业留在了曾经认真选过的一段经历里，提到这几次选择时都没有后悔。",
+                  "evidenceQuote": "再后来转行了，也不后悔",
+                  "evidenceUrl": "https://www.zhihu.com/question/2046182337386492654/answer/2051028923920786510?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "后来"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "family-suggestion",
+          "name": "沿着家人的建议选专业",
+          "actionLabel": "沿着家人的建议选专业",
+          "switchLabel": "看看同样听了家人建议的人",
           "stageLabels": [
             "起点",
             "后来",
             "再后来"
+          ],
+          "narrators": [
+            {
+              "id": "tiago",
+              "author": "Tiago",
+              "badge": "听二哥建议学葡语 · 成为翻译官",
+              "sourceTitle": "知乎中文原回答",
+              "sourceUrl": "https://www.zhihu.com/question/61675296/answer/379240875?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "sourceNote": "根据知乎开放平台返回的中文摘录逐句核对。",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "timeLabel": "填志愿时",
+                  "text": "Tiago 是理科生，高考前曾在建筑、计算机和通信之间想过几轮。考试成绩不理想，他没再复读，填报前到父亲工作的上海，在游乐场卖烤肠、做收银。\n\n报考时，曾在利比亚和安哥拉工作的二哥建议他看葡语。Tiago 第一次听说安哥拉，也第一次把翻译当成一个可以认真计算的职业方向。",
+                  "evidenceQuote": "我二哥告诉我学葡语吧",
+                  "evidenceUrl": "https://www.zhihu.com/question/61675296/answer/379240875?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "起点"
+                },
+                {
+                  "timeLabel": "交志愿表时",
+                  "text": "他把开设葡语的学校都填了一遍，第一志愿是一所山东的大学。学校的葡语专业当年不招理科生，他因此打电话询问了到校后改专业的可能。\n\n听到报到时可以办理，他先在手机上填了威海校区的工程造价。志愿表最终交上去的是工科专业，葡语还要等入学后才有机会转过去。",
+                  "evidenceQuote": "先报了威海校区的工程造价专业",
+                  "evidenceUrl": "https://www.zhihu.com/question/61675296/answer/379240875?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "后来"
+                },
+                {
+                  "timeLabel": "后来回望",
+                  "text": "Tiago 最后以葡语翻译为业。写这段经历时，他仍记得自己在高考前反复盘算过建筑和通信，也觉得英语老师大概很难在那时预料到这个结果。\n\n从志愿表上的工程造价走到翻译，中间有一个明确的入口：先确认学校允许报到后转专业，再用理科生可以填报的志愿入学。",
+                  "evidenceQuote": "我最终成了一名翻译官",
+                  "evidenceUrl": "https://www.zhihu.com/question/61675296/answer/379240875?utm_medium=openapi_platform&utm_source=b38f6831b176",
+                  "stage": "再后来"
+                }
+              ],
+              "followUp": {
+                "quote": "也许你当年学工程造价就是另一种人生了",
+                "question": "如果当时留下读工程造价，后来会走进怎样的工作？"
+              }
+            }
           ]
         }
       ]
@@ -304,12 +1113,18 @@
       "branches": [
         {
           "id": "date-in-school",
+          "name": "高中就在一起",
           "actionLabel": "高中就在一起",
           "switchLabel": "看看同样在高中交往的人",
+          "stageLabels": [
+            "起点",
+            "后来"
+          ],
           "narrators": [
             {
               "id": "qizhe",
               "author": "祈谪",
+              "badge": "高三足球场表白 · 毕业后各自前行",
               "sourceTitle": "知乎中文原回答",
               "sourceUrl": "https://www.zhihu.com/question/425056831/answer/1520611899?utm_medium=openapi_platform&utm_source=b38f6831b176",
               "sourceNote": "根据知乎开放平台返回的中文摘录逐句核对。",
@@ -317,35 +1132,37 @@
               "scenes": [
                 {
                   "timeLabel": "高三那晚",
-                  "text": "祈谪约喜欢的同学去学校的足球场。把喜欢说出口后，他等了一会儿，才听到对方回应「我也是」。",
+                  "text": "高三那晚，祈谪找了个理由，约喜欢的同学去学校的足球场。他担心说开后两人只能做朋友，还是在聊天时把心意讲了出来。\n\n对方沉默了一会儿，然后回应了他。那天他们聊了很久，具体话题很平常，祈谪在多年后依然记得等待回答时的紧张。",
                   "evidenceQuote": "约她到学校的足球场见面",
                   "evidenceUrl": "https://www.zhihu.com/question/425056831/answer/1520611899?utm_medium=openapi_platform&utm_source=b38f6831b176",
                   "stage": "起点"
                 },
                 {
                   "timeLabel": "高考以后",
-                  "text": "两人一起度过了高三，随后她上大学，祈谪回去复读。写下这段往事时，两个人已经分开，他仍然庆幸当初开了口。",
+                  "text": "两人一起度过了高三。高考把日程分向两边，一个去上大学，一个回去复读。写下往事的时候，他们已经分开。\n\n祈谪在回答里仍然记得足球场上的那一刻和后来的聊天。他没有把分手归咎于当初开口，也明确说自己不后悔那次表白。",
                   "evidenceQuote": "结果是我回去复读",
                   "evidenceUrl": "https://www.zhihu.com/question/425056831/answer/1520611899?utm_medium=openapi_platform&utm_source=b38f6831b176",
                   "stage": "后来"
                 }
               ]
             }
-          ],
-          "name": "高中就在一起",
-          "stageLabels": [
-            "起点",
-            "后来"
           ]
         },
         {
           "id": "wait-until-graduation",
+          "name": "约好高考后再谈",
           "actionLabel": "约好高考后再谈",
           "switchLabel": "看看同样等到毕业的人",
+          "stageLabels": [
+            "起点",
+            "后来",
+            "再后来"
+          ],
           "narrators": [
             {
               "id": "after-gaokao",
               "author": "哈哈哈",
+              "badge": "三年之约 · 北京与保定的异地大学",
               "sourceTitle": "知乎专栏 · 从看别人的故事到自己写故事",
               "sourceUrl": "https://zhuanlan.zhihu.com/p/398920442",
               "sourceNote": "根据知乎专栏可见的中文原文核对。",
@@ -367,111 +1184,13 @@
                 },
                 {
                   "timeLabel": "大学两年里",
-                  "text": "她去了北京，他去了保定。两人每天发消息道早晚安，有时候深夜还能聊几个小时。往来受限时，短短一段高铁路也没法想走就走。",
+                  "text": "大学里两人分居北京和保定，在两年的异地相处中，早安、晚安和深夜的长聊成了固定习惯。作者也曾在学业和家里的压力下，靠这些聊天缓过来。\n\n距离同时放大了没有及时回消息、说好见面却临时取消一类的摩擦。文章写到的是两年里反复沟通与磨合的状态，两个人之后会去哪里并没有交代。",
                   "evidenceQuote": "互道早安和晚安",
                   "evidenceUrl": "https://zhuanlan.zhihu.com/p/398920442",
                   "stage": "再后来"
                 }
               ]
             }
-          ],
-          "name": "约好高考后再谈",
-          "stageLabels": [
-            "起点",
-            "后来",
-            "再后来"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "college-major",
-      "tag": "短章 · 高考志愿",
-      "title": "志愿表上填的专业，后来成了你的生活吗？",
-      "premise": "十八岁填下的专业，有人自己拿了主意，有人听进了家里的建议。",
-      "branches": [
-        {
-          "id": "own-interest",
-          "actionLabel": "报自己最想学的专业",
-          "switchLabel": "看看同样自己拿主意的人",
-          "narrators": [
-            {
-              "id": "xiao-qiumu",
-              "author": "潇秋木",
-              "sourceTitle": "知乎中文原回答",
-              "sourceUrl": "https://www.zhihu.com/question/2046182337386492654/answer/2051028923920786510?utm_medium=openapi_platform&utm_source=b38f6831b176",
-              "sourceNote": "根据知乎开放平台返回的中文摘录逐句核对。",
-              "transitionHook": "",
-              "scenes": [
-                {
-                  "timeLabel": "填志愿时",
-                  "text": "潇秋木在填高考志愿时，报的是自己当时想学的专业。多年后回想这一步，潇秋木说，自己仍然愿意作出这个选择。",
-                  "evidenceQuote": "我当年选了自己想学的专业",
-                  "evidenceUrl": "https://www.zhihu.com/question/2046182337386492654/answer/2051028923920786510?utm_medium=openapi_platform&utm_source=b38f6831b176",
-                  "stage": "起点"
-                },
-                {
-                  "timeLabel": "毕业十多年回看",
-                  "text": "潇秋木后来转过专业，又转了行。回头看，前后的选择都没让潇秋木后悔。曾经认真选的一门专业，只占生活的一段。",
-                  "evidenceQuote": "再后来转行了，也不后悔",
-                  "evidenceUrl": "https://www.zhihu.com/question/2046182337386492654/answer/2051028923920786510?utm_medium=openapi_platform&utm_source=b38f6831b176",
-                  "stage": "后来"
-                }
-              ]
-            }
-          ],
-          "name": "报自己最想学的专业",
-          "stageLabels": [
-            "起点",
-            "后来"
-          ]
-        },
-        {
-          "id": "family-suggestion",
-          "actionLabel": "沿着家人的建议选专业",
-          "switchLabel": "看看同样听了家人建议的人",
-          "narrators": [
-            {
-              "id": "tiago",
-              "author": "Tiago",
-              "sourceTitle": "知乎中文原回答",
-              "sourceUrl": "https://www.zhihu.com/question/61675296/answer/379240875?utm_medium=openapi_platform&utm_source=b38f6831b176",
-              "sourceNote": "根据知乎开放平台返回的中文摘录逐句核对。",
-              "transitionHook": "",
-              "scenes": [
-                {
-                  "timeLabel": "填志愿时",
-                  "text": "Tiago 原先想过学工科。填志愿时，曾在国外工作的二哥提起了葡萄牙语，他开始在志愿表上关注这门语言。",
-                  "evidenceQuote": "我二哥告诉我学葡语吧",
-                  "evidenceUrl": "https://www.zhihu.com/question/61675296/answer/379240875?utm_medium=openapi_platform&utm_source=b38f6831b176",
-                  "stage": "起点"
-                },
-                {
-                  "timeLabel": "交志愿表时",
-                  "text": "看中的学校葡语专业不招理科生。他打电话问到，报到时还有改专业的机会，便先填了工程造价。",
-                  "evidenceQuote": "先报了威海校区的工程造价专业",
-                  "evidenceUrl": "https://www.zhihu.com/question/61675296/answer/379240875?utm_medium=openapi_platform&utm_source=b38f6831b176",
-                  "stage": "后来"
-                },
-                {
-                  "timeLabel": "后来回望",
-                  "text": "Tiago 最后从事了葡萄牙语翻译。回头写下这段经历，他觉得连当年的英语老师恐怕也想不到这个结果。",
-                  "evidenceQuote": "我最终成了一名翻译官",
-                  "evidenceUrl": "https://www.zhihu.com/question/61675296/answer/379240875?utm_medium=openapi_platform&utm_source=b38f6831b176",
-                  "stage": "再后来"
-                }
-              ],
-              "followUp": {
-                "quote": "也许你当年学工程造价就是另一种人生了",
-                "question": "如果当时留下读工程造价，后来会走进怎样的工作？"
-              }
-            }
-          ],
-          "name": "沿着家人的建议选专业",
-          "stageLabels": [
-            "起点",
-            "后来",
-            "再后来"
           ]
         }
       ]
@@ -484,12 +1203,18 @@
       "branches": [
         {
           "id": "live-with-friends",
+          "name": "和熟悉的同学合租",
           "actionLabel": "和熟悉的同学合租",
           "switchLabel": "看看同样和同学合租的人",
+          "stageLabels": [
+            "起点",
+            "后来"
+          ],
           "narrators": [
             {
               "id": "huangbaixian",
               "author": "黄白闲",
+              "badge": "与高中同学合租 · 共用厨房",
               "sourceTitle": "知乎中文原回答",
               "sourceUrl": "https://www.zhihu.com/question/39950726/answer/152679583?utm_medium=openapi_platform&utm_source=b38f6831b176",
               "sourceNote": "根据知乎开放平台返回的中文摘录逐句核对。",
@@ -511,21 +1236,22 @@
                 }
               ]
             }
-          ],
-          "name": "和熟悉的同学合租",
-          "stageLabels": [
-            "起点",
-            "后来"
           ]
         },
         {
           "id": "find-a-room",
+          "name": "租进陌生室友的房子",
           "actionLabel": "租进陌生室友的房子",
           "switchLabel": "看看同样自己找房的人",
+          "stageLabels": [
+            "起点",
+            "后来"
+          ],
           "narrators": [
             {
               "id": "doubao",
               "author": "豆包",
+              "badge": "刚到北京 · 陌生室友次卧",
               "sourceTitle": "知乎中文原回答",
               "sourceUrl": "https://www.zhihu.com/question/39950726/answer/87282977?utm_medium=openapi_platform&utm_source=b38f6831b176",
               "sourceNote": "根据知乎开放平台返回的中文摘录逐句核对。",
@@ -533,25 +1259,1333 @@
               "scenes": [
                 {
                   "timeLabel": "刚到北京",
-                  "text": "豆包从一对夫妻手里租下次卧，按人头分租金和水电。常待在自己的屋里，平日只在接水、洗碗时去厨房。",
+                  "text": "豆包刚到北京，租的是一对夫妻整租房里的次卧。房租、水电和网费按人头分摊，公共区域包括厨房和客厅。\n\n平时豆包大多留在自己的房间，偶尔用小锅熬粥，需要刷碗、接水才进厨房。和室友各自使用空间的习惯，在最开始就已经不同。",
                   "evidenceQuote": "只有刷碗接水的时候会去厨房",
                   "evidenceUrl": "https://www.zhihu.com/question/39950726/answer/87282977?utm_medium=openapi_platform&utm_source=b38f6831b176",
                   "stage": "起点"
                 },
                 {
                   "timeLabel": "几个月后",
-                  "text": "有一天，豆包在厨房发现一袋放了好几天的葡萄。和室友不熟，生活习惯上的别扭一直没说出口。住了几个月，豆包搬了出去。",
+                  "text": "厨房里用过的碗常常留在水池里，有次豆包发现一袋已经长毛的葡萄，放了好几天也没人动。客厅也堆着不少室友的东西。\n\n几个人彼此不熟，豆包一直没好意思开口提这些不便。住了几个月后，豆包搬了出去，把这次合租当成刚到北京时上的一课。",
                   "evidenceQuote": "住了几个月就搬走了",
                   "evidenceUrl": "https://www.zhihu.com/question/39950726/answer/87282977?utm_medium=openapi_platform&utm_source=b38f6831b176",
                   "stage": "后来"
                 }
               ]
             }
-          ],
-          "name": "租进陌生室友的房子",
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grad-four-paths",
+      "tag": "旗舰 · 四线对照",
+      "title": "大学毕业四岔口：直接进厂、国内读研、出国深造还是考公上岸？",
+      "premise": "走出校门的同一个夏天，四条被反复比较的主流轨道同时展开。八位知乎亲历者写下他们入场时的期待、中途的真实摩擦，以及数年后的落地去向。",
+      "followUp": "你当下最怕错过的，是第一份高薪、学历门槛、换一种生活方式，还是能托底的长期安稳？",
+      "branches": [
+        {
+          "id": "direct-tech",
+          "name": "直接进厂工作",
+          "actionLabel": "毕业直接进厂工作",
+          "switchLabel": "切看直接进厂",
           "stageLabels": [
-            "起点",
-            "后来"
+            "刚入场时",
+            "磨合与压力",
+            "后来怎样"
+          ],
+          "narrators": [
+            {
+              "id": "canxue-pdd",
+              "author": "残雪饮冰",
+              "badge": "管培入职大厂两年，后转外企与体制",
+              "sourceTitle": "现在入职互联网大厂,真的还值得吗?",
+              "sourceNote": "知乎原回答 / 专栏《现在入职互联网大厂,真的还值得吗?》",
+              "sourceUrl": "https://www.zhihu.com/question/1978781831131338077/answer/1987575112682206027?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "同是毕业直接工作，普本同学在深圳月薪九千的账本又是另一副模样。",
+              "scenes": [
+                {
+                  "stage": "刚入场时",
+                  "timeLabel": "毕业管培入职",
+                  "text": "残雪饮冰毕业后通过管培生项目进入互联网大厂。虽然所在部门实际事务不算多，但团队默认十点后才下班，周五也常熬到八点。",
+                  "evidenceQuote": "毕业管培进的pdd，工作了两年，大家默认十点之后下班，周五相对好一点可以八点下班",
+                  "evidenceUrl": "https://www.zhihu.com/question/1978781831131338077/answer/1987575112682206027?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "磨合与压力",
+                  "timeLabel": "工作两年间",
+                  "text": "部门直接向隔级主管汇报，日常挨批成了常态，同事间普遍抱着硬熬的心态。薪资虽不及外界传闻那般夸张，但一个人花销仍相当宽裕。",
+                  "evidenceQuote": "直接向+2汇报，每天都要被+2叼，大家都在狗，薪资没有外界传的那么多，不过每个月拿到手自己一个人使用是相当滋润了。",
+                  "evidenceUrl": "https://www.zhihu.com/question/1978781831131338077/answer/1987575112682206027?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "领完年终后转向",
+                  "text": "领完第二年年终奖后，他因竞业限制转进德资外企过渡了一年多，发觉太清闲反而呆不住，最终考上苏南公务员，坦言已无法再回到互联网节奏。",
+                  "evidenceQuote": "于是考了苏南某个城市的公务员，目前已经习惯了，如果让我再回到互联网公司我肯定受不了。",
+                  "evidenceUrl": "https://www.zhihu.com/question/1978781831131338077/answer/1987575112682206027?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ],
+              "followUp": {
+                "quote": "外企真养老，两个月什么活干，一天就干两小时",
+                "question": "如果第一份工作就让你高强度透支，你会把它当成跳板还是早点离场？"
+              }
+            },
+            {
+              "id": "jiuyao-sz",
+              "author": "九曜",
+              "badge": "22 届普本计算机 · 深圳 Java 开发",
+              "sourceTitle": "普本毕业,深圳Java开发月薪9K到手7K,房租2K:我身边那些工作、考研、考公的同学,后来都怎样了?",
+              "sourceNote": "知乎原回答 / 专栏《普本毕业,深圳Java开发月薪9K到手7K,房租2K:我身边那些工作、考研、考公的同学,后来都怎样了?》",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/1936109822996100625?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "stage": "刚入场时",
+                  "timeLabel": "2022 年赴深求职",
+                  "text": "九曜从普通本科计算机专业毕业后前往深圳找开发岗位。用近三周时间连续面试约二十家公司，通过两三家后入职南山一家港资企业，税前月薪九千。",
+                  "evidenceQuote": "期间面试了20家左右吧，过了两三个（可能是自己太菜），最终入职了一个香港的公司，税前工资9K。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/1936109822996100625?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "磨合与压力",
+                  "timeLabel": "固戍通勤与开支",
+                  "text": "南山房租难以承受，他在宝安固戍租了步梯六楼带阳光的单间，每天通勤十站地铁。到手七千多扣除房租水电和三千块日常开支，每月顶多剩两千。",
+                  "evidenceQuote": "税前工资9K，到手7000多，一个月房租水电大概要2000吧，吃饭交通，偶尔去商场一趟，3000很保守，顶多剩2000，压根攒不到钱。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/1936109822996100625?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "毕业三年回看同班",
+                  "text": "工作三年后再联系同专业同学，留在一线的同班多在同一公司微涨一两千元，也有人受行业低迷影响跳槽反而降薪，现实远不如想象中顺遂。",
+                  "evidenceQuote": "大多在同一个公司3年涨了一两千工资，可能IT行业不景气了,有的跳槽反而工资降低了。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/1936109822996100625?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "domestic-grad",
+          "name": "国内考研读博",
+          "actionLabel": "选择国内继续深造",
+          "switchLabel": "切看国内深造",
+          "stageLabels": [
+            "刚入场时",
+            "磨合与压力",
+            "后来怎样"
+          ],
+          "narrators": [
+            {
+              "id": "fengqingyun-phd",
+              "author": "风清云",
+              "badge": "国内理工科博士 · 历经延毕终获盲审通过",
+              "sourceTitle": "想问一下博士毕业的你们,是怎么熬过那段岁月的?",
+              "sourceNote": "知乎原回答 / 专栏《想问一下博士毕业的你们,是怎么熬过那段岁月的?》",
+              "sourceUrl": "https://www.zhihu.com/question/14434111705/answer/2098810063179858206?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "同样走考研与学术路线，另一位答主对照了身边四类同学十年后的分化。",
+              "scenes": [
+                {
+                  "stage": "刚入场时",
+                  "timeLabel": "博三下至博四",
+                  "text": "博三下学期师弟相继毕业，实验室只剩风清云独自守着课题。暑假投出的第二篇小论文苦等数月返修后杳无音讯，漫长等待成了日常底色。",
+                  "evidenceQuote": "博三下学期，两个硕士师弟毕业，整个实验室就剩我一个人了。",
+                  "evidenceUrl": "https://www.zhihu.com/question/14434111705/answer/2098810063179858206?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "磨合与压力",
+                  "timeLabel": "博四下被迫延毕",
+                  "text": "更糟的消息接踵而至：投稿期刊进入预警名单，大论文尚有收尾工作，只能延毕。原本谈妥的工作因八月无法拿到双证被直接取消。",
+                  "evidenceQuote": "博四下学期，这本期刊进了预警名单，加上大论文还有一部分工作没做完，只能延毕。",
+                  "evidenceUrl": "https://www.zhihu.com/question/14434111705/answer/2098810063179858206?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "博五盲审通过那天",
+                  "text": "重新改投并在博五年底获录用后，他熬了十几个通宵交出毕业论文。次年三月下载完五份盲审评阅书确认过关，三十多岁的人在工位上忍不住啜泣起来。",
+                  "evidenceQuote": "看完最后一份，我知道自己终于能毕业了。\n30多岁的人，坐在工位上，忍不住啜泣起来。",
+                  "evidenceUrl": "https://www.zhihu.com/question/14434111705/answer/2098810063179858206?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ],
+              "followUp": {
+                "quote": "提交完论文也是很久不敢再看到任何有关论文的消息，生怕再有坏消息或者变故。",
+                "question": "当学位进度卡在不可控的审稿周期里，你能承受多长时间的不确定？"
+              }
+            },
+            {
+              "id": "kana-grad",
+              "author": "Kana Nagato",
+              "badge": "考研深造 · 现高校正高博导",
+              "sourceTitle": "想问问毕业的你们当时保研,考研,出国,直接工作的四类人现在过得怎么样?",
+              "sourceNote": "知乎原回答 / 专栏《想问问毕业的你们当时保研,考研,出国,直接工作的四类人现在过得怎么样?》",
+              "sourceUrl": "https://www.zhihu.com/question/550304824/answer/2681522503?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "stage": "刚入场时",
+                  "timeLabel": "毕业各奔四方",
+                  "text": "走出本科校门时，Kana Nagato 选择自己考研继续深造，身边亲近的保研与出国同学陆续前往波士顿、哈佛和硅谷，另一半同学则直接进入职场。",
+                  "evidenceQuote": "考研：我本人，为啥考研以及后续发展参见下文。",
+                  "evidenceUrl": "https://www.zhihu.com/question/550304824/answer/2681522503?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "磨合与压力",
+                  "timeLabel": "高校科研节奏",
+                  "text": "留在高校学术轨道并不轻松，科研与教学并行让工作强度一直很高，但熬过前期考核后，逐步站稳脚跟，免去了“非升即走”的焦虑。",
+                  "evidenceQuote": "目前是一个小小的青椒，但有点小帽子，正高博导也有了，也无飞升疾走之虞，虽然工作强度确实很大，但也算安逸。",
+                  "evidenceUrl": "https://www.zhihu.com/question/550304824/answer/2681522503?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "回看四类同窗",
+                  "text": "多年后再看四类同学：有人留美做码农或教职，有人创业做老板或进体制养生。他总结，毕业去向只是起点选择，决定结局的仍是长期奋斗与时代际遇。",
+                  "evidenceQuote": "结论：去向只是一个选择。\n决定人生的还是你自己的奋斗，还有历史的行程",
+                  "evidenceUrl": "https://www.zhihu.com/question/550304824/answer/2681522503?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "abroad-study",
+          "name": "出国留学深造",
+          "actionLabel": "选择出国留学深造",
+          "switchLabel": "切看出国深造",
+          "stageLabels": [
+            "刚入场时",
+            "磨合与压力",
+            "后来怎样"
+          ],
+          "narrators": [
+            {
+              "id": "xiaoxia-de",
+              "author": "小夏博士",
+              "badge": "德国医学博士四年 + 博后一年",
+              "sourceTitle": "我读博为什么会失败02",
+              "sourceNote": "知乎原回答 / 专栏《我读博为什么会失败02》",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/2112379726224437878?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "另一位赴韩读博的答主同样没换来光鲜名校教职，却给出了截然不同的心态答案。",
+              "scenes": [
+                {
+                  "stage": "刚入场时",
+                  "timeLabel": "带着清晰方向赴德",
+                  "text": "去德国读医学博士前，小夏博士对研究方向格外笃定：项目计划里九成半都是自己想做的病理研究，唯独开头要在生理模型上补做一个小染色实验。",
+                  "evidenceQuote": "这个博士岗位的工作内容百分之九十五，都是我想做的。只有一个小点，我不太想做",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2112379726224437878?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "磨合与压力",
+                  "timeLabel": "失去课题主导权",
+                  "text": "入组后“小实验”越滚越大，导师为尽快用完经费，在表型尚未做出差异时匆忙送测序，得到的假阳性列表耗费数月验证无果，他逐渐沦为听命行事的技术员。",
+                  "evidenceQuote": "我在读博过程中，表现得更像一个技术员：老板说做什么，我就做什么。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2112379726224437878?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "五年后告别学术",
+                  "text": "五年博士加博后结束，虽然通过答辩拿到德国学位，却没有发表研究型论文。他冷静复盘这段经历，也彻底放下了继续留在学术圈的念头。",
+                  "evidenceQuote": "五年里（四年博士加一年博后）没有发表过研究型论文，课题既不是我之前做过的方向，也不是我想做的方向，读完之后，我对继续做学术也彻底没了念头。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2112379726224437878?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            },
+            {
+              "id": "xinling-kr",
+              "author": "心灵随记",
+              "badge": "韩国读博归国 · 民办专科院校教师",
+              "sourceTitle": "博士毕业,没换来好工作,但我从不后悔",
+              "sourceNote": "知乎原回答 / 专栏《博士毕业,没换来好工作,但我从不后悔》",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/2044772176222585903?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "stage": "刚入场时",
+                  "timeLabel": "韩国读博期间",
+                  "text": "在韩国读博期间，高强度的翻转课堂发表和独立科研训练，逼着原本容易自我怀疑的心灵随记不断打磨研究方法与演讲表达。",
+                  "evidenceQuote": "博士期间的课堂发表（韩国留子应该都懂，翻转课堂实现的很好）真的是让我的PPT制作技术大幅度提升",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2044772176222585903?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "磨合与压力",
+                  "timeLabel": "回国求职碰壁",
+                  "text": "由于在韩国发表的论文多为当地核心期刊，回国求职时处处碰壁，最终没有进入理想高校，而是去了一所民办专科院校任教。",
+                  "evidenceQuote": "因为在韩国读博，所发论文也都是韩国核心期刊，导致回国找工作处处碰壁，最终无奈进了一个民办专科院校。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2044772176222585903?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "入职半年后的底气",
+                  "text": "尽管现实落差不小，她却坚定不后悔：全校千余名老师仅有八位博士，入职半年她申请了十项课题、投出六篇论文，真正长出了直面难题的自信。",
+                  "evidenceQuote": "入职半年了，我申请了10项课题，投了6篇论文，参加了教学能力大赛",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2044772176222585903?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "civil-entry",
+          "name": "考公考编上岸",
+          "actionLabel": "选择考公考编进体制",
+          "switchLabel": "切看考公上岸",
+          "stageLabels": [
+            "刚入场时",
+            "磨合与压力",
+            "后来怎样"
+          ],
+          "narrators": [
+            {
+              "id": "eden-county",
+              "author": "Eden的转型日记",
+              "badge": "考研失利后考十余次上岸县城事业编",
+              "sourceTitle": "考研失败后,该继续考公考编还是直接找工作?",
+              "sourceNote": "知乎原回答 / 专栏《考研失败后,该继续考公考编还是直接找工作?》",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/2057852195203180023?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "另一位 985 毕业生在基层体制一待就是二十多年，没有提拔却找到了自己的平静。",
+              "scenes": [
+                {
+                  "stage": "刚入场时",
+                  "timeLabel": "十余次公考后上岸",
+                  "text": "大学毕业考研失利后，Eden 迅速转战考公考编，在屡战屡败中累计参加十几次考试，终于考进一家小县城事业单位，先有了一个落脚之处。",
+                  "evidenceQuote": "我在大学毕业时，也是考研失败，而后迅速切换思路，转战考公考编，屡战屡败、屡败屡战，累计考了十几次终于考上了一个小县城事业编。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2057852195203180023?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "磨合与压力",
+                  "timeLabel": "试用期与低薪落差",
+                  "text": "刚入职时加班严重且常挨批评，试用期月薪只有两千元。熬过三个月转正后工资涨到五千，虽然不高，但县城花销极低，每月反而能攒下四千。",
+                  "evidenceQuote": "试用期一个月2k，简直是无语。但是好不容易考上了就这样吧，熬过了三个月试用期，终于转正了，工资就5k了。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2057852195203180023?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "放下做题执念谋转型",
+                  "text": "上班几年边工作边继续考研却屡次无果后，他通过接触投资逐渐跳出“学生做题思维”，放弃考学执念，开始琢磨如何积累不可替代的市场价值。",
+                  "evidenceQuote": "经过很多天的反思，我认为走向职场就要改变原有的学生思维了。不要想着再依靠做题考研去提升市场回报了。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2057852195203180023?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            },
+            {
+              "id": "fangcunjian-20y",
+              "author": "方寸间",
+              "badge": "985 毕业 · 基层体制二十余年一线科员",
+              "sourceTitle": "普通家庭孩子的你,考入了体制内,如今怎么样了?有哪些感悟?",
+              "sourceNote": "知乎原回答 / 专栏《普通家庭孩子的你,考入了体制内,如今怎么样了?有哪些感悟?》",
+              "sourceUrl": "https://www.zhihu.com/question/2092546336705060933/answer/2099986554274035498?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "stage": "刚入场时",
+                  "timeLabel": "2003 年考入基层",
+                  "text": "普通家庭出身的方寸间从 985 高校毕业后，在 2003 年考入基层体制。同期入职的同事后来不少人调去上级机关或走上管理岗，他始终留在一线。",
+                  "evidenceQuote": "普通家庭的小孩，985毕业，2003年考入体制，扎根基层一干就是二十多年。",
+                  "evidenceUrl": "https://www.zhihu.com/question/2092546336705060933/answer/2099986554274035498?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "磨合与压力",
+                  "timeLabel": "认清性格与博弈代价",
+                  "text": "旁人常替他惋惜没获提拔，但他很清楚自己的性格不适合带团队、扛责任、处理层出不穷的人际博弈——那些对他而言不是荣誉，而是巨大消耗。",
+                  "evidenceQuote": "当领导要统筹协调、扛责任、处理各方矛盾，应付层出不穷的人际博弈，要做很多权衡取舍。这些事情对我来说，不是挑战，是巨大的消耗。",
+                  "evidenceUrl": "https://www.zhihu.com/question/2092546336705060933/answer/2099986554274035498?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "二十年后的知足",
+                  "text": "走过二十多年，他把体制看作一份安稳谋生的普通工作而非仕途竞技场：既能踏实落地具体事务，又能稳稳撑起家庭、避开大起大落的裁员风险。",
+                  "evidenceQuote": "体制本质上，对我而言就只是一份谋生的普通工作，不是攀登仕途的竞技场。",
+                  "evidenceUrl": "https://www.zhihu.com/question/2092546336705060933/answer/2099986554274035498?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ],
+              "followUp": {
+                "quote": "同意，守住本心，也很难得",
+                "question": "如果一份工作能给二十年稳妥托底，但几乎没有职级晋升，你能接受吗？"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "city-three-tiers",
+      "tag": "主章 · 三线对照",
+      "title": "留在一线买房、撤往新一线还是回老家县城，几年后过得怎样？",
+      "premise": "城市选择从来不只是“留北上广”和“回老家”的非黑即白。六位亲历者分别走过一线咬牙上车、迁往二线省会与退回县城慢生活的三条平行轨道。",
+      "followUp": "对当下的你来说，更消耗精力的是高房价高房租，还是换城市后职业天花板的收缩？",
+      "branches": [
+        {
+          "id": "stay-tier1",
+          "name": "留在一线扎根",
+          "actionLabel": "咬牙留在一线买房扎根",
+          "switchLabel": "切看留在一线",
+          "stageLabels": [
+            "做决定时",
+            "住下来之后",
+            "后来怎样"
+          ],
+          "narrators": [
+            {
+              "id": "haihao-sh",
+              "author": "还好啊累",
+              "badge": "上海成家 · 三年攒 90 万上车老公房",
+              "sourceTitle": "在一线城市买了房,欠几百万的贷款,并且每个月还房贷的人,内心真实感受是什么样的?",
+              "sourceNote": "知乎原回答 / 专栏《在一线城市买了房,欠几百万的贷款,并且每个月还房贷的人,内心真实感受是什么样的?》",
+              "sourceUrl": "https://www.zhihu.com/question/21257106/answer/2004975654123360586?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "同在上海，另一位从月薪四千合租起步的答主，则用十年熬出了自己的小房子。",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "公租房里的烦扰",
+                  "text": "2023 年底结婚时，还好啊累和伴侣住在上海一室一厅公租房，却日渐受不了邻里喧闹、暗厅暗卫、离地铁一公里半和窗外垃圾站，买房念头由此萌芽。",
+                  "evidenceQuote": "不过渐渐发现这公租房住着也是很闹心：左邻右舍楼上楼下邻居都很吵闹",
+                  "evidenceUrl": "https://www.zhihu.com/question/21257106/answer/2004975654123360586?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "住下来之后",
+                  "timeLabel": "家里不支援靠自己",
+                  "text": "家里一直希望他回老家发展，已把买房资金花在老家“婚房”上。小两口盘点自己三年多攒下的九十万积蓄，务实转向三百万级的上海老公房。",
+                  "evidenceQuote": "盘点了一下手头的资产，三年多攒了90个，心里也清楚买不到什么好房子，就去看300w级的老公房了。",
+                  "evidenceUrl": "https://www.zhihu.com/question/21257106/answer/2004975654123360586?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "在夹缝中看见希望",
+                  "text": "2024 年底他们终于挑到一套 66 平双南明厅、离地铁四百米的边户。背上大额贷款后虽常觉在夹缝中求生、只能咬牙稳住，却也实打实看见了生活盼头。",
+                  "evidenceQuote": "感受就像在夹缝中求生存，只有苟住才能活下去，但并不是看不见希望。",
+                  "evidenceUrl": "https://www.zhihu.com/question/21257106/answer/2004975654123360586?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ],
+              "followUp": {
+                "quote": "25年深圳上车二套，有压力，感觉也还好。如果不买房，可能不想上班了。",
+                "question": "背上房贷带来的是被迫拼命的压迫感，还是逼自己存下资产的安全锚？"
+              }
+            },
+            {
+              "id": "qieman-sh",
+              "author": "且慢Murphy",
+              "badge": "沪漂前半生 · 从月薪 4000 合租到买房",
+              "sourceTitle": "在大城市工作,你会背负房贷买房,还是租房度日从容生活?",
+              "sourceNote": "知乎原回答 / 专栏《在大城市工作,你会背负房贷买房,还是租房度日从容生活?》",
+              "sourceUrl": "https://www.zhihu.com/question/2027708082273218626/answer/2051206785898377638?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "刚毕业合租时光",
+                  "text": "刚毕业到上海时，且慢Murphy 月薪只有四千，和三位同事挤在公司租的三室二厅，轮流做饭洗碗，那时对买房连想都不敢想。",
+                  "evidenceQuote": "刚毕业就来了大城市——上海工作，当时的我对于买房这个事儿想都不敢想的，毕竟拿着4000的工资",
+                  "evidenceUrl": "https://www.zhihu.com/question/2027708082273218626/answer/2051206785898377638?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "住下来之后",
+                  "timeLabel": "租房被动的转折",
+                  "text": "换工作后租到没空调的毛坯房，盛夏里为装空调和远在福建的房东拉锯，又接连遭遇涨租和房东摇摆卖房，她彻底下定决心要有一套属于自己的房子。",
+                  "evidenceQuote": "这个经历才是让我萌生了一定自己要有房子，买个房子的萌芽状态——租房太被动了，完全由不得自己，人家说了算。",
+                  "evidenceUrl": "https://www.zhihu.com/question/2027708082273218626/answer/2051206785898377638?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "强制储蓄终上车",
+                  "text": "此后每月发薪除基本开销外坚持定投攒首付，终于买下并住进自己的小房子。回望前半生，她认为背房贷也是一种强制储蓄，能在老去时留下一份底气。",
+                  "evidenceQuote": "后来，确实赞够了首付，买了房子，成功住上了自己买的小房子。",
+                  "evidenceUrl": "https://www.zhihu.com/question/2027708082273218626/answer/2051206785898377638?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "move-newtier1",
+          "name": "转战新一线/二线",
+          "actionLabel": "从一线撤往新一线或二线",
+          "switchLabel": "切看新一线/二线",
+          "stageLabels": [
+            "做决定时",
+            "住下来之后",
+            "后来怎样"
+          ],
+          "narrators": [
+            {
+              "id": "aiinside-cd",
+              "author": "AIinside企业智能",
+              "badge": "上海张江/陆家嘴 → 成都天府软件园 IT 人",
+              "sourceTitle": "从北上广逃离,回到自己家二线城市生活,是怎样一种生活状态和心理状态,求真实分享?",
+              "sourceNote": "知乎原回答 / 专栏《从北上广逃离,回到自己家二线城市生活,是怎样一种生活状态和心理状态,求真实分享?》",
+              "sourceUrl": "https://www.zhihu.com/question/22631142/answer/133329614?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "同在二线城市，另一位 2018 年高位上车的答主记录了六年连续还贷的心跳曲线。",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "从上海转回成都",
+                  "text": "曾在上海陆家嘴、张江、漕河泾辗转多年的他，选择回到成都继续从事软件互联网工作。工资虽略低于上海，但压力小了不少，天府软件园周边配套也更顺手。",
+                  "evidenceQuote": "工作：软件互联网行业。比上海轻松一些，压力小一些，工资稍低一些，但低的不多。",
+                  "evidenceUrl": "https://www.zhihu.com/question/22631142/answer/133329614?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "住下来之后",
+                  "timeLabel": "生活节奏与软肋",
+                  "text": "闲暇时间明显变多，逛街看电影和市井饮食远比上海从容，车牌不花十万、菜价便宜很多；但他也坦承二线公司管理水平、空气与软实力仍逊于一线。",
+                  "evidenceQuote": "生活：闲暇时间多了，逛街，看电影，旅游次数多了。老成都的悠闲生活是我非常喜欢的。",
+                  "evidenceUrl": "https://www.zhihu.com/question/22631142/answer/133329614?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "置换出两套房与近郊别墅",
+                  "text": "趁上海房价大涨卖掉郊区旧房后，他在成都同小区又添置大两房给岳父母居住，还在近郊买了联排别墅，坦言“逃离北上广”并不等于只能退回小县城。",
+                  "evidenceQuote": "以前在上海跟同事聊天开玩笑，说我们把上海的房子卖了，回省城能买多大多大的别墅，现在应该算勉强实现了吧。",
+                  "evidenceUrl": "https://www.zhihu.com/question/22631142/answer/133329614?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ],
+              "followUp": {
+                "quote": "总感觉在二线压力会小很多，也有时间多回归家庭，但工作软实力确实不如一线。",
+                "question": "为了更宽松的居住空间和烟火气，你愿意接受多少职场管理与薪资上的落差？"
+              }
+            },
+            {
+              "id": "baitian-tier2",
+              "author": "白天的白",
+              "badge": "二线郊区买房 · 六年连续更新还贷史",
+              "sourceTitle": "在一线城市买了房,欠几百万的贷款,并且每个月还房贷的人,内心真实感受是什么样的?",
+              "sourceNote": "知乎原回答 / 专栏《在一线城市买了房,欠几百万的贷款,并且每个月还房贷的人,内心真实感受是什么样的?》",
+              "sourceUrl": "https://www.zhihu.com/question/21257106/answer/1222045380?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "2018 年高位接盘",
+                  "text": "2018 年 5 月，白天的白在二线城市郊区以一万一平的价格高位上车，首付三十万、商贷六十九万，利率高达 5.88%，每月还四千，手头一度毫无安全感。",
+                  "evidenceQuote": "坐标二线城市郊区，2018年5月高位接盘，首付30，贷款69。算下来差不多1万一平，商贷利息5.88每个月还款4000",
+                  "evidenceUrl": "https://www.zhihu.com/question/21257106/answer/1222045380?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "住下来之后",
+                  "timeLabel": "2022–2023 年爬坡",
+                  "text": "门前修起高架让他一度觉得买亏了，但随后几年工资翻倍、换了工作并转成浮动利率，月供降至三千四百多，收入达到房贷六七倍，焦虑才慢慢松开。",
+                  "evidenceQuote": "房子装修了，换了浮动利率，现在每个月3800多，工资是房贷6，7倍了。压力小了很多",
+                  "evidenceUrl": "https://www.zhihu.com/question/21257106/answer/1222045380?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "2024 年成家与月供见底",
+                  "text": "2024 年国庆更新时，他已经结婚，并一次性提前还掉四十五万房贷，月供骤降到九百多元。扛过最初几年的硬撑，二线生活终于走向轻盈。",
+                  "evidenceQuote": "国庆期间已经结婚了，前几天房贷也还了45w，现在月供剩900多，听说利率要降低，估计还能少点。",
+                  "evidenceUrl": "https://www.zhihu.com/question/21257106/answer/1222045380?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "return-county",
+          "name": "回到老家县城",
+          "actionLabel": "离开大城市回老家县城",
+          "switchLabel": "切看回老家县城",
+          "stageLabels": [
+            "做决定时",
+            "住下来之后",
+            "后来怎样"
+          ],
+          "narrators": [
+            {
+              "id": "xiyou-county",
+              "author": "西柚",
+              "badge": "曾漂成都深圳 · 返乡县城三年",
+              "sourceTitle": "那些从一线城市回到小县城的人,都过的怎么样了",
+              "sourceNote": "知乎原回答 / 专栏《那些从一线城市回到小县城的人,都过的怎么样了》",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/1926207513411424927?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "另一位沪漂十年、放弃近三十万年薪回县城的女孩，则靠筛选同频圈子与自媒体走出自己的路。",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "离开深圳月薪一万",
+                  "text": "2019 年毕业后，西柚先后在成都和深圳做跨境电商运营，2022 年在深圳月薪约一万。三年后她告别漂泊，决定回到老家小县城重新安放生活。",
+                  "evidenceQuote": "今年我29岁。三年前，我从深圳回到了老家小县城。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/1926207513411424927?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "住下来之后",
+                  "timeLabel": "半小时通勤与羽毛球",
+                  "text": "回乡进入乡镇体制后，每天通勤往返只要半小时，没有加班压力，下班能打羽毛球、逛周边小城，今年也顺利结了婚，日子踏实而充裕。",
+                  "evidenceQuote": "如今，我已回到我的家乡三年，今年刚结婚，工作在乡镇体制内，每天半小时通勤往返，过着稳定且踏实的生活。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/1926207513411424927?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "少了拼劲但不遗憾",
+                  "text": "唯一挥之不去的缺憾，是觉得自己少了年轻时的奋斗激情与对广阔天地的向往。但她转念一想，在大城市打拼本来也是为了有朝一日拥有自己的家。",
+                  "evidenceQuote": "唯一不足的地方，就是感觉自己少了些奋斗的激情和对广阔天地的向往，少了一股拼劲儿。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/1926207513411424927?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ],
+              "followUp": {
+                "quote": "回去之后落差感特别强，并且持续了很久，我感觉到我还想回到省会的生活。",
+                "question": "回到县城后少了拼劲和广阔天地，你是觉得解脱，还是会害怕自己就此停下？"
+              }
+            },
+            {
+              "id": "lingzi-county",
+              "author": "玲子小姐姐",
+              "badge": "十年沪漂年薪近 30 万 → 回小城三年",
+              "sourceTitle": "结束十年沪漂,放弃月薪两万,回到老家三线小城的你们过得怎么样?",
+              "sourceNote": "知乎原回答 / 专栏《结束十年沪漂,放弃月薪两万,回到老家三线小城的你们过得怎么样?》",
+              "sourceUrl": "https://www.zhihu.com/question/446512369/answer/3515063901?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "告别十年沪漂大厂",
+                  "text": "从毕业月薪 1700 一路拼到大厂年薪近三十万，在上海待满十年后，玲子带着孩子离开大厂，决定回到老家小城感受慢下来的风和日落。",
+                  "evidenceQuote": "在毕业后的第5 年，承蒙一位姐姐推荐，以及贵人老大给我走特批流程，进了大厂，离开的时候，年薪接近 30 万。",
+                  "evidenceUrl": "https://www.zhihu.com/question/446512369/answer/3515063901?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "住下来之后",
+                  "timeLabel": "收入骤降与低成本生活",
+                  "text": "回城后薪资大幅缩水，但免去了高昂房租，加上奶奶在乡下种菜养鸡大幅压低了日常开支；她同时投入自媒体补贴家用，努力守住家庭现金流。",
+                  "evidenceQuote": "回来后，我找了一份收入下降很多工作，还好不用支付大城市的高额房租，还算够用。",
+                  "evidenceUrl": "https://www.zhihu.com/question/446512369/answer/3515063901?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "在小城筛选流动的空气",
+                  "text": "她起初很怕被小城固守安逸的气氛同化，几经筛选后进入一家不打卡、团队格局开阔的本地公司，终于明白无论大城小城，关键在于找到同频的人。",
+                  "evidenceQuote": "现在，我周边的人，是即使在小城也努力奋斗和追求梦想，因为他们的眼界、格局没有在小县城，他们周围的空气是流动的",
+                  "evidenceUrl": "https://www.zhihu.com/question/446512369/answer/3515063901?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thirty-relationship-three",
+      "tag": "主章 · 情感三线",
+      "title": "三十岁前后的情感岔口：早早成家、晚婚等待还是选择独身？",
+      "premise": "婚恋节奏从来没有标准答案。六位知乎亲历者写下二十出头步入婚姻、三十岁才等来良人，以及坚持不婚独身走过四十岁的真实账本与心境。",
+      "followUp": "面对催婚与同龄人的时间表，你更在意“按部就班有人作伴”，还是“宁缺毋滥守住自我”？",
+      "branches": [
+        {
+          "id": "early-marry",
+          "name": "二十出头早婚",
+          "actionLabel": "在二十出头早早成家",
+          "switchLabel": "切看早婚线",
+          "stageLabels": [
+            "做决定时",
+            "磨合与现实",
+            "后来怎样"
+          ],
+          "narrators": [
+            {
+              "id": "zhuxiaobai-early",
+              "author": "猪小白",
+              "badge": "18 岁恋爱 · 21 岁结婚 · 25 岁回望六年",
+              "sourceTitle": "这是大部分早婚人的生活吗?",
+              "sourceNote": "知乎原回答 / 专栏《这是大部分早婚人的生活吗?》",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/344639572?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "同是二十岁出头结婚，另一位 00 后女生走进小县城婚姻后的经济账却截然不同。",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "意外怀孕决定结婚",
+                  "text": "18 岁相恋、21 岁因怀孕步入婚姻，这远远早于猪小白原本的人生计划。签字前她给自己打气，明白往后不会一帆风顺，选择鼓足勇气一起面对。",
+                  "evidenceQuote": "后来我怀孕了，于是我们决定结婚。这远远超出了我原本的计划。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/344639572?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "磨合与现实",
+                  "timeLabel": "从拮据到一起打拼",
+                  "text": "刚实习时也曾因工资太少替房租发愁，两人用半年拼命改善收入，年轻时还不懂理财就大手笔花钱，二十岁买下第一辆车，觉得一切都在往上走。",
+                  "evidenceQuote": "除了刚实习时工资太少，会为了房租生活烦恼。但我们也是在努力了大概半年的时间里大幅度的改善了我们的生活。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/344639572?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "25 岁携手尝试创业",
+                  "text": "婚后伴侣持续努力换了更好的车，好运与默契陪他们走过六年快乐时光。到 25 岁那年，年轻的小家庭又萌生了大胆念头，准备一起下场创业。",
+                  "evidenceQuote": "18岁在一起，21岁结婚。如今25岁了。我幸福快乐的度过了6年的时光。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/344639572?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            },
+            {
+              "id": "xiwang-early",
+              "author": "希望没烦恼",
+              "badge": "00 后大专毕业 · 21 岁回县城领证生娃",
+              "sourceTitle": "20出头的年纪结婚的你们过得怎么样",
+              "sourceNote": "知乎原回答 / 专栏《20出头的年纪结婚的你们过得怎么样》",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/503768081?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "毕业实习仓促定亲",
+                  "text": "大专临近毕业时，她偶然和大四岁的老乡恋爱并回老家县城实习。双方家长见面很满意，2020 年底订婚，次年五月领证、八月怀孕、十一月办婚礼。",
+                  "evidenceQuote": "20年年底就订了婚。21年五月份领了结婚证。21年八月份怀了宝宝。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/503768081?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "磨合与现实",
+                  "timeLabel": "彩礼回流与落差",
+                  "text": "婚后丈夫以店里缺资金为由收走了彩礼、礼金和改口费，当初承诺婚后补买的金镯子和戒指也再没兑现。她突然意识到自己才二十出头、刚入社会。",
+                  "evidenceQuote": "我把彩礼钱全部给了他。然后婚礼礼金也给了他。 改口费都给他了。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/503768081?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "怀孕调岗自掏产检",
+                  "text": "2022 年怀孕后她被调岗，扣完社保月薪只剩两千多，每次医院产检动辄大几百，婚后开销大多花自己的积蓄，早婚的现实重量远比婚礼沉重得多。",
+                  "evidenceQuote": "因为怀孕。\n我被调了岗位。\n工资扣完社保啥的。\n实发也就二千多。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/503768081?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "late-marry",
+          "name": "晚婚或顺其自然",
+          "actionLabel": "慢慢等到合适的人再成家",
+          "switchLabel": "切看晚婚线",
+          "stageLabels": [
+            "做决定时",
+            "磨合与现实",
+            "后来怎样"
+          ],
+          "narrators": [
+            {
+              "id": "hanhan-late",
+              "author": "憨憨",
+              "badge": "29 岁相遇 · 31 岁生日领证的晚婚实录",
+              "sourceTitle": "30 多岁的独身人士是否做好了一辈子不结婚的准备?",
+              "sourceNote": "知乎原回答 / 专栏《30 多岁的独身人士是否做好了一辈子不结婚的准备?》",
+              "sourceUrl": "https://www.zhihu.com/question/61732598/answer/304265015?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "另一位原本打算婚后丁克的答主，也在结婚六年后经历了截然不同的心境反转。",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "29 岁前准备孤独终老",
+                  "text": "29 岁前，憨憨独自在广州租一房一厅闷头做淘宝，活动半径不出电脑五平米。父母因催婚未果甚至和她闹僵，她一度想好就这样一个人过一辈子。",
+                  "evidenceQuote": "29岁之前我没想过会结婚的。因为自己条件不好。还想找个各方面条件不错真心爱我的。",
+                  "evidenceUrl": "https://www.zhihu.com/question/61732598/answer/304265015?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "磨合与现实",
+                  "timeLabel": "遇到亮明底牌的医生",
+                  "text": "后来遇到做医生的丈夫，对方第一次见面就把家庭、情史和作息全盘托出，每天主动发视频报备手术和日常，用实实在在的确定性消解了她的防备。",
+                  "evidenceQuote": "但我老公，一上来就把自己的底盘亮出来，身高年龄，情史，家庭，兄弟几人，父母，交代的一清二楚。",
+                  "evidenceUrl": "https://www.zhihu.com/question/61732598/answer/304265015?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "31 岁生日领证的安稳",
+                  "text": "31 岁生日那天两人领了证。发一条做四川抄手的朋友圈对方立刻热情回应，曾经宁愿在家发霉也不愿被打扰的独行侠，等来了不用将就的烟火气。",
+                  "evidenceQuote": "我33岁（85年），已婚了。但是晚婚。29岁才遇到我老公的，31岁生日那天结婚领证的。",
+                  "evidenceUrl": "https://www.zhihu.com/question/61732598/answer/304265015?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            },
+            {
+              "id": "xiangyang-late",
+              "author": "向阳勿念",
+              "badge": "婚后六年从丁克转为母亲",
+              "sourceTitle": "丁克有孩子之后",
+              "sourceNote": "知乎原回答 / 专栏《丁克有孩子之后》",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/2013924234859131401?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "婚后六年才迎女儿",
+                  "text": "原本打算丁克的向阳勿念，在父母催促与世俗压力下步入婚姻，也未能说服丈夫坚持不生，最终在结婚六年后才迎来女儿。",
+                  "evidenceQuote": "本来觉得自己可以说服丈夫不生孩子，但是他还是经不住世俗的压力，最终结婚六年后，我们迎来了自己的女儿。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2013924234859131401?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "磨合与现实",
+                  "timeLabel": "放低期待的养育",
+                  "text": "熬过第一个月手忙脚乱冲错奶粉的磨合，第二个月起孩子变得好带。她给自己定下低期望原则——女儿读小学也只求及格，绝不拿分数和焦虑压孩子。",
+                  "evidenceQuote": "如果父母给孩子的期望低一点，养孩子真的不难。直到她读小学，我给她的期望也是每科及格就好。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2013924234859131401?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "被一句「妈妈辛苦了」治愈",
+                  "text": "有天聊起剖宫产旧事，年幼的女儿突然冒出一句“妈妈辛苦了”，让她当场怔住。曾经抗拒生育的她坦言，反倒有点后悔没早点迎来这个小生命。",
+                  "evidenceQuote": "女儿突然来一句：妈妈辛苦了。我立马立在原地，想小小的她居然有大大的能量。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2013924234859131401?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stay-single",
+          "name": "不婚或享受独身",
+          "actionLabel": "拒绝将就，选择独身生活",
+          "switchLabel": "切看独身线",
+          "stageLabels": [
+            "做决定时",
+            "磨合与现实",
+            "后来怎样"
+          ],
+          "narrators": [
+            {
+              "id": "zhaotong-single",
+              "author": "昭桐",
+              "badge": "四十出头 · 坚持不婚无子的普通上班族",
+              "sourceTitle": "一个普通人的不婚一生(真实经历)",
+              "sourceNote": "知乎原回答 / 专栏《一个普通人的不婚一生(真实经历)》",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/2065036183772599949?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "另一位 30 岁未婚的男答主在创业卖婚戒的日常里，也写下了男性的独身账本。",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "二十多岁断了相亲",
+                  "text": "二十多岁时亲戚见面必问婚事，昭桐相过几次亲，遇到把婚姻当交易或控制欲极强的对象后彻底想通：婚姻不是必答题，干脆断了相亲专心赚钱。",
+                  "evidenceQuote": "那时候我就慢慢想通了，婚姻不是人生的必答题。我不想为了世俗眼光，随便找个人凑合过日子",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2065036183772599949?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "磨合与现实",
+                  "timeLabel": "清净日常与流言压力",
+                  "text": "年轻时独身格外轻松，工资自己支配、没有婆媳和家务内耗；但跨过三十岁后，村里聚会总被议论“眼光太高”“老了没人养”，流言成了躲不开的现实。",
+                  "evidenceQuote": "三十岁之后，只要村里、亲戚聚会，我永远是话题中心。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2065036183772599949?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "四十岁的踏实与自在",
+                  "text": "如今四十岁出头、未婚无子，她坦言外人总想象不婚只有孤独和遗憾，但只有自己知道，这份没有将就、靠自己一步步熬出来的日子满是踏实与自在。",
+                  "evidenceQuote": "我今年四十岁出头，这辈子没结过婚，也没有孩子。外人总觉得不婚的人生孤独、遗憾，其实只有自己知道，我的人生没有将就，只有踏实和自在",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2065036183772599949?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            },
+            {
+              "id": "kangshu-single",
+              "author": "抗叔",
+              "badge": "89 年未婚男 · 30 岁创业卖婚戒",
+              "sourceTitle": "30岁不曾结婚是种怎样的体验?",
+              "sourceNote": "知乎原回答 / 专栏《30岁不曾结婚是种怎样的体验?》",
+              "sourceUrl": "https://www.zhihu.com/question/274181549/answer/512157495?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "30 岁前焦虑转向创业",
+                  "text": "30 岁之前抗叔也曾为未婚特别焦虑，但 29 岁开始从零创业后，精力全部扑在谋生与成长上，反而在卖婚戒、见证无数爱情的过程中慢慢冷静下来。",
+                  "evidenceQuote": "30岁以前特别焦虑，去年开始创业，仿佛一切从零开始",
+                  "evidenceUrl": "https://www.zhihu.com/question/274181549/answer/512157495?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "磨合与现实",
+                  "timeLabel": "耐住寂寞与远离消耗",
+                  "text": "三十岁独身让他切身体会到“脱贫比脱单更重要”，开始远离肤浅社交、接受体力减退和“大叔”的称呼，也不再敢轻易跨行折腾。",
+                  "evidenceQuote": "明白了脱贫比脱单更重要\n耐得住寂寞享受得了孤独",
+                  "evidenceUrl": "https://www.zhihu.com/question/274181549/answer/512157495?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "接纳凡人命运更清晰",
+                  "text": "慢慢接受凡人命运的同时，他更懂得父母健在的幸运，对想做的事反而愈发清晰执着——活成了一个嘴上佛系、心里却还留着热爱的三十岁单身汉。",
+                  "evidenceQuote": "慢慢接受“凡人”的命运\n慢慢懂得父母健在是多么幸运的事",
+                  "evidenceUrl": "https://www.zhihu.com/question/274181549/answer/512157495?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "post-cubicle-three",
+      "tag": "主章 · 职场三线",
+      "title": "离开常规大厂轨道：去外企平衡、做自由职业还是攒钱提前 FIRE？",
+      "premise": "当“卷大厂”不再是唯一解，许多人开始寻找替代人生：有人跳进外企换回八小时下班，有人裸辞做生意或学手艺，有人攒够本金直接提前退休。",
+      "followUp": "如果离开高强度上班，你最需要确认的底牌是：外企体面、一门手艺，还是足够覆盖开销的存款？",
+      "branches": [
+        {
+          "id": "foreign-corp",
+          "name": "跳槽进外企",
+          "actionLabel": "离开内卷去外企找平衡",
+          "switchLabel": "切看外企线",
+          "stageLabels": [
+            "做决定时",
+            "真实日常",
+            "后来怎样"
+          ],
+          "narrators": [
+            {
+              "id": "axiu-foreign",
+              "author": "拓跋阿秀",
+              "badge": "字节抖音全栈 → 上海德资外企带团队",
+              "sourceTitle": "有哪些事是你进了外企后才知道的?",
+              "sourceNote": "知乎原回答 / 专栏《有哪些事是你进了外企后才知道的?》",
+              "sourceUrl": "https://www.zhihu.com/question/319753897/answer/3390184784?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "同一条外企轨道拉长到十年维度，另一位上海外企老员工看到了完全不同的周期起伏。",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "从字节跳进德企",
+                  "text": "经历过深圳小公司和字节跳动抖音部门高强度开发后，拓跋阿秀在 2023 年 6 月跳槽到上海一家德国外企担任全栈开发并带起一个小团队。",
+                  "evidenceQuote": "后来21年的时候入职字节跳动抖音部门做全栈开发，23年6月份入职到一家德国外企",
+                  "evidenceUrl": "https://www.zhihu.com/question/319753897/answer/3390184784?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "真实日常",
+                  "timeLabel": "早十晚六与 15 天年假",
+                  "text": "新公司包含午休在内严格执行早十晚六，他每天五点半准时下班，能赶去菜市场买菜、上健身操课或游泳；年假和病假各有 15 天，请假没人盘问隐私。",
+                  "evidenceQuote": "我的作息则是早上基本跟我在字节的时候一样都是十点半到工位，晚上五点半就收拾东西走了。",
+                  "evidenceUrl": "https://www.zhihu.com/question/319753897/answer/3390184784?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "福利够用、夺回下班后",
+                  "text": "对比前司大厂，外企名气和福利略逊一筹，但健身房和咖啡机样样够用。更重要的是，工作与生活的边界不再是口号，下班后的时间真正回到了自己手里。",
+                  "evidenceQuote": "得益于现在下班比较早，所以有时候晚上回去我还能赶上去菜市场买菜或者去健身房上操课",
+                  "evidenceUrl": "https://www.zhihu.com/question/319753897/answer/3390184784?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            },
+            {
+              "id": "hrm-foreign",
+              "author": "资深HRM在上海",
+              "badge": "外企十余年老员工 · 亲历黄金期到裁员潮",
+              "sourceTitle": "N+x裁员:外企打工人的最终归宿",
+              "sourceNote": "知乎原回答 / 专栏《N+x裁员:外企打工人的最终归宿》",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/618324890?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "黄金年代高门槛入局",
+                  "text": "2000 年前后进外企曾是高校毕业生的首选，七到十轮面试加上英语考察，刚入职就坐着三千五一把的办公椅、喝免费咖啡、领规范加班费。",
+                  "evidenceQuote": "第一天就见识了3500块钱一把的办公椅，2000美元的网络办公电话，还有全新的当时最高配置的电脑",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/618324890?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "真实日常",
+                  "timeLabel": "2005–2015 光环渐退",
+                  "text": "随着外企扩张和国内私企国企崛起，外企招人门槛放宽、薪酬优势缩小，大量岗位变成语言外包或呼叫中心，办公室里的三合一咖啡机渐渐落灰。",
+                  "evidenceQuote": "也就是在这个阶段，外资企业的吸引力已经开始不如私企和国企了",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/618324890?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "对年年裁员习以为常",
+                  "text": "在外企待满十多年，亲眼看着业务从欣欣向荣走向业绩下滑与裁员自救，她对几乎年年上演的 N+x 裁员早已见怪不怪——舒适从来不是永久保障。",
+                  "evidenceQuote": "其实，作为一个有10多年工作经验的外企员工，早就对这种年年裁员的消息见怪不怪了",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/618324890?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ],
+              "followUp": {
+                "quote": "年假待遇还是很香，他们边裁员边招聘，到底要不要去外企？",
+                "question": "外企的舒适节奏往往伴随业务收缩风险，你会把它当避风港还是中转站？"
+              }
+            }
+          ]
+        },
+        {
+          "id": "freelance-path",
+          "name": "自由职业 / 学手艺",
+          "actionLabel": "离开工位做自由职业或学手艺",
+          "switchLabel": "切看自由职业线",
+          "stageLabels": [
+            "做决定时",
+            "真实日常",
+            "后来怎样"
+          ],
+          "narrators": [
+            {
+              "id": "zizai-freelance",
+              "author": "自在如风的少年",
+              "badge": "裸辞做生意转自由职业 · 迈入第四年",
+              "sourceTitle": "看完《不上班九周年》,我裸辞做生意后被迫变自由职业,刚好迈入第四年",
+              "sourceNote": "知乎原回答 / 专栏《看完《不上班九周年》,我裸辞做生意后被迫变自由职业,刚好迈入第四年》",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/2056848624349340923?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "另一位 35 岁被裁后试过送外卖的职场人，则靠一门看得懂的汽车贴膜手艺稳住了脚跟。",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "反复离职与下海",
+                  "text": "从转正上班到裸辞备考、兼职转全职再到远赴南京打工后再次辞职下海，他在体制外的自由职业与小生意轨道上断断续续闯荡到第四年。",
+                  "evidenceQuote": "做兼职慢慢熬成全职，安稳干了两年，又碰上疫情反复，行业手停口停，实在耗不住，又外出打工；远赴南京上班→再次辞职下海",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2056848624349340923?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "真实日常",
+                  "timeLabel": "关店返乡与拖延内耗",
+                  "text": "熬到 2025 年底生意停摆关店返乡后，脱离打卡制度的弱点暴露无遗：极其爱做完美规划却执行力垫底，日常一度在焦虑与摆烂之间反复横跳。",
+                  "evidenceQuote": "一直熬到2025年底，彻底停摆、关店返乡。\n回老家之后的日子，说直白点，就是长期在焦虑和摆烂之间反复横跳",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2056848624349340923?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "踩坑负债后学会自救",
+                  "text": "即便踩过坑、背过债，他仍认为脱离朝九晚五的几年是成长最快的阶段：不再指望别人替自己兜底，彻底学会拆解问题、自己给自己撑起底气。",
+                  "evidenceQuote": "但客观来说，脱离朝九晚五上班的这几年，也是我人生成长最快的几年。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2056848624349340923?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            },
+            {
+              "id": "tiemo-35",
+              "author": "安吉豪斯贴膜培训",
+              "badge": "35 岁被裁 · 送外卖后转行汽车贴膜技师",
+              "sourceTitle": "35 岁被裁员,去学了汽车贴膜:一个中年人的转向记录",
+              "sourceNote": "知乎原回答 / 专栏《35 岁被裁员,去学了汽车贴膜:一个中年人的转向记录》",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/2108600048061830212?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "35 岁被裁先送外卖",
+                  "text": "年初 35 岁被裁，房贷和孩子开销照跑。他先去跑了几天外卖，虽敬重同行，却心里过不去那道坎——担心自己往后只能一直靠腿换钱。",
+                  "evidenceQuote": "我 35 岁，今年年初被裁。现在在一家贴膜门店做车膜技师，学这行不到一年。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2108600048061830212?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "真实日常",
+                  "timeLabel": "车友群里找准手艺",
+                  "text": "在车友群听闻贴车衣要一万多元，爱车十几年的他眼前一亮：中年转向缺的不是勇气，是一个自己看得懂、有真实市场的手艺方向。",
+                  "evidenceQuote": "中年人转行最缺的不是勇气，是一个\"自己看得懂\"的方向。车我看了十几年，这个方向对我来说是够得着的。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2108600048061830212?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "蹲点考察扎进门店",
+                  "text": "实地对比多家机构、确认门店不缺练手车辆且师傅真手把手纠错后，他一头扎进实操训练。不到一年已在贴膜门店站稳脚跟，走出另一条体面退路。",
+                  "evidenceQuote": "实体门店多，店里不缺车。 贴膜是手上功夫，练车量决定出活速度。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2108600048061830212?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fire-path",
+          "name": "攒钱提前 FIRE",
+          "actionLabel": "攒够本金提前退休 FIRE",
+          "switchLabel": "切看提前 FIRE",
+          "stageLabels": [
+            "做决定时",
+            "真实日常",
+            "后来怎样"
+          ],
+          "narrators": [
+            {
+              "id": "shinian-fire",
+              "author": "十年退休计划",
+              "badge": "2020 启动十年退休计划 · 辞职居家两年",
+              "sourceTitle": "辞职两年后,我对FIRE的重新认识",
+              "sourceNote": "知乎原回答 / 专栏《辞职两年后,我对FIRE的重新认识》",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/1954861471604388503?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "另一位把月开销压到一千元、攒够 40 万就停工的答主，则写下了“提前拿回选择权”的体验。",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "制定十年退休计划",
+                  "text": "早在 2020 年，十年退休计划就加入 FIRE 行列，起初对财务自由的理解很直接——存够钱就能摆脱上班束缚。2023 年他提前辞职居家。",
+                  "evidenceQuote": "早在2020年我就制定了“十年退休计划”，至今已实施五年多。起初，我对FIRE的理解停留在字面：存够钱，就自由。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/1954861471604388503?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "真实日常",
+                  "timeLabel": "送完孩子后的松弛与迷茫",
+                  "text": "清晨送完孩子迎风骑车回家做早餐、看书发呆，确实告别了赶打卡的焦灼；但缺乏外界反馈后，阅读热情减退，偶尔也会冒出要不要回去上班的动摇。",
+                  "evidenceQuote": "甚至偶尔会冒出“要不要回去上班”的念头，最后又被现实轻轻按回。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/1954861471604388503?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "读懂 FI 只是入场券",
+                  "text": "辞职两年后他看透了 FIRE 的真相：财务独立只是自由的入场券，提前退休未必是终局；真正难的不是攒够钱，而是拿到选择权后如何把日子过得明亮有序。",
+                  "evidenceQuote": "所以FIRE中，FI（财务独立）只是自由的入场券，而RE（提前退休）未必是终局。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/1954861471604388503?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ],
+              "followUp": {
+                "quote": "穷 FIRE 一段时间后，当存款无法支撑生活要被迫重回职场时，可能已经回不去了。",
+                "question": "如果没有通勤和打卡，你能靠内在秩序把漫长的自由时间过饱满吗？"
+              }
+            },
+            {
+              "id": "yumanman-fire",
+              "author": "鱼慢慢",
+              "badge": "月开销一千元 · 攒够 40 万按下暂停键",
+              "sourceTitle": "如果你有100W,你还会上班吗?",
+              "sourceNote": "知乎原回答 / 专栏《如果你有100W,你还会上班吗?》",
+              "sourceUrl": "https://www.zhihu.com/question/1985793749150872721/answer/2059830890885396036?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "stage": "做决定时",
+                  "timeLabel": "40 万节点停止上班",
+                  "text": "按常规 FIRE 测算，月开销一千元的鱼慢慢需要攒够 60 万本金靠利息覆盖生活；但存款来到 40 万那天，她决定不再苦等，直接停止朝九晚五。",
+                  "evidenceQuote": "可我并没有等到攒满60万的那一天，我在40万的节点就按下了人生的暂停键。",
+                  "evidenceUrl": "https://www.zhihu.com/question/1985793749150872721/answer/2059830890885396036?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "真实日常",
+                  "timeLabel": "低欲望换取时间自主",
+                  "text": "她强调“不上班”不是闭门躺平，而是终于握住了一份实打实的选择权——不必再为换取基础收入，被迫出售时间去迁就自己厌恶的工作环境。",
+                  "evidenceQuote": "我只是终于拿到了一份实打实的选择权，再也不需要为了换取一份基础的收入，被迫出售自己的时间",
+                  "evidenceUrl": "https://www.zhihu.com/question/1985793749150872721/answer/2059830890885396036?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "跳出永远筹备的闭环",
+                  "text": "回头看，促使她提前下车的真正原因，是看穿了大多数人“永远为虚无缥缈的万一做预备、却从未真正生活”的闭环，选择先把手里的日子活出来。",
+                  "evidenceQuote": "我们生来就被灌输了一套标准，永远要为还没有到来的风险做充足的预备，永远在筹备，却从来没有真正落地去生活。",
+                  "evidenceUrl": "https://www.zhihu.com/question/1985793749150872721/answer/2059830890885396036?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "childhood-three-roots",
+      "tag": "主章 · 童年三线",
+      "title": "童年的三种底色：农村留守迁徙、多孩大家庭还是独生子女，后来怎样了？",
+      "premise": "每个人走上成年岔路口之前，早就带着各自的成长底色。六位知乎亲历者分别回顾乡村留守与搬家、多兄妹互助摩擦，以及独生子女的爱与孤单。",
+      "followUp": "回头看童年，最深刻塑造你今天选择方式的，是缺席的陪伴、手足的羁绊，还是独自扛事的习惯？",
+      "branches": [
+        {
+          "id": "rural-roots",
+          "name": "乡村留守 / 童年迁徙",
+          "actionLabel": "看乡村留守与童年迁徙",
+          "switchLabel": "切看乡村迁徙线",
+          "stageLabels": [
+            "童年记忆",
+            "长大后回望",
+            "后来怎样"
+          ],
+          "narrators": [
+            {
+              "id": "guci-rural",
+              "author": "故辞新久",
+              "badge": "苏北农村留守十余年 · 小五起长期寄宿",
+              "sourceTitle": "仇人看了也释怀的成长经历",
+              "sourceNote": "知乎原回答 / 专栏《仇人看了也释怀的成长经历》",
+              "sourceUrl": "https://zhuanlan.zhihu.com/p/2108653482274185361?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "同是离开县乡的童年，另一位 80 后三次搬家进城后，寒暑假最盼的仍是回老街阳台看露天电影。",
+              "scenes": [
+                {
+                  "stage": "童年记忆",
+                  "timeLabel": "一岁半起跟着爷爷奶奶",
+                  "text": "生在苏北农村的故辞新久，从一岁半起便跟着爷爷奶奶当留守儿童，一过就是十多年。严厉体罚和缺少温柔回应，构成了她小学阶段挥之不去的记忆。",
+                  "evidenceQuote": "一岁半起，我就跟着爷爷奶奶长大，算是留守儿童。只是我从没想过，这样的日子，一晃就是十多年。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2108653482274185361?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "长大后回望",
+                  "timeLabel": "五年级开始的寄宿岁月",
+                  "text": "五年级住校直到大学毕业，冬天被褥单薄常常借同学衣服取暖。初中三年父母只来探望过四五次，她羡慕别家父母提着热饭来宿舍的平常画面。",
+                  "evidenceQuote": "五年级我开始住校，一直到大学毕业，十几年的日子，就是上学、听课、考试、放假，循环往复。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2108653482274185361?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "读懂「懂事」背后的空缺",
+                  "text": "长大回看，她才明白当年以为越乖越省心就能换来爱，实则只是成了“不用费心照看”的孩子；直面这段来时路，成了她学会好好爱自己的起点。",
+                  "evidenceQuote": "我曾经以为，只要我再乖一点、再省心一点就好了，可最后换来的，只是一个不让他们操心的孩子。",
+                  "evidenceUrl": "https://zhuanlan.zhihu.com/p/2108653482274185361?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            },
+            {
+              "id": "feimao-move",
+              "author": "奔跑的肥猫",
+              "badge": "80 后 · 童年三次搬家，往返县城与工矿区",
+              "sourceTitle": "童年的哪些人或事或心情或场景,是你一直念念不忘的?",
+              "sourceNote": "知乎原回答 / 专栏《童年的哪些人或事或心情或场景,是你一直念念不忘的?》",
+              "sourceUrl": "https://www.zhihu.com/question/2095620598080738493/answer/2098470332101349863?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "stage": "童年记忆",
+                  "timeLabel": "三岁迁进工矿区单间",
+                  "text": "三岁跟着父母从县城搬到一百公里外的三线工矿区宿舍楼，起初对城市的车水马龙很兴奋，很快却因楼里没有同龄玩伴，白天只能在楼道来回跑。",
+                  "evidenceQuote": "第一次是三岁，跟着父母从小县城搬到一百公里外的三线小城市的工矿区，住进他们的宿舍楼。",
+                  "evidenceUrl": "https://www.zhihu.com/question/2095620598080738493/answer/2098470332101349863?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "长大后回望",
+                  "timeLabel": "三小时无空调客车回老家",
+                  "text": "从幼儿园到小学，每逢寒暑假第二天就迫不及待坐三小时没空调的公交回县城老街，趴在阳台看百货商店和节日露天电影，觉得那才是真正的家。",
+                  "evidenceQuote": "一到寒暑假的第二天就兴奋地收拾东西回县城，我觉得那才是我的家。",
+                  "evidenceUrl": "https://www.zhihu.com/question/2095620598080738493/answer/2098470332101349863?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "四岁分房后的小院与杨桃树",
+                  "text": "四岁第二次搬家分到一楼两室一厅，父亲在自带的小院里砌花圃、种杨桃树。迁徙带来的思念与新家的烟火，共同拼成了他念念不忘的童年。",
+                  "evidenceQuote": "爸爸在院子里砌了一个小花圃，种了一棵杨桃树，我也在院子里养了一只小兔子",
+                  "evidenceUrl": "https://www.zhihu.com/question/2095620598080738493/answer/2098470332101349863?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "multi-sibling",
+          "name": "多孩大家庭",
+          "actionLabel": "看多孩兄弟姐妹家庭",
+          "switchLabel": "切看多孩家庭线",
+          "stageLabels": [
+            "童年记忆",
+            "长大后回望",
+            "后来怎样"
+          ],
+          "narrators": [
+            {
+              "id": "xianxie-3bro",
+              "author": "闲邪存诚",
+              "badge": "三兄弟分居鲁浙京 · 买房就医彼此兜底",
+              "sourceTitle": "作为独生子女,我有时会好奇有兄弟姐妹是种怎样的体验?",
+              "sourceNote": "知乎原回答 / 专栏《作为独生子女,我有时会好奇有兄弟姐妹是种怎样的体验?》",
+              "sourceUrl": "https://www.zhihu.com/question/2036770518695678114/answer/2037176040729137926?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "另一位自己有哥哥、丈夫是独生子的答主，则从公公进 ICU 那一年切身读懂了「先苦后甜」。",
+              "scenes": [
+                {
+                  "stage": "童年记忆",
+                  "timeLabel": "三兄弟散落三省",
+                  "text": "闲邪存诚家有兄弟三人，大哥转业定居山东，弟弟定居浙江，自己留在北京陪在父母身边。虽然相隔千里，但血脉让三家始终拧成一股绳。",
+                  "evidenceQuote": "我家兄弟三个；\n居住的城市也不一样，大哥居住山东省，弟弟居在浙江省，（他们是从军后转业定居的）我居住在北京",
+                  "evidenceUrl": "https://www.zhihu.com/question/2036770518695678114/answer/2037176040729137926?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "长大后回望",
+                  "timeLabel": "大事面前一句话帮衬",
+                  "text": "自己买房装修时哥哥弟弟主动出钱赞助；疫情期侄子住院他直接跨省转账交费；弟弟孩子高中报名出错他也出钱出力奔走协调，遇事从不孤单。",
+                  "evidenceQuote": "兄弟多的好处很多，大家庭有什么事儿需要帮忙，一句话的事儿，全都会相互帮衬。",
+                  "evidenceUrl": "https://www.zhihu.com/question/2036770518695678114/answer/2037176040729137926?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "小家庭边界的新烦恼",
+                  "text": "但硬币另一面也随之而来：亲兄弟间一句话就能解开，来自不同背景的妯娌们却常对丈夫过度顾及大家庭存有怨言，大家庭与小家庭的平衡成了长期课题。",
+                  "evidenceQuote": "他们分别对自己老公这么顾及大家庭不太理解，甚至有一些怨言，她们会认为都各自组成家庭了，各自过好行了",
+                  "evidenceUrl": "https://www.zhihu.com/question/2036770518695678114/answer/2037176040729137926?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ],
+              "followUp": {
+                "quote": "作为独子，真心羡慕你们，我也想有个遇事能商量的兄弟姐妹。",
+                "question": "大家庭的互助底气与妯娌间的边界摩擦，你会如何权衡？"
+              }
+            },
+            {
+              "id": "hongya-sibling",
+              "author": "红芽歪尾桃",
+              "badge": "自己有哥哥 · 丈夫是独生子对照",
+              "sourceTitle": "你有兄弟姐妹吗?还是独生子女?一路走来是什么样的体验过程?如果自己为人父母,你又想要几个孩子呢?",
+              "sourceNote": "知乎原回答 / 专栏《你有兄弟姐妹吗?还是独生子女?一路走来是什么样的体验过程?如果自己为人父母,你又想要几个孩子呢?》",
+              "sourceUrl": "https://www.zhihu.com/question/1893232649948083207/answer/2039087576456357311?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "stage": "童年记忆",
+                  "timeLabel": "年少不懂的「先苦后甜」",
+                  "text": "红芽歪尾桃有一个哥哥，丈夫却是独生子。小时候总听人说独生子女先甜后苦、多孩家庭先苦后甜，真正理解这句话却是在成家为人父母之后。",
+                  "evidenceQuote": "有很多人说，独生子女是先甜后苦；姊妹多的人，是先苦后甜。这句话，并不是年少的时候能够体会。",
+                  "evidenceUrl": "https://www.zhihu.com/question/1893232649948083207/answer/2039087576456357311?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "长大后回望",
+                  "timeLabel": "孩子出生叠加公公进 ICU",
+                  "text": "孩子出生那年，七十岁的公公病情急转直下两次住进 ICU。没有兄弟姐妹商量，所有治疗方案全压在丈夫一人肩上，深夜阳台抽烟间长出许多白发。",
+                  "evidenceQuote": "公公两次进ICU，都是我老公一个跑前跑后。公公所有治疗方案的决定，都是他一个人做，常常在阳台抽烟到深夜，那段时间，多了好多白发。",
+                  "evidenceUrl": "https://www.zhihu.com/question/1893232649948083207/answer/2039087576456357311?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "独自托底后的成熟",
+                  "text": "一边照顾一岁幼童一边上班，还要替脾气暴躁的老人向护工低声道歉。丈夫感叹，独生子女往往是在父母倒下那一刻，才真正扛起全部生活重量。",
+                  "evidenceQuote": "所谓独生子女，就是只有当父母倒下，才会真正站起来懂得生活的那一个群体。",
+                  "evidenceUrl": "https://www.zhihu.com/question/1893232649948083207/answer/2039087576456357311?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "only-child",
+          "name": "独生子女成长",
+          "actionLabel": "看独生子女的成长与远行",
+          "switchLabel": "切看独生子女线",
+          "stageLabels": [
+            "童年记忆",
+            "长大后回望",
+            "后来怎样"
+          ],
+          "narrators": [
+            {
+              "id": "kiki-only",
+              "author": "KiKi成长说",
+              "badge": "独生女远嫁深圳 · 八年融入大家庭后生龙凤胎",
+              "sourceTitle": "独生子女是一种怎样的体验?",
+              "sourceNote": "知乎原回答 / 专栏《独生子女是一种怎样的体验?》",
+              "sourceUrl": "https://www.zhihu.com/question/28295740/answer/1302983172?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "另一位 70 后独生女则回忆了在遍地多孩的年代里，外婆用大罐零食和汽水托住的孤独暑假。",
+              "scenes": [
+                {
+                  "stage": "童年记忆",
+                  "timeLabel": "安静三口之家与远嫁",
+                  "text": "小时候过年家里永远只有父母和自己三口人，七八个菜静静吃不完。远嫁广东大家庭头几年，面对满桌热闹喧嚣，大年三十给父母打完电话她常常默默落泪。",
+                  "evidenceQuote": "小时候即便是过年，也都是我和父母三口人，不会热闹到一整张桌子坐满，声音此起彼伏到耳鸣。",
+                  "evidenceUrl": "https://www.zhihu.com/question/28295740/answer/1302983172?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "长大后回望",
+                  "timeLabel": "父亲过世时的孤立无援",
+                  "text": "远离家乡时，连母亲不会用智能手机都要麻烦闺蜜下班代劳。直到去年父亲去世，她独自操办全部丧事，第一次无比强烈地渴望有个手足能一起回忆父亲。",
+                  "evidenceQuote": "直到去年父亲过世，第一次，我如此强烈的希望我有一个兄弟姐妹。",
+                  "evidenceUrl": "https://www.zhihu.com/question/28295740/answer/1302983172?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "八年融入与一对龙凤胎",
+                  "text": "花了八年慢慢接纳大家庭的喧闹后，命运送给她一对龙凤胎。如今看着两个孩子打闹抢玩具，满眼羡慕里藏着的，正是她童年从未拥有过的陪伴。",
+                  "evidenceQuote": "如今，老天给了我运气，让我生了一对龙凤胎。\n每当看到他们一起成长，一起打架，一起抢玩具的时候，我满眼都充满了羡慕",
+                  "evidenceUrl": "https://www.zhihu.com/question/28295740/answer/1302983172?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            },
+            {
+              "id": "taoli-70s",
+              "author": "桃李墨子",
+              "badge": "70 后独生女 · 对照父辈六姐弟",
+              "sourceTitle": "你有兄弟姐妹吗?还是独生子女?一路走来是什么样的体验过程?如果自己为人父母,你又想要几个孩子呢?",
+              "sourceNote": "知乎原回答 / 专栏《你有兄弟姐妹吗?还是独生子女?一路走来是什么样的体验过程?如果自己为人父母,你又想要几个孩子呢?》",
+              "sourceUrl": "https://www.zhihu.com/question/1893232649948083207/answer/1895241794821813200?utm_medium=openapi_platform&utm_source=b38f6831b176",
+              "transitionHook": "",
+              "scenes": [
+                {
+                  "stage": "童年记忆",
+                  "timeLabel": "父辈受苦换来的「只生一个」",
+                  "text": "作为七零后独生女，她父母都是多孩家庭里最受苦的老大。父亲抱怨奶奶生太多让自己从小带大六个弟妹，夫妻俩顶住重男轻女的压力，坚定只要她一个。",
+                  "evidenceQuote": "他抱怨我奶奶生太多，让他遭罪了。不能让他的孩子再受罪，不管男女只生一个。",
+                  "evidenceUrl": "https://www.zhihu.com/question/1893232649948083207/answer/1895241794821813200?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "长大后回望",
+                  "timeLabel": "外婆零食罐里的暑假孤单",
+                  "text": "暑假在外婆家羡慕别人有手足作伴，她常偷拿零食哄楼下小孩玩，对方吃完一哄而散。外婆每次都喊她回家，递上一堆零食和两毛钱让她别去求人。",
+                  "evidenceQuote": "我外婆在屋里听见了，从临街的窗户就探出头喊我回家，打开她那个很古老的大罐子，给我一堆零食。让我不哭不要求人玩",
+                  "evidenceUrl": "https://www.zhihu.com/question/1893232649948083207/answer/1895241794821813200?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                },
+                {
+                  "stage": "后来怎样",
+                  "timeLabel": "长大才懂父母当年的顶风而行",
+                  "text": "小时候她一度觉得多孩更好，直到成年后在网络上看到诸多关于独生女家庭的议论，才真正读懂父母在那个年代无视世俗、把全部爱给她的坚定。",
+                  "evidenceQuote": "才发现在那个年代我父母是顶住了多大压力，对那时代世俗看法坚定的无视，才只生了我一个。",
+                  "evidenceUrl": "https://www.zhihu.com/question/1893232649948083207/answer/1895241794821813200?utm_medium=openapi_platform&utm_source=b38f6831b176"
+                }
+              ]
+            }
           ]
         }
       ]

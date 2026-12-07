@@ -1,14 +1,15 @@
-import { esc, illustration, back } from './common.js';
-export function choiceView(q) {
-  const art = illustration(q);
-  return `<div class="crumb">${back}</div>
-    <section class="choice-layout${art ? '' : ' choice-layout--plain'}">
-      ${art ? `<div class="choice-aside">${art}</div>` : ''}
-      <div class="choice-copy">
-        <p class="eyebrow"><span class="rule"></span>${esc(q.tag)}</p>
-        <h1>${esc(q.title)}</h1><p class="premise">${esc(q.premise)}</p>
-        <h2 class="prompt">你想先看看哪条世界线？</h2>
-        <div class="choices">${q.routes.map(route => `<button class="choice" data-action="choose" data-route="${esc(route.id)}">${esc(route.actionLabel)}${route.narrators.length > 1 ? `<small>${route.narrators.length} 位讲述者</small>` : ''}</button>`).join('')}</div>
-      </div>
-    </section>`;
+import { esc } from './common.js';
+import { branchLink } from '../router.js';
+import { galaxyRow } from './compactReader.js';
+import { stepControls } from './stepControls.js';
+
+export function choiceView(q, { featured = false, nav } = {}) {
+  const tones = ['blue','jade','amber','violet'];
+  return `<section class="compact-topic">
+    ${featured ? stepControls(nav) : ''}
+    <header class="page-head"><h1>${esc(q.title)}</h1></header>
+    <ul class="compact-galaxies" aria-label="选择路线">${q.routes.map((route,i)=>galaxyRow({
+      title:route.name,tone:tones[i%4],href:branchLink(q,route.id),action:featured?null:'choose',value:route.id,
+    })).join('')}</ul>
+  </section>`;
 }

@@ -14,7 +14,8 @@ export function forReading(worldline) {
 
 export function advance(question, state, action, value) {
   if (question.id !== state.questionId || action === 'choose-again') return atChoice(question.id);
-  if (action === 'choose') {
+  if (action === 'choose' || action === 'cross') {
+    if (action === 'cross' && (!state.routeId || value === state.routeId)) return state;
     const route = question.routes.find(item => item.id === value);
     return route?.narrators.length ? { ...atChoice(question.id), routeId: value } : state;
   }
@@ -27,11 +28,11 @@ export function advance(question, state, action, value) {
     const sceneIndex = Number(value);
     if (Number.isInteger(sceneIndex) && narrator.scenes[sceneIndex]) return { ...state, sceneIndex };
   }
-  if (action === 'cross') {
-    const destination = question.routes.find(item => item.id === value);
-    if (destination?.id !== route.id && destination?.narrators.length) {
-      const match = destination.narrators[0].scenes.findIndex(item => item.stage === scene.stage);
-      return { ...atChoice(question.id), routeId: destination.id, sceneIndex: Math.max(0, match) };
+  if (action === 'select-narrator') {
+    const narratorIndex = Number(value);
+    if (Number.isInteger(narratorIndex) && narratorIndex !== state.narratorIndex && route.narrators[narratorIndex]) {
+      const match = route.narrators[narratorIndex].scenes.findIndex(item => item.stage === scene.stage);
+      return { ...state, narratorIndex, sceneIndex: Math.max(0, match) };
     }
   }
   if (action === 'same-route' && state.narratorIndex + 1 < route.narrators.length) {

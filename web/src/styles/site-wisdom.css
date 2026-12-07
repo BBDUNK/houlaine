@@ -1,0 +1,35 @@
+.site-footer{
+ box-sizing:border-box;width:min(calc(100% - 2 * var(--gutter,16px)),var(--wrap,1152px));margin-inline:auto;color:var(--ink-secondary,#586b86);
+ font-size:var(--small,.875rem);
+}
+.site-wisdom{
+ box-sizing:border-box;margin:0 auto;padding:0 8px 8px;
+ max-width:70ch;text-align:center;color:#687487;font-size:.78rem;line-height:1.65;overflow-wrap:anywhere;
+}
+.site-wisdom a{color:inherit;text-decoration:none}
+.site-wisdom a:hover,.site-wisdom a:focus-visible{text-decoration:underline}
+.site-footer-meta{
+ border-top:1px solid var(--line-strong,#dce5f1);display:flex;align-items:center;justify-content:space-between;
+ gap:4px 16px;flex-wrap:wrap;padding-block:2px max(8px,env(safe-area-inset-bottom));
+}
+.site-footer-meta a{display:inline-flex;min-height:44px;align-items:center;color:var(--zhihu-hover,#1c62b1);text-decoration:none}
+
+/* On the home route the quote is part of the same card, not a separate panel. */
+.journey-wisdom-slot{width:min(100%,34rem);min-width:0;margin-top:5px}
+.journey-wisdom-slot .site-wisdom{padding:5px 4px 2px}
+body:has(.site-footer--home) #main{padding-bottom:10px}
+
+
+/* End of the document on long pages, bottom of the viewport on short ones. */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+#dot-legacy,#dot-app{flex:1 0 auto;min-width:0}
+#dot-legacy:not([hidden]){display:flex;flex-direction:column}
+.site-footer{flex:0 0 auto}
+@media(max-width:640px){
+ body:has(.site-footer--home) #main{display:flex;flex-direction:column}
+ body:has(.site-footer--home) .journey-entry{flex:1 0 auto;align-content:space-between}
+}
+
+/* The keyboard shortcut sits outside both reader shells and never changes the hash. */
+.skip{position:fixed;z-index:40;top:8px;left:8px;transform:translateY(calc(-100% - 12px));padding:10px 14px;border-radius:8px;color:#fff;background:#0063ec}
+.skip:focus{transform:none}

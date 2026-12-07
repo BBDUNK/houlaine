@@ -10,7 +10,7 @@ import { zhihuClient } from './services/zhihuClient.mjs';
 const root = fileURLToPath(new URL('../web/dist', import.meta.url));
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
-  '.webp': 'image/webp', '.svg': 'image/svg+xml' };
+  '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.gif': 'image/gif', '.svg': 'image/svg+xml' };
 const apiRoute = api(config.transport ? zhihuClient(config.transport) : null, config);
 
 async function staticPage(req,res,path) {
@@ -40,10 +40,11 @@ const server = createServer({ requestTimeout: 35000, headersTimeout: 15000 }, as
     const path = new URL(req.url, 'http://localhost').pathname;
     if (path.startsWith('/api/')) await apiRoute(req,res,path);
     else await staticPage(req,res,path);
-  } catch {
+  } catch (error) {
+    console.error(JSON.stringify({ ts: new Date().toISOString(), level: 'error', msg: 'request_failed', code: error?.code ?? 'ERR' }));
     if (!res.headersSent) res.writeHead(400);
     res.end();
   }
 });
-server.listen(config.port, config.host, () => console.log('回到未来已启动，端口 ' + config.port));
+server.listen(config.port, config.host, () => console.log('知途已启动，端口 ' + config.port));
 
