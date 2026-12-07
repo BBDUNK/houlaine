@@ -3,7 +3,7 @@ import { back, esc, sourceLink } from './common.js';
 
 const categoryStyles = { '亲历': 'experience', '建议': 'advice', '设想': 'hypothesis' };
 const categoryVerdict = {
-  '亲历': '✓ 已通过核验 · 写入上线分幕',
+  '亲历': '✓ 已核验 · 写入站内整理',
   '建议': '✕ 已拦截 · 自我建议不写成既定事实',
   '设想': '✕ 已拦截 · 未来设想不写成最终结局',
 };
@@ -29,7 +29,7 @@ export function auditView(sample) {
   return `<div class="audit-page">
     <div class="crumb">${back}</div>
     <header class="page-head">
-      <div><h1>内容如何溯源</h1><p>用一条实际收录的知乎回答，一屏对照原文、知乎直答分类提取与最终上线分幕。点击或悬停下方分类条目可联动高亮原文依据。</p></div>
+      <div><h1>内容如何溯源</h1><p>用一篇实际收录的回答，对照知乎原文、取材时的分类提取与站内整理。点击下方条目，可以定位对应的原文片段。</p></div>
     </header>
     <section class="audit-sheet surface" id="audit-workbench" aria-labelledby="audit-example">
       <div class="audit-identity">
@@ -39,10 +39,10 @@ export function auditView(sample) {
       </div>
       <div class="audit-pair course-tone-0" data-flight-map="audit">
         <canvas class="course-canvas" data-course-lines aria-hidden="true"></canvas>
-        <div class="audit-route course-layer" aria-label="从取证到出版">
+        <div class="audit-route course-layer" aria-label="从来源到整理">
           <span><i class="course-node" data-course="evidence" aria-hidden="true"></i>原文取证</span>
           <span><i class="course-node" data-course="evidence" aria-hidden="true"></i>编辑复核</span>
-          <span><i class="course-node" data-course="evidence" data-course-active aria-hidden="true"></i>发布分幕</span>
+          <span><i class="course-node" data-course="evidence" data-course-active aria-hidden="true"></i>站内整理</span>
         </div>
         <section class="audit-source">
           <h3>知乎原文片段</h3>
@@ -50,7 +50,7 @@ export function auditView(sample) {
           <blockquote>${markedExcerpt(sample.rawExcerpt, model.events)}</blockquote>
         </section>
         <section>
-          <h3>发布的故事</h3>
+          <h3>站内整理</h3>
           <ol class="audit-list">${sample.publishedScenes.map(scene => `<li><strong>${esc(scene.timeLabel)}</strong>
             ${scene.text.split(/\n\s*\n/).map(paragraph => `<p>${esc(paragraph)}</p>`).join('')}</li>`).join('')}</ol>
         </section>
@@ -73,8 +73,8 @@ export function auditView(sample) {
     </section>
     <section class="audit-method surface">
       <h2>「${productName}」怎样使用知乎开放平台</h2>
-      <p>系统并行检索多条选择的知乎真实亲历，通过知乎直答（zhida-fast-1p5）区分「亲历 / 建议 / 设想」并逐字核对引文。离线或仅返回检索候选时，页面如实标明来源与材料状态。</p>
-      <a class="back" href="#/custom">试着提出自己的问题 →</a>
+      <p>知途通过知乎开放平台取材，将答主亲历、个人建议与未来设想分开，保留可核对的原文链接。站内整理不是知乎全文；演示版从已收录的真问题和回答出发，沿着答主写到的处境继续追问，不实时生成回答。</p>
+      <a class="back" href="#/ask">从已收录的问题开始探索 →</a>
     </section>
   </div>`;
 }

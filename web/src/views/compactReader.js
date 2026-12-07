@@ -40,7 +40,7 @@ export function wholeStory(person) {
   }
   return { paragraphs, evidence: [...evidence].map(([quote,url])=>({quote,url})) };
 }
-export function authorCards(people, { open, nextHref, nextAction, galaxyHref, previousGalaxyHref, planetHref, backAction, editorial = false, readingMode, topicTitle, nextLabel = '前往下一个问题' } = {}) {
+export function authorCards(people, { open, nextHref, nextAction, galaxyHref, previousGalaxyHref, planetHref, backAction, editorial = false, readingMode, topicTitle, nextLabel = experienceNextLabel } = {}) {
   const columns = sortAuthors(people).map(person => {
     const count = votesFor(person);
     const { paragraphs, evidence } = (editorial || readingMode)
@@ -67,10 +67,10 @@ export function authorCards(people, { open, nextHref, nextAction, galaxyHref, pr
         ${editorialGuide.length ? `<aside class="answer-guide" aria-label="编辑阅读提示"><strong>编辑阅读提示</strong>${editorialGuide.map(p=>`<p class="story-text">${esc(p)}</p>`).join('')}</aside>` : ''}
         ${answerReader({url,hint,author:person.author,excerpt,count,guide,guideLabel})}
         <div class="compact-story-actions">
-          ${previousGalaxyHref ? `<a class="secondary" href="${esc(previousGalaxyHref)}">返回上一个问题</a>`
-            : backAction ? `<button class="secondary" type="button" data-action="${esc(backAction)}">返回上一个问题</button>` : ''}
-        ${next ? `<a class="primary compact-next" href="${esc(next)}">${esc(nextLabel)}</a>`
-          : nextAction ? `<button class="primary compact-next" type="button" data-action="${esc(nextAction)}" data-author="${esc(person.id)}">${esc(nextLabel)}</button>` : ''}
+          ${previousGalaxyHref ? `<a class="secondary reader-back" href="${esc(previousGalaxyHref)}">返回上一个问题</a>`
+            : backAction ? `<button class="secondary reader-back" type="button" data-action="${esc(backAction)}">返回上一个问题</button>` : ''}
+        ${next ? `<a class="primary compact-next reader-primary" href="${esc(next)}">${esc(nextLabel)}</a>`
+          : nextAction ? `<button class="primary compact-next reader-primary" type="button" data-action="${esc(nextAction)}" data-author="${esc(person.id)}">${esc(nextLabel)}</button>` : ''}
         </div>
       </div>
     </details></li>`;

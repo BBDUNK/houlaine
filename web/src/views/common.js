@@ -13,5 +13,5 @@ export function sourceLink(url, label, style = 'source-link') {
   return '<span class="muted">出处待补</span>';
 }
 
-export const back = '<a class="back" data-return-plaza href="#/plaza">← 返回故事列表</a>';
+export const back = '<a class="back" data-return-plaza href="#/plaza">← 返回知识广场</a>';
 export const backToChoice = id => `<a class="back" href="${esc(questionLink(id))}">← 返回选路</a>`;

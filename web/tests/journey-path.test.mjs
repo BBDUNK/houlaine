@@ -41,12 +41,12 @@ test('original link and back both precede onward, for the ordinary and Shenzhen 
  assert.ok(pilot.indexOf('返回上一个问题')<pilot.indexOf(onward));
 });
 
-test('renting and device questions have different continuation labels',()=>{
+test('renting and device questions share one continuation label',()=>{
  const {collections}=JSON.parse(fs.readFileSync(new URL('../public/data/knowledge-samples.json',import.meta.url),'utf-8'));
  const rent=collections.find(item=>item.id==='sample-rent-inspect');
  const phone=collections.find(item=>item.id==='sample-used-phone');
  assert.match(answersView(rent,'discussion','2050203627273425450'),/href="[^"]*after=1">由此继续探索<\/a>/);
- assert.match(answersView(phone,'discussion','2061399008833188688'),/href="[^"]*after=1">前往下一个问题<\/a>/);
+ assert.match(answersView(phone,'discussion','2061399008833188688'),/href="[^"]*after=1">由此继续探索<\/a>/);
 });
 
 

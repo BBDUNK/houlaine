@@ -42,9 +42,9 @@ export function askView(state, {nav,catalog=[],supportedQuestions}={}) {
    ${stepControls(nav,'#/')}
    <section class="ask-panel surface" aria-labelledby="ask-heading">
     <header class="page-head"><h1 id="ask-heading">我有想问的具体问题</h1></header>
-    <aside class="ask-demo-note ask-search-placeholder" id="ask-demo-note" aria-label="测试版搜索说明">
+    <aside class="ask-demo-note ask-search-placeholder" id="ask-demo-note" aria-label="演示版搜索说明">
       <span class="ask-demo-icon" aria-hidden="true">i</span>
-      <div><strong>测试版暂不开放搜索</strong><p>知乎 API 的实时检索有调用额度限制。${destination?'已收录的这条追问可以直接打开。':'可以从下方已收录的问题开始探索。'}</p></div>
+      <div><strong>演示版暂不开放实时搜索</strong><p>受知乎 API 调用额度限制，本次演示提供已收录的问题与回答。${destination?'已收录的这条追问可以直接打开。':'可以从下方已收录的问题开始探索。'}</p></div>
     </aside>
     ${destination?`<div class="ask-context-choice"><span id="ask-galaxy-caption">${caption}</span><ul class="compact-galaxies" aria-labelledby="ask-galaxy-caption">${galaxyRow({title:topic.title,href:destination})}</ul></div>`:''}
     <div id="ask-result" tabindex="-1">${resultView(state)}</div>

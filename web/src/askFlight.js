@@ -32,7 +32,7 @@ export function followUpLink(context, itemId, branchId) {
 
 export function followUpTopic(catalog, about, topicId) {
  const title=questionText(about);
- if(!title)return null;
+ if(!title)return topicId ? catalog.find(item=>item.id===topicId && readBranches(item).length)??null : null;
  const matching=catalog.filter(item=>questionText(item.title)===title && readBranches(item).length);
  return matching.find(item=>item.id===topicId)??matching[0]??null;
 }

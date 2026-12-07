@@ -18,8 +18,8 @@ test('galaxy chooser uses only labeled arrow icons and disables unavailable forw
 test('a graduate answer returns to the graduate fork, not to the Direct Tech answer list',()=>{
  const state=advance(q,atChoice(q.id),'choose','direct-tech');
  const html=worldlineView(q,state,{person:'canxue-pdd'});
- assert.match(html,/<a class="secondary" href="#\/w\/grad-four-paths">返回上一个问题/);
- assert.doesNotMatch(html,/<a class="secondary" href="#\/w\/grad-four-paths\/direct-tech">返回上一个问题/);
+ assert.match(html,/<a class="secondary reader-back" href="#\/w\/grad-four-paths">返回上一个问题/);
+ assert.doesNotMatch(html,/<a class="secondary reader-back" href="#\/w\/grad-four-paths\/direct-tech">返回上一个问题/);
 });
 test('a follow-on Shenzhen answer can return to the earlier question in its visited chain',()=>{
  let s=fromHash('#/network/shenzhen/rex/next');

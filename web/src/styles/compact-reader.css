@@ -50,3 +50,16 @@
 .compact-sources{width:100%;justify-content:space-between;gap:.1rem .5rem}
 .answer-source-kind{display:inline-block;background:#edf4fe;color:#365981;padding:.24rem .46rem;border-radius:6px;font-weight:650;line-height:1.4}
 .dot-destinations .compact-galaxy{min-height:4.25rem;width:100%;text-align:start;color:#152c4e}
+
+/* One visual contract for the primary and return actions in both readers. */
+:is(.compact-story-actions,.dot-story-actions) :is(.reader-back,.reader-primary){
+ display:inline-flex;align-items:center;min-height:44px;padding:9px 13px;
+ border:1px solid var(--zhihu-border,#c7d9f3);border-radius:9px;font-size:.94rem;
+ font-weight:650;line-height:1.4;text-decoration:none;margin:0;
+}
+:is(.compact-story-actions,.dot-story-actions) .reader-primary{
+ background:var(--zhihu,#0063ec);border-color:var(--zhihu,#0063ec);color:#fff;
+}
+:is(.compact-story-actions,.dot-story-actions) .reader-primary:hover{background:var(--zhihu-hover,#0055ca)}
+:is(.compact-story-actions,.dot-story-actions) .reader-back{background:#fff;color:var(--zhihu,#0063ec)}
+:is(.compact-story-actions,.dot-story-actions) .reader-back:hover{background:var(--zhihu-soft,#edf4ff)}

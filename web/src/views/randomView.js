@@ -18,7 +18,7 @@ export function pickRandomGalaxy(catalog, previous, random = Math.random) {
 
 export function randomView(selections) {
   return `<section class="random-journey surface" aria-labelledby="random-title">
-    <header><h1 id="random-title">随机旅途</h1><p>让刘看山带你降落到一个意想不到的人生路口。</p></header>
+    <header><h1 id="random-title">随机旅途</h1><p>让刘看山带你探索一个意想不到的未知世界。</p></header>
     <div class="random-runway"><span aria-hidden="true" class="random-orbit"></span>
       <div class="random-voyager" role="img" aria-label="刘看山">${companionFigure(selections)}</div>
     </div>

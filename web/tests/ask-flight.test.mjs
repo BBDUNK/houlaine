@@ -29,7 +29,7 @@ test('new samples survive reload and keep a canonical reader URL, with no raw qu
  assert.equal(branchLink(item),'#/answers/live-111/discussion');
  assert.equal(saveSample({...sample,answers:[{...sample.answers[0],url:'https://www.zhihu.com/question/333/answer/44'}]},storage),null);
  const page=answersView(item,'discussion','22',null,{catalog:[item]});
- assert.match(page,/前往下一个问题/);
+ assert.match(page,/由此继续探索/);
  assert.match(page,/阅读知乎原答全文/);
  assert.doesNotMatch(page,/AI 分析/);
 });
@@ -49,7 +49,7 @@ test('the Bitcoin follow-up shows just one galaxy that goes straight to answer a
  const state={phase:'idle',about:route.about,topic:route.topic,fromBranch:route.fromBranch,input:''};
  const page=askView(state,{catalog:groups});
  assert.equal(route.about,item.title);
- assert.ok(page.indexOf('测试版暂不开放搜索')<page.indexOf('可直接追问'));
+ assert.ok(page.indexOf('演示版暂不开放实时搜索')<page.indexOf('可直接追问'));
  assert.doesNotMatch(page,/<textarea|查找站内回答/);
  assert.equal((page.match(/class="journey-suggestion surface compact-galaxy"/g)??[]).length,1);
  assert.match(page,/#\/answers\/hot-2112653176428152060\/discussion/);
@@ -68,9 +68,10 @@ test('a follow-up retains its original branch; unknown titles do not create fake
  assert.equal(followUpReaderLink(topic,'b'),'#/answers/topic1/b');
  assert.equal(followUpReaderLink(topic,'invalid'),'#/answers/topic1/a');
  assert.equal(followUpTopic([topic],'不认识的题',topic.id),null);
+ assert.equal(followUpTopic([topic],'',topic.id),topic);
  const page=askView({phase:'idle',about:'不认识的题'},{catalog:[topic]});
  assert.doesNotMatch(page,/可直接追问|compact-galaxy/);
- assert.match(page,/测试版暂不开放搜索/);
+ assert.match(page,/演示版暂不开放实时搜索/);
  assert.doesNotMatch(page,/<textarea|查找站内回答/);
  const fallback=askView({phase:'idle',about:'不认识的题'},{catalog:corpus});
  assert.match(fallback,/可以直接探索的问题/);
@@ -79,8 +80,8 @@ test('a follow-up retains its original branch; unknown titles do not create fake
 
 test('the demo search area is replaced by an informational placeholder',()=>{
  const page=askView({phase:'idle'},{catalog:corpus});
- assert.match(page,/ask-search-placeholder[^>]+aria-label="测试版搜索说明"/);
- assert.match(page,/测试版暂不开放搜索/);
+ assert.match(page,/ask-search-placeholder[^>]+aria-label="演示版搜索说明"/);
+ assert.match(page,/演示版暂不开放实时搜索/);
  assert.doesNotMatch(page,/<form|<textarea|查找站内回答|输入感兴趣的问题/);
  assert.match(page,/可以直接探索的问题/);
  assert.match(page,/<a class="ask-plaza-link" href="#\/plaza\?section=featured">查看全部 \d+ 个支持的问题<\/a>/);

@@ -29,3 +29,7 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
  body:has(.site-footer--home) #main{display:flex;flex-direction:column}
  body:has(.site-footer--home) .journey-entry{flex:1 0 auto;align-content:space-between}
 }
+
+/* The keyboard shortcut sits outside both reader shells and never changes the hash. */
+.skip{position:fixed;z-index:40;top:8px;left:8px;transform:translateY(calc(-100% - 12px));padding:10px 14px;border-radius:8px;color:#fff;background:#0063ec}
+.skip:focus{transform:none}

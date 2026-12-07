@@ -50,8 +50,6 @@ main { flex: 1; padding-block: clamp(14px, 2.3vw, 25px) clamp(16px, 2.5vw, 28px)
 }
 .masthead nav a:hover { color: var(--zhihu-hover); background: var(--surface-subtle); }
 .masthead nav a[aria-current="page"] { background: var(--zhihu-soft); color: var(--zhihu-hover); font-weight: 680; }
-.skip { position: fixed; z-index: 40; transform: translateY(-130%); left: 12px; top: 12px; background: var(--surface); padding: 9px 14px; border-radius: var(--radius-sm); }
-.skip:focus { transform: none; }
 
 .surface { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-md); }
 .page-head {

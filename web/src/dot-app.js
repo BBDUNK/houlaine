@@ -24,7 +24,6 @@ import './styles/step-controls.css';
 const root = document.querySelector('#dot-app');
 bindAnswerReaders(root,{offline:true});
 const flight = loadFlight();
-try { localStorage.removeItem('houlaine.dot.reader.v1'); } catch {}
 const deep = fromHash(location.hash);
 const snapshot = history.state?.dot;
 const resume = snapshot && toHash(snapshot) === location.hash;
@@ -168,9 +167,9 @@ root.addEventListener('click', event => {
 });
 function restore() {
   const route = fromHash(location.hash);
-  if (!route && location.hash !== '#/dot') return;
+  if (!route) return;
   const entry = history.state?.dot;
-  state = entry && toHash(entry) === location.hash ? normalize(entry) : route ?? starting();
+  state = entry && toHash(entry) === location.hash ? normalize(entry) : route;
   paint();
   focus('#dot-question', true);
   if (entry && Number.isFinite(history.state.dotY)) window.scrollTo(0, history.state.dotY);

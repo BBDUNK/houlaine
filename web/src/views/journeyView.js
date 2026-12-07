@@ -77,6 +77,7 @@ export function journeySuggestions(flight, catalog, current) {
 
 export function journeyView(flight, catalog) {
   return `<div class="home-page">
+    <h1 class="sr-only">为你推荐的问题</h1>
     ${journeySuggestions(flight, catalog)}
     ${flight.note ? `<details class="saved-flight-note surface"><summary>上次留下的笔记</summary><p>${esc(flight.note)}</p></details>` : ''}
   </div>`;
